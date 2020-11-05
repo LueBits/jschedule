@@ -49,15 +49,15 @@ class LessonReader implements \Lenne\Schedule\ILessonReader {
                 if (array_key_exists($date->week, $lesson->weeks)) {
                     if (array_key_exists($lesson->getKey($date->week), $result)) {
                         $replLesson = $result[$lesson->getKey($date->week)];                        
-                        AssignHelper::AssignReplacementLesson($replLesson, $lesson);
+                        AssignHelper::AssignReplacementLesson($replLesson, $lesson, $date);
                     }
                     else {
                         $replLesson = new ReplacementLesson();                        
                         $result[$lesson->getKey($date->week)] = $replLesson;
-                        AssignHelper::AssignPrimaryLesson($replLesson, $lesson);
+                        AssignHelper::AssignPrimaryLesson($replLesson, $lesson, $date);
                     }
                     if ($lesson->weeks[$date->week]=='x')
-                        AssignHelper::AssignCanceledLesson($replLesson, $lesson);
+                        AssignHelper::AssignCanceledLesson($replLesson, $lesson, $date);
                 }
             }
         }
