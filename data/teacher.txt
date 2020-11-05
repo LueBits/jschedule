@@ -1,0 +1,72 @@
+A	Ausfall		
+AppAnd	Appelt		Andrea
+BauDag	Bauch		Dagmar
+BecKer	Becker		Kerstin
+BerAxe	Berndt		Axel
+BoeHei	Boersch		Heiko
+BraUta	Brandner		Uta
+DieMir	Diedering		Mira Luisa
+FecJen	Fechner		Jenny-Jeanette
+FriKat	Friesz		Katrin
+GliJen	Glinkowski		Jens
+GraDag	Graefe		Dagmar
+GraPet	Grabowski		Petra
+HeuJea	Heuschneider		Jeanette
+HilChr	Hildebrandt		Christina
+HolBir	Holz		Birgit
+HöfBet	Höft		Bettina
+JanTho	Jandt		Thomas
+KamIng	Kamari		Ingmar
+KeiSab	Keilhold		Sabine
+KirFab	Kirchenberger		Fabian
+KleIna	Kleebaum		Ina
+KreAnk	Kreuzberger		Anke
+KroAri	Krone		Ariane
+KöhUlr	Köhler		Ulrike
+LAK	LAK		
+LanCat	Lange		Catrin
+LeiKat	Leitner		Katharina Lucia
+LemGab	Lemke		Gabriele
+LütWan	Lütke		Wanda Silva Manon
+MarUte	Marx		Ute
+MarVic	MarxV		Victoria
+MasOli	Mast		Oliver
+MatRoy	Matthes		Roy
+MetKar	Metzky		Karin
+MorBen	Morawe		Benita
+ObsIri	Obst		Iris
+OhlJan	Ohlert		Jana
+OpiHag	Opitz		Hagen
+PfeKat	Pfefferkorn		Katharina
+PinCla	Pingel		Claudia
+PriJör	Pries		Jörg
+ProSte	Probst		Stefan
+PäpMat	Päper		Matthias
+ReiMel	Reiher		Melanie
+RoßAnd	Roßland		Andrea
+RudMar	Rudolph		Marion
+RusBjÃ¶	Rusch		BjÃ¶rn Martin
+SSA	Aufgaben		
+SchPeg	Schulze		Peggy
+SchUrs	Scharfenberg		Ursula
+SelFlo	Selbiger		Florian
+SennAil	Sennholz		Aileen
+SeyChr	Seydler		Christopher
+SobAxe	Sobottke		Axel
+StaSan	Staffl		Sandra
+SteFlo	Stephan		Florian Philipp
+StoDar	Storm		Darja
+SzyTan	Szyska		Tanja
+TroHel	Trosin		Helena
+UlrHei	Ulrich		Heike
+UnfUte	Unfug		Ute Dagmar
+WegPet	Weggässer		Petra
+WelIne	Welder		Ines
+WelJür	Welder		Jürgen
+WilKat	Wilke		Katrin
+WojReb	Wojciechowski		Rebecca
+WosAst	Woske		Astrid
+ZarTim	Zaruba		Tim
+ZieAnt	Ziethen		Antje
+onl	online-Unterricht		
+planm	planmäßig		
