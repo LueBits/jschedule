@@ -9,8 +9,7 @@ require_once 'Schedule/HtmlRenderer.php';
 $reader = new Untis\LessonReader('data');
 $lessons = $reader->readLessons();
 
-$renderer = new HtmlRenderer();
-$renderer->renderLessons($lessons);
-
+$renderer = new HtmlRenderer($lessons);
+$renderer->renderCourseView('8/3', \DateTime::createFromFormat('d.m.Y', '28.9.2020'));
 
 ?>

@@ -3,14 +3,7 @@ namespace Lenne\Untis;
 
 class AssignHelper {
     public static function AssignPrimaryLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) {
-        if ($date->date) {
-            $target->date = \DateTime::createFromFormat("d.m.Y", $date->date);
-            if ($lesson->weekDay>1) {
-                $duration = new \DateInterval("P".($lesson->weekDay-1)."D");
-                $target->date = $target->date->add( $duration );
-            }
-        }
-
+        AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->weekDay = $lesson->weekDay;
         $target->hour    = $lesson->classHour;
         $target->course  = $lesson->classToken;
@@ -20,6 +13,7 @@ class AssignHelper {
     }
 
     public static function AssignReplacementLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) {
+        AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->teacherSubstitude = $lesson->teacherToken;
         $target->lesson  = $lesson->subjectToken;
         $target->room    = $lesson->roomToken;
@@ -27,6 +21,7 @@ class AssignHelper {
     }
 
     public static function AssignCanceledLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) {
+        AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->weekDay = $lesson->weekDay;
         $target->hour    = $lesson->classHour;
         $target->course  = $lesson->classToken;
@@ -34,6 +29,25 @@ class AssignHelper {
         $target->lesson  = $lesson->subjectToken;
         $target->room    = $lesson->roomToken;
         $target->comment = "Ausfall";
+    }
+
+    private static function SetDate(\Lenne\Schedule\ReplacementLesson &$target, UDate $date, int $offset) {        
+        if ($date->date) {
+            $lessonDate = \DateTime::createFromFormat("Ymd", $date->date);
+            if ($lessonDate)
+                $target->date = $lessonDate;
+            else
+                echo "Unknown date format!";
+            
+            if ($offset > 0) {
+                $duration = new \DateInterval("P".$offset."D");
+                $target->date = $target->date->add( $duration );
+            }
+        }
+        else {
+            echo "Unknown date!";
+        }
+
     }
 }
 ?>

@@ -2,6 +2,8 @@
 namespace Lenne\Schedule;
 
 interface ILessonRenderer {
-    function renderLessons(array $lessons) : bool;
+    function renderTeacherView(string $teacher, \DateTime $date) : bool;
+    function renderCourseView(string $course, \DateTime $date) : bool;
+    function renderRoomView(string $room, \DateTime $date) : bool;
 }
 ?>
