@@ -10,6 +10,9 @@ $reader = new Untis\LessonReader('data');
 $lessons = $reader->readLessons();
 
 $renderer = new HtmlRenderer($lessons);
-$renderer->renderCourseView('8/3', \DateTime::createFromFormat('d.m.Y', '28.9.2020'));
+$renderer->renderCourseView('8/3', \DateTime::createFromFormat('d.m.Y', '29.9.2020'));
+
+$renderer->renderTeacherView('BecKer', \DateTime::createFromFormat('d.m.Y', '28.9.2020'));
+$renderer->renderTeacherView('FecJen', \DateTime::createFromFormat('d.m.Y', '28.9.2020'));
 
 ?>

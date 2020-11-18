@@ -15,12 +15,12 @@ class HtmlRenderer implements ILessonRenderer {
     function renderTeacherView(string $teacher, \DateTime $date) : bool {
         $teacherLessons = $this->filterLessons($this->lessons, 'filterByTeacher', $teacher);
         $teacherLessons = $this->filterLessons($teacherLessons, 'filterByDate', $date);
-        return $this->renderLessons($teacherLessons, $date->format("d.m.Y"));
+        return $this->renderLessons($teacherLessons, $date->format("d.m.Y")." ".$teacher);
     }
     function renderCourseView(string $course, \DateTime $date) : bool {  
         $courseLessons = $this->filterLessons($this->lessons, 'filterByCourse', $course);
         $courseLessons = $this->filterLessons($courseLessons, 'filterByDate', $date);
-        return $this->renderLessons($courseLessons, $date->format("d.m.Y"));
+        return $this->renderLessons($courseLessons, $date->format("d.m.Y")." ".$course);
     }
 
     function renderRoomView(string $room, \DateTime $date) : bool {
