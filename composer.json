@@ -1,0 +1,18 @@
+{
+    "name": "lenne/untis",
+    "authors": [
+        {
+            "name": "Mathias Lühr",
+            "email": "mathias@luehrix.de"
+        }
+    ],
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "LenneSchedule\\":"src/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "9"
+    }
+}
