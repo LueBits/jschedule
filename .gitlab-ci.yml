@@ -4,21 +4,10 @@ cache:
   paths:
     - vendor/
 
-# Install git (the php image doesn't have it) which is required by composer
-before_script:  
-  - apt-get update -yqq
-  - apt-get install git -yqq
-  # Install PHP extensions
-  #- docker-php-ext-install mbstring mcrypt pdo_pgsql curl json intl gd xml zip bz2 opcache
-  # Install & enable Xdebug for code coverage reports
-  - pecl install xdebug
-  - docker-php-ext-enable xdebug
-  # Install and run Composer
-  - curl -sS https://getcomposer.org/installer | php
-  - php composer.phar install
+before_script:
+  # Install dependencies
+  - bash ci/docker_install.sh > /dev/null
 
-# Run our tests
-# If Xdebug was installed you can generate a coverage report and see code coverage metrics.
 test:
   script:
-    - vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
+    - phpunit --configuration phpunit.xml --coverage-text --colors=never
