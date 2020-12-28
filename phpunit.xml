@@ -8,4 +8,14 @@
             <directory phpVersion="7.4.0" phpVersionOperator=">=">tests</directory>
         </testsuite>
     </testsuites>
+    <coverage cacheDirectory="/tmp/cache"
+          includeUncoveredFiles="true"
+          processUncoveredFiles="true"
+          pathCoverage="false"
+          ignoreDeprecatedCodeUnits="true"
+          disableCodeCoverageIgnore="true">
+        <include>
+            <directory suffix=".php">src</directory>
+        </include>
+    </coverage>
 </phpunit>
