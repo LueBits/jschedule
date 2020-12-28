@@ -13,8 +13,8 @@ apt-get install git -yqq
 pecl install xdebug
 docker-php-ext-enable xdebug
 # Install and run Composer
-curl -sS https://getcomposer.org/installer | php
-php composer.phar install
+#curl -sS https://getcomposer.org/installer | php
+#php composer.phar install
 
 # Install phpunit, the tool that we will use for testing
 #curl --location --output /usr/local/bin/phpunit "https://phar.phpunit.de/phpunit.phar"
