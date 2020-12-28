@@ -1,0 +1,13 @@
+image: php:7.4
+
+cache:
+  paths:
+    - vendor/
+
+before_script:
+  # Install dependencies
+  - bash ci/docker_install.sh > /dev/null
+
+test:
+  script:
+    - vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
