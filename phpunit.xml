@@ -8,14 +8,15 @@
             <directory phpVersion="7.4.0" phpVersionOperator=">=">tests</directory>
         </testsuite>
     </testsuites>
-    <coverage cacheDirectory="/tmp/cache"
-          includeUncoveredFiles="true"
-          processUncoveredFiles="true"
-          pathCoverage="false"
-          ignoreDeprecatedCodeUnits="true"
-          disableCodeCoverageIgnore="true">
-        <include>
+     <filter>
+        <whitelist addUncoveredFilesFromWhitelist="true"
+                   processUncoveredFilesFromWhitelist="true">
             <directory suffix=".php">src</directory>
-        </include>
-    </coverage>
+
+            <exclude>
+                <directory suffix=".php">src/generated</directory>
+                <file>src/autoload.php</file>
+            </exclude>
+        </whitelist>
+    </filter>
 </phpunit>
