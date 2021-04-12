@@ -8,8 +8,8 @@ class FirstTest extends TestCase
     {
         $a = 5;
         $b = 4;
-        $c = 5*4;
+        $c = $a * $b;
         
-        $this->assertEquals($c, 20);
+        $this->assertEquals(20, $c);
     }
 }
