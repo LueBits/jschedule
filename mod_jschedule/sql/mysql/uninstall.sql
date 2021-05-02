@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS `#__lx_substitution_plan`;
+DROP TABLE IF EXISTS `#__lx_addition`;
+DROP TABLE IF EXISTS `#__lx_lesson`;
+DROP TABLE IF EXISTS `#__lx_time`;
+DROP TABLE IF EXISTS `#__lx_week`;
+DROP TABLE IF EXISTS `#__lx_class`;
+DROP TABLE IF EXISTS `#__lx_room`;
+DROP TABLE IF EXISTS `#__lx_subject`;
+DROP TABLE IF EXISTS `#__lx_teacher`;
