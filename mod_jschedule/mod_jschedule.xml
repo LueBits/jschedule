@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" version="3.1.0" client="site" method="upgrade">
+  <name>jSchedule</name>
+  <author>luehrix.de</author>
+  <version>1.0.0</version>
+  <description>A simple substitution plan, based on UNTIS.</description>
+  <files>
+    <filename>mod_jschedule.xml</filename>
+    <filename module="mod_jschedule">mod_jschedule.php</filename>
+    <filename>index.html</filename>
+    <filename>helper.php</filename>
+    <folder>tmpl</folder>
+    <filename>tmpl/default.php</filename>
+    <filename>tmpl/index.html</filename>
+    <folder>sql</folder>
+    <filename>sql/mysql/install.sql</filename>
+    <filename>sql/mysql/uninstall.sql</filename>
+  </files>
+  <config>
+  </config>
+  <install>
+    <sql>
+      <file charset="utf8" driver="mysql">sql/mysql/install.sql</file>
+    </sql>
+  </install>
+  <uninstall>
+    <sql>
+      <file charset="utf8" driver="mysql">sql/mysql/uninstall.sql</file>
+    </sql>
+  </uninstall>
+  <update>
+    <schemas>
+      <schemapath type="mysql">sql/updates/mysql</schemapath>
+    </schemas>
+  </update>
+</extension>
