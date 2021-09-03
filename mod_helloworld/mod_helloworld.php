@@ -26,4 +26,4 @@ echo $params->get('test1');
  **/
 //$language = $params->get('lang', '1');
 //$hello    = ModHelloWorldHelper::getHello($language);
-require JModuleHelper::getLayoutPath('mod_jschedule');
+require JModuleHelper::getLayoutPath('mod_HelloWorld');

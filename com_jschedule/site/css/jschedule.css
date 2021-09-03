@@ -1,0 +1,48 @@
+body {
+  background-color:#555;
+  color: #ddd;
+  font-family: Arial;
+  font-size: 14px;
+}
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  
+}
+
+.flex-container.heading {
+  display: flex;
+  flex-wrap: wrap;
+  color: #ff5200;
+  font-weight: bold;
+  margin-bottom:10px;
+  border-bottom:1px solid #ddd;  
+}
+
+.flex-container > div {
+  margin: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.flex-container .c1 { width: 10px;}
+.flex-container .c2 { width: 10%;}
+.flex-container .c3 { width: 5%;}
+.flex-container .c4 { width: 5%;}
+.flex-container .c5 { width: 20%;}
+.flex-container .c6 { width: 5%;}
+.flex-container .c7 { width: 5%;}
+
+.dot {
+display: inline-block;
+width: 10px !important;
+height: 10px;
+border-radius: 5px;
+margin-top:14px !important;
+background-color: #1a252f;
+}
+
+.dot.new {
+background-color: #ff5200;
+}
