@@ -27,29 +27,27 @@ class JScheduleViewJSchedule extends JViewLegacy
      */
     function display($tpl = null)
     {
+        JLog::add('display..', JLog::DEBUG, __CLASS__);
         // Assign data to the view
         $this->title = $this->get('Msg');
-
-        // Check for errors.
-        if (count($errors = $this->get('Errors'))) {
-            JLog::add(implode('<br />', $errors),
-                JLog::WARNING,
-                'jerror'
-            );
-
-            return false;
-        }
-
+        
         $this->schedule = $this->compactSchedule($this->get('Schedule'));
 
+        // Adding CSS files
         $document = JFactory::getDocument();
-
         $options = array("version" => "auto");
         $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/jschedule.css", $options);
         $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/custom.css", $options);
 
+        // Check for errors.
+        if (count($errors = $this->get('Errors'))) {
+            JLog::add(implode('<br />', $errors), JLog::WARNING, __CLASS__);
+
+            return false;
+        }
         // Display the view
         parent::display($tpl);
+        JLog::add('display..done', JLog::DEBUG, __CLASS__);
     }
 
     /**
@@ -57,7 +55,7 @@ class JScheduleViewJSchedule extends JViewLegacy
      * @param   object list of schedule
      * @return  object list of schedule
      */
-    private function compactSchedule($schedule) 
+    private function compactSchedule($schedule)
     {
         assert($schedule);
 
@@ -66,20 +64,18 @@ class JScheduleViewJSchedule extends JViewLegacy
             return $schedule;
         }
         $result = array();
-        $i=0;
+        $i = 0;
         while ($i < $max) {
             $a = $schedule[$i];
             array_push($result, $a);
-            for ($k = $i+1; $k < $max; $k++) {
-                $b = $schedule[$k];                
-                if ($this->equals($a, $b))
-                {
-                    $this->compact($a,$b);
+            for ($k = $i + 1; $k < $max; $k++) {
+                $b = $schedule[$k];
+                if ($this->equals($a, $b)) {
+                    $this->compact($a, $b);
                     $i++;
-                }
-                else {
+                } else {
                     break;
-                }                
+                }
             }
             $i++;
         }
@@ -90,27 +86,33 @@ class JScheduleViewJSchedule extends JViewLegacy
     {
         assert($a);
         assert($b);
-
+        $delimiter = "/";
+        $a->important = $a->important || $b->important;
         $a->hints .= $b->hints;
-        $a->hour .= '/'.$b->hour;
+        $a->hour .= $delimiter . $b->hour;
+        $parts = explode($delimiter, $a->block);
+        if (end($parts) != $b->block) {
+            $a->block .= $delimiter . $b->block;
+        }
     }
 
-    private function equals($a,$b):bool
+    private function equals($a, $b): bool
     {
         assert($a);
         assert($b);
 
         $result = true;
-        if ($a->date != $b->date ||
+        if (
+            $a->date != $b->date ||
             $a->teacher_token != $b->teacher_token ||
             $a->substitute_token != $b->substitute_token ||
             $a->lesson_token != $b->lesson_token ||
             $a->class_token != $b->class_token ||
-            $a->room_token != $b->room_token) 
-        {
+            $a->room_token != $b->room_token
+        ) {
             $result = false;
         }
-        
+
         return $result;
     }
 }

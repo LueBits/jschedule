@@ -1,3 +1,4 @@
+/* schedule */
 .flex-container {
   display: flex;
   flex-wrap: wrap;  
@@ -18,4 +19,17 @@
 
 .dot {
   display: inline-block;
+}
+
+/* tooltip */
+.js_tooltip .js_tooltiptext {
+  visibility: hidden;
+
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+}
+
+.js_tooltip:hover .js_tooltiptext {
+  visibility: visible;
 }

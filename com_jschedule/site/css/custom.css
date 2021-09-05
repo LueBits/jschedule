@@ -1,3 +1,4 @@
+/* general */
 body {
   background-color:#555;
   color: #ddd;
@@ -5,6 +6,7 @@ body {
   font-size: 14px;
 }
 
+/* schedule */
 .flex-container.heading {
   color: #ff5200;
   font-weight: bold;
@@ -28,4 +30,14 @@ body {
 
 .dot.new {
   background-color: #ff5200;
+}
+
+/* tooltip*/
+.js_tooltip .js_tooltiptext {
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
 }
