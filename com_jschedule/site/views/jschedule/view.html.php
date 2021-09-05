@@ -40,12 +40,13 @@ class JScheduleViewJSchedule extends JViewLegacy
             return false;
         }
 
-        $this->schedule = compactSchedule($this->get('Schedule'));
+        $this->schedule = $this->compactSchedule($this->get('Schedule'));
 
         $document = JFactory::getDocument();
 
         $options = array("version" => "auto");
-        $document->addStyleSheet(JURI::root() ."components/com_jschedule/css/jschedule.css", $options);
+        $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/jschedule.css", $options);
+        $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/custom.css", $options);
 
         // Display the view
         parent::display($tpl);
@@ -58,6 +59,58 @@ class JScheduleViewJSchedule extends JViewLegacy
      */
     private function compactSchedule($schedule) 
     {
-        return $schedule;
+        assert($schedule);
+
+        $max = count($schedule);
+        if ($max == 1) {
+            return $schedule;
+        }
+        $result = array();
+        $i=0;
+        while ($i < $max) {
+            $a = $schedule[$i];
+            array_push($result, $a);
+            for ($k = $i+1; $k < $max; $k++) {
+                $b = $schedule[$k];                
+                if ($this->equals($a, $b))
+                {
+                    $this->compact($a,$b);
+                    $i++;
+                }
+                else {
+                    break;
+                }                
+            }
+            $i++;
+        }
+        return $result;
+    }
+
+    private function compact($a, $b)
+    {
+        assert($a);
+        assert($b);
+
+        $a->hints .= $b->hints;
+        $a->hour .= '/'.$b->hour;
+    }
+
+    private function equals($a,$b):bool
+    {
+        assert($a);
+        assert($b);
+
+        $result = true;
+        if ($a->date != $b->date ||
+            $a->teacher_token != $b->teacher_token ||
+            $a->substitute_token != $b->substitute_token ||
+            $a->lesson_token != $b->lesson_token ||
+            $a->class_token != $b->class_token ||
+            $a->room_token != $b->room_token) 
+        {
+            $result = false;
+        }
+        
+        return $result;
     }
 }
