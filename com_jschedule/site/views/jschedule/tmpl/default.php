@@ -12,7 +12,24 @@
 defined('_JEXEC') or die('Restricted access');
 ?>
 
+<link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
+<script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
+<script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
 <h1><?php echo $this->title; ?></h1>
+
+<br><br>
+
+<input class=flatpickr type=text placeholder="Select Date..">
+
+<div id="searchmap">
+    <?php echo '<input id="token" type="hidden" name="' . JSession::getFormToken() . '" value="1" />'; ?>
+    <button type="button" class="btn btn-primary" onclick="searchHere();">
+        <?php echo JText::_('COM_HELLOWORLD_SEARCH_HERE_BUTTON') ?>
+    </button>
+    <div id="searchresults">
+    </div>
+</div>
+
 
 <div class="flex-container heading">
     <div class="c1">&nbsp;</div>

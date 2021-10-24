@@ -31,14 +31,36 @@ class JScheduleViewJSchedule extends JViewLegacy
         // Assign data to the view
         $this->title = $this->get('Msg');
         
-        $this->schedule = $this->compactSchedule($this->get('Schedule'));
+        $this->schedule = $this->get('Schedule');
+
+        // adding frameworks
+        //JHtml::_('bootstrap.framework');
+        JHtml::_('jquery.framework');
 
         // Adding CSS files
         $document = JFactory::getDocument();
         $options = array("version" => "auto");
         $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/jschedule.css", $options);
         $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/custom.css", $options);
+        //$document->addStyleSheet(JURI::root() . "components/com_jschedule/css/bootstrap-datepicker.min.css", $options);
+        //$document->addStyleSheet("https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css");
 
+        // Adding JS files
+        $document->AddScript(JURI::root() . "components/com_jschedule/js/scripts.js", $options);
+        //$document->AddScript(JURI::root() . "components/com_jschedule/js/bootstrap-datepicker.js", $options);
+        //$document->AddScript("https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js");
+	/*
+	<!-- jQuery library -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<!-- Popper JS -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+	<!-- Bootstrap JS -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<!-- Bootstrap Datepicker JS -->
+	<script src="assets/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+	<!-- Page Script -->
+	<script src="assets/js/scripts.js"></script>
+*/    
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
             JLog::add(implode('<br />', $errors), JLog::WARNING, __CLASS__);
@@ -48,71 +70,5 @@ class JScheduleViewJSchedule extends JViewLegacy
         // Display the view
         parent::display($tpl);
         JLog::add('display..done', JLog::DEBUG, __CLASS__);
-    }
-
-    /**
-     * filters out items with same bock number and same data. So only one line per block is left.
-     * @param   object list of schedule
-     * @return  object list of schedule
-     */
-    private function compactSchedule($schedule)
-    {
-        assert($schedule);
-
-        $max = count($schedule);
-        if ($max == 1) {
-            return $schedule;
-        }
-        $result = array();
-        $i = 0;
-        while ($i < $max) {
-            $a = $schedule[$i];
-            array_push($result, $a);
-            for ($k = $i + 1; $k < $max; $k++) {
-                $b = $schedule[$k];
-                if ($this->equals($a, $b)) {
-                    $this->compact($a, $b);
-                    $i++;
-                } else {
-                    break;
-                }
-            }
-            $i++;
-        }
-        return $result;
-    }
-
-    private function compact($a, $b)
-    {
-        assert($a);
-        assert($b);
-        $delimiter = "/";
-        $a->important = $a->important || $b->important;
-        $a->hints .= $b->hints;
-        $a->hour .= $delimiter . $b->hour;
-        $parts = explode($delimiter, $a->block);
-        if (end($parts) != $b->block) {
-            $a->block .= $delimiter . $b->block;
-        }
-    }
-
-    private function equals($a, $b): bool
-    {
-        assert($a);
-        assert($b);
-
-        $result = true;
-        if (
-            $a->date != $b->date ||
-            $a->teacher_token != $b->teacher_token ||
-            $a->substitute_token != $b->substitute_token ||
-            $a->lesson_token != $b->lesson_token ||
-            $a->class_token != $b->class_token ||
-            $a->room_token != $b->room_token
-        ) {
-            $result = false;
-        }
-
-        return $result;
     }
 }
