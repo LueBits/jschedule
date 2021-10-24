@@ -24,47 +24,47 @@ defined('_JEXEC') or die('Restricted access');
     <div class="c7">Raum</div>
 </div>
 
-<?php foreach ($this->schedule as $row) { ?>
+<?php foreach ($this->schedule as $row) : ?>
     <div class="flex-container">
         <div class="dot <?= $row->important ? 'new' : '' ?>">&nbsp;</div>
         <div class="c2 js_tooltip">
             <?= htmlentities($row->teacher_token) ?>
-            <?php if (!empty($row->teacher_long)) { ?>
+            <?php if (!empty($row->teacher_long)) : ?>
                 <span class="js_tooltiptext"><?= htmlentities($row->teacher_long) ?></span>
-            <?php } ?>
+            <?php endif ?>
         </div>
         <div class="c3 js_tooltip">
             <?= $row->hour ?>
-            <?php if (!empty($row->block)) { ?>
+            <?php if (!empty($row->block)) : ?>
                 <span class="js_tooltiptext"><?= htmlentities($row->block) . '. Block' ?></span>
-            <?php } ?>
+            <?php endif ?>
         </div>
         <div class="c4 js_tooltip">
             <?= htmlentities($row->class_token) ?>
-            <?php if (!empty($row->class_long)) { ?>
+            <?php if (!empty($row->class_long)) : ?>
                 <span class="js_tooltiptext"><?= htmlentities($row->class_long) ?></span>
-            <?php } ?>
+            <?php endif ?>
         </div>
         <div class="c5 js_tooltip">
             <?= htmlentities($row->substitute_token) ?>
-            <?php if (!empty($row->substitute_long)) { ?>
+            <?php if (!empty($row->substitute_long)) : ?>
                 <span class="js_tooltiptext"><?= htmlentities($row->substitute_long) ?></span>
-            <?php } ?>
+            <?php endif ?>
         </div>
         <div class="c6 js_tooltip">
             <?= htmlentities($row->lesson_token) ?>
-            <?php if (!empty($row->lesson_long)) { ?>
+            <?php if (!empty($row->lesson_long)) : ?>
                 <span class="js_tooltiptext"><?= htmlentities($row->lesson_long) ?></span>
-            <?php } ?>
+            <?php endif ?>
         </div>
         <div class="c7 js_tooltip">
             <?= htmlentities($row->room_token) ?>
-            <?php if (!empty($row->room_long)) { ?>
+            <?php if (!empty($row->room_long)) : ?>
                 <span class="js_tooltiptext"><?= htmlentities($row->room_long) ?></span>
-            <?php } ?>
+            <?php endif ?>
         </div>
     </div>
-<?php } ?>
+<?php endforeach ?>
 
 <hr>
 
