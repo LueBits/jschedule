@@ -19,21 +19,15 @@ defined('_JEXEC') or die('Restricted access');
 class JScheduleViewJSchedule extends JViewLegacy
 {
     /**
-     * This display function returns in json format the Helloworld greetings
-     *   found within the latitude and longitude boundaries of the map.
-     * These bounds are provided in the parameters
-     *   minlat, minlng, maxlat, maxlng
+     * Returns the schedule in JSON format.
      */
-
     function display($tpl = null)
     {
         $input = JFactory::getApplication()->input;
-var_dump($input);
-
-        $mapbounds = $input->get('Schedule', array(), 'ARRAY');
+        $selectedDate = $input->get('date', array(), 'ARRAY');
         $model = $this->getModel();
-        if ($mapbounds) {
-            $records = $model->getMapSearchResults($mapbounds);
+        if ($selectedDate) {
+            $records = $model->getSchedule($selectedDate);
             if ($records) {
                 echo new JResponseJson($records);
             } else {

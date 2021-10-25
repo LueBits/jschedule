@@ -68,7 +68,7 @@ class JScheduleModelJSchedule extends JModelItem
         return $this->messages[$id];
     }
 
-    public function getSchedule()
+    public function getSchedule($date = null)
     {
         // Create a new query object.		
         $db = JFactory::getDBO();

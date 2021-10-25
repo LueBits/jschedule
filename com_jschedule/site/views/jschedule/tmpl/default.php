@@ -21,11 +21,8 @@ defined('_JEXEC') or die('Restricted access');
 
 <input class=flatpickr type=text placeholder="Select Date..">
 
-<div id="searchmap">
+<div id="schedule">
     <?php echo '<input id="token" type="hidden" name="' . JSession::getFormToken() . '" value="1" />'; ?>
-    <button type="button" class="btn btn-primary" onclick="searchHere();">
-        <?php echo JText::_('COM_HELLOWORLD_SEARCH_HERE_BUTTON') ?>
-    </button>
     <div id="searchresults">
     </div>
 </div>
