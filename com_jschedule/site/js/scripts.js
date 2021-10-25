@@ -4,7 +4,7 @@ jQuery(document).ready(function() {
 
 	// Initialize the datepicker
 	const weekend = [0, 6];
-	const initDate = new Date();
+	const initDate = new Date(new Date().toDateString());
 	if (weekend.includes(initDate.getDay())) {
 		var offset = Math.abs(initDate.getDay() - 7) % 7;
 		initDate.setDate(initDate.getDate() + offset + 1);
