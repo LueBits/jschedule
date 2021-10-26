@@ -22,9 +22,9 @@ jQuery(document).ready(function() {
 				return (date.getDay() === 0 || date.getDay() === 6);
 			}
 		],
-		onReady: function (selectedDates, dateStr, instance) {
-			//updateSchedule(selectedDates[0]);
-		},
+		// onReady: function (selectedDates, dateStr, instance) {
+		// 	//updateSchedule(selectedDates[0]);
+		// },
 		onChange: function (selectedDates, dateStr, instance) {
 			updateSchedule(selectedDates[0]);
 		},
@@ -35,7 +35,6 @@ jQuery(document).ready(function() {
 		var token = jQuery("#token").attr("name");
 		var dateStr = `${selectedDate.getFullYear()}-${selectedDate.getMonth()+1}-${selectedDate.getDate()}`;
 		jQuery.ajax({
-			//url: "#",
 			type: "GET",
 			data: { [token]: "1", task: "updateschedule", format: "json", date: dateStr},
 			success: function (result, status, xhr) { 
@@ -45,15 +44,8 @@ jQuery(document).ready(function() {
 		});
 	}
 
-	function htmlentities(rawStr) {
-		var encodedStr = rawStr.replace(/[\u00A0-\u9999<>\&]/g, function (i) {
-			return '&#' + i.charCodeAt(0) + ';';
-		});
-		return encodedStr;
-	}
-
 	function displaySchedule(result) {
-		console.log("result: %o", result);
+		//console.log("result: %o", result);
 		if (result.success) {
 			var html = Mustache.render(template, { data: result.data });
 			jQuery("#schedule").html(html);
