@@ -68,20 +68,25 @@ class JScheduleModelJSchedule extends JModelItem
         return $this->messages[$id];
     }
 
-    public function getSchedule($date = null)
+    public function getSchedule($dateStr = null)
     {
+        $dateStr = $dateStr ?: date("Y-m-d");
+        $date = new DateTime($dateStr);
+        if (JDEBUG) {            
+            JLog::add("date: ".$date->format('Y-m-d'), JLog::DEBUG);
+        }
         // Create a new query object.		
         $db = JFactory::getDBO();
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('important','teacher_token','teacher_long','substitute_token','substitute_long','hour','block','lesson_token','lesson_long','class_token','class_long','hints','room_token','room_long','date')));
         $query->from($db->quoteName('#__js_schedule_read_model'));
-        //$query->where($db->quoteName('profile_key') . ' LIKE ' . $db->quote('custom.%'));
+        $query->where($db->quoteName('published') . ' = 1');
+        $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
         $query->order('date ASC,hour ASC');
         $db->setQuery($query);
         $schedule = $db->loadObjectList();
-        //var_dump($schedule);
-        return $this->compactSchedule($schedule);
+        return $schedule ? $this->compactSchedule($schedule) : array();
     }
 
     /**

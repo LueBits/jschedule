@@ -33,11 +33,13 @@ jQuery(document).ready(function() {
 
 	function updateSchedule(selectedDate) {
 		var token = jQuery("#token").attr("name");
+		var dateStr = `${selectedDate.getFullYear()}-${selectedDate.getMonth()+1}-${selectedDate.getDate()}`;
+		alert(dateStr);
 		//data: { [token]: "1", task: "updateschedule", format: "json", date: encodeURI(selectedDate) },
 		jQuery.ajax({
 			//url: "#",
 			type: "GET",
-			data: { [token]: "1", task: "updateschedule", format: "json" },
+			data: { [token]: "1", task: "updateschedule", format: "json", date: dateStr},
 			success: function (result, status, xhr) { 
 				console.log("my object: %o", result);
 			},

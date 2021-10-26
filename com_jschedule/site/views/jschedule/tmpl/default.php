@@ -81,32 +81,3 @@ defined('_JEXEC') or die('Restricted access');
 <?php endforeach ?>
 
 <hr>
-
-<div class="flex-container">
-    <div class="dot new">&nbsp;</div>
-    <div class="c2">Brandner</div>
-    <div class="c3">1./2. Std.</div>
-    <div class="c4">9/5DE</div>
-    <div class="c5">Aufgaben für die selbstständige Arbeit zu Hause</div>
-    <div class="c6">DE</div>
-</div>
-
-<div class="flex-container">
-    <div class="dot">&nbsp;</div>
-    <div class="c2">&nbsp;</div>
-    <div class="c3">5./6. Std.</div>
-    <div class="c4">8/4EN</div>
-    <div class="c5">Herr Brandt</div>
-    <div class="c6">EN</div>
-    <div class="c7">0.15</div>
-</div>
-
-<div class="flex-container">
-    <div class="dot">&nbsp;</div>
-    <div class="c2">&nbsp;</div>
-    <div class="c3">7./8. Std.</div>
-    <div class="c4">9/5EVA, XX</div>
-    <div class="c5">EVA selbstständig zu Hause</div>
-</div>
-
-<hr>

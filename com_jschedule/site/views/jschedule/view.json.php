@@ -24,7 +24,7 @@ class JScheduleViewJSchedule extends JViewLegacy
     function display($tpl = null)
     {
         $input = JFactory::getApplication()->input;
-        $selectedDate = $input->get('date', array(), 'ARRAY');
+        $selectedDate = $input->get('date', null, 'string');
         $model = $this->getModel();
         if ($selectedDate) {
             $records = $model->getSchedule($selectedDate);
