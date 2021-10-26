@@ -43,6 +43,8 @@ class JScheduleViewJSchedule extends JViewLegacy
 
         // Adding JS files
         $document->AddScript(JURI::root() . "components/com_jschedule/js/scripts.js", $options);
+        $document->AddScript(JURI::root() . "components/com_jschedule/js/schedule.tmpl.js", $options);
+        $document->AddScript(JURI::root() . "components/com_jschedule/js/mustache/mustache.min.js", $options);
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {

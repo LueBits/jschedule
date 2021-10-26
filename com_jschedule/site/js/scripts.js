@@ -55,12 +55,12 @@ jQuery(document).ready(function() {
 	function displaySchedule(result) {
 		console.log("result: %o", result);
 		if (result.success) {
-			var html = "";
-			for (var i = 0; i < result.data.length; i++) {
-				html = `<div class="flex - container">`;
-				html += `<div class="dot ${result.data[i].important ? 'new' : ''}">&nbsp;</div>`;
-				html += `<div class="c2 js_tooltip">`;
-				html += htmlentities(result.data[i].teacher_token);
+			var html = Mustache.render(template, { data: result.data });
+			// for (var i = 0; i < result.data.length; i++) {
+			// 	html = `<div class="flex - container">`;
+			// 	html += `<div class="dot ${result.data[i].important ? 'new' : ''}">&nbsp;</div>`;
+			// 	html += `<div class="c2 js_tooltip">`;
+			// 	html += htmlentities(result.data[i].teacher_token);
     //             <?php if (!empty($row->teacher_long)) : ?>
     //                 <span class="js_tooltiptext"><?= htmlentities($row->teacher_long) ?></span>
     //             <?php endif ?>
@@ -97,7 +97,7 @@ jQuery(document).ready(function() {
     //         </div>
     //     </div>
     // <?php endforeach ?>
-			}
+//			}
 			jQuery("#schedule").html(html);
 		} else {
 			var msg = result.message;

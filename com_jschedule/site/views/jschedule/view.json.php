@@ -27,16 +27,22 @@ class JScheduleViewJSchedule extends JViewLegacy
         $selectedDate = $input->get('date', null, 'string');
         $model = $this->getModel();
         if ($selectedDate) {
-            $records = $this->get('Schedule');
             $records = $model->getSchedule($selectedDate);            
+            $this->enableCssClasses($records);
             if ($records) {
-                echo new JResponseJson(array_map('htmlentities', $records));
+                echo new JResponseJson($records);
             } else {
                 echo new JResponseJson(null, JText::_('COM_HELLOWORLD_ERROR_NO_RECORDS'), true);
             }
         } else {
             $records = array();
             echo new JResponseJson(null, JText::_('COM_HELLOWORLD_ERROR_NO_MAP_BOUNDS'), true);
+        }
+    }
+
+    function enableCssClasses(&$records) {
+        foreach ($records as &$row) {
+            $row->important = $row->important ? "new" : "";
         }
     }
 }
