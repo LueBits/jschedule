@@ -27,9 +27,10 @@ class JScheduleViewJSchedule extends JViewLegacy
         $selectedDate = $input->get('date', null, 'string');
         $model = $this->getModel();
         if ($selectedDate) {
-            $records = $model->getSchedule($selectedDate);
+            $records = $this->get('Schedule');
+            $records = $model->getSchedule($selectedDate);            
             if ($records) {
-                echo new JResponseJson($records);
+                echo new JResponseJson(array_map('htmlentities', $records));
             } else {
                 echo new JResponseJson(null, JText::_('COM_HELLOWORLD_ERROR_NO_RECORDS'), true);
             }
