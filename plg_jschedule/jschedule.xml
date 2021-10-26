@@ -13,11 +13,5 @@
     <files>
         <filename plugin="JSchedule">jschedule.php</filename>
         <filename>index.html</filename>
-        <folder>Mustache</folder>
-    </files>
-
-    <library destination="com_helloworld" folder="media">
-		<filename>index.html</filename>
-		<folder>images</folder>
-	</library>
+    </files>  
 </extension>
