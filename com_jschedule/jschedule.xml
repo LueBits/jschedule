@@ -64,6 +64,8 @@
             <folder>sql</folder>
             <folder>tables</folder>
 			<folder>views</folder>
+            <!-- controllers files section -->
+			<folder>controllers</folder>
         </files>
 
 		<languages folder="admin/language">

@@ -2,7 +2,7 @@
 
 /**
  * @package     Joomla.Administrator
- * @subpackage  com_jschedule
+ * @subpackage  com_JSchedule
  *
  * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
@@ -11,7 +11,7 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
 ?>
-<form action="index.php?option=com_jschedule&view=helloworlds" method="post" id="adminForm" name="adminForm">
+<form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
     <table class="table table-striped table-hover">
         <thead>
             <tr>
@@ -39,8 +39,9 @@ defined('_JEXEC') or die('Restricted Access');
         </tfoot>
         <tbody>
             <?php if (!empty($this->items)) : ?>
-                <?php foreach ($this->items as $i => $row) : ?>
-
+                <?php foreach ($this->items as $i => $row) :
+                    $link = JRoute::_('index.php?option=com_helloworld&task=helloworld.edit&id=' . $row->id);
+                ?>
                     <tr>
                         <td>
                             <?php echo $this->pagination->getRowOffset($i); ?>
@@ -49,10 +50,11 @@ defined('_JEXEC') or die('Restricted Access');
                             <?php echo JHtml::_('grid.id', $i, $row->id); ?>
                         </td>
                         <td>
-                            <?php echo $row->greeting; ?>
+                            <a href="<?php echo $link; ?>" title="<?php echo JText::_('COM_HELLOWORLD_EDIT_HELLOWORLD'); ?>">
+                                <?php echo $row->greeting; ?>
                         </td>
                         <td align="center">
-                            <?php echo JHtml::_('jgrid.published', $row->published, $i, 'helloworlds.', false, 'cb'); ?>
+                            <?php echo JHtml::_('jgrid.published', $row->published, $i, 'schedules.', false, 'cb'); ?>
                         </td>
                         <td align="center">
                             <?php echo $row->id; ?>
@@ -64,4 +66,5 @@ defined('_JEXEC') or die('Restricted Access');
     </table>
     <input type="hidden" name="task" value="" />
     <input type="hidden" name="boxchecked" value="0" />
+    <?php echo JHtml::_('form.token'); ?>
 </form>

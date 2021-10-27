@@ -2,7 +2,7 @@
 
 /**
  * @package     Joomla.Administrator
- * @subpackage  com_helloworld
+ * @subpackage  com_jschedule
  *
  * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
@@ -14,18 +14,18 @@ defined('_JEXEC') or die('Restricted access');
 JFormHelper::loadFieldClass('list');
 
 /**
- * HelloWorld Form Field class for the HelloWorld component
+ * JSchedule Form Field class for the JSchedule component
  *
  * @since  0.0.1
  */
-class JFormFieldHelloWorld extends JFormFieldList
+class JFormFieldJSchedule extends JFormFieldList
 {
     /**
      * The field type.
      *
      * @var         string
      */
-    protected $type = 'HelloWorld';
+    protected $type = 'JSchedule';
 
     /**
      * Method to get a list of options for a list input.
@@ -37,7 +37,7 @@ class JFormFieldHelloWorld extends JFormFieldList
         $db    = JFactory::getDBO();
         $query = $db->getQuery(true);
         $query->select('id,greeting');
-        $query->from('#__js_helloworld');
+        $query->from('#__js_helloworld');   //TODO richtige Tabelle
         $db->setQuery((string) $query);
         $messages = $db->loadObjectList();
         $options  = array();

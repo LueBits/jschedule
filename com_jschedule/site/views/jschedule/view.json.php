@@ -2,7 +2,7 @@
 
 /**
  * @package     Joomla.Administrator
- * @subpackage  com_HelloWorld
+ * @subpackage  com_JSchedule
  *
  * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
@@ -14,7 +14,7 @@ defined('_JEXEC') or die('Restricted access');
 require_once('MustacheFactory.php');
 
 /**
- * HTML View class for the HelloWorld Component
+ * HTML View class for the JSchedule Component
  *
  * @since  0.0.2
  */ // Componentname-View-Viewname
