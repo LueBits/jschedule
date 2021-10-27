@@ -17,6 +17,7 @@
         <file>HelperCollection.php</file>
         <file>LambdaHelper.php</file>
         <file>Loader.php</file>
+        <file>Logger.php</file>
         <file>Parser.php</file>
         <file>Source.php</file>
         <file>Template.php</file>
