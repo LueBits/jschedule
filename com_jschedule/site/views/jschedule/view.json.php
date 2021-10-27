@@ -11,6 +11,8 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+require_once('MustacheFactory.php');
+
 /**
  * HTML View class for the HelloWorld Component
  *
@@ -27,8 +29,8 @@ class JScheduleViewJSchedule extends JViewLegacy
         $selectedDate = $input->get('date', null, 'string');
         $model = $this->getModel();
         if ($selectedDate) {
-            $records = $model->getSchedule($selectedDate);            
-            $this->enableCssClasses($records);
+            $records = $model->getSchedule($selectedDate);
+            MustacheFactory::enableCssClasses($records);
             if ($records) {
                 echo new JResponseJson($records);
             } else {
@@ -37,12 +39,6 @@ class JScheduleViewJSchedule extends JViewLegacy
         } else {
             $records = array();
             echo new JResponseJson(null, JText::_('COM_HELLOWORLD_ERROR_NO_MAP_BOUNDS'), true);
-        }
-    }
-
-    function enableCssClasses(&$records) {
-        foreach ($records as &$row) {
-            $row->important = $row->important ? "new" : "";
         }
     }
 }

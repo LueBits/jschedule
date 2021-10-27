@@ -10,6 +10,11 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+require_once(JPATH_COMPONENT . "/views/jschedule/MustacheFactory.php");
+
+$mustache = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
+$template = MustacheFactory::getScheduleTemplate();
 ?>
 
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
@@ -32,46 +37,6 @@ defined('_JEXEC') or die('Restricted access');
     <div class="c7">Raum</div>
 </div>
 <div id="schedule">
-    <?php foreach ($this->schedule as $row): ?>
-        <div class="flex-container">
-            <div class="dot <?= $row->important ? 'new' : '' ?>">&nbsp;</div>
-            <div class="c2 js_tooltip">
-                <?= $row->teacher_token ?>
-                <?php if (!empty($row->teacher_long)) : ?>
-                    <span class="js_tooltiptext"><?= $row->teacher_long ?></span>
-                <?php endif ?>
-            </div>
-            <div class="c3 js_tooltip">
-                <?= $row->hour ?>
-                <?php if (!empty($row->block)) : ?>
-                    <span class="js_tooltiptext"><?= $row->block . '. Block' ?></span>
-                <?php endif ?>
-            </div>
-            <div class="c4 js_tooltip">
-                <?= $row->class_token ?>
-                <?php if (!empty($row->class_long)) : ?>
-                    <span class="js_tooltiptext"><?= $row->class_long ?></span>
-                <?php endif ?>
-            </div>
-            <div class="c5 js_tooltip">
-                <?= $row->substitute_token ?>
-                <?php if (!empty($row->substitute_long)) : ?>
-                    <span class="js_tooltiptext"><?= $row->substitute_long ?></span>
-                <?php endif ?>
-            </div>
-            <div class="c6 js_tooltip">
-                <?= $row->lesson_token ?>
-                <?php if (!empty($row->lesson_long)) : ?>
-                    <span class="js_tooltiptext"><?= $row->lesson_long ?></span>
-                <?php endif ?>
-            </div>
-            <div class="c7 js_tooltip">
-                <?= $row->room_token ?>
-                <?php if (!empty($row->room_long)) : ?>
-                    <span class="js_tooltiptext"><?= $row->room_long ?></span>
-                <?php endif ?>
-            </div>
-        </div>
-    <?php endforeach ?>
+    <?php echo $mustache->render($template, array('data' => $this->schedule)); ?>
 </div>
 <hr>

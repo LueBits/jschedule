@@ -11,6 +11,8 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+require_once('MustacheFactory.php');
+
 /**
  * HTML View class for the HelloWorld Component
  *
@@ -31,6 +33,7 @@ class JScheduleViewJSchedule extends JViewLegacy
         // Assign data to the view
         $this->title = $this->get('Msg');        
         $this->schedule = $this->get('Schedule');
+        MustacheFactory::enableCssClasses($this->schedule);
         
         // adding frameworks
         JHtml::_('jquery.framework');
@@ -43,8 +46,9 @@ class JScheduleViewJSchedule extends JViewLegacy
 
         // Adding JS files
         $document->AddScript(JURI::root() . "components/com_jschedule/js/scripts.js", $options);
-        $document->AddScript(JURI::root() . "components/com_jschedule/js/schedule.tmpl.js", $options);
         $document->AddScript(JURI::root() . "components/com_jschedule/js/mustache/mustache.min.js", $options);
+        $template = MustacheFactory::getScheduleTemplate();
+        $document->AddScriptDeclaration("const template = `{$template}`;");
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -55,5 +59,5 @@ class JScheduleViewJSchedule extends JViewLegacy
         // Display the view
         parent::display($tpl);
         JLog::add('display..done', JLog::DEBUG, __CLASS__);
-    }   
+    }
 }

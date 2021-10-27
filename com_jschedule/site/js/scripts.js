@@ -45,7 +45,7 @@ jQuery(document).ready(function() {
 	}
 
 	function displaySchedule(result) {
-		//console.log("result: %o", result);
+		console.log("result: %o", result);
 		if (result.success) {
 			var html = Mustache.render(template, { data: result.data });
 			jQuery("#schedule").html(html);
