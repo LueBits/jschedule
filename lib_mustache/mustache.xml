@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="library" method="upgrade" version="2.13.0">
+    <name>Mustache</name>
+    <libraryname>Mustache</libraryname>
+    <files>
+        <folder>Cache</folder>
+        <folder>Exception</folder>
+        <folder>Loader</folder>
+        <folder>Logger</folder>
+        <folder>Source</folder>
+        <file>Autoloader.php</file>
+        <file>Cache.php</file>
+        <file>Compiler.php</file>
+        <file>Context.php</file>
+        <file>Engine.php</file>
+        <file>Exception.php</file>
+        <file>HelperCollection.php</file>
+        <file>LambdaHelper.php</file>
+        <file>Loader.php</file>
+        <file>Logger.php</file>
+        <file>Parser.php</file>
+        <file>Source.php</file>
+        <file>Template.php</file>
+        <file>Tokenizer.php</file>
+    </files>
+</extension>

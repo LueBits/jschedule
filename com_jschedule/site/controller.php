@@ -16,4 +16,12 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JScheduleController extends JControllerLegacy
 {
+    public function updateschedule()
+    {
+        if (!JSession::checkToken('get')) {
+            echo new JResponseJson(null, JText::_('JINVALID_TOKEN'), true);
+        } else {
+            parent::display();
+        }
+    }
 }

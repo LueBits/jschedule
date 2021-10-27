@@ -68,19 +68,90 @@ class JScheduleModelJSchedule extends JModelItem
         return $this->messages[$id];
     }
 
-    public function getSchedule()
+    public function getSchedule($dateStr = null)
     {
+        $dateStr = $dateStr ?: date("Y-m-d");
+        $date = new DateTime($dateStr);
+        if (JDEBUG) {            
+            JLog::add("date: ".$date->format('Y-m-d'), JLog::DEBUG);
+        }
         // Create a new query object.		
         $db = JFactory::getDBO();
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('important','teacher_token','teacher_long','substitute_token','substitute_long','hour','block','lesson_token','lesson_long','class_token','class_long','hints','room_token','room_long','date')));
         $query->from($db->quoteName('#__js_schedule_read_model'));
-        //$query->where($db->quoteName('profile_key') . ' LIKE ' . $db->quote('custom.%'));
-        $query->order('date,hour ASC');
+        $query->where($db->quoteName('published') . ' = 1');
+        $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
+        $query->order('date ASC,hour ASC');
         $db->setQuery($query);
         $schedule = $db->loadObjectList();
-        //var_dump($schedule);
-        return $schedule;
+        return $schedule ? $this->compactSchedule($schedule) : array();
+    }
+
+    /**
+     * filters out items with same bock number and same data. So only one line per block is left.
+     * @param   object list of schedule
+     * @return  object list of schedule
+     */
+    private function compactSchedule($schedule)
+    {
+        assert($schedule);
+
+        $max = count($schedule);
+        if ($max == 1) {
+            return $schedule;
+        }
+        $result = array();
+        $i = 0;
+        while ($i < $max) {
+            $a = $schedule[$i];
+            array_push($result, $a);
+            for ($k = $i + 1; $k < $max; $k++) {
+                $b = $schedule[$k];
+                if ($this->equals($a, $b)) {
+                    $this->compact($a, $b);
+                    $i++;
+                } else {
+                    break;
+                }
+            }
+            $i++;
+        }
+        return $result;
+    }
+
+    private function compact($a, $b)
+    {
+        assert($a);
+        assert($b);
+        $delimiter = "/";
+        $a->important = $a->important || $b->important;
+        $a->hints .= $b->hints;
+        $a->hour .= $delimiter . $b->hour;
+        $parts = explode($delimiter, $a->block);
+        if (end($parts) != $b->block) {
+            $a->block .= $delimiter . $b->block;
+        }
+    }
+
+    private function equals($a, $b): bool
+    {
+        assert($a);
+        assert($b);
+
+        $result = true;
+        if (
+            $a->date != $b->date ||
+            $a->teacher_token != $b->teacher_token ||
+            $a->substitute_token != $b->substitute_token ||
+            $a->lesson_token != $b->lesson_token ||
+            $a->class_token != $b->class_token ||
+            $a->room_token != $b->room_token
+        ) {
+            $result = false;
+        }
+
+        return $result;
     }
 }
