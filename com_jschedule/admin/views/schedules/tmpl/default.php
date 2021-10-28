@@ -2,7 +2,7 @@
 
 /**
  * @package     Joomla.Administrator
- * @subpackage  com_JSchedule
+ * @subpackage  com_jschedule
  *
  * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
@@ -10,61 +10,76 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
+
+JHtml::_('formbehavior.chosen', 'select');
+
+$listOrder = $this->escape($this->filter_order);
+$listDirn  = $this->escape($this->filter_order_Dir);
 ?>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
     <table class="table table-striped table-hover">
+        <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?></caption>
         <thead>
             <tr>
-                <th width="1%"><?php echo JText::_('COM_HelloWorld_NUM'); ?></th>
-                <th width="2%">
-                    <?php echo JHtml::_('grid.checkall'); ?>
-                </th>
-                <th width="90%">
-                    <?php echo JText::_('COM_HelloWorld_HELLOWORLDS_NAME'); ?>
-                </th>
-                <th width="5%">
-                    <?php echo JText::_('COM_HelloWorld_PUBLISHED'); ?>
-                </th>
-                <th width="2%">
-                    <?php echo JText::_('COM_HelloWorld_ID'); ?>
-                </th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_NUM') ?></th>
+                <th scope="col"><?= JHtml::_('grid.checkall') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_IMPORTANT') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_TEACHER_TOKEN') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_TEACHER_LONG') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_SUBSTITUTE_TOKEN') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_SUBSTITUTE_LONG') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_HOUR') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_BLOCK') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_LESSON_TOKEN') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_LESSON_LONG') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_CLASS_TOKEN') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_CLASS_LONG') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_HINTS') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_ROOM_TOKEN') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_ROOM_LONG') ?></th>
+                <th scope="col"><?= JText::_('COM_JSCHEDULE_DATE') ?></th>
+                <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder) ?></th>
+                <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ID', 'id', $listDirn, $listOrder) ?></th>
             </tr>
         </thead>
         <tfoot>
             <tr>
                 <td colspan="5">
-                    <?php echo $this->pagination->getListFooter(); ?>
+                    <?= $this->pagination->getListFooter(); ?>
                 </td>
             </tr>
         </tfoot>
         <tbody>
             <?php if (!empty($this->items)) : ?>
                 <?php foreach ($this->items as $i => $row) :
-                    $link = JRoute::_('index.php?option=com_helloworld&task=helloworld.edit&id=' . $row->id);
+                    $link = JRoute::_('index.php?option=com_jschedule&task=jschedule.edit&id=' . $row->id);
                 ?>
                     <tr>
-                        <td>
-                            <?php echo $this->pagination->getRowOffset($i); ?>
-                        </td>
-                        <td>
-                            <?php echo JHtml::_('grid.id', $i, $row->id); ?>
-                        </td>
-                        <td>
-                            <a href="<?php echo $link; ?>" title="<?php echo JText::_('COM_HELLOWORLD_EDIT_HELLOWORLD'); ?>">
-                                <?php echo $row->greeting; ?>
-                        </td>
-                        <td align="center">
-                            <?php echo JHtml::_('jgrid.published', $row->published, $i, 'schedules.', false, 'cb'); ?>
-                        </td>
-                        <td align="center">
-                            <?php echo $row->id; ?>
-                        </td>
+                        <td><?= $this->pagination->getRowOffset($i) ?></td>
+                        <td><?= JHtml::_('grid.id', $i, $row->id) ?></td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td>.</td>
+                        <td><?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', false, 'cb') ?></td>
+                        <td><?= $row->id ?></td>
                     </tr>
-                <?php endforeach; ?>
-            <?php endif; ?>
+                <?php endforeach ?>
+            <?php endif ?>
         </tbody>
     </table>
     <input type="hidden" name="task" value="" />
     <input type="hidden" name="boxchecked" value="0" />
-    <?php echo JHtml::_('form.token'); ?>
+    <?= JHtml::_('form.token') ?>
 </form>

@@ -27,9 +27,18 @@ class JScheduleViewSchedules extends JViewLegacy
      */
     function display($tpl = null)
     {
+        // Get application
+        $app = JFactory::getApplication();
+        $context = "jschedule.list.admin.jschedule";
+
         // Get data from the model
         $this->items        = $this->get('Items');
         $this->pagination   = $this->get('Pagination');
+        $this->state            = $this->get('State');
+        $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'greeting', 'cmd');
+        $this->filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'asc', 'cmd');
+        //$this->filterForm        = $this->get('FilterForm');
+        //$this->activeFilters     = $this->get('ActiveFilters');
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -38,11 +47,14 @@ class JScheduleViewSchedules extends JViewLegacy
             return false;
         }
 
-        // Set the toolbar
+        // Set the toolbar and number of found items
         $this->addToolBar();
 
         // Display the template
         parent::display($tpl);
+
+        // Set the document
+        $this->setDocument();
     }
 
     /**
@@ -54,9 +66,25 @@ class JScheduleViewSchedules extends JViewLegacy
      */
     protected function addToolBar()
     {
-        JToolbarHelper::title(JText::_('COM_HELLOWORLD_MANAGER_HELLOWORLDS'));
+        $title = JText::_('COM_HELLOWORLD_MANAGER_HELLOWORLDS');
+        if ($this->pagination->total) {
+            $title .= "<span style='font-size: 0.5em; vertical-align: middle;'>(" . $this->pagination->total . ")</span>";
+        }
+
+        JToolBarHelper::title($title, 'jschedule');
         JToolbarHelper::addNew('schedule.add');
         JToolbarHelper::editList('schedule.edit');
         JToolbarHelper::deleteList('', 'schedules.delete');
+    }
+
+    /**
+     * Method to set up the document properties
+     *
+     * @return void
+     */
+    protected function setDocument()
+    {
+        $document = JFactory::getDocument();
+        $document->setTitle(JText::_('COM_JSCHEDULE_ADMINISTRATION'));
     }
 }
