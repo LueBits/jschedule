@@ -11,7 +11,7 @@
 defined('_JEXEC') or die('Restricted access');
 
 /**
- * HelloWorld Controller
+ * JSchedule Controller
  *
  * @package     Joomla.Administrator
  * @subpackage  com_jschedule
