@@ -47,6 +47,11 @@
 		<language tag="de-DE">de-DE.com_jschedule.ini</language>
 	</languages>
 
+    <media destination="com_jschedule" folder="media">
+		<filename>index.html</filename>
+		<folder>images</folder>
+	</media>
+
     <administration>
         <!-- Administration Menu Section -->
         <menu link='index.php?option=com_jschedule'>JSchedule</menu>
