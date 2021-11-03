@@ -16,7 +16,7 @@ $document = JFactory::getDocument();
 $document->addStyleDeclaration('.icon-helloworld {background-image: url(../media/com_jschedule/images/Tux-16x16.png);}');
 
 // Get an instance of the controller prefixed by HelloWorld
-$controller = JControllerLegacy::getInstance('JSchedule');
+$controller = JControllerLegacy::getInstance('jschedule');
 
 // Perform the Request task
 $input = JFactory::getApplication()->input;

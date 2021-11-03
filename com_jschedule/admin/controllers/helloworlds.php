@@ -28,7 +28,7 @@ class JScheduleControllerHelloWorlds extends JControllerAdmin
      *
      * @since   1.6
      */
-    public function getModel($name = 'HelloWorld', $prefix = 'HelloWorldModel', $config = array('ignore_request' => true))
+    public function getModel($name = 'HelloWorld', $prefix = 'JScheduleModel', $config = array('ignore_request' => true))
     {
         $model = parent::getModel($name, $prefix, $config);
 
