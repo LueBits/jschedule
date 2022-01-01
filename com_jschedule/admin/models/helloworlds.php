@@ -72,7 +72,7 @@ class JScheduleModelHelloWorlds extends JModelList
 
         // Add the list ordering clause.
         $orderCol    = $this->state->get('list.ordering', 'greeting');
-        $orderDirn     = $this->state->get('list.direction', 'asc');
+        $orderDirn   = $this->state->get('list.direction', 'asc');
 
         $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
 

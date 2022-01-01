@@ -51,7 +51,7 @@ class HelloWorldModelHelloWorlds extends JModelList
 
         // Create the base select statement.
         $query->select('*')
-            ->from($db->quoteName('#__helloworld'));
+              ->from($db->quoteName('#__helloworld'));
 
         // Filter: like / search
         $search = $this->getState('filter.search');
