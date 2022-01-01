@@ -29,7 +29,7 @@ class JScheduleModelSchedule extends JModelAdmin
      *
      * @since   1.6
      */
-    public function getTable($type = 'HelloWorld', $prefix = 'HelloWorldTable', $config = array())
+    public function getTable($type = 'Schedule', $prefix = 'JScheduleTable', $config = array())
     {
         return JTable::getInstance($type, $prefix, $config);
     }

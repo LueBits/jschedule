@@ -29,7 +29,7 @@ class JScheduleViewSchedules extends JViewLegacy
     {
         // Get application
         $app = JFactory::getApplication();
-        $context = "jschedule.list.admin.jschedule";
+        $context = "jschedule.list.admin.schedule";
 
         // Get data from the model
         $this->items        = $this->get('Items');

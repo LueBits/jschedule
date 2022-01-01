@@ -25,9 +25,8 @@ class JScheduleViewHelloWorlds extends JViewLegacy
      *
      * @return  void
      */
-    function display($tpl = null)
+    public function display($tpl = null)
     {
-
         // Get application
         $app = JFactory::getApplication();
         $context = "helloworld.list.admin.helloworld";
