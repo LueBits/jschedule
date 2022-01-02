@@ -34,11 +34,11 @@ class JScheduleViewJSchedule extends JViewLegacy
             if ($records) {
                 echo new JResponseJson($records);
             } else {
-                echo new JResponseJson(null, JText::_('COM_HELLOWORLD_ERROR_NO_RECORDS'), true);
+                echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_RECORDS'), true);
             }
         } else {
             $records = array();
-            echo new JResponseJson(null, JText::_('COM_HELLOWORLD_ERROR_NO_MAP_BOUNDS'), true);
+            echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_MAP_BOUNDS'), true);
         }
     }
 }

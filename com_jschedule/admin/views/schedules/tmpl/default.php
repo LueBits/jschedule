@@ -57,15 +57,80 @@ $listDirn  = $this->escape($this->filter_order_Dir);
                     <tr>
                         <td><?= $this->pagination->getRowOffset($i) ?></td>
                         <td><?= JHtml::_('grid.id', $i, $row->id) ?></td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
+                        <td>
+                          <input type="checkbox" name="important"
+                            <?php if ($row->important) {
+                    echo "checked";
+                } ?>
+                            readonly
+                          >
+                        </td>
+                        <td>
+                          <?= JHTML::_('link', $link, htmlspecialchars($row->teacher_token), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE'))) ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->teacher_long)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->teacher_long), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->substitute_token)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->substitute_token), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->substitute_long)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->substitute_long), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!is_null($row->hour)) {
+                                echo $row->hour;
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!is_null($row->block)) {
+                                echo $row->block;
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->lesson_token)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->lesson_token), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->lesson_long)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->lesson_long), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
                         <td>.</td>
                         <td>.</td>
                         <td>.</td>

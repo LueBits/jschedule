@@ -1,4 +1,4 @@
-CREATE TABLE `#__js_schedule_read_model` (
+CREATE TABLE `#__js_schedules` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
 	`important` 		tinyint(1)	NOT NULL DEFAULT '0',
 	`teacher_token` 	VARCHAR(10) NOT NULL,
@@ -30,7 +30,7 @@ INSERT INTO `#__js_helloworld` (`greeting`) VALUES
 ('Hello World!'),
 ('Goodbye World!');
 
-INSERT INTO `#__js_schedule_read_model` (`important`,`teacher_token`,`teacher_long`,`substitute_token`,`substitute_long`,`hour`,`block`,`lesson_token`,`lesson_long`,`class_token`,`class_long`,`hints`,`room_token`,`room_long`,`date`) 
+INSERT INTO `#__js_schedules` (`important`,`teacher_token`,`teacher_long`,`substitute_token`,`substitute_long`,`hour`,`block`,`lesson_token`,`lesson_long`,`class_token`,`class_long`,`hints`,`room_token`,`room_long`,`date`)
 VALUES
 (0,'Böh','Böhne','Lor','Lorenz',3,2,'FR','Französisch','8FR','8FR','DE','0.12','0.12','2020-09-01'),
 (0,'Böh','Böhne','Lor','Lorenz',4,2,'FR','Französisch','8FR','8FR','DE','0.12','0.12','2020-09-01'),

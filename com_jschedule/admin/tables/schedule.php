@@ -24,6 +24,6 @@ class JScheduleTableSchedule extends JTable
      */
     function __construct(&$db)
     {
-        parent::__construct('#__js_helloworld', 'id', $db);
+        parent::__construct('#__js_schedules', 'id', $db);
     }
 }

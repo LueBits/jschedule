@@ -25,7 +25,7 @@ class JScheduleViewSchedules extends JViewLegacy
      *
      * @return  void
      */
-    function display($tpl = null)
+    public function display($tpl = null)
     {
         // Get application
         $app = JFactory::getApplication();
@@ -35,10 +35,10 @@ class JScheduleViewSchedules extends JViewLegacy
         $this->items        = $this->get('Items');
         $this->pagination   = $this->get('Pagination');
         $this->state            = $this->get('State');
-        $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'greeting', 'cmd');
+        $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'teacher_token', 'cmd');
         $this->filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'asc', 'cmd');
-        $this->filterForm        = $this->get('FilterForm');
-        $this->activeFilters     = $this->get('ActiveFilters');
+        $this->filterForm       = $this->get('FilterForm');
+        $this->activeFilters    = $this->get('ActiveFilters');
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -66,9 +66,9 @@ class JScheduleViewSchedules extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $title = JText::_('COM_HELLOWORLD_MANAGER_HELLOWORLDS');
+        $title = JText::_('COM_JSCHEDULE_MANAGER_SCHEDULES');
         if ($this->pagination->total) {
-            $title .= "<span style='font-size: 0.5em; vertical-align: middle;'>(" . $this->pagination->total . ")</span>";
+            $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
 
         JToolBarHelper::title($title, 'jschedule');

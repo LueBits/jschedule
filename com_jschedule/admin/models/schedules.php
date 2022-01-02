@@ -30,7 +30,13 @@ class JScheduleModelSchedules extends JModelList
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = array(
                 'id',
-                'greeting',
+                'important',
+                'teacher_token',
+                'substitude_token',
+                'lesson_token',
+                'class_token',
+                'room_token',
+                'date',
                 'published'
             );
         }
@@ -51,14 +57,18 @@ class JScheduleModelSchedules extends JModelList
 
         // Create the base select statement.
         $query->select('*')
-              ->from($db->quoteName('#__js_helloworld'));
+              ->from($db->quoteName('#__js_schedules'));
 
         // Filter: like / search
         $search = $this->getState('filter.search');
 
         if (!empty($search)) {
             $like = $db->quote('%' . $search . '%');
-            $query->where('greeting LIKE ' . $like);
+            $query->where('teacher_token LIKE ' . $like, 'OR')
+                  ->where('substitude_token LIKE ' . $like, 'OR')
+                  ->where('lesson_token LIKE ' . $like, 'OR')
+                  ->where('class_token LIKE ' . $like, 'OR')
+                  ->where('room_token LIKE ' . $like);
         }
 
         // Filter by published state
@@ -71,8 +81,8 @@ class JScheduleModelSchedules extends JModelList
         }
 
         // Add the list ordering clause.
-        $orderCol    = $this->state->get('list.ordering', 'greeting');
-        $orderDirn     = $this->state->get('list.direction', 'asc');
+        $orderCol    = $this->state->get('list.ordering', 'date');
+        $orderDirn   = $this->state->get('list.direction', 'asc');
 
         $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
 

@@ -19,9 +19,9 @@ defined('_JEXEC') or die('Restricted access');
 class JScheduleModelJSchedule extends JModelItem
 {
     /**
-     * @var array messages
+     * @var array schedules
      */
-    protected $messages;
+    protected $schedules;
 
     /**
      * Method to get a table object, load it if necessary.
@@ -34,7 +34,7 @@ class JScheduleModelJSchedule extends JModelItem
      *
      * @since   1.6
      */
-    public function getTable($type = 'HelloWorld', $prefix = 'JScheduleTable', $config = array())
+    public function getTable($type = 'JSchedule', $prefix = 'JScheduleTable', $config = array())
     {
         return JTable::getInstance($type, $prefix, $config);
     }
@@ -46,11 +46,11 @@ class JScheduleModelJSchedule extends JModelItem
      */
     public function getMsg($id = 1)
     {
-        if (!is_array($this->messages)) {
-            $this->messages = array();
+        if (!is_array($this->schedules)) {
+            $this->schedules = array();
         }
 
-        if (!isset($this->messages[$id])) {
+        if (!isset($this->schedules[$id])) {
             // Request the selected id
             $jinput = JFactory::getApplication()->input;
             $id     = $jinput->get('id', 1, 'INT');
@@ -62,25 +62,25 @@ class JScheduleModelJSchedule extends JModelItem
             $table->load($id);
 
             // Assign the message
-            $this->messages[$id] = $table->greeting;
+            $this->schedules[$id] = $table->teacher_token;
         }
 
-        return $this->messages[$id];
+        return $this->schedules[$id];
     }
 
     public function getSchedule($dateStr = null)
     {
         $dateStr = $dateStr ?: date("Y-m-d");
         $date = new DateTime($dateStr);
-        if (JDEBUG) {            
+        if (JDEBUG) {
             JLog::add("date: ".$date->format('Y-m-d'), JLog::DEBUG);
         }
-        // Create a new query object.		
+        // Create a new query object.
         $db = JFactory::getDBO();
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('important','teacher_token','teacher_long','substitute_token','substitute_long','hour','block','lesson_token','lesson_long','class_token','class_long','hints','room_token','room_long','date')));
-        $query->from($db->quoteName('#__js_schedule_read_model'));
+        $query->from($db->quoteName('#__js_schedules'));
         $query->where($db->quoteName('published') . ' = 1');
         $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
         $query->order('date ASC,hour ASC');
