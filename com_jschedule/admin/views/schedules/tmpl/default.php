@@ -131,12 +131,60 @@ $listDirn  = $this->escape($this->filter_order_Dir);
                             }
                           ?>
                         </td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
-                        <td>.</td>
+                        <td>
+                          <?php
+                            if (!empty($row->class_token)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->class_token), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->class_long)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->class_long), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->hints)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->hints), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->room_token)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->room_token), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->room_long)) {
+                                echo JHTML::_('link', $link, htmlspecialchars($row->room_long), array('title'=>JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
+                        <td>
+                          <?php
+                            if (!empty($row->date)) {
+                                echo JHTML::_('date', $row->date, "d.m.Y", false);
+                            } else {
+                                echo "&nbsp";
+                            }
+                          ?>
+                        </td>
                         <td><?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', false, 'cb') ?></td>
                         <td><?= $row->id ?></td>
                     </tr>

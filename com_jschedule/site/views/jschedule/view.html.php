@@ -20,6 +20,9 @@ require_once('MustacheFactory.php');
  */ // Componentname-View-Viewname
 class JScheduleViewJSchedule extends JViewLegacy
 {
+    public $schedule;
+    public $title;
+
     /**
      * Display the Hello World view
      *
@@ -27,14 +30,14 @@ class JScheduleViewJSchedule extends JViewLegacy
      *
      * @return  void
      */
-    function display($tpl = null)
+    public function display($tpl = null)
     {
         JLog::add('display..', JLog::DEBUG, __CLASS__);
         // Assign data to the view
-        $this->title = $this->get('Msg');        
+        //$this->title = $this->get('Title');
         $this->schedule = $this->get('Schedule');
         MustacheFactory::enableCssClasses($this->schedule);
-        
+
         // adding frameworks
         JHtml::_('jquery.framework');
 

@@ -20,7 +20,7 @@ $template = MustacheFactory::getScheduleTemplate();
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
 <script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
-<h1><?php echo $this->title; ?></h1>
+<h1><?= htmlspecialchars($this->title) ?></h1>
 
 <br><br>
 
