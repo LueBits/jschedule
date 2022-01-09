@@ -11,7 +11,7 @@ CREATE TABLE `#__js_schedules` (
 	`lesson_long`		VARCHAR(30),
 	`class_token`       VARCHAR(10) NOT NULL,
 	`class_long`		VARCHAR(30),
-	`hints`				VARCHAR(125),
+	`hints`				VARCHAR(500),
 	`room_token`		VARCHAR(10),
 	`room_long`			VARCHAR(30),
 	`date`				DATE NOT NULL,
