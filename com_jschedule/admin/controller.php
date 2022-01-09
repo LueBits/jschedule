@@ -27,4 +27,9 @@ class JScheduleController extends JControllerLegacy
      * @since 12.2
      */
     protected $default_view = 'schedules';
+
+    public function upload()
+    {
+        echo "string";
+    }
 }

@@ -71,10 +71,12 @@ class JScheduleViewSchedules extends JViewLegacy
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
 
-        JToolBarHelper::title($title, 'jschedule');
+        JToolBarHelper::title($title);
         JToolbarHelper::addNew('schedule.add');
         JToolbarHelper::editList('schedule.edit');
         JToolbarHelper::deleteList('', 'schedules.delete');
+        JToolBarHelper::custom('upload', '', '', 'JTOOLBAR_UPLOAD', false);
+        //JToolBarHelper::preferences('com_jschedule', '500');
     }
 
     /**

@@ -44,7 +44,7 @@ class JFormFieldSchedule extends JFormFieldList
 
         if ($schedules) {
             foreach ($schedules as $schedule) {
-                $options[] = JHtml::_('select.option', $schedule->id, $schedule->important, $schedule->teacher_token, $schedule->teacher_long, $schedule->substitute_token, $schedule->substitute_long, $schedule->hour, $schedule->block, $schedule->lesson_token, $schedule->lesson_long, $schedule->class_token, $schedule->class_long, $schedule->hints, $schedule->room_token, $schedule->room_long);
+                $options[] = JHtml::_('select.option', $schedule->id, $schedule->important, $schedule->teacher_token, $schedule->teacher_long, $schedule->substitute_token, $schedule->substitute_long, $schedule->hour, $schedule->block, $schedule->lesson_token, $schedule->lesson_long, $schedule->class_token, $schedule->class_long, $schedule->hints, $schedule->room_token, $schedule->room_long, $schedule->date);
             }
         }
 
