@@ -11,7 +11,7 @@
 defined('_JEXEC') or die('Restricted access');
 
 /**
- * HelloWorlds Controller
+ * Schedules Controller
  *
  * @since  0.0.1
  */
@@ -28,7 +28,7 @@ class JScheduleControllerSchedules extends JControllerAdmin
      *
      * @since   1.6
      */
-    public function getModel($name = 'JSchedule', $prefix = 'JScheduleModel', $config = array('ignore_request' => true))
+    public function getModel($name = 'Schedule', $prefix = 'JScheduleModel', $config = array('ignore_request' => true))
     {
         $model = parent::getModel($name, $prefix, $config);
 

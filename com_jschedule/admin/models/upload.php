@@ -16,7 +16,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleModelHelloWorld extends JModelAdmin
+class JScheduleModelUpload extends JModelAdmin
 {
     /**
      * Method to get a table object, load it if necessary.
@@ -29,7 +29,7 @@ class JScheduleModelHelloWorld extends JModelAdmin
      *
      * @since   1.6
      */
-    public function getTable($type = 'helloworld', $prefix = 'JScheduleTable', $config = array())
+    public function getTable($type = 'upload', $prefix = 'JScheduleTable', $config = array())
     {
         return JTable::getInstance($type, $prefix, $config);
     }
@@ -48,8 +48,8 @@ class JScheduleModelHelloWorld extends JModelAdmin
     {
         // Get the form.
         $form = $this->loadForm(
-            'com_jschedule.helloworld',
-            'helloworld',
+            'com_jschedule.upload',
+            'upload',
             array(
                 'control' => 'jform',
                 'load_data' => $loadData
@@ -74,7 +74,7 @@ class JScheduleModelHelloWorld extends JModelAdmin
     {
         // Check the session for previously entered form data.
         $data = JFactory::getApplication()->getUserState(
-            'com_helloworld.edit.helloworld.data',
+            'com_jschedule.edit.upload.data',
             array()
         );
 

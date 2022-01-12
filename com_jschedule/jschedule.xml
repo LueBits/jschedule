@@ -67,7 +67,7 @@
       <folder>views</folder>
       <!-- controllers files section -->
       <folder>controllers</folder>
-      <folder>helpers</folder>
+      <folder>uploads</folder>
     </files>
 
     <languages folder="admin/language">

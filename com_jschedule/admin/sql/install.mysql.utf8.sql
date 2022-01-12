@@ -1,31 +1,33 @@
 CREATE TABLE `#__js_schedules` (
-	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
-	`important` 		tinyint(1)	NOT NULL DEFAULT '0',
-	`teacher_token` 	VARCHAR(10) NOT NULL,
-	`teacher_long`  	VARCHAR(50),
+	`id`        				INT(11)     NOT NULL AUTO_INCREMENT,
+	`important` 				TINYINT(1)	NOT NULL DEFAULT '0',
+	`teacher_token` 		VARCHAR(10) NOT NULL,
+	`teacher_long`  		VARCHAR(50),
 	`substitute_token` 	VARCHAR(10),
 	`substitute_long` 	VARCHAR(50),
-	`hour` 				tinyint NOT NULL,
-	`block` 			tinyint NOT NULL,
-	`lesson_token` 		VARCHAR(10) NOT NULL,
-	`lesson_long`		VARCHAR(30),
+	`hour` 							TINYINT 		NOT NULL,
+	`block` 						TINYINT 		NOT NULL,
+	`lesson_token` 			VARCHAR(10) NOT NULL,
+	`lesson_long`				VARCHAR(30),
 	`class_token`       VARCHAR(10) NOT NULL,
-	`class_long`		VARCHAR(30),
-	`hints`				VARCHAR(500),
-	`room_token`		VARCHAR(10),
-	`room_long`			VARCHAR(30),
-	`date`				DATE NOT NULL,
-	`published` 	    tinyint(4) NOT NULL DEFAULT '1',
+	`class_long`				VARCHAR(30),
+	`hints`							VARCHAR(500),
+	`room_token`				VARCHAR(10),
+	`room_long`					VARCHAR(30),
+	`date`							DATE 				NOT NULL,
+	`published` 	    	TINYINT(4) 	NOT NULL DEFAULT '1',
 	PRIMARY KEY (`id`)
 ) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
 
-CREATE TABLE `#__js_helloworld` (
-	`id`       INT(11)     NOT NULL AUTO_INCREMENT,
-	`greeting` VARCHAR(25) NOT NULL,
-	`published` tinyint(4) NOT NULL DEFAULT '1',
+CREATE TABLE `#__js_uploads` (
+	`id`   INT(11)     NOT NULL AUTO_INCREMENT,
+	`file` VARCHAR(255) NOT NULL,
+	`date` DATE				 NOT NULL,
+	`user` VARCHAR(50) NOT NULL,
 	PRIMARY KEY (`id`)
 ) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
 
+-- debug code
 INSERT INTO `#__js_helloworld` (`greeting`) VALUES
 ('Hello World!'),
 ('Goodbye World!');

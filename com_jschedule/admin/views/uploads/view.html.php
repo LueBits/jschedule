@@ -16,7 +16,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleViewHelloWorlds extends JViewLegacy
+class JScheduleViewUploads extends JViewLegacy
 {
     /**
      * Display the Hello World view
@@ -29,12 +29,12 @@ class JScheduleViewHelloWorlds extends JViewLegacy
     {
         // Get application
         $app = JFactory::getApplication();
-        $context = "helloworld.list.admin.helloworld";
+        $context = "jschedule.list.admin.upload";
         // Get data from the model
         $this->items            = $this->get('Items');
         $this->pagination       = $this->get('Pagination');
         $this->state            = $this->get('State');
-        $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'greeting', 'cmd');
+        $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'file', 'date', 'user', 'cmd');
         $this->filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'asc', 'cmd');
         $this->filterForm       = $this->get('FilterForm');
         $this->activeFilters    = $this->get('ActiveFilters');
@@ -65,16 +65,15 @@ class JScheduleViewHelloWorlds extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $title = JText::_('COM_HELLOWORLD_MANAGER_HELLOWORLDS');
+        $title = JText::_('COM_JSCHEDULE_MANAGER_UPLOADS');
 
         if ($this->pagination->total) {
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'>(" . $this->pagination->total . ")</span>";
         }
 
-        JToolBarHelper::title($title, 'helloworld');
-        JToolBarHelper::deleteList('', 'helloworlds.delete');
-        JToolBarHelper::editList('helloworld.edit');
-        JToolBarHelper::addNew('helloworld.add');
+        JToolBarHelper::title($title, 'upload');
+        JToolBarHelper::deleteList('', 'uploads.delete');
+        JToolBarHelper::addNew('upload.add');
     }
     /**
      * Method to set up the document properties
@@ -84,6 +83,6 @@ class JScheduleViewHelloWorlds extends JViewLegacy
     protected function setDocument()
     {
         $document = JFactory::getDocument();
-        $document->setTitle(JText::_('COM_HELLOWORLD_ADMINISTRATION'));
+        $document->setTitle(JText::_('COM_JSCHEDULE_ADMINISTRATION'));
     }
 }
