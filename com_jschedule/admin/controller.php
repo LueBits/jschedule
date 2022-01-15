@@ -105,12 +105,7 @@ class JScheduleController extends JControllerLegacy
         if (strtolower(JFile::getExt($filename)) == 'zip') {
             echo "zip-ok";
             echo file_exists($src).'<br>';
-            if (JFile::upload($src, $dest, false, true)) {
-            //if (copy($src, $dest)) {
-                // TODO: Add security checks.
-                if (!$this->check($dest)) {
-                    die();
-                }
+            if (JFile::upload($src, $dest)) {
                 $this->unzip($dest, $dest.'_');
             // Redirect to a page of your choice.
             } else {
@@ -125,28 +120,12 @@ class JScheduleController extends JControllerLegacy
         die();
     }
 
-    private function check($file)
-    {
-        echo "security looks good!";
-        return true;
-    }
-
     private function unzip($file, $target)
     {
-        $za = new ZipArchive();
-        $za->open($file);
-        print_r($za);
-        var_dump($za);
-        echo "numFiles: " . $za->numFiles . "\n";
-        echo "status: " . $za->status  . "\n";
-        echo "statusSys: " . $za->statusSys . "\n";
-        echo "filename: " . $za->filename . "\n";
-        echo "comment: " . $za->comment . "\n";
+        $za = new JArchiveZip;
+        return $za->extract($file, $target);
 
-        for ($i=0; $i<$za->numFiles;$i++) {
-            echo "index: $i\n";
-            print_r($za->statIndex($i));
-        }
-        echo "numFile:" . $za->numFiles . "\n";
+        //TODO files ins richtige Verzeichnis verschieben!
+        //TODO files importieren
     }
 }
