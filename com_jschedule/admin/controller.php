@@ -10,6 +10,7 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+jimport('joomla.filesystem.file');
 
 /**
  * General Controller of HelloWorld component
@@ -32,11 +33,6 @@ class JScheduleController extends JControllerLegacy
     {
         //Enable error reporting.
         error_reporting(E_ALL);
-        // ini_set("display_errors", 1);
-        // if ($requestType != 'POST') {
-        //     echo 'Request type was ' . $requestType . ' - File uploads will only work with POST. Are you using method="post" in your form element?<br>';
-        //     exit;
-        // }
 
         $app = JFactory::getApplication();
         $input = $app->input;
@@ -63,7 +59,7 @@ class JScheduleController extends JControllerLegacy
                     return;
                 }
         }
-        jimport('joomla.filesystem.file');
+
         // Clean up filename to get rid of strange characters like spaces etc.
         $filename = JFile::makeSafe($file['name']);
         // Set up the source and destination of the file
@@ -73,59 +69,45 @@ class JScheduleController extends JControllerLegacy
         if (DIRECTORY_SEPARATOR == '\\') {
           $dest = str_replace('/', DIRECTORY_SEPARATOR, $dest);
         }
-        echo $src.'<br>';
-        echo $dest.'<br>';
 
-        //echo file_exists($src).'<br>';
-        // echo ini_get('upload_tmp_dir').'<br>';
-        echo copy($src, 'c:\xampp\tmp\target.zip').'<br>';
-
-        var_dump($_FILES);
-        // $tempFolder = ini_get('upload_tmp_dir');
-        // if (!is_dir($tempFolder)) {
-        //     echo 'The temp upload directory specified in upload_tmp_dir does not exist: ' . $tempFolder . '<br>';
-        //     exit;
-        // } else {
-        //     echo $tempFolder . ' is a valid directory<br>';
-        // }
-        // if (!is_writable($tempFolder)) {
-        //     echo 'The temp upload directory specified in upload_tmp_dir is not writeable: ' . $tempFolder . '<br>';
-        //     echo 'Does PHP have permission to write to this directory?<br>';
-        //     exit;
-        // } else {
-        //     echo $tempFolder . ' is writeable<br>';
-        // }
-        // if (ini_get('file_uploads') == 1) {
-        //     echo 'The file_uploads directive in php.ini is set to 1, which means that your PHP configuration allows file uploads<br>';
-        // } else {
-        //     echo 'The file_uploads directive in php.ini has been set to 0 - Uploads are disabled on this PHP configuration.<br>';
-        //     exit;
-        // }
         // First verify that the file has the right extension. We need zip only.
-        if (strtolower(JFile::getExt($filename)) == 'zip') {
-            echo "zip-ok";
-            echo file_exists($src).'<br>';
-            if (JFile::upload($src, $dest)) {
-                $this->unzip($dest, $dest.'_');
-            // Redirect to a page of your choice.
-            } else {
-                // Redirect and throw an error message.
-                echo "error in upload!";
-                //$this->setRedirect(JRoute::_('index.php?option=com_name&view=confirmation&filename='.$name.'&filesize='.$size.'&tmp='.$fileTemp.'&dir=', false));
-            }
-        } else {
-            // Redirect and notify user file does not have right extension.
-            echo JText::_('INVALID FILETYPE');
+        if (strtolower(JFile::getExt($filename)) != 'zip') {
+          echo JText::_('INVALID FILETYPE');
+          //TODO redirect
+          die();
         }
-        die();
+        $files = null;
+        if (JFile::upload($src, $dest)) {
+            $files = $this->unzip($dest, $dest.'_');
+        // Redirect to a page of your choice.
+        } else {
+            // Redirect and throw an error message.
+            echo "error in upload!";
+            //$this->setRedirect(JRoute::_('index.php?option=com_name&view=confirmation&filename='.$name.'&filesize='.$size.'&tmp='.$fileTemp.'&dir=', false));
+        }
+        if (!$files) {
+          //TODO redirect
+          die();
+        }
+        $this->import($files);
     }
 
     private function unzip($file, $target)
     {
+      // target sollte temp dir sein
         $za = new JArchiveZip;
-        return $za->extract($file, $target);
-
-        //TODO files ins richtige Verzeichnis verschieben!
-        //TODO files importieren
+        if (!$za->extract($file, $target))
+        {
+          echo JText::_("ARCHIVE_IS_CORRUPT");
+          return false;
+        }
+        $filer = "txt";
+        return JFolder::files($target, $filter = 'txt', true, true , []);
+    }
+    
+    private function import($files) {
+      foreach ($files as $key => $value) {
+        echo $value."<br>";
+      }
     }
 }

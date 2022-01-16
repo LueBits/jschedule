@@ -16,11 +16,24 @@ JHtml::_('formbehavior.chosen', 'select');
 $listOrder = $this->escape($this->filter_order);
 $listDirn  = $this->escape($this->filter_order_Dir);
 ?>
-<form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload" method="POST">
-  <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
-  <input type="file" name="file_upload" />
-  <input name="upload_button" type="submit" value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD') ?>">
-</form>
+<div class="modal hide fade" id="collapseModal">
+  <div class="modal-header">
+    <button type="button" role="presentation" class="close" data-dismiss="modal">x</button>
+    <h3>Modal title</h3>
+  </div>
+  <div class="modal-body">
+    <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload" method="POST">
+      <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
+      <input type="file" name="file_upload" />
+      <input name="upload_button" type="submit" value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD') ?>">
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button class="btn" type="button" data-dismiss="modal">
+      <?php echo JText::_('JCANCEL'); ?>
+    </button>
+  </div>
+</div>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
     <table class="table table-striped table-hover">
         <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION') ?></caption>

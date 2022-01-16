@@ -11,6 +11,7 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+JHtml::_('bootstrap.modal');
 /**
  * Schedules View
  *
@@ -75,8 +76,15 @@ class JScheduleViewSchedules extends JViewLegacy
         JToolbarHelper::addNew('schedule.add');
         JToolbarHelper::editList('schedule.edit');
         JToolbarHelper::deleteList('', 'schedules.delete');
-        JToolBarHelper::custom('upload', '', '', 'JTOOLBAR_UPLOAD', false);
+        //JToolBarHelper::custom('upload', '', '', 'JTOOLBAR_UPLOAD', false);
+        JToolbarHelper::modal('collapseModal', 'icon-users', JText::_('COM_SIBDIET_TOOLBAR_MERGE_FILES'));
         //JToolBarHelper::preferences('com_jschedule', '500');
+
+        //$layout = new JLayoutFile('joomla.toolbar.popup');
+
+// Render the popup button
+//$dhtml = $layout->render(array('name' => 'test', 'text' => JText::_('Custom button'), 'class' => 'icon-archive', 'doTask' => ''));
+//$toolbar->appendButton('Custom', $dhtml);
     }
 
     /**
