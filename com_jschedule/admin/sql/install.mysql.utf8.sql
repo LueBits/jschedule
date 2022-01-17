@@ -19,14 +19,6 @@ CREATE TABLE `#__js_schedules` (
 	PRIMARY KEY (`id`)
 ) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
 
-CREATE TABLE `#__js_uploads` (
-	`id`   INT(11)     NOT NULL AUTO_INCREMENT,
-	`file` VARCHAR(255) NOT NULL,
-	`date` DATE				 NOT NULL,
-	`user` VARCHAR(50) NOT NULL,
-	PRIMARY KEY (`id`)
-) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
-
 -- debug code
 INSERT INTO `#__js_helloworld` (`greeting`) VALUES
 ('Hello World!'),

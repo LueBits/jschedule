@@ -36,7 +36,6 @@ class JScheduleViewUpload extends JViewLegacy
     {
         // Get the Data
         $this->form = $this->get('Form');
-        $this->item = $this->get('Item');
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -45,7 +44,6 @@ class JScheduleViewUpload extends JViewLegacy
             return false;
         }
 
-
         // Set the toolbar
         $this->addToolBar();
 
@@ -53,7 +51,7 @@ class JScheduleViewUpload extends JViewLegacy
         parent::display($tpl);
 
         // Set the document
-        $this->setDocument();
+//        $this->setDocument();
     }
 
     /**
@@ -65,36 +63,18 @@ class JScheduleViewUpload extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $input = JFactory::getApplication()->input;
+      $app = JFactory::getApplication();
+        $input = $app->input;
 
         // Hide Joomla Administrator Main menu
         $input->set('hidemainmenu', true);
 
-        $isNew = ($this->item->id == 0);
+        $title = JText::_('COM_JSCHEDULE_MANAGER_EDIT_EDIT');
 
-        if ($isNew) {
-            $title = JText::_('COM_JSCHEDULE_MANAGER_UPLOAD_NEW');
-        } else {
-            $title = JText::_('COM_JSCHEDULE_MANAGER_EDIT_EDIT');
-        }
+        $url = JRoute::_('index.php?option=com_jschedule', false);
+        //$app->redirect($url);
 
         JToolBarHelper::title($title, 'upload');
-        JToolBarHelper::save('upload.save');
-        JToolBarHelper::cancel(
-            'upload.cancel',
-            $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE'
-        );
-    }
-    /**
-     * Method to set up the document properties
-     *
-     * @return void
-     */
-    protected function setDocument()
-    {
-        $isNew = ($this->item->id < 1);
-        $document = JFactory::getDocument();
-        $document->setTitle($isNew ? JText::_('COM_HELLOWORLD_HELLOWORLD_CREATING') :
-            JText::_('COM_HELLOWORLD_HELLOWORLD_EDITING'));
+        JToolBarHelper::back('JTOOLBAR_BACK', $url);
     }
 }
