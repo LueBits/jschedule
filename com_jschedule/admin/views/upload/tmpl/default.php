@@ -10,7 +10,7 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
-
+echo "template";
 ?>
 <form action="index.php?option=com_jschedule&view=schedules" method="GET" id="adminForm" name="adminForm">
 

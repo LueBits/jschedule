@@ -22,7 +22,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
     <h3>Modal title</h3>
   </div>
   <div class="modal-body">
-    <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload.upload" method="POST">
+    <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload.process" method="POST">
       <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
       <input type="file" name="file_upload" />
       <input name="upload_button" type="submit" value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD') ?>">

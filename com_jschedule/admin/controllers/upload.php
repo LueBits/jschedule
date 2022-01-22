@@ -9,6 +9,7 @@
  */
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+jimport('joomla.filesystem.file');
 
 /**
  * HelloWorld Controller
@@ -19,19 +20,21 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JScheduleControllerUpload extends JControllerLegacy
 {
-  public function upload()
-  {
-      //Enable error reporting.
-      error_reporting(E_ALL);
+    protected $default_view = 'schedules';
 
-      $app = JFactory::getApplication();
-      $input = $app->input;
-      // Retrieve file details from uploaded file, sent from upload form
-      $file = $input->files->get('file_upload', null, 'RAW');
-      $fileError=$file['error'];
+    public function process()
+    {
+        //Enable error reporting.
+        error_reporting(E_ALL);
 
-      if ($fileError>0) {
-          switch (true) {
+        $app = JFactory::getApplication();
+        $input = $app->input;
+        // Retrieve file details from uploaded file, sent from upload form
+        $file = $input->files->get('file_upload', null, 'RAW');
+        $fileError=$file['error'];
+
+        if ($fileError>0) {
+            switch (true) {
                   case $fileError==1:
                   echo JText::_('FILE TO LARGE THAN PHP INI ALLOWS');
                   return;
@@ -48,57 +51,62 @@ class JScheduleControllerUpload extends JControllerLegacy
                   echo JText::_('ERROR NO FILE');
                   return;
               }
-      }
+        }
 
-      // Clean up filename to get rid of strange characters like spaces etc.
-      $filename = JFile::makeSafe($file['name']);
-      // Set up the source and destination of the file
-      $src = $file['tmp_name'];
-      //TODO src does not exists
-      $dest = JPATH_COMPONENT . DIRECTORY_SEPARATOR . "uploads" . DIRECTORY_SEPARATOR . $filename;
-      if (DIRECTORY_SEPARATOR == '\\') {
-        $dest = str_replace('/', DIRECTORY_SEPARATOR, $dest);
-      }
+        // Clean up filename to get rid of strange characters like spaces etc.
+        $filename = JFile::makeSafe($file['name']);
+        // Set up the source and destination of the file
+        $src = $file['tmp_name'];
+        //TODO src does not exists
+        $dest = JPATH_COMPONENT . DIRECTORY_SEPARATOR . "uploads" . DIRECTORY_SEPARATOR . $filename;
+        if (DIRECTORY_SEPARATOR == '\\') {
+            $dest = str_replace('/', DIRECTORY_SEPARATOR, $dest);
+        }
 
-      // First verify that the file has the right extension. We need zip only.
-      if (strtolower(JFile::getExt($filename)) != 'zip') {
-        echo JText::_('INVALID FILETYPE');
-        //TODO redirect
-        die();
-      }
-      $files = null;
-      if (JFile::upload($src, $dest)) {
-          $files = $this->unzip($dest, $dest.'_');
-      // Redirect to a page of your choice.
-      } else {
-          // Redirect and throw an error message.
-          echo "error in upload!";
-          //$this->setRedirect(JRoute::_('index.php?option=com_name&view=confirmation&filename='.$name.'&filesize='.$size.'&tmp='.$fileTemp.'&dir=', false));
-      }
-      if (!$files) {
-        //TODO redirect
-        die();
-      }
-      $this->import($files);
-  }
+        // First verify that the file has the right extension. We need zip only.
+        if (strtolower(JFile::getExt($filename)) != 'zip') {
+            echo JText::_('INVALID FILETYPE');
+            //TODO redirect
+            die();
+        }
+        $files = null;
+        if (JFile::upload($src, $dest)) {
+            $files = $this->unzip($dest, $dest.'_');
+        // Redirect to a page of your choice.
+        } else {
+            // Redirect and throw an error message.
+            echo "error in upload!";
+            //$this->setRedirect(JRoute::_('index.php?option=com_name&view=confirmation&filename='.$name.'&filesize='.$size.'&tmp='.$fileTemp.'&dir=', false));
+        }
+        if (!$files) {
+            //TODO redirect
+            die();
+        }
+        
+        $res = $this->import($files);
 
-  private function unzip($file, $target)
-  {
-    // target sollte temp dir sein
-      $za = new JArchiveZip;
-      if (!$za->extract($file, $target))
-      {
-        echo JText::_("ARCHIVE_IS_CORRUPT");
-        return false;
-      }
-      $filer = "txt";
-      return JFolder::files($target, $filter = 'txt', true, true , []);
-  }
-
-  private function import($files) {
-    foreach ($files as $key => $value) {
-      echo $value."<br>";
+        $view = $this->getView( 'upload', 'html' );
+        $view->setLayout($res?'default':'error');
+        $view->display();
     }
-  }
 
+    private function unzip($file, $target)
+    {
+        // target sollte temp dir sein
+        $za = new JArchiveZip();
+        if (!$za->extract($file, $target)) {
+            echo JText::_("ARCHIVE_IS_CORRUPT");
+            return false;
+        }
+        $filer = "txt";
+        return JFolder::files($target, $filter = 'txt', true, true, []);
+    }
+
+    private function import($files)
+    {
+        foreach ($files as $key => $value) {
+            echo $value."<br>";
+        }
+        return true;
+    }
 }

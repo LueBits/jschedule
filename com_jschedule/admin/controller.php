@@ -10,7 +10,6 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
-jimport('joomla.filesystem.file');
 
 /**
  * General Controller of HelloWorld component

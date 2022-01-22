@@ -35,14 +35,13 @@ class JScheduleViewUpload extends JViewLegacy
     public function display($tpl = null)
     {
         // Get the Data
-        $this->form = $this->get('Form');
-
-        // Check for errors.
-        if (count($errors = $this->get('Errors'))) {
-            JError::raiseError(500, implode('<br />', $errors));
-
-            return false;
-        }
+        //$this->form = $this->get('Form');
+        // // Check for errors.
+        // if (count($errors = $this->get('Errors'))) {
+        //     JError::raiseError(500, implode('<br />', $errors));
+        //
+        //     return false;
+        // }
 
         // Set the toolbar
         $this->addToolBar();
