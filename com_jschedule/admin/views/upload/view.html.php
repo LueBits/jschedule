@@ -36,7 +36,7 @@ class JScheduleViewUpload extends JViewLegacy
     {
         // Get the Data
         //$this->form = $this->get('Form');
-        // // Check for errors.
+        // Check for errors.
         // if (count($errors = $this->get('Errors'))) {
         //     JError::raiseError(500, implode('<br />', $errors));
         //
@@ -46,11 +46,15 @@ class JScheduleViewUpload extends JViewLegacy
         // Set the toolbar
         $this->addToolBar();
 
+var_dump($this->getModel());
+
+          $this->setLayout("error");
         // Display the template
         parent::display($tpl);
 
         // Set the document
 //        $this->setDocument();
+//echo $this->getLayout();
     }
 
     /**

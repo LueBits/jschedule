@@ -82,10 +82,14 @@ class JScheduleControllerUpload extends JControllerLegacy
             //TODO redirect
             die();
         }
-        
+
         $res = $this->import($files);
 
         $view = $this->getView( 'upload', 'html' );
+
+        // assigns the right model to the view
+        $model = $this->getModel( 'upload' );
+        $view->setModel( $model, true );
         $view->setLayout($res?'default':'error');
         $view->display();
     }
