@@ -1,8 +1,10 @@
 <?php
-namespace Lenne\Untis;
+namespace Untis\Untis;
 
-class AssignHelper {
-    public static function AssignPrimaryLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) {
+class AssignHelper 
+{
+    public static function AssignPrimaryLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
+    {
         AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->weekDay = $lesson->weekDay;
         $target->hour    = $lesson->classHour;
@@ -12,7 +14,8 @@ class AssignHelper {
         $target->room    = $lesson->roomToken;
     }
 
-    public static function AssignReplacementLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) {
+    public static function AssignReplacementLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
+    {
         AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->teacherSubstitude = $lesson->teacherToken;
         $target->lesson  = $lesson->subjectToken;
@@ -20,7 +23,8 @@ class AssignHelper {
         $target->comment = "Vertretung";
     }
 
-    public static function AssignCanceledLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) {
+    public static function AssignCanceledLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
+    {
         AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->weekDay = $lesson->weekDay;
         $target->hour    = $lesson->classHour;
@@ -31,13 +35,14 @@ class AssignHelper {
         $target->comment = "Ausfall";
     }
 
-    private static function SetDate(\Lenne\Schedule\ReplacementLesson &$target, UDate $date, int $offset) {        
+    private static function SetDate(\Lenne\Schedule\ReplacementLesson &$target, UDate $date, int $offset) 
+    { 
         if ($date->date) {
             $lessonDate = \DateTime::createFromFormat("Ymd", $date->date);
             if ($lessonDate)
-                $target->date = $lessonDate;
+                {$target->date = $lessonDate;}
             else
-                echo "Unknown date format!";
+                {echo "Unknown date format!";}
             
             if ($offset > 0) {
                 $duration = new \DateInterval("P".$offset."D");

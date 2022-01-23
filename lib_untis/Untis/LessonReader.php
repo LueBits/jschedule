@@ -1,5 +1,5 @@
 <?php 
-namespace Lenne\Untis;
+namespace Untis\Untis;
 
 use Lenne\Schedule\ReplacementLesson;
 
@@ -8,7 +8,8 @@ require_once 'Schedule/ReplacementLesson.php';
 require_once 'Untis/Importer.php';
 require_once 'Untis/Helper.php';
 
-class LessonReader implements \Lenne\Schedule\ILessonReader {
+class LessonReader implements \Lenne\Schedule\ILessonReader 
+{
     private string $untisDirectory;
     private Importer $importer;
 
@@ -18,26 +19,28 @@ class LessonReader implements \Lenne\Schedule\ILessonReader {
         $this->importer = new Importer();
     }
 
-    private function getClensedPath(string $path) : string {
+    private function getClensedPath(string $path) : string 
+    {
         $result = str_replace('/', DIRECTORY_SEPARATOR, $path);
         $result = str_replace('\\', DIRECTORY_SEPARATOR, $result);
         
-        if(!empty($result) && substr($result, -1)==DIRECTORY_SEPARATOR) $result = substr($result, 0, -1);
+        if(!empty($result) && substr($result, -1)==DIRECTORY_SEPARATOR) {$result = substr($result, 0, -1);}
         return $result;
     }
 
-    public function readLessons() : array {
+    public function readLessons() : array 
+    {
         $classes  = $this->importer->readClasses($this->untisDirectory.DIRECTORY_SEPARATOR.'class.txt');
         $dates    = $this->importer->readDates($this->untisDirectory.DIRECTORY_SEPARATOR.'date.txt');
         $rooms    = $this->importer->readRooms($this->untisDirectory.DIRECTORY_SEPARATOR.'room.txt');
         $teachers = $this->importer->readTeachers($this->untisDirectory.DIRECTORY_SEPARATOR.'teacher.txt');
         $lessons  = $this->importer->readLessons($this->untisDirectory.DIRECTORY_SEPARATOR.'lesson.txt');
         
-        $result = $this->createReplacementLessons($dates, $lessons, $teachers, $classes, $rooms);
-        return $result;
+        return $this->createReplacementLessons($dates, $lessons, $teachers, $classes, $rooms);
     }
 
-    private function createReplacementLessons(&$dates, &$lessons, &$teachers, &$classes, &$rooms) : array {
+    private function createReplacementLessons(&$dates, &$lessons, &$teachers, &$classes, &$rooms) : array 
+    {
         $result = array();
         $validWeeks = array();
         foreach($dates as $date) {

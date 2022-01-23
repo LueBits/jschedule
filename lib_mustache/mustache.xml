@@ -7,7 +7,7 @@
     <authorUrl>https://github.com/bobthecow/mustache.php</authorUrl>
     <version>2.14.0</version>
     <description>A Mustache implementation in PHP.</description>
-    <libraryname>Mustache</libraryname>
+    <libraryname>Lenne/Mustache</libraryname>
     <files>
         <folder>Cache</folder>
         <folder>Exception</folder>

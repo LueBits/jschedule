@@ -1,17 +1,15 @@
 <?php
-namespace Lenne\Untis;
+namespace Untis\Untis;
 
-class UDate {
+class UDate 
+{
   public int $week = 0;
   public string $dmDate = "";
   public string $date = "";
   public int $schoolWeek = 0;
 
-  function __construct() {
-      
-  }
-
-  public function readLine(string $line) : bool {
+  public function readLine(string $line) : bool 
+  {
     if (empty($line)) {
       return false;
     }

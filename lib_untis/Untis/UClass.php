@@ -1,13 +1,10 @@
 <?php
-namespace Lenne\Untis;
+namespace Untis\Untis;
 
-class UClass {
+class UClass 
+{
   public string $token = "";
   public string $name = "";
-
-  function __construct() {
-      
-  }
 
   public function readLine(string $line) : bool {
     if (empty($line)) {

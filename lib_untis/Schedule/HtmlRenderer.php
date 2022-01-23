@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Schedule;
+namespace Untis\Schedule;
 
 require_once "Schedule/ReplacementLesson.php";
 require_once "Schedule/ILessonRenderer.php";

@@ -8,11 +8,13 @@
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
     <version>1.0.0</version>
     <description>A reader for UNTIS-exports.</description>
-    <libraryname>Untis</libraryname>
+    <libraryname>Lenne/Untis</libraryname>
     <files>
         <folder>Schedule</folder>
         <folder>Untis</folder>
         <folder>Utils</folder>
         <file>LICENSE</file>
+        <file>UntisFactory.php</file>
+        <file>Factory.php</file>
     </files>
 </extension>

@@ -1,11 +1,12 @@
 <?php
-namespace Lenne\Untis;
+namespace Untis\Untis;
 
 require_once 'Untis/UTeacher.php';
 require_once 'Untis/UClass.php';
 include_once 'Untis/WeekDay.php';
 
-class ULesson {
+class ULesson 
+{
   public string $teacherToken = "";
   public int $weekDay = WeekDay::Monday; //1=Mo, 2=Di .. 7=So; TODO create enum for it
   public int $classHour = 0;
@@ -15,10 +16,6 @@ class ULesson {
   public string $classToken = "";
   public string $weekCode = "";
   public array $weeks;
-
-  function __construct() {
-      
-  }
 
   public function getKey(int $week) : string {
     $result = "$week-$this->weekDay-$this->classHour-$this->classToken";

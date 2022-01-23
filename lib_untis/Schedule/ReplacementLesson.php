@@ -1,7 +1,8 @@
 <?php
-namespace Lenne\Schedule;
+namespace Untis\Schedule;
 
-class ReplacementLesson {
+class ReplacementLesson 
+{
     public \DateTime $date;
     public int $weekDay=0; 
     public int $hour=0; 
@@ -11,10 +12,5 @@ class ReplacementLesson {
     public string $lesson="";
     public string $room="";
     public string $comment="";
-
-    function __construct()
-    {
-        
-    }
 }
 ?>

@@ -11,6 +11,8 @@
 defined('_JEXEC') or die('Restricted access');
 jimport('joomla.filesystem.file');
 
+//require_once 'Untis/LessonReader.php';
+
 /**
  * HelloWorld Controller
  *
@@ -23,7 +25,7 @@ class JScheduleControllerUpload extends JControllerLegacy
     protected $default_view = 'schedules';
 
     public function process()
-    {
+    {        
         //Enable error reporting.
         error_reporting(E_ALL);
 
@@ -69,48 +71,51 @@ class JScheduleControllerUpload extends JControllerLegacy
             //TODO redirect
             die();
         }
-        $files = null;
+
+        $result = false;
+        $target = $dest . '_';
         if (JFile::upload($src, $dest)) {
-            $files = $this->unzip($dest, $dest.'_');
+            $result = $this->unzip($dest, $target);
         // Redirect to a page of your choice.
         } else {
             // Redirect and throw an error message.
             echo "error in upload!";
             //$this->setRedirect(JRoute::_('index.php?option=com_name&view=confirmation&filename='.$name.'&filesize='.$size.'&tmp='.$fileTemp.'&dir=', false));
         }
-        if (!$files) {
+        if (!$result) {
             //TODO redirect
             die();
         }
 
-        $res = $this->import($files);
+        $result = $this->import($target);
+
+        $model = $this->getModel( 'upload' );
 
         $view = $this->getView( 'upload', 'html' );
-
-        // assigns the right model to the view
-        $model = $this->getModel( 'upload' );
         $view->setModel( $model, true );
         $view->setLayout($res?'default':'error');
         $view->display();
     }
 
-    private function unzip($file, $target)
+    private function unzip($file, $target) : bool
     {
-        // target sollte temp dir sein
         $za = new JArchiveZip();
         if (!$za->extract($file, $target)) {
             echo JText::_("ARCHIVE_IS_CORRUPT");
             return false;
-        }
-        $filer = "txt";
-        return JFolder::files($target, $filter = 'txt', true, true, []);
+        }        
+        return count(JFolder::files($target, 'txt', true, true, []))>0;
     }
 
-    private function import($files)
+    private function import($folder)
     {
-        foreach ($files as $key => $value) {
-            echo $value."<br>";
-        }
+        $reader = \Untis\Factory::getLessonReader($folder);
+        $lessons = $reader->readLessons();
+        var_dump($lessons);
+
+        // foreach ($files as $key => $value) {
+        //     echo basename($value, ".txt")."<br>";
+        // }
         return true;
     }
 }

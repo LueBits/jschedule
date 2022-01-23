@@ -1,14 +1,10 @@
 <?php
-namespace Lenne\Untis;
+namespace Untis\Untis;
 
 class UTeacher {
   public string $token = "";
   public string $lastName = "";
   public string $firstName = "";
-
-  function __construct() {
-      
-  }
 
   public function readLine(string $line) : bool {
     if (empty($line)) {
