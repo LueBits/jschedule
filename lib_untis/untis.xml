@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="library" method="upgrade" version="1.0.0">
+    <name>Untis</name>
+    <author>Mathias Lühr</author>
+    <creationDate>December 2021</creationDate>
+    <copyright>Copyright (C) 2005 - 2013 Open Source Matters. All rights reserved.</copyright>
+    <license>The MIT License.</license>
+    <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
+    <version>1.0.0</version>
+    <description>A reader for UNTIS-exports.</description>
+    <libraryname>Untis</libraryname>
+    <files>
+        <folder>Schedule</folder>
+        <folder>Untis</folder>
+        <folder>Utils</folder>
+        <file>LICENSE</file>
+    </files>
+</extension>

@@ -46,7 +46,8 @@ class JScheduleViewUpload extends JViewLegacy
         // Set the toolbar
         $this->addToolBar();
 
-var_dump($this->getModel());
+        $model = $this->getModel();
+        echo $model->getMsg();
 
           $this->setLayout("error");
         // Display the template

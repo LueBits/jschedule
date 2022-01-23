@@ -1,0 +1,4 @@
+<?php
+namespace Lenne\Schedule;
+
+?>

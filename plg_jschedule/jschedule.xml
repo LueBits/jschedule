@@ -7,7 +7,7 @@
     <license>GNU General Public License version 2 or later.</license>
     <authorEmail>admin@joomla.org</authorEmail>
     <authorUrl>www.joomla.org</authorUrl>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <description>Registers libraries.</description>
 
     <files>
