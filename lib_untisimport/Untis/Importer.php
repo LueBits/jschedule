@@ -1,18 +1,11 @@
 <?php
-namespace Untis\Untis;
-
-require_once 'Untis/UTeacher.php';
-require_once 'Untis/UClass.php';
-require_once 'Untis/UDate.php';
-require_once 'Untis/URoom.php';
-require_once 'Untis/ULesson.php';
-require_once 'Utils/TsvFileIterator.php';
+namespace Untisimport\Untis;
 
 class Importer 
 {
     function readClasses(string $classFile) : array 
     {
-        $classIt = new \Lenne\Utils\TsvFileIterator($classFile);
+        $classIt = new \Untisimport\Utils\TsvFileIterator($classFile);
 
         foreach($classIt as $key => $value) 
         {
@@ -26,7 +19,7 @@ class Importer
 
     function readDates(string $dateFile) : array 
     {
-        $dateIt = new \Lenne\Utils\TsvFileIterator($dateFile);
+        $dateIt = new \Untisimport\Utils\TsvFileIterator($dateFile);
 
         foreach($dateIt as $key => $value) {
             $date = new UDate();     
@@ -39,7 +32,7 @@ class Importer
 
     function readRooms(string $roomFile) : array     
     {
-        $roomIt = new \Lenne\Utils\TsvFileIterator($roomFile);
+        $roomIt = new \Untisimport\Utils\TsvFileIterator($roomFile);
 
         foreach($roomIt as $key => $value) {
             $room = new URoom();     
@@ -52,7 +45,7 @@ class Importer
 
     function readTeachers(string $teacherFile) : array 
     {
-        $teacherIt = new \Lenne\Utils\TsvFileIterator($teacherFile);
+        $teacherIt = new \Untisimport\Utils\TsvFileIterator($teacherFile);
 
         foreach($teacherIt as $key => $value) {
             $teacher = new UTeacher();     
@@ -65,7 +58,7 @@ class Importer
 
     function readLessons(string $lessonFile) : array 
     {
-        $lessonIt = new \Lenne\Utils\TsvFileIterator($lessonFile);
+        $lessonIt = new \Untisimport\Utils\TsvFileIterator($lessonFile);
 
         foreach($lessonIt as $key => $value) {
             $lesson = new ULesson();     

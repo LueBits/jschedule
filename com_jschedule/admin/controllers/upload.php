@@ -109,7 +109,7 @@ class JScheduleControllerUpload extends JControllerLegacy
 
     private function import($folder)
     {
-        $reader = \Untis\Factory::getLessonReader($folder);
+        $reader = \Untisimport\Factory::getLessonReader($folder);
         $lessons = $reader->readLessons();
         var_dump($lessons);
 

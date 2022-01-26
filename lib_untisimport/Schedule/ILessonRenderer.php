@@ -1,5 +1,5 @@
 <?php
-namespace Untis\Schedule;
+namespace Untisimport\Schedule;
 
 interface ILessonRenderer {
     function renderTeacherView(string $teacher, \DateTime $date) : bool;

@@ -1,10 +1,9 @@
 <?php
-namespace Untis\Untis;
+namespace Untisimport\Untis;
 
-class UTeacher {
+class URoom {
   public string $token = "";
-  public string $lastName = "";
-  public string $firstName = "";
+  public string $name = "";
 
   public function readLine(string $line) : bool {
     if (empty($line)) {
@@ -12,8 +11,7 @@ class UTeacher {
     }
     $words = explode("\t", $line);
     $this->token = $words[0];
-    $this->lastName = $words[1];
-    $this->firstName = $words[3];
+    $this->name = $words[1];
     return true;
   }
 }

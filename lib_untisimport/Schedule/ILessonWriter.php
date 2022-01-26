@@ -1,5 +1,5 @@
 <?php
-namespace Untis\Schedule;
+namespace Untisimport\Schedule;
 
 interface ILessonWriter {
     

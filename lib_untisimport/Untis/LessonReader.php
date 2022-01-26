@@ -1,14 +1,9 @@
 <?php 
-namespace Untis\Untis;
+namespace Untisimport\Untis;
 
-use Lenne\Schedule\ReplacementLesson;
+use Untisimport\Schedule\ReplacementLesson;
 
-require_once 'Schedule/ILessonReader.php';
-require_once 'Schedule/ReplacementLesson.php';
-require_once 'Untis/Importer.php';
-require_once 'Untis/Helper.php';
-
-class LessonReader implements \Lenne\Schedule\ILessonReader 
+class LessonReader implements \Untisimport\Schedule\ILessonReader 
 {
     private string $untisDirectory;
     private Importer $importer;

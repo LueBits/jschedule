@@ -1,5 +1,5 @@
 <?php
-namespace Untis\Untis;
+namespace Untisimport\Untis;
 
 class WeekDay {
     const __default = self::Monday;

@@ -1,5 +1,5 @@
 <?php
-namespace Untis\Utils;
+namespace Untisimport\Utils;
 
 class TsvFileIterator implements \Iterator {
 

@@ -1,6 +1,7 @@
 <?php
+namespace Untisimport;
 
-class UntisFactory
+class Factory
 {
     public static function getLessonReader(string $untisFolder) : Schedule\ILessonReader
     {

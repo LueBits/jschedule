@@ -1,8 +1,5 @@
 <?php
-namespace Untis\Schedule;
-
-require_once "Schedule/ReplacementLesson.php";
-require_once "Schedule/ILessonRenderer.php";
+namespace Untisimport\Schedule;
 
 class HtmlRenderer implements ILessonRenderer {
     private array $lessons;

@@ -1,9 +1,9 @@
 <?php
-namespace Untis\Untis;
+namespace Untisimport\Untis;
 
 class AssignHelper 
 {
-    public static function AssignPrimaryLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
+    public static function AssignPrimaryLesson(\Untisimport\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
     {
         AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->weekDay = $lesson->weekDay;
@@ -14,7 +14,7 @@ class AssignHelper
         $target->room    = $lesson->roomToken;
     }
 
-    public static function AssignReplacementLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
+    public static function AssignReplacementLesson(\Untisimport\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
     {
         AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->teacherSubstitude = $lesson->teacherToken;
@@ -23,7 +23,7 @@ class AssignHelper
         $target->comment = "Vertretung";
     }
 
-    public static function AssignCanceledLesson(\Lenne\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
+    public static function AssignCanceledLesson(\Untisimport\Schedule\ReplacementLesson &$target, ULesson $lesson, UDate $date) 
     {
         AssignHelper::SetDate($target, $date, $lesson->weekDay-1);
         $target->weekDay = $lesson->weekDay;
@@ -35,7 +35,7 @@ class AssignHelper
         $target->comment = "Ausfall";
     }
 
-    private static function SetDate(\Lenne\Schedule\ReplacementLesson &$target, UDate $date, int $offset) 
+    private static function SetDate(\Untisimport\Schedule\ReplacementLesson &$target, UDate $date, int $offset) 
     { 
         if ($date->date) {
             $lessonDate = \DateTime::createFromFormat("Ymd", $date->date);

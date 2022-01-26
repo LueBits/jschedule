@@ -1,9 +1,5 @@
 <?php
-namespace Untis\Untis;
-
-require_once 'Untis/UTeacher.php';
-require_once 'Untis/UClass.php';
-include_once 'Untis/WeekDay.php';
+namespace Untisimport\Untis;
 
 class ULesson 
 {
