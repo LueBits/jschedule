@@ -25,7 +25,7 @@ class JScheduleControllerUpload extends JControllerLegacy
     protected $default_view = 'schedules';
 
     public function process()
-    {        
+    {
         //Enable error reporting.
         error_reporting(E_ALL);
 
@@ -33,26 +33,26 @@ class JScheduleControllerUpload extends JControllerLegacy
         $input = $app->input;
         // Retrieve file details from uploaded file, sent from upload form
         $file = $input->files->get('file_upload', null, 'RAW');
-        $fileError=$file['error'];
+        $fileError = $file['error'];
 
-        if ($fileError>0) {
+        if ($fileError > 0) {
             switch (true) {
-                  case $fileError==1:
-                  echo JText::_('FILE TO LARGE THAN PHP INI ALLOWS');
-                  return;
+                case $fileError == 1:
+                    echo JText::_('FILE TO LARGE THAN PHP INI ALLOWS');
+                    return;
 
-                  case $fileError==2:
-                  echo JText::_('FILE TO LARGE THAN HTML FORM ALLOWS');
-                  return;
+                case $fileError == 2:
+                    echo JText::_('FILE TO LARGE THAN HTML FORM ALLOWS');
+                    return;
 
-                  case $fileError==3:
-                  echo JText::_('ERROR PARTIAL UPLOAD');
-                  return;
+                case $fileError == 3:
+                    echo JText::_('ERROR PARTIAL UPLOAD');
+                    return;
 
-                  case $fileError==4:
-                  echo JText::_('ERROR NO FILE');
-                  return;
-              }
+                case $fileError == 4:
+                    echo JText::_('ERROR NO FILE');
+                    return;
+            }
         }
 
         // Clean up filename to get rid of strange characters like spaces etc.
@@ -76,7 +76,7 @@ class JScheduleControllerUpload extends JControllerLegacy
         $target = $dest . '_';
         if (JFile::upload($src, $dest)) {
             $result = $this->unzip($dest, $target);
-        // Redirect to a page of your choice.
+            // Redirect to a page of your choice.
         } else {
             // Redirect and throw an error message.
             echo "error in upload!";
@@ -87,31 +87,31 @@ class JScheduleControllerUpload extends JControllerLegacy
             die();
         }
 
-        $result = $this->import($target);
 
-        $model = $this->getModel( 'upload' );
+        $model = $this->getModel('upload');
+        $result = $this->import($target, $model);
 
-        $view = $this->getView( 'upload', 'html' );
-        $view->setModel( $model, true );
-        $view->setLayout($res?'default':'error');
+        $view = $this->getView('upload', 'html');
+        $view->setModel($model, true);
+        $view->setLayout($res ? 'default' : 'error');
         $view->display();
     }
 
-    private function unzip($file, $target) : bool
+    private function unzip($file, $target): bool
     {
         $za = new JArchiveZip();
         if (!$za->extract($file, $target)) {
             echo JText::_("ARCHIVE_IS_CORRUPT");
             return false;
-        }        
-        return count(JFolder::files($target, 'txt', true, true, []))>0;
+        }
+        return count(JFolder::files($target, 'txt', true, true, [])) > 0;
     }
 
-    private function import($folder)
+    private function import($folder, $model)
     {
-        $reader = \Untisimport\Factory::getLessonReader($folder);
+        $reader = \Untisimport\Factory::getLessonReader($folder, $model->getEncoding());
         $lessons = $reader->readLessons();
-        var_dump($lessons);
+        // var_dump($lessons);
 
         // foreach ($files as $key => $value) {
         //     echo basename($value, ".txt")."<br>";

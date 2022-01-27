@@ -1,28 +1,34 @@
 <?php
+
 namespace Untisimport\Untis;
 
-class Importer 
+class Importer
 {
-    function readClasses(string $classFile) : array 
+    private string $encoding;
+    function __construct(string $encoding = "CP1252")
     {
-        $classIt = new \Untisimport\Utils\TsvFileIterator($classFile);
+        $this->encoding = $encoding;
+    }
 
-        foreach($classIt as $key => $value) 
-        {
-            $class = new UClass();     
+    function readClasses(string $classFile): array
+    {
+        $classIt = new \Untisimport\Utils\TsvFileIterator($classFile, $this->encoding);
+
+        foreach ($classIt as $key => $value) {
+            $class = new UClass();
             if ($class->readLine($value)) {
                 $classes[$class->token] = $class;
             }
         }
-        return $classes;    
+        return $classes;
     }
 
-    function readDates(string $dateFile) : array 
+    function readDates(string $dateFile): array
     {
-        $dateIt = new \Untisimport\Utils\TsvFileIterator($dateFile);
+        $dateIt = new \Untisimport\Utils\TsvFileIterator($dateFile, $this->encoding);
 
-        foreach($dateIt as $key => $value) {
-            $date = new UDate();     
+        foreach ($dateIt as $key => $value) {
+            $date = new UDate();
             if ($date->readLine($value)) {
                 $dates[$date->week] = $date;
             }
@@ -30,12 +36,12 @@ class Importer
         return $dates;
     }
 
-    function readRooms(string $roomFile) : array     
+    function readRooms(string $roomFile): array
     {
-        $roomIt = new \Untisimport\Utils\TsvFileIterator($roomFile);
+        $roomIt = new \Untisimport\Utils\TsvFileIterator($roomFile, $this->encoding);
 
-        foreach($roomIt as $key => $value) {
-            $room = new URoom();     
+        foreach ($roomIt as $key => $value) {
+            $room = new URoom();
             if ($room->readLine($value)) {
                 $rooms[$room->token] = $room;
             }
@@ -43,12 +49,12 @@ class Importer
         return $rooms;
     }
 
-    function readTeachers(string $teacherFile) : array 
+    function readTeachers(string $teacherFile): array
     {
-        $teacherIt = new \Untisimport\Utils\TsvFileIterator($teacherFile);
+        $teacherIt = new \Untisimport\Utils\TsvFileIterator($teacherFile, $this->encoding);
 
-        foreach($teacherIt as $key => $value) {
-            $teacher = new UTeacher();     
+        foreach ($teacherIt as $key => $value) {
+            $teacher = new UTeacher();
             if ($teacher->readLine($value)) {
                 $teachers[$teacher->token] = $teacher;
             }
@@ -56,12 +62,12 @@ class Importer
         return $teachers;
     }
 
-    function readLessons(string $lessonFile) : array 
+    function readLessons(string $lessonFile): array
     {
-        $lessonIt = new \Untisimport\Utils\TsvFileIterator($lessonFile);
+        $lessonIt = new \Untisimport\Utils\TsvFileIterator($lessonFile, $this->encoding);
 
-        foreach($lessonIt as $key => $value) {
-            $lesson = new ULesson();     
+        foreach ($lessonIt as $key => $value) {
+            $lesson = new ULesson();
             if ($lesson->readLine($value)) {
                 $lessons[] = $lesson;
             }
@@ -69,4 +75,3 @@ class Importer
         return $lessons;
     }
 }
-?>

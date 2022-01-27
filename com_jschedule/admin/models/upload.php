@@ -18,10 +18,12 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JScheduleModelUpload extends JModelItem
 {
-    /**
-       * @var string message
-       */
-    protected $message;
+    private $message;
+    private $encoding = "CP1252";
+
+    public function getEncoding(): string {
+        return $this->encoding;
+    }
 
     /**
      * Get the message
