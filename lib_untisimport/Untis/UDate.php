@@ -1,8 +1,7 @@
 <?php
 namespace Untisimport\Untis;
 
-class UDate 
-{
+class UDate {
   public int $week = 0;
   public string $dmDate = "";
   public string $date = "";

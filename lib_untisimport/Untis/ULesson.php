@@ -1,8 +1,8 @@
 <?php
+
 namespace Untisimport\Untis;
 
-class ULesson 
-{
+class ULesson {
   public string $teacherToken = "";
   public int $weekDay = WeekDay::Monday; //1=Mo, 2=Di .. 7=So; TODO create enum for it
   public int $classHour = 0;
@@ -13,12 +13,18 @@ class ULesson
   public string $weekCode = "";
   public array $weeks;
 
-  public function getKey(int $week) : string {
-    $result = "$week-$this->weekDay-$this->classHour-$this->classToken";
-    return $result;
+  function __construct(string $subjectToken = "")
+  {
+    $this->subjectToken = $subjectToken ?? "";
   }
 
-  public function readLine(string $line) : bool {
+  public function getKey(int $week): string
+  {
+    return "$week-$this->weekDay-$this->classHour-$this->classToken";
+  }
+
+  public function readLine(string $line): bool
+  {
     if (empty($line)) {
       return false;
     }
@@ -36,15 +42,16 @@ class ULesson
     return true;
   }
 
-  private function getWeeks(string $weekCode) : array {
+  private function getWeeks(string $weekCode): array
+  {
     $parts = str_split($weekCode);
     $result = array();
     for ($i = 1; $i <= 53; $i++) {
-      if ($parts[$i-1]=='-') continue;
-      $result[$i] = $parts[$i-1];
+      if ($parts[$i - 1] == '-') {
+        continue;
+      }
+      $result[$i] = $parts[$i - 1];
     }
     return $result;
   }
-
 }
-?>

@@ -2,7 +2,8 @@
 
 namespace Untisimport\Untis;
 
-use Untisimport\Schedule\ReplacementLesson;
+use Untisimport\Schedule\Lesson;
+
 
 class LessonReader implements \Untisimport\Schedule\ILessonReader
 {
@@ -34,10 +35,15 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         $teachers = $this->importer->readTeachers($this->untisDirectory . DIRECTORY_SEPARATOR . 'teacher.txt');
         $lessons  = $this->importer->readLessons($this->untisDirectory . DIRECTORY_SEPARATOR . 'lesson.txt');
 
-        return $this->createReplacementLessons($dates, $lessons, $teachers, $classes, $rooms);
+        $result = $this->createReplacementLessons($dates, $lessons);
+        $this->assignTeachers($result, $teachers);
+        $this->assignRooms($result, $rooms);
+        $this->assignClasses($result, $classes);
+        var_dump($result);
+        return $result;
     }
 
-    private function createReplacementLessons(&$dates, &$lessons, &$teachers, &$classes, &$rooms): array
+    private function createReplacementLessons(&$dates, &$lessons): array
     {
         $result = array();
         $validWeeks = array();
@@ -54,25 +60,59 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 if (array_key_exists($date->week, $lesson->weeks)) {
                     if (array_key_exists($lesson->getKey($date->week), $result)) {
                         $replLesson = $result[$lesson->getKey($date->week)];
-                        AssignHelper::AssignReplacementLesson($replLesson, $lesson, $date);
+                        $replLesson->assignReplacementLesson($lesson, $date);
                     } else {
-                        $replLesson = new ReplacementLesson();
+                        $replLesson = new Lesson();
                         $result[$lesson->getKey($date->week)] = $replLesson;
-                        AssignHelper::AssignPrimaryLesson($replLesson, $lesson, $date);
+                        $replLesson->assignPrimaryLesson($lesson, $date);
                     }
                     if ($lesson->weeks[$date->week] == 'x') {
-                        AssignHelper::AssignCanceledLesson($replLesson, $lesson, $date);
+                        $replLesson->assignCanceledLesson($lesson, $date);
                     }
                 }
             }
         }
 
-        foreach ($result as $lesson) {
-            if (!array_key_exists($lesson->teacher, $teachers)) {
+        return $result;
+    }
+
+    private function assignTeachers(array &$lessons, array $teachers): void
+    {
+        foreach ($lessons as $lesson) {
+            if (is_null($lesson->teacher)) {
                 continue;
             }
-            var_dump($teachers[$lesson->teacher]);
+            if (array_key_exists($lesson->teacher->token, $teachers)) {
+                $lesson->teacher->assign($teachers[$lesson->teacher->token]);
+            }
+
+            if (array_key_exists($lesson->teacherSubstitude->token, $teachers)) {
+                $lesson->teacherSubstitude->assign($teachers[$lesson->teacherSubstitude->token]);
+            }
         }
-        return $result;
+    }
+
+    private function assignRooms(array &$lessons, array $rooms): void
+    {
+        foreach ($lessons as $lesson) {
+            if (is_null($lesson->room)) {
+                continue;
+            }
+            if (array_key_exists($lesson->room->token, $rooms)) {
+                $lesson->room->assign($rooms[$lesson->room->token]);
+            }
+        }
+    }
+
+    private function assignClasses(array &$lessons, array $classes): void
+    {
+        foreach ($lessons as $lesson) {
+            if (is_null($lesson->course)) {
+                continue;
+            }
+            if (array_key_exists($lesson->course->token, $classes)) {
+                $lesson->course->assign($classes[$lesson->course->token]);
+            }
+        }
     }
 }

@@ -1,11 +1,20 @@
 <?php
+
 namespace Untisimport\Untis;
 
-class URoom {
+class URoom
+{
   public string $token = "";
   public string $name = "";
 
-  public function readLine(string $line) : bool {
+  function __construct(string $token = "", string $name = null)
+  {
+    $this->token = $token ?? "";
+    $this->name = $name ?? "";
+  }
+
+  public function readLine(string $line): bool
+  {
     if (empty($line)) {
       return false;
     }
@@ -14,5 +23,10 @@ class URoom {
     $this->name = $words[1];
     return true;
   }
+
+  public function assign(URoom $other): void
+  {
+    $this->token = $other->token ?? $this->token;
+    $this->name = $other->name ?? $this->name;
+  }
 }
-?>

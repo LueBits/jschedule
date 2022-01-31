@@ -1,12 +1,22 @@
 <?php
+
 namespace Untisimport\Untis;
 
-class UTeacher {
+class UTeacher
+{
   public string $token = "";
-  public string $lastName = "";
   public string $firstName = "";
+  public string $lastName = "";
 
-  public function readLine(string $line) : bool {
+  function __construct(string $token = "", string $firstName = null, string $lastName = null)
+  {
+    $this->token = $token ?? "";
+    $this->firstName = $firstName ?? "";
+    $this->lastName = $lastName ?? "";
+  }
+
+  public function readLine(string $line): bool
+  {
     if (empty($line)) {
       return false;
     }
@@ -16,5 +26,11 @@ class UTeacher {
     $this->firstName = $words[3];
     return true;
   }
+
+  public function assign(UTeacher $other): void
+  {
+    $this->token = $other->token ?? $this->token;
+    $this->firstName = $other->firstName ?? $this->firstName;
+    $this->lastName = $other->lastName ?? $this->lastName;
+  }
 }
-?>
