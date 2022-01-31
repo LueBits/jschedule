@@ -39,7 +39,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         $this->assignTeachers($result, $teachers);
         $this->assignRooms($result, $rooms);
         $this->assignClasses($result, $classes);
-        var_dump($result);
+        
         return $result;
     }
 
