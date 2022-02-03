@@ -11,6 +11,8 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+use \Untisimport\Schedule\Lesson;
+
 /**
  * HelloWorld Model
  *
@@ -18,7 +20,7 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JScheduleModelUpload extends JModelItem
 {
-    private $message;
+    private const MAX_VALUES = 200;
     private $encoding = "CP1252";
 
     public function getEncoding(): string
@@ -28,30 +30,62 @@ class JScheduleModelUpload extends JModelItem
 
     public function saveLessons(array $lessons): int
     {
-        // Get a db connection.
-        $db = JFactory::getDbo();
+        // adding the hash key
+        $hashedLessons = $this->hashLessons($lessons);
+        return $this->saveHashedLessons($hashedLessons);
+    }
 
-        // Create a new query object.
-        $query = $db->getQuery(true);
-// TODO index für hour+class_token+date
-//TODO changed_at, changed_by, created_at, created_by hinzufügen
-        // 1. für lessons alle update-ids ermitteln
-        // 2. updates durchführen
-        // 3. inserts durchführen
+    private function saveHashedLessons(array $lessons): int
+    {
+        $result = 0;
+        for ($i = 0; $i < count($lessons); $i += self::MAX_VALUES) {
+            $lessonSlice = array_slice($lessons, $i, min(self::MAX_VALUES, count($lessons) - $i));
+            $result += $this->saveHashedSlicedLessons($lessonSlice);
+        }
+
+        return $result;
+    }
+
+    private function updateLessons(array $lessons): int
+    {
         return 0;
     }
 
-    /**
-     * Get the message
-     *
-     * @return  string  The message to be displayed to the user
-     */
-    public function getMsg()
+    private function insertLessons(array $lessons): int
     {
-        if (!isset($this->message)) {
-            $this->message = 'Hello World!';
-        }
+        return 0;
+    }
 
-        return $this->message;
+    private function saveHashedSlicedLessons(array $lessons): int
+    {
+        // Get a db connection.
+        $db = JFactory::getDbo();
+        // Create a new query object.
+        $query = $db->getQuery(true);
+
+        $h_keys = "'" . implode("','", array_keys($lessons)) . "'";                
+        $query->select('*')
+            ->from($db->quoteName('#__js_schedules'))
+            ->where($db->quoteName('h_key') . " IN (" . $h_keys.')');
+        
+        $db->setQuery($query);
+        $results = $db->loadObjectList();
+
+        var_dump($results);
+        return 0;
+    }
+
+    private function hashLessons(array &$lessons): array
+    {
+        $result = array();
+        /* @var $lesson Lesson */
+        foreach ($lessons as $lesson) {
+            $date = $lesson->date->format('Y-m-d');
+            $hour = $lesson->hour;
+            $course = $lesson->course->token;
+            $key = hash('md5', "$date-$hour-$course");
+            $result[$key] = $lesson;
+        }
+        return $result;
     }
 }

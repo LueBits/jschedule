@@ -8,7 +8,7 @@
   <authorUrl>https://www.luehrix.de</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
-  <version>0.0.1</version>
+  <version>0.0.2</version>
   <description>COM_JSCHEDULE_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
