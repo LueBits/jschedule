@@ -11,6 +11,7 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+use phpDocumentor\Reflection\DocBlock\Tags\Var_;
 use \Untisimport\Schedule\Lesson;
 
 /**
@@ -20,7 +21,9 @@ use \Untisimport\Schedule\Lesson;
  */
 class JScheduleModelUpload extends JModelItem
 {
+    private const DEBUG = true;
     private const MAX_VALUES = 200;
+    private const TABLE_NAME = '#__js_schedules';
     private $encoding = "CP1252";
 
     public function getEncoding(): string
@@ -30,9 +33,22 @@ class JScheduleModelUpload extends JModelItem
 
     public function saveLessons(array $lessons): int
     {
-        // adding the hash key
+        if (self::DEBUG) {
+            self::log();
+        }
         $hashedLessons = $this->hashLessons($lessons);
-        return $this->saveHashedLessons($hashedLessons);
+        if (self::DEBUG) {
+            self::log();
+        }
+        $result = $this->saveHashedLessons($hashedLessons);
+        if (self::DEBUG) {
+            self::log();
+        }
+        unset($hashedLessons);
+        if (self::DEBUG) {
+            self::log();
+        }
+        return $result;
     }
 
     private function saveHashedLessons(array $lessons): int
@@ -41,38 +57,109 @@ class JScheduleModelUpload extends JModelItem
         for ($i = 0; $i < count($lessons); $i += self::MAX_VALUES) {
             $lessonSlice = array_slice($lessons, $i, min(self::MAX_VALUES, count($lessons) - $i));
             $result += $this->saveHashedSlicedLessons($lessonSlice);
+            unset($lessonSlice);
         }
 
         return $result;
     }
 
-    private function updateLessons(array $lessons): int
+    private function updateLesson(object $lesson): bool
     {
-        return 0;
+        if (self::DEBUG) {
+            self::log();
+        }
+        
+        return false;
     }
 
-    private function insertLessons(array $lessons): int
+    private function insertLesson(string $hKey, object $lesson): bool
     {
-        return 0;
+        if (self::DEBUG) {
+            self::log();
+        }
+
+        // Get a db connection.
+        $db = JFactory::getDbo();
+        // Create a new query object.
+        $dbo = $this->mapToDbObject($lesson, $hKey);
+        $result = $db->insertObject(self::TABLE_NAME, $dbo);
+
+        unset($dbo);
+        unset($db);
+
+        return $result;
+    }
+
+    private function mapToDbObject(object $lesson, string $hKey = null)
+    {
+        $result = new stdClass();
+        if (isset($hKey)) {
+            $result->h_key = $hKey;
+            $result->hints = $lesson->comment;
+        }
+        $result->date               = $lesson->date->format('Y-m-d');
+        $result->hour               = $lesson->hour;
+        $result->block              = intdiv($lesson->hour + 1, 2);
+
+        $result->teacher_token      = $lesson->teacher->token;
+        $result->teacher_long       = $lesson->teacher->getFullName();
+        if (isset($lesson->substitute)) {
+            $result->substitute_token = $lesson->substitute->token;
+            $result->substitute_long = $lesson->substitute->getFullName();
+        }
+        $result->lesson_token       = $lesson->subjectToken;
+        $result->lesson_long        = "";
+        $result->class_token        = $lesson->course->token;
+        $result->class_long         = $lesson->course->name;
+        $result->room_token         = $lesson->room->token;
+        $result->room_long          = $lesson->room->name;
+
+        return $result;
     }
 
     private function saveHashedSlicedLessons(array $lessons): int
     {
+        if (self::DEBUG) {
+            self::log();
+        }
+
+        $result = 0;
         // Get a db connection.
         $db = JFactory::getDbo();
         // Create a new query object.
         $query = $db->getQuery(true);
 
-        $h_keys = "'" . implode("','", array_keys($lessons)) . "'";                
-        $query->select('*')
-            ->from($db->quoteName('#__js_schedules'))
-            ->where($db->quoteName('h_key') . " IN (" . $h_keys.')');
-        
-        $db->setQuery($query);
-        $results = $db->loadObjectList();
+        $hKeys = "'" . implode("','", array_keys($lessons)) . "'";
+        $query->select(array('h_key'))
+            ->from($db->quoteName(self::TABLE_NAME))
+            ->where($db->quoteName('h_key') . " IN (" . $hKeys . ')');
 
-        var_dump($results);
-        return 0;
+        $db->setQuery($query);
+        $hKeys = $db->loadColumn(0);
+        if (self::DEBUG) {
+            self::log();
+        }
+        $query->clear();
+        $query = null;
+        $db = null;
+        if (self::DEBUG) {
+            self::log();
+        }
+        foreach ($lessons as $hKey => $lesson) {
+            $res = false;
+            if (in_array($hKey, $hKeys)) {
+                $res = $this->updateLesson($lesson);
+            } else {
+                $res = $this->insertLesson($hKey, $lesson);
+            }
+            if ($res) {
+                $result++;
+            } else {
+                //TODO ERROR HANDLING
+            }
+        }
+
+        return $result;
     }
 
     private function hashLessons(array &$lessons): array
@@ -87,5 +174,17 @@ class JScheduleModelUpload extends JModelItem
             $result[$key] = $lesson;
         }
         return $result;
+    }
+
+    private static function log()
+    {
+        $trace = debug_backtrace();
+        $caller = $trace[1];
+
+        echo "Called by {$caller['function']}";
+        if (isset($caller['class'])) {
+            echo " in {$caller['class']}";
+        }
+        echo "<br>memory usage: " . memory_get_usage() . "<br>";
     }
 }

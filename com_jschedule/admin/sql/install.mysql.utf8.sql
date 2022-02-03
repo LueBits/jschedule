@@ -17,6 +17,8 @@ CREATE TABLE `#__js_schedules` (
 	`room_token`		VARCHAR(10),
 	`room_long`			VARCHAR(30),
 	`published` 	    TINYINT(4) 	NOT NULL DEFAULT '1',
+	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`changed_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
 	CONSTRAINT uc_date_hour_class UNIQUE (date, hour, class_token)
 ) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;

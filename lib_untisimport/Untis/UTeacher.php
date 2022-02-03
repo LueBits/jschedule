@@ -15,6 +15,13 @@ class UTeacher
     $this->lastName = $lastName ?? "";
   }
 
+  public function getFullName()
+  {
+    $first = $this->firstName ?? "";
+    $last  = $this->lastName ?? "";
+    return trim("{$first} {$last}");
+  }
+
   public function readLine(string $line): bool
   {
     if (empty($line)) {
@@ -29,8 +36,8 @@ class UTeacher
 
   public function assign(UTeacher $other): void
   {
-    $this->token = $other->token ?? $this->token;
-    $this->firstName = $other->firstName ?? $this->firstName;
-    $this->lastName = $other->lastName ?? $this->lastName;
+    $this->token = $other->token ?? $this->token ?? "";
+    $this->firstName = $other->firstName ?? $this->firstName ?? "";
+    $this->lastName = $other->lastName ?? $this->lastName ?? "";
   }
 }
