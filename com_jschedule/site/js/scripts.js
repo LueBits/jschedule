@@ -14,7 +14,7 @@ jQuery(document).ready(function() {
 		dateFormat: "d.m.Y",
 		weekNumbers: true,
 		defaultDate: initDate,
-		minDate: new Date().setDate(new Date().getDate() - 7),
+		//minDate: new Date().setDate(new Date().getDate() - 7),
 		maxDate: new Date().setDate(new Date().getDate() + 7),
 		disable: [
 			function (date) {

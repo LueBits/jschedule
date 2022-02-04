@@ -31,7 +31,7 @@ class JScheduleModelUpload extends JModelItem
         return $this->encoding;
     }
 
-    public function saveLessons(array $lessons): int
+    public function saveLessons(array &$lessons): int
     {
         if (self::DEBUG) {
             self::log();
@@ -51,28 +51,41 @@ class JScheduleModelUpload extends JModelItem
         return $result;
     }
 
-    private function saveHashedLessons(array $lessons): int
+    private function saveHashedLessons(array &$lessons): int
     {
         $result = 0;
         for ($i = 0; $i < count($lessons); $i += self::MAX_VALUES) {
             $lessonSlice = array_slice($lessons, $i, min(self::MAX_VALUES, count($lessons) - $i));
             $result += $this->saveHashedSlicedLessons($lessonSlice);
             unset($lessonSlice);
+            if (self::DEBUG) {
+                break;
+            }
         }
 
         return $result;
     }
 
-    private function updateLesson(object $lesson): bool
+    private function updateLesson(object &$lesson, int $id, string $hKey): bool
     {
         if (self::DEBUG) {
             self::log();
         }
-        
-        return false;
+        // Get a db connection.
+        $dbo = $this->mapToDbObject($lesson, $hKey);
+        $dbo->id = $id;
+        // don't allow to override the hints
+        $dbo->hints = null;
+        $db = JFactory::getDbo();
+        $result = $db->updateObject(self::TABLE_NAME, $dbo, 'id');
+
+        unset($dbo);
+        unset($db);
+
+        return $result;
     }
 
-    private function insertLesson(string $hKey, object $lesson): bool
+    private function insertLesson(object &$lesson, string $hKey): bool
     {
         if (self::DEBUG) {
             self::log();
@@ -90,34 +103,33 @@ class JScheduleModelUpload extends JModelItem
         return $result;
     }
 
-    private function mapToDbObject(object $lesson, string $hKey = null)
+    private function mapToDbObject(object &$lesson, string $hKey)
     {
         $result = new stdClass();
-        if (isset($hKey)) {
-            $result->h_key = $hKey;
+        $result->h_key = $hKey;
+        if (isset($lesson->comment)) {
             $result->hints = $lesson->comment;
         }
-        $result->date               = $lesson->date->format('Y-m-d');
-        $result->hour               = $lesson->hour;
-        $result->block              = intdiv($lesson->hour + 1, 2);
-
-        $result->teacher_token      = $lesson->teacher->token;
-        $result->teacher_long       = $lesson->teacher->getFullName();
-        if (isset($lesson->substitute)) {
-            $result->substitute_token = $lesson->substitute->token;
-            $result->substitute_long = $lesson->substitute->getFullName();
+        if (isset($lesson->teacherSubstitude)) {
+            $result->substitute_token = $lesson->teacherSubstitude->token;
+            $result->substitute_long = $lesson->teacherSubstitude->getFullName();
         }
-        $result->lesson_token       = $lesson->subjectToken;
-        $result->lesson_long        = "";
-        $result->class_token        = $lesson->course->token;
-        $result->class_long         = $lesson->course->name;
-        $result->room_token         = $lesson->room->token;
-        $result->room_long          = $lesson->room->name;
+        $result->date           = $lesson->date->format('Y-m-d');
+        $result->hour           = $lesson->hour;
+        $result->block          = intdiv($lesson->hour + 1, 2);
+        $result->teacher_token  = $lesson->teacher->token;
+        $result->teacher_long   = $lesson->teacher->getFullName();
+        $result->lesson_token   = $lesson->lesson->subjectToken;
+        $result->lesson_long    = "";
+        $result->class_token    = $lesson->course->token;
+        $result->class_long     = $lesson->course->name;
+        $result->room_token     = $lesson->room->token;
+        $result->room_long      = $lesson->room->name;
 
         return $result;
     }
 
-    private function saveHashedSlicedLessons(array $lessons): int
+    private function saveHashedSlicedLessons(array &$lessons): int
     {
         if (self::DEBUG) {
             self::log();
@@ -128,14 +140,15 @@ class JScheduleModelUpload extends JModelItem
         $db = JFactory::getDbo();
         // Create a new query object.
         $query = $db->getQuery(true);
-
+        //TODO wir brauchen noch die id!
         $hKeys = "'" . implode("','", array_keys($lessons)) . "'";
-        $query->select(array('h_key'))
+        $query->select(array('id', 'h_key'))
             ->from($db->quoteName(self::TABLE_NAME))
             ->where($db->quoteName('h_key') . " IN (" . $hKeys . ')');
 
         $db->setQuery($query);
-        $hKeys = $db->loadColumn(0);
+        $hKeys = $db->loadAssocList('h_key');
+
         if (self::DEBUG) {
             self::log();
         }
@@ -147,10 +160,10 @@ class JScheduleModelUpload extends JModelItem
         }
         foreach ($lessons as $hKey => $lesson) {
             $res = false;
-            if (in_array($hKey, $hKeys)) {
-                $res = $this->updateLesson($lesson);
+            if (array_key_exists($hKey, $hKeys)) {
+                $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey);
             } else {
-                $res = $this->insertLesson($hKey, $lesson);
+                $res = $this->insertLesson($lesson, $hKey);
             }
             if ($res) {
                 $result++;
