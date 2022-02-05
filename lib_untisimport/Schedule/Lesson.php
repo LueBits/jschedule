@@ -29,7 +29,7 @@ class Lesson
         $this->room = new URoom();
     }
 
-    public function assignPrimaryLesson(ULesson $lesson, UDate $date)
+    public function assignPrimaryLesson(ULesson &$lesson, UDate &$date)
     {
         $this->setDate($date, $lesson->weekDay - 1);
         $this->weekDay = $lesson->weekDay;
@@ -40,7 +40,7 @@ class Lesson
         $this->room    = new URoom($lesson->roomToken);
     }
 
-    public function assignReplacementLesson(ULesson $lesson, UDate $date)
+    public function assignReplacementLesson(ULesson &$lesson, UDate &$date)
     {
         $this->setDate($date, $lesson->weekDay - 1);
         $this->substitute   = new UTeacher($lesson->teacherToken);
@@ -49,7 +49,7 @@ class Lesson
         $this->comment      = "Vertretung";
     }
 
-    public function assignCanceledLesson(ULesson $lesson, UDate $date)
+    public function assignCanceledLesson(ULesson &$lesson, UDate &$date)
     {
         $this->setDate($date, $lesson->weekDay - 1);
         $this->weekDay = $lesson->weekDay;
@@ -61,7 +61,7 @@ class Lesson
         $this->comment = "Ausfall";
     }
 
-    private function setDate(UDate $date, int $offset)
+    private function setDate(UDate &$date, int $offset)
     {
         if ($date->date) {
             $lessonDate = \DateTime::createFromFormat("Ymd", $date->date);

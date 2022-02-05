@@ -39,7 +39,8 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         $this->assignTeachers($result, $teachers);
         $this->assignRooms($result, $rooms);
         $this->assignClasses($result, $classes);
-        return $this->cleanLessons($result);
+        return $result;
+        //return $this->cleanLessons($result);
     }
 
     /**
@@ -62,6 +63,41 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         return $result;
     }
 
+    // private function createReplacementLessons(array &$dates, array &$lessons): array
+    // {
+    //     $result = array();
+    //     $validWeeks = array();
+    //     foreach ($dates as $date) {
+    //         if ($date->week == 0) {
+    //             continue;
+    //         }
+    //         if (in_array($date->week, $validWeeks)) {
+    //             continue;
+    //         }
+    //         $validWeeks[] = $date->week;
+
+    //         foreach ($lessons as $lesson) {
+    //             if (!array_key_exists($date->week, $lesson->weeks)) {
+    //                 continue;
+    //             }
+
+    //             if (array_key_exists($lesson->getKey($date->week), $result)) {
+    //                 $replLesson = $result[$lesson->getKey($date->week)];
+    //                 $replLesson->assignReplacementLesson($lesson, $date);
+    //             } else {
+    //                 $replLesson = new Lesson();
+    //                 $result[$lesson->getKey($date->week)] = $replLesson;
+    //                 $replLesson->assignPrimaryLesson($lesson, $date);
+    //             }
+    //             if ($lesson->weeks[$date->week] == 'x') {
+    //                 $replLesson->assignCanceledLesson($lesson, $date);
+    //             }
+    //         }
+    //     }
+
+    //     return $result;
+    // }
+
     private function createReplacementLessons(array &$dates, array &$lessons): array
     {
         $result = array();
@@ -74,38 +110,52 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 continue;
             }
             $validWeeks[] = $date->week;
-
+            // first run to create cancelled hours
             foreach ($lessons as $lesson) {
-                if (array_key_exists($date->week, $lesson->weeks)) {
-                    if (array_key_exists($lesson->getKey($date->week), $result)) {
-                        $replLesson = $result[$lesson->getKey($date->week)];
-                        $replLesson->assignReplacementLesson($lesson, $date);
-                    } else {
-                        $replLesson = new Lesson();
-                        $result[$lesson->getKey($date->week)] = $replLesson;
-                        $replLesson->assignPrimaryLesson($lesson, $date);
-                    }
-                    if ($lesson->weeks[$date->week] == 'x') {
-                        $replLesson->assignCanceledLesson($lesson, $date);
-                    }
+                if (!array_key_exists($date->week, $lesson->weeks)) {
+                    continue;
+                }
+                if ($lesson->weeks[$date->week] != 'x') {
+                    continue;
+                }
+                $replLesson = new Lesson();
+                $replLesson->assignPrimaryLesson($lesson, $date);
+                $replLesson->assignCanceledLesson($lesson, $date);
+                $result[$lesson->getKey($date->week)] = $replLesson;
+            }
+            // second run to create substituted hours
+            foreach ($lessons as $lesson) {
+                if (!array_key_exists($date->week, $lesson->weeks)) {
+                    continue;
+                }
+
+                if ($lesson->weeks[$date->week] == 'x' || $lesson->weeks[$date->week] == '0') {
+                    continue;
+                }
+                if (array_key_exists($lesson->getKey($date->week), $result)) {
+                    $replLesson = &$result[$lesson->getKey($date->week)];
+                    $replLesson->assignReplacementLesson($lesson, $date);
+                    echo "catched!";
+                    var_dump($lesson);
+                    var_dump($replLesson);
+                } else {
+                    // TODO regular lessons?
+                    // echo "not catched!";
+                    // var_dump($lesson);
                 }
             }
         }
-
         return $result;
     }
 
     private function assignTeachers(array &$lessons, array $teachers): void
     {
         foreach ($lessons as $lesson) {
-            if (is_null($lesson->teacher)) {
-                continue;
-            }
-            if (array_key_exists($lesson->teacher->token, $teachers)) {
+            if (!is_null($lesson->teacher) && array_key_exists($lesson->teacher->token, $teachers)) {
                 $lesson->teacher->assign($teachers[$lesson->teacher->token]);
             }
 
-            if (array_key_exists($lesson->substitute->token, $teachers)) {
+            if (!is_null($lesson->substitute) && array_key_exists($lesson->substitute->token, $teachers)) {
                 $lesson->substitute->assign($teachers[$lesson->substitute->token]);
             }
         }
