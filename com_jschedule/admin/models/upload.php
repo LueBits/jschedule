@@ -110,21 +110,19 @@ class JScheduleModelUpload extends JModelItem
         if (isset($lesson->comment)) {
             $result->hints = $lesson->comment;
         }
-        if (isset($lesson->teacherSubstitude)) {
-            $result->substitute_token = $lesson->teacherSubstitude->token;
-            $result->substitute_long = $lesson->teacherSubstitude->getFullName();
-        }
-        $result->date           = $lesson->date->format('Y-m-d');
-        $result->hour           = $lesson->hour;
-        $result->block          = intdiv($lesson->hour + 1, 2);
-        $result->teacher_token  = $lesson->teacher->token;
-        $result->teacher_long   = $lesson->teacher->getFullName();
-        $result->lesson_token   = $lesson->lesson->subjectToken;
-        $result->lesson_long    = "";
-        $result->class_token    = $lesson->course->token;
-        $result->class_long     = $lesson->course->name;
-        $result->room_token     = $lesson->room->token;
-        $result->room_long      = $lesson->room->name;
+        $result->substitute_token   = $lesson->substitute->token;
+        $result->substitute_long    = $lesson->substitute->getFullName();
+        $result->date               = $lesson->date->format('Y-m-d');
+        $result->hour               = $lesson->hour;
+        $result->block              = intdiv($lesson->hour + 1, 2);
+        $result->teacher_token      = $lesson->teacher->token;
+        $result->teacher_long       = $lesson->teacher->getFullName();
+        $result->lesson_token       = $lesson->lesson->subjectToken;
+        $result->lesson_long        = "";
+        $result->class_token        = $lesson->course->token;
+        $result->class_long         = $lesson->course->name;
+        $result->room_token         = $lesson->room->token;
+        $result->room_long          = $lesson->room->name;
 
         return $result;
     }
