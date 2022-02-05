@@ -2,7 +2,7 @@
 
 /**
  * @package     Joomla.Administrator
- * @subpackage  com_HelloWorld
+ * @subpackage  com_JSchedule
  *
  * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
@@ -14,12 +14,15 @@ defined('_JEXEC') or die('Restricted access');
 require_once('MustacheFactory.php');
 
 /**
- * HTML View class for the HelloWorld Component
+ * HTML View class for the JSchedule Component
  *
  * @since  0.0.2
  */ // Componentname-View-Viewname
 class JScheduleViewJSchedule extends JViewLegacy
 {
+    public $schedule;
+    public $title;
+
     /**
      * Display the Hello World view
      *
@@ -27,14 +30,14 @@ class JScheduleViewJSchedule extends JViewLegacy
      *
      * @return  void
      */
-    function display($tpl = null)
+    public function display($tpl = null)
     {
         JLog::add('display..', JLog::DEBUG, __CLASS__);
         // Assign data to the view
-        $this->title = $this->get('Msg');        
+        //$this->title = $this->get('Title');
         $this->schedule = $this->get('Schedule');
         MustacheFactory::enableCssClasses($this->schedule);
-        
+
         // adding frameworks
         JHtml::_('jquery.framework');
 

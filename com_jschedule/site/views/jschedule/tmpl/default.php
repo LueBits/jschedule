@@ -20,7 +20,7 @@ $template = MustacheFactory::getScheduleTemplate();
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
 <script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
-<h1><?php echo $this->title; ?></h1>
+<h1><?= htmlspecialchars($this->title) ?></h1>
 
 <br><br>
 
@@ -35,6 +35,7 @@ $template = MustacheFactory::getScheduleTemplate();
     <div class="c5">Vertretung</div>
     <div class="c6">Fach</div>
     <div class="c7">Raum</div>
+    <div class="c8">Hinweise</div>
 </div>
 <div id="schedule">
     <?php echo $mustache->render($template, array('data' => $this->schedule)); ?>
