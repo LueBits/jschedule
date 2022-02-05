@@ -73,17 +73,17 @@ class JScheduleModelJSchedule extends JModelItem
         $dateStr = $dateStr ?: date("Y-m-d");
         $date = new DateTime($dateStr);
         if (JDEBUG) {
-            JLog::add("date: ".$date->format('Y-m-d'), JLog::DEBUG);
+            JLog::add("date: " . $date->format('Y-m-d'), JLog::DEBUG);
         }
         // Create a new query object.
         $db = JFactory::getDBO();
         $query = $db->getQuery(true);
 
-        $query->select($db->quoteName(array('important','teacher_token','teacher_long','substitute_token','substitute_long','hour','block','lesson_token','lesson_long','class_token','class_long','hints','room_token','room_long','date')));
+        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_long', 'substitute_token', 'substitute_long', 'hour', 'block', 'lesson_token', 'lesson_long', 'class_token', 'class_long', 'hints', 'room_token', 'room_long', 'date')));
         $query->from($db->quoteName('#__js_schedules'));
         $query->where($db->quoteName('published') . ' = 1');
         $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
-        $query->order('date ASC,hour ASC');
+        $query->order('class_token ASC,hour ASC,teacher_token ASC,lesson_token ASC,substitute_token ASC,room_token ASC');
         $db->setQuery($query);
         $schedule = $db->loadObjectList();
         return $schedule ? $this->compactSchedule($schedule) : array();
@@ -94,7 +94,7 @@ class JScheduleModelJSchedule extends JModelItem
      * @param   object list of schedule
      * @return  object list of schedule
      */
-    private function compactSchedule($schedule)
+    private function compactSchedule(array &$schedule): array
     {
         assert($schedule);
 
@@ -121,7 +121,7 @@ class JScheduleModelJSchedule extends JModelItem
         return $result;
     }
 
-    private function compact($a, $b)
+    private function compact(object &$a, object &$b)
     {
         assert($a);
         assert($b);
@@ -135,7 +135,7 @@ class JScheduleModelJSchedule extends JModelItem
         }
     }
 
-    private function equals($a, $b): bool
+    private function equals(object &$a, object &$b): bool
     {
         assert($a);
         assert($b);

@@ -2,7 +2,8 @@
 
 namespace Untisimport\Untis;
 
-class ULesson {
+class ULesson
+{
   public string $teacherToken = "";
   public int $weekDay = WeekDay::Monday; //1=Mo, 2=Di .. 7=So; TODO create enum for it
   public int $classHour = 0;

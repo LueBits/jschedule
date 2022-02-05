@@ -45,6 +45,9 @@ class MustacheFactory
             <span class="js_tooltiptext">{{.}}</span>
         {{/room_long}}
     </div>
+    <div class="c8">
+        {{hints}}
+    </div>
 </div>
 {{/data}}
 TPL;

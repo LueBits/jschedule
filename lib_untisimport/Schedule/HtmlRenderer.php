@@ -34,19 +34,19 @@ class HtmlRenderer implements ILessonRenderer {
         return $result;
     }
 
-    function filterByTeacher(ReplacementLesson $lesson, string $teacher) : bool {
+    function filterByTeacher(Lesson $lesson, string $teacher) : bool {
         return $lesson->teacherSubstitude == $teacher;
     }
 
-    function filterByCourse(ReplacementLesson $lesson, string $course) : bool {
+    function filterByCourse(Lesson $lesson, string $course) : bool {
         return $lesson->course == $course;
     }
 
-    function filterByRoom(ReplacementLesson $lesson, string $room) : bool {
+    function filterByRoom(Lesson $lesson, string $room) : bool {
         return $lesson->room == $room;
     }
 
-    function filterByDate(ReplacementLesson $lesson, \DateTime $date) : bool {
+    function filterByDate(Lesson $lesson, \DateTime $date) : bool {
         return $lesson->date->format("Y-m-d") == $date->format("Y-m-d");
     }
 
@@ -73,7 +73,7 @@ class HtmlRenderer implements ILessonRenderer {
                 echo "<td>$item->course</td>\n";
                 echo "<td>$item->lesson</td>\n";
                 echo "<td>$item->room</td>\n";
-                echo "<td>$item->teacherSubstitude</td>\n";
+                echo "<td>$item->substitute</td>\n";
                 echo "<td>$item->comment</td>\n";
                 echo "</tr>\n";
             }
@@ -91,4 +91,3 @@ class HtmlRenderer implements ILessonRenderer {
         return $result;
     }
 }
-?>

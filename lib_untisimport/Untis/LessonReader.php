@@ -39,11 +39,30 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         $this->assignTeachers($result, $teachers);
         $this->assignRooms($result, $rooms);
         $this->assignClasses($result, $classes);
-        
+        return $this->cleanLessons($result);
+    }
+
+    /**
+     * It looks like, that _all_ lessons have been exported. So lets lremove the regular.
+     */
+    private function cleanLessons(array &$lessons): array
+    {
+        $result = array();
+        foreach ($lessons as $key => $lesson) {
+            if (isset($lesson->substitute->token) && !empty($lesson->substitute->token)) {
+                $result[$key] = $lesson;
+            } else {
+                echo "going to remove:";
+                var_dump($lesson);
+            }
+        }
+        // code smell!
+        // clearing passed in variable!
+        unset($lessons);
         return $result;
     }
 
-    private function createReplacementLessons(&$dates, &$lessons): array
+    private function createReplacementLessons(array &$dates, array &$lessons): array
     {
         $result = array();
         $validWeeks = array();
@@ -86,8 +105,8 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 $lesson->teacher->assign($teachers[$lesson->teacher->token]);
             }
 
-            if (array_key_exists($lesson->teacherSubstitude->token, $teachers)) {
-                $lesson->teacherSubstitude->assign($teachers[$lesson->teacherSubstitude->token]);
+            if (array_key_exists($lesson->substitute->token, $teachers)) {
+                $lesson->substitute->assign($teachers[$lesson->substitute->token]);
             }
         }
     }

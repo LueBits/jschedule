@@ -33,6 +33,11 @@ class JScheduleControllerUpload extends JControllerLegacy
         $input = $app->input;
         // Retrieve file details from uploaded file, sent from upload form
         $file = $input->files->get('file_upload', null, 'RAW');
+        if (empty($file)) {
+            // Reload or somthing like that
+            echo JText::_('No File added');
+            return;
+        }
         $fileError = $file['error'];
 
         if ($fileError > 0) {
@@ -52,6 +57,9 @@ class JScheduleControllerUpload extends JControllerLegacy
                 case $fileError == 4:
                     echo JText::_('ERROR NO FILE');
                     return;
+                default:
+                    echo JText::_('ERROR');
+                    return;
             }
         }
 
@@ -59,7 +67,6 @@ class JScheduleControllerUpload extends JControllerLegacy
         $filename = JFile::makeSafe($file['name']);
         // Set up the source and destination of the file
         $src = $file['tmp_name'];
-        //TODO src does not exists
         $dest = JPATH_COMPONENT . DIRECTORY_SEPARATOR . "uploads" . DIRECTORY_SEPARATOR . $filename;
         if (DIRECTORY_SEPARATOR == '\\') {
             $dest = str_replace('/', DIRECTORY_SEPARATOR, $dest);
@@ -87,7 +94,7 @@ class JScheduleControllerUpload extends JControllerLegacy
             die();
         }
 
-
+        // todo move unzip logik into model
         $model = $this->getModel('upload');
         $result = $this->import($target, $model);
 
@@ -107,16 +114,34 @@ class JScheduleControllerUpload extends JControllerLegacy
         return count(JFolder::files($target, 'txt', true, true, [])) > 0;
     }
 
-    private function import($folder, $model)
+    private function getTargetDir(string $folder): string
     {
+        foreach (new DirectoryIterator($folder) as $fileInfo) {
+            if ($fileInfo->isDot()) {
+                continue;
+            }
+            if ($fileInfo->isLink()) {
+                continue;
+            }
+            if ($fileInfo->isFile() && strcmp($fileInfo->getFilename(), 'lesson.txt') == 0) {
+                return  $fileInfo->getPath();
+            }
+            if ($fileInfo->isDir()) {
+                return $this->getTargetDir($fileInfo->getPathname());
+            }
+        }
+        return "";
+    }
+
+    private function import(string $folder, object $model): int
+    {
+        $folder = $this->getTargetDir($folder);
+        if ($folder == "") {
+            return 0;
+        }
+
         $reader = \Untisimport\Factory::getLessonReader($folder, $model->getEncoding());
         $lessons = $reader->readLessons();
-        $count = $model->saveLessons($lessons);
-        // var_dump($lessons);
-
-        // foreach ($files as $key => $value) {
-        //     echo basename($value, ".txt")."<br>";
-        // }
-        return true;
+        return  $model->saveLessons($lessons);
     }
 }

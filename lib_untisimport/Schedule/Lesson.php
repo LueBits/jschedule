@@ -15,7 +15,7 @@ class Lesson
     public int $hour = 0;
     public UTeacher $teacher;
     public UClass $course;
-    public UTeacher $teacherSubstitude;
+    public UTeacher $substitute;
     public ULesson $lesson;
     public URoom $room;
     public string $comment = "";
@@ -24,7 +24,7 @@ class Lesson
     {
         $this->teacher = new  UTeacher();
         $this->course = new  UClass();
-        $this->teacherSubstitude = new UTeacher();
+        $this->substitute = new UTeacher();
         $this->lesson = new ULesson();
         $this->room = new URoom();
     }
@@ -43,10 +43,10 @@ class Lesson
     public function assignReplacementLesson(ULesson $lesson, UDate $date)
     {
         $this->setDate($date, $lesson->weekDay - 1);
-        $this->teacherSubstitude = new UTeacher($lesson->teacherToken);
-        $this->lesson  = new ULesson($lesson->subjectToken);
-        $this->room    = new URoom($lesson->roomToken);
-        $this->comment = "Vertretung";
+        $this->substitute   = new UTeacher($lesson->teacherToken);
+        $this->lesson       = new ULesson($lesson->subjectToken);
+        $this->room         = new URoom($lesson->roomToken);
+        $this->comment      = "Vertretung";
     }
 
     public function assignCanceledLesson(ULesson $lesson, UDate $date)
@@ -54,7 +54,7 @@ class Lesson
         $this->setDate($date, $lesson->weekDay - 1);
         $this->weekDay = $lesson->weekDay;
         $this->hour    = $lesson->classHour;
-        $this->course = new UClass($lesson->classToken);
+        $this->course  = new UClass($lesson->classToken);
         $this->teacher = new UTeacher($lesson->teacherToken);
         $this->lesson  = new ULesson($lesson->subjectToken);
         $this->room    = new URoom($lesson->roomToken);

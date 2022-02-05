@@ -35,6 +35,7 @@ $template = MustacheFactory::getScheduleTemplate();
     <div class="c5">Vertretung</div>
     <div class="c6">Fach</div>
     <div class="c7">Raum</div>
+    <div class="c8">Hinweise</div>
 </div>
 <div id="schedule">
     <?php echo $mustache->render($template, array('data' => $this->schedule)); ?>
