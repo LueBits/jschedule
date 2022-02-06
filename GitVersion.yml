@@ -1,6 +1,6 @@
 mode: Mainline
 branches: 
-  master:
+  main:
     regex: ^master$|^main$
     tag: ''
     increment: Patch
