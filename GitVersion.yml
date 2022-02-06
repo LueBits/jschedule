@@ -1,22 +1,13 @@
-mode: Mainline
-branches: 
+mode: ContinuousDelivery
+branches:
   main:
-    regex: ^master$|^main$
+    mode: ContinuousDelivery
     tag: ''
-    increment: Patch
-    source-branches: [ 'develop' ]
-    is-release-branch: true
-    is-mainline: true
-    tracks-release-branches: false
   develop:
-    regex: ^dev(elop)?(ment)?$
+    mode: ContinuousDeployment
     tag: beta
-    increment: Minor    
-    source-branches: []
-    track-merge-target: true
-    tracks-release-branches: true
-    is-release-branch: false
-    is-mainline: false
+  pull-request:
+    tag: pr
 ignore:
   sha: []
 merge-message-formats: {}
