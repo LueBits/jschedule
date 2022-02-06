@@ -28,3 +28,5 @@ chmod +x vendor/overtrue/phplint/bin/phplint
 #docker-php-ext-install mbstring mcrypt pdo_pgsql curl json intl gd xml zip bz2 opcache
 # Install mysql driver
 #docker-php-ext-install pdo_mysql
+
+chmod +x ci/write_semver.sh
