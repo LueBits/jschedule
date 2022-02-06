@@ -8,8 +8,6 @@ set -xe
 # Install git (the php image doesn't have it) which is required by composer
 apt-get update -yqq
 apt-get install git -yqq
-apt-get install mono-complete
-apt-get install libcurl3
 mkdir /tmp/cache
 
 # Install & enable Xdebug for code coverage reports
