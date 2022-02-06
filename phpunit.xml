@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="vendor/autoload.php"
-         colors="true"
-         verbose="true"
-         stopOnFailure="true">
+<phpunit bootstrap="vendor/autoload.php" cacheResultFile=".temp/.phpunit.result.cache" colors="true" verbose="true" stopOnFailure="true">
     <testsuites>
-        <testsuite name="unit">
-            <directory phpVersion="7.4.0" phpVersionOperator=">=">tests</directory>
+        <testsuite name="untisimport">
+            <directory phpVersion="7.4.0" phpVersionOperator=">=">tests/untisimport</directory>
         </testsuite>
     </testsuites>
-     <filter>
-        <whitelist addUncoveredFilesFromWhitelist="true"
-                   processUncoveredFilesFromWhitelist="true">
-            <directory suffix=".php">src</directory>
 
-            <exclude>
-                <directory suffix=".php">src/generated</directory>
-                <file>src/autoload.php</file>
-            </exclude>
-        </whitelist>
-    </filter>
+    <coverage cacheDirectory=".temp">
+        <include>
+            <directory suffix=".php">src/lib_untisimport</directory>
+        </include>
+        <report>
+            <cobertura outputFile=".build/cobertura.xml"/>
+        </report>
+    </coverage>
+
+    <logging>
+        <junit outputFile=".build/report.xml"/>
+    </logging>
 </phpunit>

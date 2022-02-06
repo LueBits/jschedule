@@ -1,13 +1,30 @@
 image: php:7.4
+variables:
+  XDEBUG_MODE: coverage
 
-cache:
-  paths:
-    - vendor/
+# cache:
+#   paths:
+#     - vendor/
+
+stages:
+  - test
+  - linting
 
 before_script:
   # Install dependencies
   - bash ci/docker_install.sh > /dev/null
 
-test:
+untisimport:
+  stage: test
   script:
     - vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
+  artifacts:
+    when: always
+    reports:
+      junit: .build/report.xml
+      cobertura: .build/cobertura.xml    
+
+php linter:
+  stage: linting
+  script:
+    - ./vendor/bin/phplint
