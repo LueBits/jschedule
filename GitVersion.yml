@@ -1,5 +1,22 @@
 mode: Mainline
-branches: {}
+branches: 
+  master:
+    regex: ^master$|^main$
+    tag: ''
+    increment: Patch
+    source-branches: [ 'develop' ]
+    is-release-branch: true
+    is-mainline: true
+    tracks-release-branches: false
+  develop:
+    regex: ^dev(elop)?(ment)?$
+    tag: beta
+    increment: Minor    
+    source-branches: []
+    track-merge-target: true
+    tracks-release-branches: true
+    is-release-branch: false
+    is-mainline: false
 ignore:
   sha: []
 merge-message-formats: {}
