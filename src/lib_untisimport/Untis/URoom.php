@@ -18,9 +18,14 @@ class URoom
     if (empty($line)) {
       return false;
     }
+    
     $words = explode("\t", $line);
-    $this->token = $words[0];
-    $this->name = $words[1];
+    if (count($words)<2) {
+      return false;
+    }
+
+    $this->token  = $words[0];
+    $this->name   = $words[1];
     return true;
   }
 

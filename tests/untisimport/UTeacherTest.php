@@ -6,7 +6,6 @@ use PHPUnit\Framework\TestCase;
 
 final class UTeacherTest extends TestCase
 {
-
     public function test_getFullName_normal_1(): void
     {
         $sut = new \Untisimport\Untis\UTeacher("token", "first", "last");
@@ -41,6 +40,15 @@ final class UTeacherTest extends TestCase
         $this->assertEquals("token", $sut->token);
         $this->assertEquals("first", $sut->firstName);
         $this->assertEquals("last", $sut->lastName);
+    }
+
+    public function test_constructor_empty(): void
+    {
+        $sut = new \Untisimport\Untis\UTeacher();
+
+        $this->assertEquals("", $sut->token);
+        $this->assertEquals("", $sut->firstName);
+        $this->assertEquals("", $sut->lastName);
     }
 
     /**
@@ -78,7 +86,8 @@ final class UTeacherTest extends TestCase
         ];
     }
 
-    public function test_assign(){
+    public function test_assign()
+    {
         $sut    = new \Untisimport\Untis\UTeacher("token", "first", "last");
         $other  = new \Untisimport\Untis\UTeacher("otherToken", "otherFirst", "otherLast");
         $sut->assign($other);
