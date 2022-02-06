@@ -27,10 +27,15 @@ class UTeacher
     if (empty($line)) {
       return false;
     }
+
     $words = explode("\t", $line);
-    $this->token = $words[0];
-    $this->lastName = $words[1];
-    $this->firstName = $words[3];
+    if (count($words) < 4) {
+      return false;
+    }
+    
+    $this->token      = $words[0];
+    $this->lastName   = $words[1];
+    $this->firstName  = $words[3];
     return true;
   }
 

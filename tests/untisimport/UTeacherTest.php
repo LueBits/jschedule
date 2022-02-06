@@ -42,4 +42,39 @@ final class UTeacherTest extends TestCase
         $this->assertEquals("first", $sut->firstName);
         $this->assertEquals("last", $sut->lastName);
     }
+
+    /**
+     * @dataProvider readLineProvider
+     */
+    public function test_readLine_normal(string $input, string $token, string $firstName, string $lastName)
+    {
+        $sut = new \Untisimport\Untis\UTeacher();
+        $result = $sut->readLine($input);
+        $this->assertTrue($result);
+        $this->assertEquals($token, $sut->token);
+        $this->assertEquals($firstName, $sut->firstName);
+        $this->assertEquals($lastName, $sut->lastName);
+    }
+
+    public function test_readLine_empty()
+    {
+        $sut = new \Untisimport\Untis\UTeacher();
+        $result = $sut->readLine("");
+        $this->assertFalse($result);
+    }
+
+    public function test_readLine_error()
+    {
+        $sut = new \Untisimport\Untis\UTeacher();
+        $result = $sut->readLine("no tabs");
+        $this->assertFalse($result);
+    }
+
+    public function readLineProvider(): array
+    {
+        return [
+            ["JanTho	Jandt		Thomas", "JanTho", "Thomas", "Jandt"],
+            ["A	Ausfall		", "A", "", "Ausfall"]
+        ];
+    }
 }
