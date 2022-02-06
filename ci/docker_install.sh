@@ -17,10 +17,12 @@ docker-php-ext-enable xdebug
 #curl -sS https://getcomposer.org/installer | php
 #php composer.phar install
 
-# Install phpunit, the tool that we will use for testing
-#curl --location --output /usr/local/bin/phpunit "https://phar.phpunit.de/phpunit.phar"
 chmod +x vendor/bin/phpunit
+chmod +x vendor/bin/phplint
+chmod +x vendor/bin/yaml-lint
 chmod +x vendor/phpunit/phpunit/phpunit
+chmod +x vendor/nikic/php-parser/bin/php-parse
+chmod +x vendor/overtrue/phplint/bin/phplint
 
 # Install PHP extensions
 #docker-php-ext-install mbstring mcrypt pdo_pgsql curl json intl gd xml zip bz2 opcache

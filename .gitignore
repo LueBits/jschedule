@@ -1,3 +1,4 @@
 *.zip
-/delete_old_local_brances.sh
-temp/*
+delete_old_local_brances.sh
+.temp/*
+.build/*

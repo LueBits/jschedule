@@ -1,7 +1,7 @@
 param([Int32]$version = 1, [String]$name="HelloWorld")
 Add-Type -assembly 'System.IO.Compression.FileSystem'
 
-$source = ".\mod_${name}"
+$source = ".\src\mod_${name}"
 $destination = ".\mod_${name}_${version}.zip"
 If (Test-path $destination) { Remove-item $destination }
 [IO.Compression.ZipFile]::CreateFromDirectory($source, $destination)
