@@ -41,8 +41,8 @@ class UTeacher
 
   public function assign(UTeacher $other): void
   {
-    $this->token = $other->token ?? $this->token ?? "";
-    $this->firstName = $other->firstName ?? $this->firstName ?? "";
-    $this->lastName = $other->lastName ?? $this->lastName ?? "";
+    $this->token      = $other->token ?? $this->token ?? "";
+    $this->firstName  = $other->firstName ?? $this->firstName ?? "";
+    $this->lastName   = $other->lastName ?? $this->lastName ?? "";
   }
 }

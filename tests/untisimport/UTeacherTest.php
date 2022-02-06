@@ -77,4 +77,13 @@ final class UTeacherTest extends TestCase
             ["A	Ausfall		", "A", "", "Ausfall"]
         ];
     }
+
+    public function test_assign(){
+        $sut    = new \Untisimport\Untis\UTeacher("token", "first", "last");
+        $other  = new \Untisimport\Untis\UTeacher("otherToken", "otherFirst", "otherLast");
+        $sut->assign($other);
+        $this->assertEquals("otherToken", $other->token);
+        $this->assertEquals("otherFirst", $other->firstName);
+        $this->assertEquals("otherLast", $other->lastName);
+    }
 }
