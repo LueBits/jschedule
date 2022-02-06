@@ -22,10 +22,6 @@ class UTeacher
     return trim("{$first} {$last}");
   }
 
-  public function useless():void {
-    // Hello
-  }
-
   public function readLine(string $line): bool
   {
     if (empty($line)) {
