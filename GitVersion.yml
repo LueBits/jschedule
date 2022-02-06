@@ -1,6 +1,7 @@
 mode: ContinuousDelivery
 branches:
-  master:
+  main:
+    regex: "^master$"
     mode: ContinuousDelivery
     tag: ''
   develop:
