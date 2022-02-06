@@ -1,5 +1,14 @@
-mode: Mainline
-branches: {}
+mode: ContinuousDelivery
+branches:
+  main:
+    regex: "^master$"
+    mode: ContinuousDelivery
+    tag: ''
+  develop:
+    mode: ContinuousDeployment
+    tag: beta
+  pull-request:
+    tag: pr
 ignore:
   sha: []
 merge-message-formats: {}
