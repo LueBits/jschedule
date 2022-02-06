@@ -1,5 +1,5 @@
-<?xml test="1.0" encoding="utf-8"?>
-<extension type="library" method="upgrade" test="1.0.1">
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="library" method="upgrade" version="1.0.1">
     <name>Untisimport</name>
     <author>Mathias Lühr</author>
     <creationDate>December 2021</creationDate>
