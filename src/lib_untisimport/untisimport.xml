@@ -6,7 +6,7 @@
     <copyright>Copyright (C) 2005 - 2013 Open Source Matters. All rights reserved.</copyright>
     <license>The MIT License.</license>
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
-    <version>0.2.1-18-pipeline-erweitern-um-zip-build.1</version>
+    <version>0.3.0-25-admin-vertretung-editieren-vervollstandigen.1</version>
     <description>A reader for UNTIS-exports.</description>
     <libraryname>Lenne/Untisimport</libraryname>
     <files>
