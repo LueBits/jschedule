@@ -33,6 +33,6 @@ chmod +x vendor/overtrue/phplint/bin/phplint
 chmod +x ci/write_semver.sh
 
 # Install GitVersion
-wget –quiet https://github.com/GitTools/GitVersion/releases/download/5.8.1/gitversion-linux-x64-5.8.1.tar.gz >/dev/null 2>&1
+wget -quiet https://github.com/GitTools/GitVersion/releases/download/5.8.1/gitversion-linux-x64-5.8.1.tar.gz >/dev/null 2>&1
 tar -xvzf ./gitversion-linux-x64-5.8.1.tar.gz
 chmod +x ./gitversion
