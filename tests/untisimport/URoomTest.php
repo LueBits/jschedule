@@ -22,7 +22,7 @@ final class URoomTest extends TestCase
         $this->assertEquals("", $sut->name);
     }
 
-    public function test_assign()
+    public function test_assign(): void
     {
         $sut    = new \Untisimport\Untis\URoom("token", "name");
         $other  = new \Untisimport\Untis\URoom("otherToken", "otherName");
@@ -34,7 +34,7 @@ final class URoomTest extends TestCase
     /**
      * @dataProvider readLineProvider
      */
-    public function test_readLine_normal(string $input, string $token, string $name)
+    public function test_readLine_normal(string $input, string $token, string $name): void
     {
         $sut = new \Untisimport\Untis\URoom();
         $result = $sut->readLine($input);
@@ -43,14 +43,14 @@ final class URoomTest extends TestCase
         $this->assertEquals($name, $sut->name);
     }
 
-    public function test_readLine_empty()
+    public function test_readLine_empty(): void
     {
         $sut = new \Untisimport\Untis\URoom();
         $result = $sut->readLine("");
         $this->assertFalse($result);
     }
 
-    public function test_readLine_error()
+    public function test_readLine_error(): void
     {
         $sut = new \Untisimport\Untis\URoom();
         $result = $sut->readLine("no tabs");

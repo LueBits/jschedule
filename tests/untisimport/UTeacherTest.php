@@ -54,7 +54,7 @@ final class UTeacherTest extends TestCase
     /**
      * @dataProvider readLineProvider
      */
-    public function test_readLine_normal(string $input, string $token, string $firstName, string $lastName)
+    public function test_readLine_normal(string $input, string $token, string $firstName, string $lastName): void
     {
         $sut = new \Untisimport\Untis\UTeacher();
         $result = $sut->readLine($input);
@@ -64,14 +64,14 @@ final class UTeacherTest extends TestCase
         $this->assertEquals($lastName, $sut->lastName);
     }
 
-    public function test_readLine_empty()
+    public function test_readLine_empty(): void
     {
         $sut = new \Untisimport\Untis\UTeacher();
         $result = $sut->readLine("");
         $this->assertFalse($result);
     }
 
-    public function test_readLine_error()
+    public function test_readLine_error(): void
     {
         $sut = new \Untisimport\Untis\UTeacher();
         $result = $sut->readLine("no tabs");
@@ -86,7 +86,7 @@ final class UTeacherTest extends TestCase
         ];
     }
 
-    public function test_assign()
+    public function test_assign(): void
     {
         $sut    = new \Untisimport\Untis\UTeacher("token", "first", "last");
         $other  = new \Untisimport\Untis\UTeacher("otherToken", "otherFirst", "otherLast");

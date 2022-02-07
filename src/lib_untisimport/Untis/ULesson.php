@@ -30,6 +30,9 @@ class ULesson
       return false;
     }
     $words = explode("\t", $line);
+    if (count($words) < 9) {
+      return false;
+    }
     $this->teacherToken = $words[0];
     $this->weekDay = $words[1];
     $this->classHour = $words[2];

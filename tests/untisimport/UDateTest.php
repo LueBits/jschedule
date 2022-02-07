@@ -9,7 +9,7 @@ final class UDateTest extends TestCase
     /**
      * @dataProvider readLineProvider
      */
-    public function test_readLine_normal(string $input, int $week, string $dmDate, string $date, int $schoolWeek)
+    public function test_readLine_normal(string $input, int $week, string $dmDate, string $date, int $schoolWeek): void
     {
         $sut = new \Untisimport\Untis\UDate();
         $result = $sut->readLine($input);
@@ -20,14 +20,14 @@ final class UDateTest extends TestCase
         $this->assertEquals($schoolWeek, $sut->schoolWeek);
     }
 
-    public function test_readLine_empty()
+    public function test_readLine_empty(): void
     {
         $sut = new \Untisimport\Untis\UDate();
         $result = $sut->readLine("");
         $this->assertFalse($result);
     }
 
-    public function test_readLine_error()
+    public function test_readLine_error(): void
     {
         $sut = new \Untisimport\Untis\UDate();
         $result = $sut->readLine("no tabs");
