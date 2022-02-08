@@ -22,11 +22,12 @@ class Lesson
 
     function __construct()
     {
-        $this->teacher = new  UTeacher();
-        $this->course = new  UClass();
-        $this->substitute = new UTeacher();
-        $this->lesson = new ULesson();
-        $this->room = new URoom();
+        $this->date         = new \DateTime();
+        $this->teacher      = new UTeacher();
+        $this->course       = new UClass();
+        $this->substitute   = new UTeacher();
+        $this->lesson       = new ULesson();
+        $this->room         = new URoom();
     }
 
     public function assignPrimaryLesson(ULesson &$lesson, UDate &$date)

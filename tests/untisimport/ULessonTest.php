@@ -53,7 +53,6 @@ final class ULessonTest extends TestCase
         int $lessonCode,
         string $classToken,
         string $weekCode
-        //array $weeks
     ): void {
         $sut = new \Untisimport\Untis\ULesson();
         $result = $sut->readLine($input);
@@ -66,7 +65,6 @@ final class ULessonTest extends TestCase
         $this->assertEquals($lessonCode, $sut->lessonCode);
         $this->assertEquals($classToken, $sut->classToken);
         $this->assertEquals($weekCode, $sut->weekCode);
-        //$this->assertEquals($weeks, $sut->weeks);
     }
 
     public function test_readLine_empty(): void
