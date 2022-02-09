@@ -27,17 +27,22 @@ class UTeacher
     if (empty($line)) {
       return false;
     }
+
     $words = explode("\t", $line);
-    $this->token = $words[0];
-    $this->lastName = $words[1];
-    $this->firstName = $words[3];
+    if (count($words) < 4) {
+      return false;
+    }
+    
+    $this->token      = $words[0];
+    $this->lastName   = $words[1];
+    $this->firstName  = $words[3];
     return true;
   }
 
   public function assign(UTeacher $other): void
   {
-    $this->token = $other->token ?? $this->token ?? "";
-    $this->firstName = $other->firstName ?? $this->firstName ?? "";
-    $this->lastName = $other->lastName ?? $this->lastName ?? "";
+    $this->token      = $other->token ?? $this->token ?? "";
+    $this->firstName  = $other->firstName ?? $this->firstName ?? "";
+    $this->lastName   = $other->lastName ?? $this->lastName ?? "";
   }
 }

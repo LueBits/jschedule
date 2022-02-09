@@ -1,22 +1,22 @@
 param([String]$name, [String]$version = "")
 Add-Type -assembly 'System.IO.Compression.FileSystem'
 
-$patchProject = $false
+$patchManifest = $false
 if ($version -eq "git") {
     $version = (GitVersion /showvariable SemVer)
-    $patchProject = $true
+    $patchManifest = $true
 }
 
 $source = ".\src\${name}"
-$project = ".\src\${name}\$(($name -split "_")[1]).xml"
-$destination = ".\.build\${name}_${version}.zip"
+$manifest = ".\src\${name}\$(($name -split "_")[1]).xml"
+$destination = ".\build\${name}_${version}.zip"
 
-if ($patchProject) {
-    # patching project file
-    (Get-Content $project) -replace '<version>.+</version>', "<version>$version</version>" | Set-Content $project
+if ($patchManifest) {
+    # patching manifest file
+    (Get-Content $manifest) -replace '<version>.+</version>', "<version>$version</version>" | Set-Content $manifest
 }
 
-if (-not (Test-Path ".build" -PathType Container)) {
+if (-not (Test-Path "build" -PathType Container)) {
     New-Item -ItemType Directory -Force -Path .build
 }
 
