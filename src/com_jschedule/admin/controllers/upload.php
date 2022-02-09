@@ -140,6 +140,6 @@ class JScheduleControllerUpload extends JControllerLegacy
 
         $reader = \Untisimport\Factory::getLessonReader($folder, $model->getEncoding());
         $lessons = $reader->readLessons();
-        return  $model->saveLessons($lessons);
+        return $model->saveLessons($lessons);
     }
 }
