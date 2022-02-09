@@ -35,7 +35,7 @@ class Lesson
         $this->setDate($date, $lesson->weekDay - 1);
         $this->weekDay = $lesson->weekDay;
         $this->hour    = $lesson->classHour;
-        $this->course = new UClass($lesson->classToken);
+        $this->course  = new UClass($lesson->classToken);
         $this->teacher = new UTeacher($lesson->teacherToken);
         $this->lesson  = new ULesson($lesson->subjectToken);
         $this->room    = new URoom($lesson->roomToken);
@@ -67,7 +67,7 @@ class Lesson
         if ($date->date) {
             $lessonDate = \DateTime::createFromFormat("Ymd", $date->date);
             if ($lessonDate) {
-                $this->date = $lessonDate;
+                $this->date = $lessonDate->setTime(0, 0, 0, 0);
             } else {
                 //TODO error handling
                 echo "Unknown date format!";
