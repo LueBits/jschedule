@@ -33,7 +33,7 @@ class JScheduleModelUpload extends JModelItem
 
     public function saveLessons(array &$lessons): int
     {
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
         $hashedLessons = $this->hashLessons($lessons);

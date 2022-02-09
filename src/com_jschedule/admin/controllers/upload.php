@@ -11,8 +11,6 @@
 defined('_JEXEC') or die('Restricted access');
 jimport('joomla.filesystem.file');
 
-//require_once 'Untis/LessonReader.php';
-
 /**
  * HelloWorld Controller
  *
