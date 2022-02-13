@@ -25,7 +25,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
     <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload.process" method="POST">
       <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
       <input type="file" name="file_upload" />
-      <input name="upload_button" type="submit" value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD') ?>">
+      <input name="upload_button" type="submit" value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
     </form>
   </div>
   <div class="modal-footer">

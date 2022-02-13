@@ -73,7 +73,7 @@ class JScheduleViewUpload extends JViewLegacy
         // Hide Joomla Administrator Main menu
         $input->set('hidemainmenu', true);
 
-        $title = JText::_('COM_JSCHEDULE_MANAGER_EDIT_EDIT');
+        $title = JText::_('COM_JSCHEDULE_UPLOAD_SUMMARY');
 
         $url = JRoute::_('index.php?option=com_jschedule', false);
         //$app->redirect($url);
