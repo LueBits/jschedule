@@ -21,10 +21,9 @@ use \Untisimport\Schedule\Lesson;
  */
 class JScheduleModelUpload extends JModelItem
 {
-    private const DEBUG = true;
     private const MAX_VALUES = 200;
     private const TABLE_NAME = '#__js_schedules';
-    private $encoding = "CP1252";
+    private string $encoding = "CP1252";
 
     public function getEncoding(): string
     {
@@ -33,19 +32,19 @@ class JScheduleModelUpload extends JModelItem
 
     public function saveLessons(array &$lessons): int
     {
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
         $hashedLessons = $this->hashLessons($lessons);
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
         $result = $this->saveHashedLessons($hashedLessons);
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
         unset($hashedLessons);
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
         return $result;
@@ -58,22 +57,24 @@ class JScheduleModelUpload extends JModelItem
             $lessonSlice = array_slice($lessons, $i, min(self::MAX_VALUES, count($lessons) - $i));
             $result += $this->saveHashedSlicedLessons($lessonSlice);
             unset($lessonSlice);
-            if (self::DEBUG) {
-                break;
-            }
         }
 
         return $result;
     }
 
-    private function updateLesson(object &$lesson, int $id, string $hKey): bool
-    {
-        if (self::DEBUG) {
+    private function updateLesson(object &$lesson, int $id, string $hKey, string $date, bool $important, string $substituteToken): bool
+    {        
+        if (JDEBUG) {
             self::log();
         }
         // Get a db connection.
         $dbo = $this->mapToDbObject($lesson, $hKey);
         $dbo->id = $id;
+        // changed for very date!
+        $now = new \DateTime();
+        $lessonDate = \DateTime::createFromFormat("Y-m-d", $date);
+        $dbo->important = $important || (date_diff($now->setTime(0,0,0), $lessonDate)->d == 0)
+                                     || (($lesson->substitute->token == 'A' || $substituteToken == 'A') && $lesson->substitute->token != $substituteToken);
         // don't allow to override the hints
         $dbo->hints = null;
         $db = JFactory::getDbo();
@@ -87,7 +88,7 @@ class JScheduleModelUpload extends JModelItem
 
     private function insertLesson(object &$lesson, string $hKey): bool
     {
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
 
@@ -129,7 +130,7 @@ class JScheduleModelUpload extends JModelItem
 
     private function saveHashedSlicedLessons(array &$lessons): int
     {
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
 
@@ -140,26 +141,27 @@ class JScheduleModelUpload extends JModelItem
         $query = $db->getQuery(true);
         //TODO wir brauchen noch die id!
         $hKeys = "'" . implode("','", array_keys($lessons)) . "'";
-        $query->select(array('id', 'h_key'))
+        $query->select(array('id', 'h_key', 'date', 'substitute_token', 'important'))
             ->from($db->quoteName(self::TABLE_NAME))
             ->where($db->quoteName('h_key') . " IN (" . $hKeys . ')');
 
         $db->setQuery($query);
         $hKeys = $db->loadAssocList('h_key');
 
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
         $query->clear();
         $query = null;
         $db = null;
-        if (self::DEBUG) {
+        if (JDEBUG) {
             self::log();
         }
         foreach ($lessons as $hKey => $lesson) {
             $res = false;
             if (array_key_exists($hKey, $hKeys)) {
-                $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey);
+                $important = (bool)$hKeys[$hKey]['important'];
+                $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey, $hKeys[$hKey]['date'], $important, $hKeys[$hKey]['substitute_token']);
             } else {
                 $res = $this->insertLesson($lesson, $hKey);
             }

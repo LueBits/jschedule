@@ -11,11 +11,11 @@
             <directory suffix=".php">src/lib_untisimport</directory>
         </include>
         <report>
-            <cobertura outputFile=".build/cobertura.xml"/>
+            <cobertura outputFile="build/cobertura.xml"/>
         </report>
     </coverage>
 
     <logging>
-        <junit outputFile=".build/report.xml"/>
+        <junit outputFile="build/report.xml"/>
     </logging>
 </phpunit>

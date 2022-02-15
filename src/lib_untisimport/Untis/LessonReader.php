@@ -40,63 +40,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         $this->assignRooms($result, $rooms);
         $this->assignClasses($result, $classes);
         return $result;
-        //return $this->cleanLessons($result);
     }
-
-    /**
-     * It looks like, that _all_ lessons have been exported. So lets lremove the regular.
-     */
-    private function cleanLessons(array &$lessons): array
-    {
-        $result = array();
-        foreach ($lessons as $key => $lesson) {
-            if (isset($lesson->substitute->token) && !empty($lesson->substitute->token)) {
-                $result[$key] = $lesson;
-            } else {
-                echo "going to remove:";
-                var_dump($lesson);
-            }
-        }
-        // code smell!
-        // clearing passed in variable!
-        unset($lessons);
-        return $result;
-    }
-
-    // private function createReplacementLessons(array &$dates, array &$lessons): array
-    // {
-    //     $result = array();
-    //     $validWeeks = array();
-    //     foreach ($dates as $date) {
-    //         if ($date->week == 0) {
-    //             continue;
-    //         }
-    //         if (in_array($date->week, $validWeeks)) {
-    //             continue;
-    //         }
-    //         $validWeeks[] = $date->week;
-
-    //         foreach ($lessons as $lesson) {
-    //             if (!array_key_exists($date->week, $lesson->weeks)) {
-    //                 continue;
-    //             }
-
-    //             if (array_key_exists($lesson->getKey($date->week), $result)) {
-    //                 $replLesson = $result[$lesson->getKey($date->week)];
-    //                 $replLesson->assignReplacementLesson($lesson, $date);
-    //             } else {
-    //                 $replLesson = new Lesson();
-    //                 $result[$lesson->getKey($date->week)] = $replLesson;
-    //                 $replLesson->assignPrimaryLesson($lesson, $date);
-    //             }
-    //             if ($lesson->weeks[$date->week] == 'x') {
-    //                 $replLesson->assignCanceledLesson($lesson, $date);
-    //             }
-    //         }
-    //     }
-
-    //     return $result;
-    // }
 
     private function createReplacementLessons(array &$dates, array &$lessons): array
     {
@@ -135,9 +79,6 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 if (array_key_exists($lesson->getKey($date->week), $result)) {
                     $replLesson = &$result[$lesson->getKey($date->week)];
                     $replLesson->assignReplacementLesson($lesson, $date);
-                    echo "catched!";
-                    var_dump($lesson);
-                    var_dump($replLesson);
                 } else {
                     // TODO regular lessons?
                     // echo "not catched!";

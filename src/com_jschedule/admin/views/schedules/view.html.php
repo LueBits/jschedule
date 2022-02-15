@@ -77,7 +77,7 @@ class JScheduleViewSchedules extends JViewLegacy
         JToolbarHelper::editList('schedule.edit');
         JToolbarHelper::deleteList('', 'schedules.delete');
         //JToolBarHelper::custom('upload', '', '', 'JTOOLBAR_UPLOAD', false);
-        JToolbarHelper::modal('collapseModal', 'icon-users', JText::_('COM_SIBDIET_TOOLBAR_MERGE_FILES'));
+        JToolbarHelper::modal('collapseModal', 'icon-upload', JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
         //JToolBarHelper::preferences('com_jschedule', '500');
 
         //$layout = new JLayoutFile('joomla.toolbar.popup');

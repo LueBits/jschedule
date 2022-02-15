@@ -11,8 +11,6 @@
 defined('_JEXEC') or die('Restricted access');
 jimport('joomla.filesystem.file');
 
-//require_once 'Untis/LessonReader.php';
-
 /**
  * HelloWorld Controller
  *
@@ -142,6 +140,6 @@ class JScheduleControllerUpload extends JControllerLegacy
 
         $reader = \Untisimport\Factory::getLessonReader($folder, $model->getEncoding());
         $lessons = $reader->readLessons();
-        return  $model->saveLessons($lessons);
+        return $model->saveLessons($lessons);
     }
 }

@@ -22,11 +22,12 @@ class Lesson
 
     function __construct()
     {
-        $this->teacher = new  UTeacher();
-        $this->course = new  UClass();
-        $this->substitute = new UTeacher();
-        $this->lesson = new ULesson();
-        $this->room = new URoom();
+        $this->date         = new \DateTime();
+        $this->teacher      = new UTeacher();
+        $this->course       = new UClass();
+        $this->substitute   = new UTeacher();
+        $this->lesson       = new ULesson();
+        $this->room         = new URoom();
     }
 
     public function assignPrimaryLesson(ULesson &$lesson, UDate &$date)
@@ -34,7 +35,7 @@ class Lesson
         $this->setDate($date, $lesson->weekDay - 1);
         $this->weekDay = $lesson->weekDay;
         $this->hour    = $lesson->classHour;
-        $this->course = new UClass($lesson->classToken);
+        $this->course  = new UClass($lesson->classToken);
         $this->teacher = new UTeacher($lesson->teacherToken);
         $this->lesson  = new ULesson($lesson->subjectToken);
         $this->room    = new URoom($lesson->roomToken);
@@ -66,7 +67,7 @@ class Lesson
         if ($date->date) {
             $lessonDate = \DateTime::createFromFormat("Ymd", $date->date);
             if ($lessonDate) {
-                $this->date = $lessonDate;
+                $this->date = $lessonDate->setTime(0, 0, 0, 0);
             } else {
                 //TODO error handling
                 echo "Unknown date format!";

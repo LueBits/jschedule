@@ -1,6 +1,5 @@
-.\build.ps1 com_jschedule
-.\build.ps1 com_jschedule
-.\build.ps1 plg_jschedule
+.\build.ps1 com_jschedule git
+.\build.ps1 plg_jschedule 1.1.0
 # .\build.ps1 lib_luehrix
-.\build.ps1 lib_untisimport
-.\build.ps1 lib_mustache
+.\build.ps1 lib_untisimport git
+.\build.ps1 lib_mustache 2.14.0
