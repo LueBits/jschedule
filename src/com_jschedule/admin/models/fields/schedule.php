@@ -36,7 +36,7 @@ class JFormFieldSchedule extends JFormFieldList
     {
         $db    = JFactory::getDBO();
         $query = $db->getQuery(true);
-        $query->select('id,important,teacher_token,teacher_long,substitute_token,substitute_long,hour,block,lesson_token,lesson_long,class_token,class_long,hints,room_token,room_long,date');
+        $query->select('id,date,important,teacher_token,teacher_long,substitute_token,substitute_long,hour,block,lesson_token,lesson_long,class_token,class_long,hints,room_token,room_long');
         $query->from('#__js_schedules');
         $db->setQuery((string) $query);
         $schedules = $db->loadObjectList();
