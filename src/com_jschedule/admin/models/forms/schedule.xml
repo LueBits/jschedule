@@ -32,7 +32,7 @@
     <field name="lesson_long" type="text" label="COM_JSCHEDULE_SCHEDULE_LESSON_LONG_LABEL" description="COM_JSCHEDULE_SCHEDULE_LESSON_LONG_DESC" maxlength="30" size="50" default=""/>
     <field name="class_token" type="text" required="true" label="COM_JSCHEDULE_SCHEDULE_CLASS_TOKEN_LABEL" description="COM_JSCHEDULE_SCHEDULE_CLASS_TOKEN_DESC" maxlength="10" size="50" default=""/>
     <field name="class_long" type="text" label="COM_JSCHEDULE_SCHEDULE_CLASS_LONG_LABEL" description="COM_JSCHEDULE_SCHEDULE_CLASS_LONG_DESC" maxlength="30" size="50" default=""/>
-    <field name="hints" type="editor" filter="safehtml" label="COM_JSCHEDULE_SCHEDULE_HINTS_LABEL" description="COM_JSCHEDULE_SCHEDULE_HINTS_DESC" maxlength="125" default=""/>
+    <field name="hints" type="editor" filter="safehtml" label="COM_JSCHEDULE_SCHEDULE_HINTS_LABEL" description="COM_JSCHEDULE_SCHEDULE_HINTS_DESC" maxlength="500" default=""/>
     <field name="room_token" type="text" label="COM_JSCHEDULE_SCHEDULE_ROOM_TOKEN_LABEL" description="COM_JSCHEDULE_SCHEDULE_ROOM_TOKEN_DESC" maxlength="10" default=""/>
     <field name="room_long" type="text" label="COM_JSCHEDULE_SCHEDULE_ROOM_LONG_LABEL" description="COM_JSCHEDULE_SCHEDULE_ROOM_LONG_DESC" maxlength="30" size="50" default=""/>
     <field name="date" type="calendar" class="input-small" required="true" filter="user_utc" translateformat="true" label="COM_JSCHEDULE_SCHEDULE_DATE_LABEL" description="COM_JSCHEDULE_SCHEDULE_DATE_DESC" maxlength="50" size="50" default=""/>
