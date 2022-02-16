@@ -18,14 +18,14 @@ JFormHelper::loadFieldClass('list');
  *
  * @since  0.0.1
  */
-class JFormFieldDailyHint extends JFormFieldList
+class JFormFieldHint extends JFormFieldList
 {
     /**
      * The field type.
      *
      * @var         string
      */
-    protected $type = 'DailyHint';
+    protected $type = 'Hint';
 
     /**
      * Method to get a list of options for a list input.
