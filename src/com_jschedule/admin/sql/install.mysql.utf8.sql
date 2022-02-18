@@ -26,10 +26,10 @@ CREATE TABLE `#__js_schedules` (
 ) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
 
 -- daily infos
-CREATE TABLE `#__js_daily_hints` (
+CREATE TABLE `#__js_hints` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
 	`date`				DATE 		NOT NULL,
-	`hints`				VARCHAR(max),
+	`hints`				VARCHAR(3000),
 	`published` 	    TINYINT(4) 	NOT NULL DEFAULT '1',
 	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	`changed_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
