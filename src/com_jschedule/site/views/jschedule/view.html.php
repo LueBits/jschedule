@@ -34,12 +34,10 @@ class JScheduleViewJSchedule extends JViewLegacy
     {
         JLog::add('display..', JLog::DEBUG, __CLASS__);
         // Assign data to the view
-        //$date = new \DateTime()->setTime(0,0,0);
-        $date = '2022-01-17';
-        $this->title = $date;
+        $this->title = "Some Titel";
         $model = $this->getModel();
-        $hint     = $model->getHint($date);
-        $schedule = $model->getSchedule($date);
+        $hint     = $model->getHint();
+        $schedule = $model->getSchedule();
         MustacheFactory::enableCssClasses($schedule);
         $this->data = array('hint' => $hint, 'schedule' => $schedule);
 
