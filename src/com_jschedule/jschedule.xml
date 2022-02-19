@@ -9,7 +9,7 @@
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
   <version>0.3.0-13-zusatzinfo-je-vertretung-erfassen.1</version>
-  <description>COM_JSCHEDULE_DESCRIPTION</description>
+  <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
     <sql>
@@ -52,7 +52,11 @@
 
   <administration>
     <!-- Administration Menu Section -->
-    <menu link='index.php?option=com_jschedule'>COM_JSCHEDULE_MENU</menu>
+    <menu img="class:jschedule">COM_JSCHEDULE_MENU</menu>
+    <submenu>
+      <menu link="option=com_jschedule">COM_JSCHEDULE_SCHEDULES_MENU</menu>
+      <menu link="option=com_jschedule&amp;view='hints'">COM_JSCHEDULE_HINTS_MENU</menu>
+    </submenu>
     <!-- Administration Main File Copy Section -->
     <!-- Note the folder attribute: This attribute describes the folder to copy FROM in the package to install therefore files copied in this section are copied from /admin/ in the package -->
     <files folder="admin">
