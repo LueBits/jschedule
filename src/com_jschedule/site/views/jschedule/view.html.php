@@ -20,7 +20,7 @@ require_once('MustacheFactory.php');
  */ // Componentname-View-Viewname
 class JScheduleViewJSchedule extends JViewLegacy
 {
-    public $schedule;
+    public $data;
     public $title;
 
     /**
@@ -34,9 +34,14 @@ class JScheduleViewJSchedule extends JViewLegacy
     {
         JLog::add('display..', JLog::DEBUG, __CLASS__);
         // Assign data to the view
-        //$this->title = $this->get('Title');
-        $this->schedule = $this->get('Schedule');
-        MustacheFactory::enableCssClasses($this->schedule);
+        //$date = new \DateTime()->setTime(0,0,0);
+        $date = '2022-01-17';
+        $this->title = $date;
+        $model = $this->getModel();
+        $hint     = $model->getHint($date);
+        $schedule = $model->getSchedule($date);
+        MustacheFactory::enableCssClasses($schedule);
+        $this->data = array('hint' => $hint, 'schedule' => $schedule);
 
         // adding frameworks
         JHtml::_('jquery.framework');

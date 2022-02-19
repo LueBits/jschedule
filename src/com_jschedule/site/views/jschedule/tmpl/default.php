@@ -38,6 +38,6 @@ $template = MustacheFactory::getScheduleTemplate();
     <div class="c8">Hinweise</div>
 </div>
 <div id="schedule">
-    <?php echo $mustache->render($template, array('data' => $this->schedule)); ?>
+    <?php echo $mustache->render($template, array('data' => $this->data)); ?>
 </div>
 <hr>

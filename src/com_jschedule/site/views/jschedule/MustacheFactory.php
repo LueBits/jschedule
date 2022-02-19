@@ -6,7 +6,13 @@ class MustacheFactory
     public static function getScheduleTemplate()
     {
         return <<<TPL
-{{#data}}
+{{#data}}        
+{{#hint}}
+<div class="flex-container">
+    {{hint}}
+</div>
+{{/hint}}
+{{#schedule}}
 <div class="flex-container">
     <div class="dot {{important}}">&nbsp;</div>
     <div class="c2 js_tooltip">
@@ -49,6 +55,7 @@ class MustacheFactory
         {{hints}}
     </div>
 </div>
+{{/schedule}}
 {{/data}}
 TPL;
     }
