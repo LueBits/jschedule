@@ -25,18 +25,18 @@ class JScheduleViewJSchedule extends JViewLegacy
      */
     function display($tpl = null)
     {
-        $input = JFactory::getApplication()->input;
+        $app = JFactory::getApplication();
+        $input = $app->input;
         $selectedDate = $input->get('date', null, 'string');
         $model = $this->getModel();
         if ($selectedDate) {
-            $records = $model->getSchedule($selectedDate);
+            $hint       = $model->getHint($selectedDate);
+            $records    = $model->getSchedule($selectedDate);
             MustacheFactory::enableCssClasses($records);
-            if ($records) {
-                echo new JResponseJson($records);
-            } else {
-                echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_RECORDS'), true);
-            }
+            $data   = array('hint' => $hint, 'schedule' => $records);
+            echo new JResponseJson($data);
         } else {
+            $app->enqueueMessage('No date given');
             $records = array();
             echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_MAP_BOUNDS'), true);
         }

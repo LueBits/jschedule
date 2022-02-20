@@ -40,35 +40,31 @@ class JScheduleModelJSchedule extends JModelItem
     }
 
     /**
-     * Get the message
+     * Get the hint from the day
      *
-     * @return  string        Fetched String from Table for relevant Id
+     * @return  string        
      */
-    public function getMsg($id = 1)
+    public function getHint($dateStr = null): string
     {
-        if (!is_array($this->schedules)) {
-            $this->schedules = array();
+        $dateStr = $dateStr ?: date("Y-m-d");
+        $date = new DateTime($dateStr);
+        if (JDEBUG) {
+            JLog::add("date: " . $date->format('Y-m-d'), JLog::DEBUG);
         }
+        // Create a new query object.
+        $db = JFactory::getDBO();
+        $query = $db->getQuery(true);
 
-        if (!isset($this->schedules[$id])) {
-            // Request the selected id
-            $jinput = JFactory::getApplication()->input;
-            $id     = $jinput->get('id', 1, 'INT');
-
-            // Get a TableHelloWorld instance
-            $table = $this->getTable();
-
-            // Load the message
-            $table->load($id);
-
-            // Assign the message
-            $this->schedules[$id] = $table->teacher_token;
-        }
-
-        return $this->schedules[$id];
+        $query->select($db->quoteName(array('hints')));
+        $query->from($db->quoteName('#__js_hints'));
+        $query->where($db->quoteName('published') . ' = 1');
+        $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
+        $db->setQuery($query);
+        $result = $db->loadResult();
+        return is_null($result) ? "" : $result;
     }
 
-    public function getSchedule($dateStr = null)
+    public function getSchedule($dateStr = null): array
     {
         $dateStr = $dateStr ?: date("Y-m-d");
         $date = new DateTime($dateStr);

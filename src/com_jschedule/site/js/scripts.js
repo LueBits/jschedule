@@ -1,5 +1,3 @@
-
-
 jQuery(document).ready(function() {
 
 	// Initialize the datepicker
@@ -22,9 +20,6 @@ jQuery(document).ready(function() {
 				return (date.getDay() === 0 || date.getDay() === 6);
 			}
 		],
-		// onReady: function (selectedDates, dateStr, instance) {
-		// 	//updateSchedule(selectedDates[0]);
-		// },
 		onChange: function (selectedDates, dateStr, instance) {
 			updateSchedule(selectedDates[0]);
 		},
@@ -46,14 +41,18 @@ jQuery(document).ready(function() {
 
 	function displaySchedule(result) {
 		console.log("result: %o", result);
+		console.log(hint_tpl);
+		console.log(schedule_tpl);
 		if (result.success) {
-			var html = Mustache.render(template, { data: result.data });
+			var html = Mustache.render(hint_tpl, { data: result.data });
+			jQuery("#hint").html(html);
+			html = Mustache.render(schedule_tpl, { data: result.data });
 			jQuery("#schedule").html(html);
 		} else {
 			var msg = result.message;
 			if ((result.messages) && (result.messages.error)) {
-				for (var j = 0; j < result.messages.error.length; j++) {
-					msg += "<br/>" + result.messages.error[j];
+				for (let value of result.messages.error) {
+					msg += "<br/>" + value;
 				}
 			}
 			jQuery("#schedule").html(msg);

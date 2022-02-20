@@ -30,13 +30,13 @@ class JScheduleModelSchedules extends JModelList
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = array(
                 'id',
+                'date',
                 'important',
                 'teacher_token',
                 'substitude_token',
                 'lesson_token',
                 'class_token',
                 'room_token',
-                'date',
                 'published'
             );
         }
