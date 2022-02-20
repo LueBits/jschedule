@@ -139,7 +139,6 @@ class JScheduleModelUpload extends JModelItem
         $db = JFactory::getDbo();
         // Create a new query object.
         $query = $db->getQuery(true);
-        //TODO wir brauchen noch die id!
         $hKeys = "'" . implode("','", array_keys($lessons)) . "'";
         $query->select(array('id', 'h_key', 'date', 'substitute_token', 'important'))
             ->from($db->quoteName(self::TABLE_NAME))

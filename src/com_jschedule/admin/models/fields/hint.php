@@ -37,7 +37,7 @@ class JFormFieldHint extends JFormFieldList
         $db    = JFactory::getDBO();
         $query = $db->getQuery(true);
         $query->select('id,date,hints');
-        $query->from('#__js_daily_hints');
+        $query->from('#__js_hints');
         $db->setQuery((string) $query);
         $hints = $db->loadObjectList();
         $options  = array();

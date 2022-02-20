@@ -18,6 +18,7 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JScheduleModelHint extends JModelAdmin
 {
+    private const TABLE_NAME = '#__js_hints';
     /**
      * Method to get a table object, load it if necessary.
      *
@@ -83,5 +84,54 @@ class JScheduleModelHint extends JModelAdmin
         }
 
         return $data;
+    }
+
+    /**
+     * Prepare and sanitise the table prior to saving.
+     *
+     * @param   JTable  $table  A JTable object.
+     *
+     * @return  void
+     *
+     * @since   1.6
+     */
+    protected function prepareTable($table)
+    {
+        $table->changed_at = null;
+    }
+
+    /**
+     * Method to validate the form data.
+     *
+     * @param   JForm   $form   The form to validate against.
+     * @param   array   $data   The data to validate.
+     * @param   string  $group  The name of the field group to validate.
+     *
+     * @return  array|boolean  Array of filtered data if valid, false otherwise.
+     *
+     * @see     JFormRule
+     * @see     JFilterInput
+     * @since   3.9.25
+     */
+    public function validate($form, $data, $group = null)
+    {
+        var_dump($data);
+        if ($data['id'] == 0) {
+            $date = date_create($data['date']);
+            // check whether the das is already in use
+            $db = $this->getDbo();
+            $query = $db->getQuery(true);
+            $query->select(array('id'))
+                ->from($db->quoteName(self::TABLE_NAME))
+                ->where($db->quoteName('date') . " = '" . date_format($date, "Y-m-d") . "'");
+
+            $db->setQuery($query);
+            $result = $db->loadResult();
+            if (!is_null($result)) {
+                return false;
+            }
+        }
+
+        return parent::validate($form, $data, $group);
     }
 }
