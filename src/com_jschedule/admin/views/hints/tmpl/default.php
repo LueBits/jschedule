@@ -27,12 +27,11 @@ $listDirn  = $this->escape($this->filter_order_Dir);
       <tr>
         <th scope="col"><?= JText::_('COM_JSCHEDULE_NUM') ?></th>
         <th scope="col"><?= JHtml::_('grid.checkall') ?></th>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_DATE') ?></th>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_HINTS') ?></th>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_LAST_CHANGE') ?></th>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_CREATED') ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'hints', $listDirn, $listOrder) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_LAST_CHANGE', 'chnaged_at', $listDirn, $listOrder) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created', $listDirn, $listOrder) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ID', 'id', $listDirn, $listOrder) ?></th>
       </tr>
     </thead>
     <tfoot>
@@ -90,7 +89,6 @@ $listDirn  = $this->escape($this->filter_order_Dir);
               ?>
             </td>
             <td><?= JHtml::_('jgrid.published', $row->published, $i, 'hints.', false, 'cb') ?></td>
-            <td><?= $row->id ?></td>
           </tr>
         <?php endforeach ?>
       <?php endif ?>
