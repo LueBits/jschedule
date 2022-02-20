@@ -11,10 +11,13 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
 
+require_once(JPATH_COMPONENT_ADMINISTRATOR . "/helpers/utils.php");
+
 JHtml::_('formbehavior.chosen', 'select');
 
 $listOrder = $this->escape($this->filter_order);
 $listDirn  = $this->escape($this->filter_order_Dir);
+
 ?>
 
 <form action="index.php?option=com_jschedule&view=hints" method="post" id="adminForm" name="adminForm">
@@ -26,6 +29,8 @@ $listDirn  = $this->escape($this->filter_order_Dir);
         <th scope="col"><?= JHtml::_('grid.checkall') ?></th>
         <th scope="col"><?= JText::_('COM_JSCHEDULE_DATE') ?></th>
         <th scope="col"><?= JText::_('COM_JSCHEDULE_HINTS') ?></th>
+        <th scope="col"><?= JText::_('COM_JSCHEDULE_LAST_CHANGE') ?></th>
+        <th scope="col"><?= JText::_('COM_JSCHEDULE_CREATED') ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ID', 'id', $listDirn, $listOrder) ?></th>
       </tr>
@@ -48,7 +53,8 @@ $listDirn  = $this->escape($this->filter_order_Dir);
             <td>
               <?php
               if (!empty($row->date)) {
-                echo JHTML::_('date', $row->date, "d.m.Y", false);
+                $date = date_create($row->date);
+                echo JHTML::_('link', $link, date_format($date, "d.m.Y"), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
               } else {
                 echo '&nbsp;';
               }
@@ -57,7 +63,27 @@ $listDirn  = $this->escape($this->filter_order_Dir);
             <td>
               <?php
               if (!empty($row->hints)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->hints), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                echo JHTML::_('link', $link, shortenHint($row->hints, 20), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+              } else {
+                echo '&nbsp;';
+              }
+              ?>
+            </td>
+            <td>
+              <?php
+              if (!empty($row->changed_at)) {
+                $date = date_create($row->changed_at);
+                echo JHTML::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+              } else {
+                echo '&nbsp;';
+              }
+              ?>
+            </td>
+            <td>
+              <?php
+              if (!empty($row->created_at)) {
+                $date = date_create($row->created_at);
+                echo JHTML::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
               } else {
                 echo '&nbsp;';
               }

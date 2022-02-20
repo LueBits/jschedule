@@ -44,7 +44,7 @@ class JScheduleModelJSchedule extends JModelItem
      *
      * @return  string        
      */
-    public function getHint($dateStr = null)
+    public function getHint($dateStr = null): string
     {
         $dateStr = $dateStr ?: date("Y-m-d");
         $date = new DateTime($dateStr);
@@ -58,12 +58,13 @@ class JScheduleModelJSchedule extends JModelItem
         $query->select($db->quoteName(array('hints')));
         $query->from($db->quoteName('#__js_hints'));
         $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));        
+        $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
         $db->setQuery($query);
-        return $db->loadObjectList();
+        $result = $db->loadResult();
+        return is_null($result) ? "" : $result;
     }
 
-    public function getSchedule($dateStr = null)
+    public function getSchedule($dateStr = null): array
     {
         $dateStr = $dateStr ?: date("Y-m-d");
         $date = new DateTime($dateStr);

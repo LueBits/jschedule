@@ -13,8 +13,9 @@ defined('_JEXEC') or die('Restricted access');
 
 require_once(JPATH_COMPONENT . "/views/jschedule/MustacheFactory.php");
 
-$mustache = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
-$template = MustacheFactory::getScheduleTemplate();
+$mustache   = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
+$hint_tpl   = MustacheFactory::getHintTemplate();
+$schedule_tpl = MustacheFactory::getScheduleTemplate();
 ?>
 
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
@@ -22,13 +23,16 @@ $template = MustacheFactory::getScheduleTemplate();
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
 <h1><?= htmlspecialchars($this->title) ?></h1>
 
-<br><br>
 
-<input class=flatpickr type=text placeholder="Select Date.." />
-<input id="token" type="hidden" name="<?= JSession::getFormToken() ?>" value="1" />
-
+<div class="calendar-container">
+    <input class=flatpickr type=text placeholder="Select Date.." />
+    <input id="token" type="hidden" name="<?= JSession::getFormToken() ?>" value="1" />
+</div>
+<div id="hint" class="hint-container">
+    <?php echo $mustache->render($hint_tpl, array('data' => $this->data)); ?>
+</div>
 <div class="flex-container heading">
-    <div class="c1">&nbsp;</div>
+    <div class="c1">!</div>
     <div class="c2">Lehrer</div>
     <div class="c3">Std.</div>
     <div class="c4">Kurs</div>
@@ -37,7 +41,7 @@ $template = MustacheFactory::getScheduleTemplate();
     <div class="c7">Raum</div>
     <div class="c8">Hinweise</div>
 </div>
-<div id="schedule">
-    <?php echo $mustache->render($template, array('data' => $this->data)); ?>
+<div id="schedule" class="schedule-container">
+    <?php echo $mustache->render($schedule_tpl, array('data' => $this->data)); ?>
 </div>
 <hr>
