@@ -7,6 +7,7 @@ class MustacheFactory
     {
         return <<<TPL
 {{#data}}
+{{#schedule}}
 <div class="flex-container">
     <div class="dot {{important}}">&nbsp;</div>
     <div class="c2 js_tooltip">
@@ -49,6 +50,20 @@ class MustacheFactory
         {{hints}}
     </div>
 </div>
+{{/schedule}}
+{{/data}}
+TPL;
+    }
+
+    public static function getHintTemplate()
+    {
+        return <<<TPL
+{{#data}}        
+{{#hint}}
+    <div class="flex-container">
+        {{{hint}}}
+    </div>
+{{/hint}}
 {{/data}}
 TPL;
     }

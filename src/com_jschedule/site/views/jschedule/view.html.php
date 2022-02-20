@@ -20,7 +20,7 @@ require_once('MustacheFactory.php');
  */ // Componentname-View-Viewname
 class JScheduleViewJSchedule extends JViewLegacy
 {
-    public $schedule;
+    public $data;
     public $title;
 
     /**
@@ -34,9 +34,12 @@ class JScheduleViewJSchedule extends JViewLegacy
     {
         JLog::add('display..', JLog::DEBUG, __CLASS__);
         // Assign data to the view
-        //$this->title = $this->get('Title');
-        $this->schedule = $this->get('Schedule');
-        MustacheFactory::enableCssClasses($this->schedule);
+        $this->title = "Some Titel";
+        $model = $this->getModel();
+        $hint     = $model->getHint();
+        $schedule = $model->getSchedule();
+        MustacheFactory::enableCssClasses($schedule);
+        $this->data = array('hint' => $hint, 'schedule' => $schedule);
 
         // adding frameworks
         JHtml::_('jquery.framework');
@@ -50,8 +53,10 @@ class JScheduleViewJSchedule extends JViewLegacy
         // Adding JS files
         $document->AddScript(JURI::root() . "components/com_jschedule/js/scripts.js", $options);
         $document->AddScript(JURI::root() . "components/com_jschedule/js/mustache/mustache.min.js", $options);
+        $template = MustacheFactory::gethintTemplate();
+        $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
         $template = MustacheFactory::getScheduleTemplate();
-        $document->AddScriptDeclaration("const template = `{$template}`;");
+        $document->AddScriptDeclaration("const schedule_tpl = `{$template}`;");
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
