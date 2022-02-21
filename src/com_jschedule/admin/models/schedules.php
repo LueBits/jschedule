@@ -33,10 +33,15 @@ class JScheduleModelSchedules extends JModelList
                 'date',
                 'important',
                 'teacher_token',
-                'substitude_token',
+                'teacher_long',
+                'substitute_token',
+                'substitute_long',
+                'hour', 
+                'block',
                 'lesson_token',
                 'class_token',
                 'room_token',
+                'hints',
                 'published'
             );
         }
@@ -65,7 +70,7 @@ class JScheduleModelSchedules extends JModelList
         if (!empty($search)) {
             $like = $db->quote('%' . $search . '%');
             $query->where('teacher_token LIKE ' . $like, 'OR')
-                  ->where('substitude_token LIKE ' . $like, 'OR')
+                  ->where('substitute_token LIKE ' . $like, 'OR')
                   ->where('lesson_token LIKE ' . $like, 'OR')
                   ->where('class_token LIKE ' . $like, 'OR')
                   ->where('room_token LIKE ' . $like);

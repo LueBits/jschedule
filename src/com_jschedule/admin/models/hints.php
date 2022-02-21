@@ -29,14 +29,20 @@ class JScheduleModelHints extends JModelList
     {
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = array(
-                'id',
                 'date',
                 'hints',
+                'changed_at',
+                'created_at',
                 'published'
             );
         }
 
         parent::__construct($config);
+    }
+
+    protected function populateState($ordering = null, $direction = null)
+    {
+        parent::populateState('date', 'DESC');
     }
 
     /**
@@ -73,7 +79,7 @@ class JScheduleModelHints extends JModelList
 
         // Add the list ordering clause.
         $orderCol    = $this->state->get('list.ordering', 'date');
-        $orderDirn   = $this->state->get('list.direction', 'asc');
+        $orderDirn   = $this->state->get('list.direction', 'DESC');
 
         $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
 
