@@ -47,7 +47,7 @@ class MustacheFactory
         {{/room_long}}
     </div>
     <div class="c8">
-        {{hints}}
+        {{{hints}}}
     </div>
 </div>
 {{/schedule}}

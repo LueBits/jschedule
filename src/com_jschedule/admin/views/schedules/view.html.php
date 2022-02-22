@@ -33,9 +33,11 @@ class JScheduleViewSchedules extends JViewLegacy
         $context = "jschedule.list.admin.schedule";
 
         // Get data from the model
-        $this->items        = $this->get('Items');
-        $this->pagination   = $this->get('Pagination');
+        $this->items            = $this->get('Items');
+        $this->pagination       = $this->get('Pagination');
         $this->state            = $this->get('State');
+        $this->sortDirection    = $this->state->get('list.direction');
+        $this->sortColumn       = $this->state->get('list.ordering');
         $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'teacher_token', 'cmd');
         $this->filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'asc', 'cmd');
         $this->filterForm       = $this->get('FilterForm');
