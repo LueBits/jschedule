@@ -32,11 +32,15 @@ class JScheduleViewJSchedule extends JViewLegacy
      */
     public function display($tpl = null)
     {
-        JLog::add('display..', JLog::DEBUG, __CLASS__);
         // Assign data to the view
         $this->title = "Some Titel";
+        $state = $this->get('State');
+        $items = $this->get('Items');
+        $this->sortDirection = $state->get('list.direction');
+        $this->sortColumn = $state->get('list.ordering');
+
         $model = $this->getModel();
-        $hint     = $model->getHint();
+        $hint = $model->getHint();
         $schedule = $model->getSchedule();
         MustacheFactory::enableCssClasses($schedule);
         $this->data = array('hint' => $hint, 'schedule' => $schedule);
@@ -65,7 +69,6 @@ class JScheduleViewJSchedule extends JViewLegacy
             return false;
         }
         // Display the view
-        parent::display($tpl);
-        JLog::add('display..done', JLog::DEBUG, __CLASS__);
+        parent::display($tpl);        
     }
 }

@@ -16,12 +16,35 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleModelJSchedule extends JModelItem
+class JScheduleModelJSchedule extends JModelList //JModelItem
 {
     /**
      * @var array schedules
      */
     protected $schedules;
+
+    public function __construct($config = array())
+    {
+        if (empty($config['filter_fields'])) {
+            $config['filter_fields'] = array(
+                'important',
+                'teacher_token',
+                'substitute_token',
+                'hour',
+                'lesson_token',
+                'class_token',
+                'room_token',
+                'hints'
+            );
+        }
+        parent::__construct($config);
+    }
+
+    protected function populateState($ordering = null, $direction = null)
+    {        
+        $this->setState('list.date', date("Y-m-d"));
+        parent::populateState('hour', 'ASC');
+    }
 
     /**
      * Method to get a table object, load it if necessary.
@@ -37,6 +60,27 @@ class JScheduleModelJSchedule extends JModelItem
     public function getTable($type = 'JSchedule', $prefix = 'JScheduleTable', $config = array())
     {
         return JTable::getInstance($type, $prefix, $config);
+    }
+
+    protected function getListQuery()
+    {
+        $date = new DateTime($this->getState('list.date',date("Y-m-d")));
+        if (JDEBUG) {
+            JLog::add("date: " . $date->format('Y-m-d'), JLog::DEBUG);
+        }
+
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_long', 'substitute_token', 'substitute_long', 'hour', 'block', 'lesson_token', 'lesson_long', 'class_token', 'class_long', 'hints', 'room_token', 'room_long', 'date')));
+        $query->from($db->quoteName('#__js_schedules'));
+        $query->where($db->quoteName('published') . ' = 1');
+        $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
+
+        $query->order($db->escape($this->getState('list.ordering', 'default_sort_column')) . ' ' .
+        $db->escape($this->getState('list.direction', 'ASC')));
+
+        return $query;
     }
 
     /**
@@ -85,6 +129,11 @@ class JScheduleModelJSchedule extends JModelItem
         return $schedule ? $this->compactSchedule($schedule) : array();
     }
 
+    //TODO
+    private function orderSchedule(array &$schedule): array{
+        return array();
+    }
+
     /**
      * filters out items with same bock number and same data. So only one line per block is left.
      * @param   object list of schedule
@@ -117,7 +166,7 @@ class JScheduleModelJSchedule extends JModelItem
         return $result;
     }
 
-    private function compact(object &$a, object &$b)
+    private function compact(object &$a, object &$b): void
     {
         assert($a);
         assert($b);
