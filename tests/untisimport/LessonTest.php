@@ -16,9 +16,11 @@ final class LessonTest extends TestCase
         $this->assertNotNull($sut->date);
         $this->assertNotNull($sut->teacher);
         $this->assertNotNull($sut->course);
-        $this->assertNotNull($sut->substitute);
+        $this->assertNotNull($sut->subTeacher);
         $this->assertNotNull($sut->lesson);
         $this->assertNotNull($sut->room);
+        $this->assertNotNull($sut->subRoom);
+        $this->assertNotNull($sut->subLesson);
     }
 
     public function test_assignPrimaryLesson_empty(): void

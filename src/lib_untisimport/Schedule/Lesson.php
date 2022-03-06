@@ -13,21 +13,26 @@ class Lesson
     public \DateTime $date;
     public int $weekDay = 0;
     public int $hour = 0;
-    public UTeacher $teacher;
     public UClass $course;
-    public UTeacher $substitute;
+    public UTeacher $teacher;
+    public UTeacher $subTeacher;
     public ULesson $lesson;
+    public string $subLesson;
     public URoom $room;
-    public string $comment = "";
+    public URoom $subRoom;
+    public string $comment;
 
     function __construct()
     {
-        $this->date         = new \DateTime();
-        $this->teacher      = new UTeacher();
-        $this->course       = new UClass();
-        $this->substitute   = new UTeacher();
-        $this->lesson       = new ULesson();
-        $this->room         = new URoom();
+        $this->date     = new \DateTime();
+        $this->teacher  = new UTeacher();
+        $this->course   = new UClass();
+        $this->subTeacher= new UTeacher();
+        $this->lesson   = new ULesson();
+        $this->room     = new URoom();
+        $this->subRoom  = new URoom();
+        $this->subLesson= '';
+        $this->comment  = '';
     }
 
     public function assignPrimaryLesson(ULesson &$lesson, UDate &$date)
@@ -44,7 +49,7 @@ class Lesson
     public function assignReplacementLesson(ULesson &$lesson, UDate &$date)
     {
         $this->setDate($date, $lesson->weekDay - 1);
-        $this->substitute   = new UTeacher($lesson->teacherToken);
+        $this->subTeacher   = new UTeacher($lesson->teacherToken);
         $this->lesson       = new ULesson($lesson->subjectToken);
         $this->room         = new URoom($lesson->roomToken);
         $this->comment      = "Vertretung";
