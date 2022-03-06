@@ -12,17 +12,21 @@
 defined('_JEXEC') or die('Restricted access');
 
 require_once(JPATH_COMPONENT . "/views/jschedule/MustacheFactory.php");
+require_once(JPATH_COMPONENT . "/views/jschedule/helpers.php");
 
 $mustache   = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
 $hint_tpl   = MustacheFactory::getHintTemplate();
 $schedule_tpl = MustacheFactory::getScheduleTemplate();
 ?>
-
+<script>
+    let filter_date = "<?php echo $this->selectedDate; ?>";
+    let filter_order = "<?php echo $this->sortColumn; ?>";
+    let filter_order_dir = "<?php echo $this->sortDirection; ?>";
+</script>
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
 <script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
 <h1><?= htmlspecialchars($this->title) ?></h1>
-
 
 <div class="calendar-container">
     <input class=flatpickr type=text placeholder="Select Date.." />
@@ -32,16 +36,18 @@ $schedule_tpl = MustacheFactory::getScheduleTemplate();
     <?php echo $mustache->render($hint_tpl, array('data' => $this->data)); ?>
 </div>
 <div class="flex-container heading">
-    <div class="c1">!</div>
-    <div class="c2">Lehrer</div>
-    <div class="c3">Std.</div>
-    <div class="c4">Kurs</div>
-    <div class="c5">Vertretung</div>
-    <div class="c6">Fach</div>
-    <div class="c7">Raum</div>
-    <div class="c8">Hinweise</div>
+    <div id="c1"><?= renderSortHeader('c1', 'important', '!') ?></div>
+    <div id="c2"><?= renderSortHeader('c2', 'teacher', 'Lehrer') ?></div>
+    <div id="c3"><?= renderSortHeader('c3', 'hour', 'Std.') ?></div>
+    <div id="c4"><?= renderSortHeader('c4', 'class', 'Kurs') ?></div>
+    <div id="c5"><?= renderSortHeader('c5', 'substitute', 'Vertretung') ?></div>
+    <div id="c6"><?= renderSortHeader('c6', 'lesson', 'Fach') ?></div>
+    <div id="c7"><?= renderSortHeader('c7', 'room', 'Raum') ?></div>
+    <div id="c8">Hinweise</div>
 </div>
 <div id="schedule" class="schedule-container">
     <?php echo $mustache->render($schedule_tpl, array('data' => $this->data)); ?>
 </div>
-<hr>
+<input type="hidden" name="filter_date" value="<?php echo $this->selectedDate; ?>" />
+<input type="hidden" name="filter_order" value="<?php echo $this->sortColumn; ?>" />
+<input type="hidden" name="filter_order_Dir" value="<?php echo $this->sortDirection; ?>" />

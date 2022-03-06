@@ -15,9 +15,6 @@ require_once(JPATH_COMPONENT_ADMINISTRATOR . "/helpers/utils.php");
 
 JHtml::_('formbehavior.chosen', 'select');
 
-$listOrder = $this->escape($this->filter_order);
-$listDirn  = $this->escape($this->filter_order_Dir);
-
 ?>
 
 <form action="index.php?option=com_jschedule&view=hints" method="post" id="adminForm" name="adminForm">
@@ -27,12 +24,11 @@ $listDirn  = $this->escape($this->filter_order_Dir);
       <tr>
         <th scope="col"><?= JText::_('COM_JSCHEDULE_NUM') ?></th>
         <th scope="col"><?= JHtml::_('grid.checkall') ?></th>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_DATE') ?></th>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_HINTS') ?></th>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_LAST_CHANGE') ?></th>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_CREATED') ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ID', 'id', $listDirn, $listOrder) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'hints', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_LAST_CHANGE', 'changed_at', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at',$this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published',$this->sortDirection, $this->sortColumn) ?></th>
       </tr>
     </thead>
     <tfoot>
@@ -90,7 +86,6 @@ $listDirn  = $this->escape($this->filter_order_Dir);
               ?>
             </td>
             <td><?= JHtml::_('jgrid.published', $row->published, $i, 'hints.', false, 'cb') ?></td>
-            <td><?= $row->id ?></td>
           </tr>
         <?php endforeach ?>
       <?php endif ?>
@@ -98,5 +93,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
   </table>
   <input type="hidden" name="task" value="" />
   <input type="hidden" name="boxchecked" value="0" />
+  <input type="hidden" name="filter_order" value="<?php echo $this->sortColumn; ?>" />
+  <input type="hidden" name="filter_order_Dir" value="<?php echo $this->sortDirection; ?>" />
   <?= JHtml::_('form.token') ?>
 </form>
