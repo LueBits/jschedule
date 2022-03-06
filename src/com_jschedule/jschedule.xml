@@ -8,7 +8,7 @@
   <authorUrl>https://www.luehrix.de</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
-  <version>0.4.0-29-vertretungsplan-sortieren.1</version>
+  <version>0.4.0-beta.5</version>
   <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
