@@ -16,12 +16,34 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleModelJSchedule extends JModelItem
+class JScheduleModelJSchedule extends JModelList //JModelItem
 {
     /**
      * @var array schedules
      */
     protected $schedules;
+
+    public function __construct($config = array())
+    {
+        if (empty($config['filter_fields'])) {
+            $config['filter_fields'] = array(
+                'important',
+                'teacher_token',
+                'substitute_token',
+                'hour',
+                'lesson_token',
+                'class_token',
+                'room_token',
+                'hints'
+            );
+        }
+        parent::__construct($config);
+    }
+
+    protected function populateState($ordering = null, $direction = null)
+    {        
+        parent::populateState('hour', 'ASC');
+    }
 
     /**
      * Method to get a table object, load it if necessary.
@@ -39,6 +61,35 @@ class JScheduleModelJSchedule extends JModelItem
         return JTable::getInstance($type, $prefix, $config);
     }
 
+    public function getItems()
+    {
+        $this->setState('list.limit', 10000);   // prevent for useless pagination logic
+        $items = parent::getItems();
+        $items = $items ? $this->compactSchedule($items) : array();
+
+        return $this->orderSchedule($items);
+    }
+
+    protected function getListQuery()
+    {
+        $app = JFactory::getApplication();
+        $date = date_create($this->getState('list.date', null));
+        if (!$date) {
+            $app->enqueueMessage('No date given.');
+            return false;
+        }
+
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_long', 'substitute_token', 'substitute_long', 'hour', 'block', 'lesson_token', 'lesson_long', 'class_token', 'class_long', 'hints', 'room_token', 'room_long', 'date')));
+        $query->from($db->quoteName('#__js_schedules'));
+        $query->where($db->quoteName('published') . ' = 1');
+        $query->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")));
+        $query->order('class_token ASC,hour ASC,teacher_token ASC,lesson_token ASC,substitute_token ASC,room_token ASC');
+
+        return $query;
+    }
+
     /**
      * Get the hint from the day
      *
@@ -46,30 +97,25 @@ class JScheduleModelJSchedule extends JModelItem
      */
     public function getHint($dateStr = null): string
     {
-        $dateStr = $dateStr ?: date("Y-m-d");
-        $date = new DateTime($dateStr);
-        if (JDEBUG) {
-            JLog::add("date: " . $date->format('Y-m-d'), JLog::DEBUG);
-        }
+        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
-        $db = JFactory::getDBO();
+        $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hints')));
         $query->from($db->quoteName('#__js_hints'));
         $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
+        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
         $db->setQuery($query);
         $result = $db->loadResult();
         return is_null($result) ? "" : $result;
     }
 
-    public function getSchedule($dateStr = null): array
+    private function getSchedule($dateStr = null): array
     {
-        $dateStr = $dateStr ?: date("Y-m-d");
-        $date = new DateTime($dateStr);
+        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         if (JDEBUG) {
-            JLog::add("date: " . $date->format('Y-m-d'), JLog::DEBUG);
+            JLog::add("dateStr: " . $dateStr, JLog::DEBUG);
         }
         // Create a new query object.
         $db = JFactory::getDBO();
@@ -78,11 +124,63 @@ class JScheduleModelJSchedule extends JModelItem
         $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_long', 'substitute_token', 'substitute_long', 'hour', 'block', 'lesson_token', 'lesson_long', 'class_token', 'class_long', 'hints', 'room_token', 'room_long', 'date')));
         $query->from($db->quoteName('#__js_schedules'));
         $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($date->format('Y-m-d')));
+        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
         $query->order('class_token ASC,hour ASC,teacher_token ASC,lesson_token ASC,substitute_token ASC,room_token ASC');
         $db->setQuery($query);
         $schedule = $db->loadObjectList();
         return $schedule ? $this->compactSchedule($schedule) : array();
+    }
+
+    private function mapSortColumn(string $column): string
+    {
+        $result = '';
+        switch ($column) {
+            case 'class':
+                $result = 'class_token';
+                break;
+            case 'important':
+                $result = 'important';
+                break;
+            case 'lesson':
+                $result = 'lesson_token';
+                break;
+            case 'substitute':
+                $result = 'substitute_token';
+                break;
+            case 'room':
+                $result =  'room_token';
+                break;
+            case 'teacher':
+                $result =  'teacher_token';
+                break;
+            default:
+                $result =  'block';
+                break;
+        }
+        return $result;
+    }
+
+    private function orderSchedule(array &$schedule): array
+    {
+        // getting the sort criteria
+        $dir = $this->getState('list.direction', 'ASC');
+        $column = $this->getState('list.ordering', 'hour');
+
+        // getting sort column as array
+        $sort1 = $this->mapSortColumn($column);
+        $sort2 = 'block';
+        if ($sort1 == 'block') {
+            $sort2 = 'teacher_token';
+        }
+        $value = array_column($schedule, $sort1);
+        $block = array_column($schedule, $sort2);
+        if (strtolower($dir) == 'asc') {
+            array_multisort($value, SORT_ASC, $block, SORT_ASC, $schedule);
+        } else {
+            array_multisort($value, SORT_DESC, $block, SORT_ASC, $schedule);
+        }
+
+        return $schedule;
     }
 
     /**
@@ -117,7 +215,7 @@ class JScheduleModelJSchedule extends JModelItem
         return $result;
     }
 
-    private function compact(object &$a, object &$b)
+    private function compact(object &$a, object &$b): void
     {
         assert($a);
         assert($b);
