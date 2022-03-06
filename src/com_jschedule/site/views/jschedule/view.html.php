@@ -35,15 +35,16 @@ class JScheduleViewJSchedule extends JViewLegacy
         // Assign data to the view
         $this->title = "Some Titel";
         $state = $this->get('State');
-        $items = $this->get('Items');
-        $this->sortDirection = $state->get('list.direction');
-        $this->sortColumn = $state->get('list.ordering');
+        $this->sortDirection= $state->get('list.direction');
+        $this->sortColumn   = $state->get('list.ordering');
+        $this->selectedDate = date('Y-m-d');
+        $state->set('list.date', $this->selectedDate);
 
-        $model = $this->getModel();
-        $hint = $model->getHint();
-        $schedule = $model->getSchedule();
-        MustacheFactory::enableCssClasses($schedule);
-        $this->data = array('hint' => $hint, 'schedule' => $schedule);
+        $hint = $this->get('Hint');
+        $items = $this->get('Items');
+
+        MustacheFactory::enableCssClasses($items);
+        $this->data = array('hint' => $hint, 'schedule' => $items);
 
         // adding frameworks
         JHtml::_('jquery.framework');
@@ -57,7 +58,7 @@ class JScheduleViewJSchedule extends JViewLegacy
         // Adding JS files
         $document->AddScript(JURI::root() . "components/com_jschedule/js/scripts.js", $options);
         $document->AddScript(JURI::root() . "components/com_jschedule/js/mustache/mustache.min.js", $options);
-        $template = MustacheFactory::gethintTemplate();
+        $template = MustacheFactory::getHintTemplate();
         $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
         $template = MustacheFactory::getScheduleTemplate();
         $document->AddScriptDeclaration("const schedule_tpl = `{$template}`;");
@@ -69,6 +70,6 @@ class JScheduleViewJSchedule extends JViewLegacy
             return false;
         }
         // Display the view
-        parent::display($tpl);        
+        parent::display($tpl);
     }
 }

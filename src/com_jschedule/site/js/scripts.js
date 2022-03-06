@@ -12,50 +12,74 @@ jQuery(document).ready(function() {
 		dateFormat: "d.m.Y",
 		weekNumbers: true,
 		defaultDate: initDate,
-		//minDate: new Date().setDate(new Date().getDate() - 7),
+		minDate: new Date().setDate(new Date().getDate() - 365),
 		maxDate: new Date().setDate(new Date().getDate() + 7),
 		disable: [
 			function (date) {
-				// return true to disable / disable weekend
+				// return true to disable weekend
 				return (date.getDay() === 0 || date.getDay() === 6);
 			}
 		],
 		onChange: function (selectedDates, dateStr, instance) {
-			updateSchedule(selectedDates[0]);
+			var selectedDate = selectedDates[0];	
+			filter_date = `${selectedDate.getFullYear()}-${selectedDate.getMonth() + 1}-${selectedDate.getDate()}`;
+			updateSchedule(filter_date, filter_order, filter_order_dir);
 		},
 	};
 	jQuery(".flatpickr").flatpickr(config);
 
-	function updateSchedule(selectedDate) {
-		var token = jQuery("#token").attr("name");
-		var dateStr = `${selectedDate.getFullYear()}-${selectedDate.getMonth()+1}-${selectedDate.getDate()}`;
-		jQuery.ajax({
-			type: "GET",
-			data: { [token]: "1", task: "updateschedule", format: "json", date: dateStr},
-			success: function (result, status, xhr) { 
-				displaySchedule(result);
-			},
-			error: function () { console.log('ajax call failed'); },
-		});
-	}
-
-	function displaySchedule(result) {
-		console.log("result: %o", result);
-		console.log(hint_tpl);
-		console.log(schedule_tpl);
-		if (result.success) {
-			var html = Mustache.render(hint_tpl, { data: result.data });
-			jQuery("#hint").html(html);
-			html = Mustache.render(schedule_tpl, { data: result.data });
-			jQuery("#schedule").html(html);
-		} else {
-			var msg = result.message;
-			if ((result.messages) && (result.messages.error)) {
-				for (let value of result.messages.error) {
-					msg += "<br/>" + value;
-				}
-			}
-			jQuery("#schedule").html(msg);
-		}
-	}
 });
+
+function tableOrdering(order, dir, id) {
+	if (filter_order === order) {
+		dir = filter_order_dir;
+	}
+	filter_order = order;
+	filter_order_dir = toggleOrder(dir);
+	setHeaderDir(id, filter_order_dir);
+	updateSchedule(filter_date, filter_order, filter_order_dir);
+}
+function toggleOrder(dir) {
+	if (dir.toLowerCase() === "asc") {
+		return "desc";
+	}
+	return "asc";
+}
+function setHeaderDir(id, order) {
+	let element = document.getElementById(id);
+	if (element == null) {
+		console.log(id + " not found!");
+		return;
+	}
+	let a = element.children[0].children[0];
+	a.attributes[0].value = order.toLowerCase() === "asc" ? "icon-arrow-up-3" : "icon-arrow-down-3";
+}
+
+function updateSchedule(selectedDate, order, dir) {
+	var token = jQuery("#token").attr("name");
+	jQuery.ajax({
+		type: "GET",
+		data: { [token]: "1", task: "updateSchedule", format: "json", date: selectedDate, order: order, dir: dir },
+		success: function (result, status, xhr) {
+			displaySchedule(result);
+		},
+		error: function () { console.log('ajax call failed'); },
+	});
+}
+
+function displaySchedule(result) {
+	if (result.success) {
+		var html = Mustache.render(hint_tpl, { data: result.data });
+		jQuery("#hint").html(html);
+		html = Mustache.render(schedule_tpl, { data: result.data });
+		jQuery("#schedule").html(html);
+	} else {
+		var msg = result.message;
+		if ((result.messages) && (result.messages.error)) {
+			for (let value of result.messages.error) {
+				msg += "<br/>" + value;
+			}
+		}
+		jQuery("#schedule").html(msg);
+	}
+}

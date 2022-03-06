@@ -28,17 +28,29 @@ class JScheduleViewJSchedule extends JViewLegacy
         $app = JFactory::getApplication();
         $input = $app->input;
         $selectedDate = $input->get('date', null, 'string');
-        $model = $this->getModel();
-        if ($selectedDate) {
-            $hint       = $model->getHint($selectedDate);
-            $records    = $model->getSchedule($selectedDate);
-            MustacheFactory::enableCssClasses($records);
-            $data   = array('hint' => $hint, 'schedule' => $records);
-            echo new JResponseJson($data);
-        } else {
+        $sortColumn   = $input->get('order', null, 'string');
+        $sortDirection= $input->get('dir', null, 'string');
+        if (!$selectedDate) {
             $app->enqueueMessage('No date given');
-            $records = array();
-            echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_MAP_BOUNDS'), true);
+            echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_DATE'), true);
+            return;
         }
+
+        $state = $this->get('State');
+        $state->set('list.direction', $sortDirection);
+        $state->set('list.ordering',$sortColumn);
+        $state->set('list.date', $selectedDate);
+
+        $model = $this->getModel();
+        $hint  = $model->getHint($selectedDate);
+        $items = $model->getItems();
+        if (!$items) {
+            $app->enqueueMessage('No items found.');
+            echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_ITEMS'), true);
+            return;
+        }
+        MustacheFactory::enableCssClasses($items);
+        $data   = array('hint' => $hint, 'schedule' => $items);
+        echo new JResponseJson($data);
     }
 }
