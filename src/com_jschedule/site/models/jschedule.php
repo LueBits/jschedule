@@ -41,7 +41,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     }
 
     protected function populateState($ordering = null, $direction = null)
-    {
+    {        
         parent::populateState('hour', 'ASC');
     }
 
@@ -63,6 +63,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
     public function getItems()
     {
+        $this->setState('list.limit', 10000);   // prevent for useless pagination logic
         $items = parent::getItems();
         $items = $items ? $this->compactSchedule($items) : array();
 
@@ -110,7 +111,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return is_null($result) ? "" : $result;
     }
 
-    public function getSchedule($dateStr = null): array
+    private function getSchedule($dateStr = null): array
     {
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         if (JDEBUG) {
