@@ -29,7 +29,6 @@ jQuery(document).ready(function() {
 	jQuery(".flatpickr").flatpickr(config);
 
 });
-
 function tableOrdering(order, dir, id) {
 	if (filter_order === order) {
 		dir = filter_order_dir;
@@ -45,14 +44,27 @@ function toggleOrder(dir) {
 	}
 	return "asc";
 }
+let lastId = "";
 function setHeaderDir(id, order) {
+	setHeaderDirInternal(lastId, "");
+	setHeaderDirInternal(id, order);
+	lastId = id;
+}
+function setHeaderDirInternal(id, order) {
 	let element = document.getElementById(id);
 	if (element == null) {
 		console.log(id + " not found!");
 		return;
 	}
 	let a = element.children[0].children[0];
-	a.attributes[0].value = order.toLowerCase() === "asc" ? "icon-arrow-up-3" : "icon-arrow-down-3";
+	if (order.toLowerCase() === "asc") {
+		a.attributes[0].value = "icon-arrow-up-3";
+	} else if (order.toLowerCase() === "desc") {
+		a.attributes[0].value = "icon-arrow-down-3";
+	}
+	else {
+		a.attributes[0].value = "";
+	}
 }
 
 function updateSchedule(selectedDate, order, dir) {

@@ -166,8 +166,13 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $column = $this->getState('list.ordering', 'hour');
 
         // getting sort column as array
-        $value = array_column($schedule, $this->mapSortColumn($column));
-        $block = array_column($schedule, 'block');
+        $sort1 = $this->mapSortColumn($column);
+        $sort2 = 'block';
+        if ($sort1 == 'block') {
+            $sort2 = 'teacher_token';
+        }
+        $value = array_column($schedule, $sort1);
+        $block = array_column($schedule, $sort2);
         if (strtolower($dir) == 'asc') {
             array_multisort($value, SORT_ASC, $block, SORT_ASC, $schedule);
         } else {
