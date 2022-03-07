@@ -4,16 +4,17 @@ namespace Untisimport\Untis;
 
 use Untisimport\Schedule\Lesson;
 
-
 class LessonReader implements \Untisimport\Schedule\ILessonReader
 {
     private string $untisDirectory;
     private Importer $importer;
+    public bool $status;
 
     function __construct(string $untisDirectory, string $encoding = "CP1252")
     {
         $this->untisDirectory = $this->getClensedPath($untisDirectory);
         $this->importer = new Importer($encoding);
+        $this->status = file_exists($this->untisDirectory. DIRECTORY_SEPARATOR . 'class.txt');
     }
 
     private function getClensedPath(string $path): string
@@ -96,8 +97,8 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 $lesson->teacher->assign($teachers[$lesson->teacher->token]);
             }
 
-            if (!is_null($lesson->substitute) && array_key_exists($lesson->substitute->token, $teachers)) {
-                $lesson->substitute->assign($teachers[$lesson->substitute->token]);
+            if (!is_null($lesson->subTeacher) && array_key_exists($lesson->subTeacher->token, $teachers)) {
+                $lesson->subTeacher->assign($teachers[$lesson->subTeacher->token]);
             }
         }
     }

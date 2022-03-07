@@ -13,8 +13,8 @@ class Importer
     function readClasses(string $classFile): array
     {
         $classIt = new \Untisimport\Utils\TsvFileIterator($classFile, $this->encoding);
-
-        foreach ($classIt as $key => $value) {
+        $classes = array();
+        foreach ($classIt as $value) {
             $class = new UClass();
             if ($class->readLine($value)) {
                 $classes[$class->token] = $class;
@@ -26,8 +26,8 @@ class Importer
     function readDates(string $dateFile): array
     {
         $dateIt = new \Untisimport\Utils\TsvFileIterator($dateFile, $this->encoding);
-
-        foreach ($dateIt as $key => $value) {
+        $dates = array();
+        foreach ($dateIt as $value) {
             $date = new UDate();
             if ($date->readLine($value)) {
                 $dates[$date->week] = $date;
@@ -39,8 +39,8 @@ class Importer
     function readRooms(string $roomFile): array
     {
         $roomIt = new \Untisimport\Utils\TsvFileIterator($roomFile, $this->encoding);
-
-        foreach ($roomIt as $key => $value) {
+        $rooms = array();
+        foreach ($roomIt as $value) {
             $room = new URoom();
             if ($room->readLine($value)) {
                 $rooms[$room->token] = $room;
@@ -52,8 +52,8 @@ class Importer
     function readTeachers(string $teacherFile): array
     {
         $teacherIt = new \Untisimport\Utils\TsvFileIterator($teacherFile, $this->encoding);
-
-        foreach ($teacherIt as $key => $value) {
+        $teachers = array();
+        foreach ($teacherIt as $value) {
             $teacher = new UTeacher();
             if ($teacher->readLine($value)) {
                 $teachers[$teacher->token] = $teacher;
@@ -65,8 +65,8 @@ class Importer
     function readLessons(string $lessonFile): array
     {
         $lessonIt = new \Untisimport\Utils\TsvFileIterator($lessonFile, $this->encoding);
-
-        foreach ($lessonIt as $key => $value) {
+        $lessons = array();
+        foreach ($lessonIt as $value) {
             $lesson = new ULesson();
             if ($lesson->readLine($value)) {
                 $lessons[] = $lesson;
