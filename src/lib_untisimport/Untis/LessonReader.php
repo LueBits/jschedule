@@ -32,6 +32,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
     {
         $classes  = $this->importer->readClasses($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
         $dates    = $this->importer->readDates($this->untisDirectory . DIRECTORY_SEPARATOR . 'date.txt');
+        $subjects = $this->importer->readSubjects($this->untisDirectory . DIRECTORY_SEPARATOR . 'subject.txt');
         $rooms    = $this->importer->readRooms($this->untisDirectory . DIRECTORY_SEPARATOR . 'room.txt');
         $teachers = $this->importer->readTeachers($this->untisDirectory . DIRECTORY_SEPARATOR . 'teacher.txt');
         $lessons  = $this->importer->readLessons($this->untisDirectory . DIRECTORY_SEPARATOR . 'lesson.txt');
@@ -39,6 +40,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         $result = $this->createReplacementLessons($dates, $lessons);
         $this->assignTeachers($result, $teachers);
         $this->assignRooms($result, $rooms);
+        $this->assignSubjects($result, $subjects);
         $this->assignClasses($result, $classes);
         return $result;
     }
@@ -55,7 +57,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 continue;
             }
             $validWeeks[] = $date->week;
-            // first run to create cancelled hours
+            // first run to create cancelled lessons
             foreach ($lessons as $lesson) {
                 if (!array_key_exists($date->week, $lesson->weeks)) {
                     continue;
@@ -64,17 +66,17 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                     continue;
                 }
                 $replLesson = new Lesson();
-                $replLesson->assignPrimaryLesson($lesson, $date);
-                $replLesson->assignCanceledLesson($lesson, $date);
+                $replLesson->assignCanceledLesson($lesson, $date, 'Ausfall');
+                //$replLesson->assignCanceledLesson($lesson, $date);
                 $result[$lesson->getKey($date->week)] = $replLesson;
             }
-            // second run to create substituted hours
+            // second run to create substituted lessons
             foreach ($lessons as $lesson) {
                 if (!array_key_exists($date->week, $lesson->weeks)) {
                     continue;
                 }
 
-                if ($lesson->weeks[$date->week] == 'x' || $lesson->weeks[$date->week] == '0') {
+                if ($lesson->weeks[$date->week] != '1') {
                     continue;
                 }
                 if (array_key_exists($lesson->getKey($date->week), $result)) {
@@ -90,9 +92,9 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         return $result;
     }
 
-    private function assignTeachers(array &$lessons, array $teachers): void
+    private function assignTeachers(array &$lessons, array &$teachers): void
     {
-        foreach ($lessons as $lesson) {
+        foreach ($lessons as &$lesson) {
             if (!is_null($lesson->teacher) && array_key_exists($lesson->teacher->token, $teachers)) {
                 $lesson->teacher->assign($teachers[$lesson->teacher->token]);
             }
@@ -103,9 +105,9 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         }
     }
 
-    private function assignRooms(array &$lessons, array $rooms): void
+    private function assignRooms(array &$lessons, array &$rooms): void
     {
-        foreach ($lessons as $lesson) {
+        foreach ($lessons as &$lesson) {
             if (is_null($lesson->room)) {
                 continue;
             }
@@ -115,9 +117,22 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         }
     }
 
-    private function assignClasses(array &$lessons, array $classes): void
+    private function assignSubjects(array &$lessons, array &$subjects): void
     {
-        foreach ($lessons as $lesson) {
+        foreach ($lessons as &$lesson) {
+            if (!is_null($lesson->subject) && array_key_exists($lesson->subject->token, $subjects)) {
+                $lesson->subject->assign($subjects[$lesson->subject->token]);
+            }
+
+            if (!is_null($lesson->subSubject) && array_key_exists($lesson->subSubject->token, $subjects)) {
+                $lesson->subSubject->assign($subjects[$lesson->subSubject->token]);
+            }
+        }
+    }
+
+    private function assignClasses(array &$lessons, array &$classes): void
+    {
+        foreach ($lessons as &$lesson) {
             if (is_null($lesson->course)) {
                 continue;
             }

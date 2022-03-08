@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
 use Untisimport\Untis\LessonReader;
-use \Untisimport\Untis\UDate;
-use \Untisimport\Untis\ULesson;
 
 final class LessonReaderTest extends TestCase
 {
@@ -28,7 +26,8 @@ final class LessonReaderTest extends TestCase
     public function test_read_testdata(): void
     {
         $lessons = $this->sut->readLessons();
+        
         $this->assertNotNull($lessons);
-        $this->assertCount(12, $lessons);
+        $this->assertCount(127, $lessons);
     }
 }
