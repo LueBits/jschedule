@@ -67,7 +67,6 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 }
                 $replLesson = new Lesson();
                 $replLesson->assignCanceledLesson($lesson, $date, 'Ausfall');
-                //$replLesson->assignCanceledLesson($lesson, $date);
                 $result[$lesson->getKey($date->week)] = $replLesson;
             }
             // second run to create substituted lessons
@@ -108,11 +107,11 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
     private function assignRooms(array &$lessons, array &$rooms): void
     {
         foreach ($lessons as &$lesson) {
-            if (is_null($lesson->room)) {
-                continue;
-            }
-            if (array_key_exists($lesson->room->token, $rooms)) {
+            if (!is_null($lesson->room) && array_key_exists($lesson->room->token, $rooms)) {
                 $lesson->room->assign($rooms[$lesson->room->token]);
+            }
+            if (!is_null($lesson->subRoom) && array_key_exists($lesson->subRoom->token, $rooms)) {
+                $lesson->subRoom->assign($rooms[$lesson->subRoom->token]);
             }
         }
     }

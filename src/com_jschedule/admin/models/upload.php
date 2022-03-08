@@ -30,7 +30,18 @@ class JScheduleModelUpload extends JModelItem
         return $this->encoding;
     }
 
-    public function saveLessons(array &$lessons): int
+    public function import(string $folder): int
+    {
+        if ($folder == '') {
+            return 0;
+        }
+
+        $reader = \Untisimport\Factory::getLessonReader($folder, $this->getEncoding());
+        $lessons = $reader->readLessons();
+        return $this->saveLessons($lessons);
+    }
+
+    private function saveLessons(array &$lessons): int
     {
         if (JDEBUG) {
             self::log();
@@ -62,7 +73,7 @@ class JScheduleModelUpload extends JModelItem
         return $result;
     }
 
-    private function updateLesson(object &$lesson, int $id, string $hKey, string $date, bool $important, string $substituteToken): bool
+    private function updateLesson(object &$lesson, int $id, string $hKey, string $date, bool $important): bool
     {        
         if (JDEBUG) {
             self::log();
@@ -73,8 +84,7 @@ class JScheduleModelUpload extends JModelItem
         // changed for very date!
         $now = new \DateTime();
         $lessonDate = \DateTime::createFromFormat("Y-m-d", $date);
-        $dbo->important = $important || (date_diff($now->setTime(0,0,0), $lessonDate)->d == 0)
-                                     || (($lesson->substitute->token == 'A' || $substituteToken == 'A') && $lesson->substitute->token != $substituteToken);
+        $dbo->important = $important || (date_diff($now->setTime(0,0,0), $lessonDate)->d == 0);
         // don't allow to override the hints
         $dbo->hints = null;
         $db = JFactory::getDbo();
@@ -111,19 +121,25 @@ class JScheduleModelUpload extends JModelItem
         if (isset($lesson->comment)) {
             $result->hints = $lesson->comment;
         }
-        $result->substitute_token   = $lesson->substitute->token;
-        $result->substitute_long    = $lesson->substitute->getFullName();
         $result->date               = $lesson->date->format('Y-m-d');
         $result->hour               = $lesson->hour;
         $result->block              = intdiv($lesson->hour + 1, 2);
         $result->teacher_token      = $lesson->teacher->token;
-        $result->teacher_long       = $lesson->teacher->getFullName();
-        $result->lesson_token       = $lesson->lesson->subjectToken;
-        $result->lesson_long        = "";
+        $result->teacher_forename   = $lesson->teacher->firstName;
+        $result->teacher_surname    = $lesson->teacher->lastName;
+        $result->sub_teacher_token  = $lesson->subTeacher->token;
+        $result->sub_teacher_forename = $lesson->subTeacher->firstName;
+        $result->sub_teacher_surname= $lesson->subTeacher->lastName;
+        $result->subject_token      = $lesson->subject->token;
+        $result->subject_long       = $lesson->subject->name;
+        $result->sub_subject_token  = $lesson->subSubject->token;
+        $result->sub_subject_long   = $lesson->subSubject->name;
         $result->class_token        = $lesson->course->token;
         $result->class_long         = $lesson->course->name;
         $result->room_token         = $lesson->room->token;
         $result->room_long          = $lesson->room->name;
+        $result->sub_room_token     = $lesson->subRoom->token;
+        $result->sub_room_long      = $lesson->subRoom->name;
 
         return $result;
     }
@@ -140,7 +156,7 @@ class JScheduleModelUpload extends JModelItem
         // Create a new query object.
         $query = $db->getQuery(true);
         $hKeys = "'" . implode("','", array_keys($lessons)) . "'";
-        $query->select(array('id', 'h_key', 'date', 'substitute_token', 'important'))
+        $query->select(array('id', 'h_key', 'date', 'sub_teacher_token', 'important'))
             ->from($db->quoteName(self::TABLE_NAME))
             ->where($db->quoteName('h_key') . " IN (" . $hKeys . ')');
 
@@ -160,7 +176,7 @@ class JScheduleModelUpload extends JModelItem
             $res = false;
             if (array_key_exists($hKey, $hKeys)) {
                 $important = (bool)$hKeys[$hKey]['important'];
-                $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey, $hKeys[$hKey]['date'], $important, $hKeys[$hKey]['substitute_token']);
+                $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey, $hKeys[$hKey]['date'], $important);
             } else {
                 $res = $this->insertLesson($lesson, $hKey);
             }
@@ -178,7 +194,7 @@ class JScheduleModelUpload extends JModelItem
     {
         $result = array();
         /* @var $lesson Lesson */
-        foreach ($lessons as $lesson) {
+        foreach ($lessons as &$lesson) {
             $date = $lesson->date->format('Y-m-d');
             $hour = $lesson->hour;
             $course = $lesson->course->token;
