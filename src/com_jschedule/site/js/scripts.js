@@ -46,7 +46,7 @@ function toggleOrder(dir) {
 }
 let lastId = "";
 function setHeaderDir(id, order) {
-	setHeaderDirInternal(lastId, "");
+	if (lastId) setHeaderDirInternal(lastId, "");
 	setHeaderDirInternal(id, order);
 	lastId = id;
 }

@@ -46,12 +46,12 @@ $listDirn  = $this->escape($this->filter_order_Dir);
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_IMPORTANT', 'important', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_TOKEN', 'teacher_token', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_LONG', 'teacher_long', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUBSTITUTE_TOKEN', 'substitute_token', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUBSTITUTE_LONG', 'substitute_long', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_SURNAME', 'teacher_surname', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUB_TEACHER_TOKEN', 'sub_teacher_token', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUB_TEACHER_SURNAME', 'sub_teacher_surname', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HOUR', 'hour', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_BLOCK', 'block', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_LESSON_TOKEN', 'lesson_token', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUBJECT_TOKEN', 'subject_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CLASS_TOKEN', 'class_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ROOM_TOKEN', 'room_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'hints', $this->sortDirection, $this->sortColumn) ?></th>
@@ -83,17 +83,15 @@ $listDirn  = $this->escape($this->filter_order_Dir);
               ?>
             </td>
             <td>
-              <input type="checkbox" name="important" <?php if ($row->important) {
-                                                        echo "checked";
-                                                      } ?> readonly>
+              <input type="checkbox" name="important" <?php if ($row->important) { echo "checked"; } ?> readonly>
             </td>
             <td>
               <?= JHTML::_('link', $link, htmlspecialchars($row->teacher_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE'))) ?>
             </td>
             <td>
               <?php
-              if (!empty($row->teacher_long)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->teacher_long), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+              if (!empty($row->teacher_surname)) {
+                echo JHTML::_('link', $link, htmlspecialchars($row->teacher_surname), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
               } else {
                 echo '&nbsp;';
               }
@@ -101,8 +99,8 @@ $listDirn  = $this->escape($this->filter_order_Dir);
             </td>
             <td>
               <?php
-              if (!empty($row->substitute_token)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->substitute_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+              if (!empty($row->sub_teacher_token)) {
+                echo JHTML::_('link', $link, htmlspecialchars($row->sub_teacher_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
               } else {
                 echo '&nbsp;';
               }
@@ -110,8 +108,8 @@ $listDirn  = $this->escape($this->filter_order_Dir);
             </td>
             <td>
               <?php
-              if (!empty($row->substitute_long)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->substitute_long), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+              if (!empty($row->sub_teacher_surname)) {
+                echo JHTML::_('link', $link, htmlspecialchars($row->sub_teacher_surname), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
               } else {
                 echo '&nbsp;';
               }
@@ -137,8 +135,8 @@ $listDirn  = $this->escape($this->filter_order_Dir);
             </td>
             <td>
               <?php
-              if (!empty($row->lesson_token)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->lesson_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+              if (!empty($row->subject_token)) {
+                echo JHTML::_('link', $link, htmlspecialchars($row->subject_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
               } else {
                 echo '&nbsp;';
               }
