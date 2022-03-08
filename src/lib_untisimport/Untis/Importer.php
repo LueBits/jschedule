@@ -36,6 +36,19 @@ class Importer
         return $dates;
     }
 
+    function readSubjects(string $subjectFile): array
+    {
+        $subjectIt = new \Untisimport\Utils\TsvFileIterator($subjectFile, $this->encoding);
+        $subjects = array();
+        foreach ($subjectIt as $value) {
+            $subject = new USubject();
+            if ($subject->readLine($value)) {
+                $subjects[$subject->token] = $subject;
+            }
+        }
+        return $subjects;
+    }
+
     function readRooms(string $roomFile): array
     {
         $roomIt = new \Untisimport\Utils\TsvFileIterator($roomFile, $this->encoding);
