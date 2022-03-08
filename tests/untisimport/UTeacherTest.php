@@ -14,7 +14,6 @@ final class UTeacherTest extends TestCase
         $this->assertEquals($expected, $sut->getFullName());
     }
 
-
     public function test_getFullName_normal_2(): void
     {
         $sut = new \Untisimport\Untis\UTeacher("token");

@@ -11,7 +11,7 @@ final class LessonReaderTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->sut = new LessonReader(dirname(__FILE__) . "./testdata");
+        $this->sut = new LessonReader(dirname(__FILE__) . DIRECTORY_SEPARATOR . "testdata");
     }
     protected function tearDown(): void
     {
@@ -26,7 +26,7 @@ final class LessonReaderTest extends TestCase
     public function test_read_testdata(): void
     {
         $lessons = $this->sut->readLessons();
-        
+
         $this->assertNotNull($lessons);
         $this->assertCount(127, $lessons);
     }
