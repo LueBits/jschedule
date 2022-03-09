@@ -4,19 +4,19 @@ namespace Untisimport\Untis;
 
 class ULesson
 {
-  public string $teacherToken = "";
+  public string $teacherToken = '';
   public int $weekDay = WeekDay::Monday; //1=Mo, 2=Di .. 7=So; TODO create enum for it
   public int $classHour = 0;
-  public string $subjectToken = "";
-  public string $roomToken = "";
+  public string $subjectToken = '';
+  public string $roomToken = '';
   public int $lessonCode = 0;
-  public string $classToken = "";
-  public string $weekCode = "";
+  public string $classToken = '';
+  public string $weekCode = '';
   public array $weeks;
 
-  function __construct(string $subjectToken = "")
+  function __construct(string $subjectToken = '')
   {
-    $this->subjectToken = $subjectToken ?? "";
+    $this->subjectToken = $subjectToken ?? '';
   }
 
   public function getKey(int $week): string

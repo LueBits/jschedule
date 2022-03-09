@@ -28,12 +28,12 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = array(
                 'important',
-                'teacher_token',
-                'substitute_token',
+                'teacher_surname',
+                'sub_teacher_surname',
                 'hour',
-                'lesson_token',
+                'sub_subject_token',
                 'class_token',
-                'room_token',
+                'sub_room_token',
                 'hints'
             );
         }
@@ -81,11 +81,11 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
-        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_long', 'substitute_token', 'substitute_long', 'hour', 'block', 'lesson_token', 'lesson_long', 'class_token', 'class_long', 'hints', 'room_token', 'room_long', 'date')));
+        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')));
         $query->from($db->quoteName('#__js_schedules'));
         $query->where($db->quoteName('published') . ' = 1');
         $query->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")));
-        $query->order('class_token ASC,hour ASC,teacher_token ASC,lesson_token ASC,substitute_token ASC,room_token ASC');
+        $query->order('class_token ASC,hour ASC,teacher_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
 
         return $query;
     }
@@ -111,26 +111,6 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return is_null($result) ? "" : $result;
     }
 
-    private function getSchedule($dateStr = null): array
-    {
-        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
-        if (JDEBUG) {
-            JLog::add("dateStr: " . $dateStr, JLog::DEBUG);
-        }
-        // Create a new query object.
-        $db = JFactory::getDBO();
-        $query = $db->getQuery(true);
-
-        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_long', 'substitute_token', 'substitute_long', 'hour', 'block', 'lesson_token', 'lesson_long', 'class_token', 'class_long', 'hints', 'room_token', 'room_long', 'date')));
-        $query->from($db->quoteName('#__js_schedules'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
-        $query->order('class_token ASC,hour ASC,teacher_token ASC,lesson_token ASC,substitute_token ASC,room_token ASC');
-        $db->setQuery($query);
-        $schedule = $db->loadObjectList();
-        return $schedule ? $this->compactSchedule($schedule) : array();
-    }
-
     private function mapSortColumn(string $column): string
     {
         $result = '';
@@ -142,16 +122,16 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
                 $result = 'important';
                 break;
             case 'lesson':
-                $result = 'lesson_token';
+                $result = 'sub_subject_token';
                 break;
             case 'substitute':
-                $result = 'substitute_token';
+                $result = 'sub_teacher_surname';
                 break;
             case 'room':
-                $result =  'room_token';
+                $result =  'sub_room_token';
                 break;
             case 'teacher':
-                $result =  'teacher_token';
+                $result =  'teacher_surname';
                 break;
             default:
                 $result =  'block';
@@ -233,15 +213,15 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     {
         assert($a);
         assert($b);
-
+//TODO auf die richtigen Spalten umstellen (Surname)
         $result = true;
         if (
             $a->date != $b->date ||
             $a->teacher_token != $b->teacher_token ||
-            $a->substitute_token != $b->substitute_token ||
-            $a->lesson_token != $b->lesson_token ||
+            $a->sub_teacher_token != $b->sub_teacher_token ||
+            $a->sub_subject_token != $b->sub_subject_token ||
             $a->class_token != $b->class_token ||
-            $a->room_token != $b->room_token
+            $a->sub_room_token != $b->sub_room_token
         ) {
             $result = false;
         }

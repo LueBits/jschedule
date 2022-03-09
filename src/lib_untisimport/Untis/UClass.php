@@ -4,13 +4,13 @@ namespace Untisimport\Untis;
 
 class UClass
 {
-  public string $token = "";
-  public string $name = "";
+  public string $token = '';
+  public string $name = '';
 
-  function __construct(string $token = "", string $name = null)
+  function __construct(string $token = '', string $name = null)
   {
-    $this->token = $token ?? "";
-    $this->name = $name ?? "";
+    $this->token = $token ?? '';
+    $this->name = $name ?? '';
   }
 
   public function readLine(string $line): bool
