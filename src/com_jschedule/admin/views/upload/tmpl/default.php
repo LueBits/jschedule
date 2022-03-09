@@ -10,11 +10,10 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
-echo "template";
 ?>
 <form action="index.php?option=com_jschedule&view=schedules" method="GET" id="adminForm" name="adminForm">
+    <?= $this->count ?><?= JText::_('COM_JSCHEDULE_UPLOAD_ITEMS_IMPORTED') ?>
 
     <input type="hidden" name="task" value="" />
-
     <?= JHtml::_('form.token') ?>
 </form>
