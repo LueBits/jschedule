@@ -11,9 +11,6 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use phpDocumentor\Reflection\DocBlock\Tags\Var_;
-use \Untisimport\Schedule\Lesson;
-
 /**
  * HelloWorld Model
  *
@@ -23,12 +20,7 @@ class JScheduleModelUpload extends JModelItem
 {
     private const MAX_VALUES = 200;
     private const TABLE_NAME = '#__js_schedules';
-    private string $encoding = "CP1252";
-
-    public function getEncoding(): string
-    {
-        return $this->encoding;
-    }
+    private string $encoding = "CP1252";    
 
     public function import(string $folder): int
     {
@@ -36,28 +28,19 @@ class JScheduleModelUpload extends JModelItem
             return 0;
         }
 
-        $reader = \Untisimport\Factory::getLessonReader($folder, $this->getEncoding());
+        $reader = \Untisimport\Factory::getLessonReader($folder, $this->encoding);
         $lessons = $reader->readLessons();
-        return $this->saveLessons($lessons);
+        $result = $this->saveLessons($lessons);
+
+        $this->setState('upload', $result);
+        return $result;
     }
 
     private function saveLessons(array &$lessons): int
     {
-        if (JDEBUG) {
-            self::log();
-        }
         $hashedLessons = $this->hashLessons($lessons);
-        if (JDEBUG) {
-            self::log();
-        }
         $result = $this->saveHashedLessons($hashedLessons);
-        if (JDEBUG) {
-            self::log();
-        }
         unset($hashedLessons);
-        if (JDEBUG) {
-            self::log();
-        }
         return $result;
     }
 
@@ -75,9 +58,6 @@ class JScheduleModelUpload extends JModelItem
 
     private function updateLesson(object &$lesson, int $id, string $hKey, string $date, bool $important): bool
     {        
-        if (JDEBUG) {
-            self::log();
-        }
         // Get a db connection.
         $dbo = $this->mapToDbObject($lesson, $hKey);
         $dbo->id = $id;
@@ -146,10 +126,6 @@ class JScheduleModelUpload extends JModelItem
 
     private function saveHashedSlicedLessons(array &$lessons): int
     {
-        if (JDEBUG) {
-            self::log();
-        }
-
         $result = 0;
         // Get a db connection.
         $db = JFactory::getDbo();
@@ -163,15 +139,9 @@ class JScheduleModelUpload extends JModelItem
         $db->setQuery($query);
         $hKeys = $db->loadAssocList('h_key');
 
-        if (JDEBUG) {
-            self::log();
-        }
         $query->clear();
         $query = null;
         $db = null;
-        if (JDEBUG) {
-            self::log();
-        }
         foreach ($lessons as $hKey => $lesson) {
             $res = false;
             if (array_key_exists($hKey, $hKeys)) {
