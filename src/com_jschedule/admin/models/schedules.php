@@ -42,6 +42,7 @@ class JScheduleModelSchedules extends JModelList
                 'class_token',
                 'room_token',
                 'hints',
+                'changed_at',
                 'published'
             );
         }
