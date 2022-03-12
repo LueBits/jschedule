@@ -68,7 +68,7 @@ class JScheduleViewHints extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $title = JText::_('COM_JSCHEDULE_MANAGER_Hints');
+        $title = JText::_('COM_JSCHEDULE_MANAGER_HINTS');
         if ($this->pagination->total) {
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
