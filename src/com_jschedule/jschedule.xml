@@ -64,6 +64,7 @@
       <filename>index.html</filename>
       <filename>jschedule.php</filename>
       <filename>controller.php</filename>
+      <filename>config.xml</filename>
       <folder>language</folder>
       <folder>models</folder>
       <folder>sql</folder>
