@@ -37,7 +37,7 @@ class JScheduleViewJSchedule extends JViewLegacy
         $state = $this->get('State');
         $this->sortDirection= $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
-        $this->selectedDate = date('Y-m-d');
+        $this->selectedDate = $this->getSelectedDate();
         $state->set('list.date', $this->selectedDate);
 
         $hint = $this->get('Hint');
@@ -71,5 +71,20 @@ class JScheduleViewJSchedule extends JViewLegacy
         }
         // Display the view
         parent::display($tpl);
+    }
+
+    private function getSelectedDate() {
+        $app = JFactory::getApplication();
+        $params = $app->getParams();
+        $str = $params->get('switch_time');
+        if (($switch_time = strtotime($str)) === false) {
+            return date('Y-m-d');
+        }
+        
+        //TODO
+        //return the right day
+        // next workday
+        // next day if current time is behind switch_time
+        return date('Y-m-d');
     }
 }
