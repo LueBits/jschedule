@@ -35,9 +35,9 @@ class JScheduleViewJSchedule extends JViewLegacy
         // Assign data to the view
         $this->title = "Some Titel";
         $state = $this->get('State');
-        $this->sortDirection= $state->get('list.direction');
+        $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
-        $this->selectedDate = $this->getSelectedDate();
+        $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         $state->set('list.date', $this->selectedDate);
 
         $hint = $this->get('Hint');
@@ -73,18 +73,22 @@ class JScheduleViewJSchedule extends JViewLegacy
         parent::display($tpl);
     }
 
-    private function getSelectedDate() {
+    private function getSelectedDate()
+    {
+        $model = $this->getModel();
         $app = JFactory::getApplication();
         $params = $app->getParams();
         $str = $params->get('switch_time');
-        if (($switch_time = strtotime($str)) === false) {
-            return date('Y-m-d');
+        if (strtotime($str) === false) {
+            return $model->getNextScheduleDate(date_create());
         }
-        
-        //TODO
-        //return the right day
-        // next workday
-        // next day if current time is behind switch_time
-        return date('Y-m-d');
+        $date = \DateTime::createFromFormat('H:i', $str);
+        $now = date_create();
+        if ($now >= $date) {
+            return $model->getNextScheduleDate($date);
+        }
+        // go one day back to find the right interval
+        $date->sub(new DateInterval('P1D'));
+        return $model->getNextScheduleDate($date);
     }
 }

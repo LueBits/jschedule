@@ -42,7 +42,6 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
     public function getNextScheduleDate(\DateTime $dt): \DateTime
     {
-        var_dump($this->getNextWorkDay($dt));
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('date')));
@@ -87,17 +86,16 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
             return true;
         }
         $year = $dt->format('Y');
-        $timestamp = easter_date($year);
-        $easter = new \DateTime();
-        $easter->setTimeStamp($timestamp);        
+        $st = easter_date($year);
+        $easter = new \DateTime("@$st"); 
         if ($dt < $easter) {
             return false;
         }
 
         $days = $dt->diff($easter)->days;
-        $result = ($days == 0);
-        $result |= ($days == 1);
-        $result |= ($days == 50);
+        $result = ($days == -2);    // Karfreitag
+        $result |= ($days == 1);    // Ostermontag
+        $result |= ($days == 50);   // Pfingstmontag
         return $result;
     }
 
@@ -134,12 +132,13 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     protected function getListQuery()
     {
         $app = JFactory::getApplication();
-        $date = date_create($this->getState('list.date', null));
-        if (!$date) {
+        $date_str = $this->getState('list.date', null);        
+        if (!$date_str) {
             $app->enqueueMessage('No date given.');
             return false;
         }
 
+        $date = date_create($date_str);
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')));
