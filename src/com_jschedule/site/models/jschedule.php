@@ -40,8 +40,67 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         parent::__construct($config);
     }
 
+    public function getNextScheduleDate(\DateTime $dt): \DateTime
+    {
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $query->select($db->quoteName(array('date')));
+        $query->from($db->quoteName('#__js_schedules'));
+        $query->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
+        $query->order('date ASC');
+        $query->setLimit(1, 0);
+        $db->setQuery($query);
+        $row = $db->loadRow();
+        if (is_null($row)) {
+            return $this->getNextWorkDay($dt);
+        }
+        return date_create($row[0]);
+    }
+
+    private function getNextWorkDay(\DateTime $dt): \DateTime
+    {
+        $result = $dt;
+        do {
+            $result->add(new DateInterval('P1D'));
+        } while ($this->isWeekend($result) || $this->isPublicHoliday($result));
+        return $result;
+    }
+
+    private function isWeekend(\DateTime $dt): bool
+    {
+        $weekday = $dt->format('N'); //1=Monday, 7=Sunday
+        return $weekday > 5;
+    }
+
+    private function isPublicHoliday(\DateTime $dt): bool
+    {
+        $result = false;
+        $short = $dt->format('d.m');
+        $result = $short == '01.01';
+        $result |= ($short == '01.05');
+        $result |= ($short == '03.10');
+        $result |= ($short == '31.10');
+        $result |= ($short == '25.12');
+        $result |= ($short == '26.12');
+        if ($result) {
+            return true;
+        }
+        $year = $dt->format('Y');
+        $st = easter_date($year);
+        $easter = new \DateTime("@$st"); 
+        if ($dt < $easter) {
+            return false;
+        }
+
+        $days = $dt->diff($easter)->days;
+        $result = ($days == -2);    // Karfreitag
+        $result |= ($days == 1);    // Ostermontag
+        $result |= ($days == 50);   // Pfingstmontag
+        return $result;
+    }
+
     protected function populateState($ordering = null, $direction = null)
-    {        
+    {
         parent::populateState('hour', 'ASC');
     }
 
@@ -73,12 +132,13 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     protected function getListQuery()
     {
         $app = JFactory::getApplication();
-        $date = date_create($this->getState('list.date', null));
-        if (!$date) {
+        $date_str = $this->getState('list.date', null);        
+        if (!$date_str) {
             $app->enqueueMessage('No date given.');
             return false;
         }
 
+        $date = date_create($date_str);
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')));
@@ -213,7 +273,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     {
         assert($a);
         assert($b);
-//TODO auf die richtigen Spalten umstellen (Surname)
+        //TODO auf die richtigen Spalten umstellen (Surname)
         $result = true;
         if (
             $a->date != $b->date ||

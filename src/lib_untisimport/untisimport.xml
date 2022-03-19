@@ -6,7 +6,7 @@
     <copyright>Copyright (C) 2005 - 2013 Open Source Matters. All rights reserved.</copyright>
     <license>The MIT License.</license>
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
-    <version>0.5.0-31-uploadzusammenfassung-erstellen.1</version>
+    <version>0.5.0-32-farbliche-markierung-importierter-zeilen.1</version>
     <description>A reader for UNTIS-exports.</description>
     <libraryname>Lenne/Untisimport</libraryname>
     <files>
