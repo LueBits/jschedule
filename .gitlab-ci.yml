@@ -15,10 +15,10 @@ before_script:
   # Install dependencies
   - bash ci/docker_install.sh > /dev/null
 
-# setversion:
-#   stage: build
-#   script:
-#     - ci/write_semver.sh src/lib_untisimport/untisimport.xml
+setversion:
+  stage: build
+  script:
+    - ci/write_semver.sh src/lib_untisimport/untisimport.xml
 
 untisimport:
   stage: test
