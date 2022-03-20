@@ -16,6 +16,7 @@ require_once(JPATH_COMPONENT . "/views/jschedule/helpers.php");
 
 $mustache   = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
 $hint_tpl   = MustacheFactory::getHintTemplate();
+$sum_tpl    = MustacheFactory::getSumTemplate();
 $schedule_tpl = MustacheFactory::getScheduleTemplate();
 ?>
 <script>
@@ -26,7 +27,7 @@ $schedule_tpl = MustacheFactory::getScheduleTemplate();
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
 <script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
-<h1><?= htmlspecialchars($this->title) ?></h1>
+<h1><?= JText::_('COM_JSCHEDULE_SCHEDULE_TITLE') ?></h1>
 
 <div class="calendar-container">
     <input class=flatpickr type=text placeholder="Select Date.." />
@@ -47,6 +48,9 @@ $schedule_tpl = MustacheFactory::getScheduleTemplate();
 </div>
 <div id="schedule" class="schedule-container">
     <?php echo $mustache->render($schedule_tpl, array('data' => $this->data)); ?>
+</div>
+<div id="sum" class="sum-container">
+    <?php echo $mustache->render($sum_tpl, array('data' => $this->data)); ?>
 </div>
 <input type="hidden" name="filter_date" value="<?php echo $this->selectedDate; ?>" />
 <input type="hidden" name="filter_order" value="<?php echo $this->sortColumn; ?>" />

@@ -59,6 +59,19 @@ TPL;
 TPL;
     }
 
+    public static function getSumTemplate()
+    {
+        return <<<TPL
+{{#data}}        
+{{#sum}}
+    <div class="flex-container">
+        Letzte Änderung: {{{sum}}}
+    </div>
+{{/sum}}
+{{/data}}
+TPL;
+    }
+
     public static function enableCssClasses(&$records)
     {
         foreach ($records as &$row) {
