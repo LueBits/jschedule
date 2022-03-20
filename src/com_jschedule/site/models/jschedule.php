@@ -87,7 +87,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         }
         $year = $dt->format('Y');
         $st = easter_date($year);
-        $easter = new \DateTime("@$st"); 
+        $easter = new \DateTime("@$st");
         if ($dt < $easter) {
             return false;
         }
@@ -132,7 +132,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     protected function getListQuery()
     {
         $app = JFactory::getApplication();
-        $date_str = $this->getState('list.date', null);        
+        $date_str = $this->getState('list.date', null);
         if (!$date_str) {
             $app->enqueueMessage('No date given.');
             return false;
@@ -145,18 +145,19 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query->from($db->quoteName('#__js_schedules'));
         $query->where($db->quoteName('published') . ' = 1');
         $query->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")));
-        $query->order('class_token ASC,hour ASC,teacher_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
+        $query->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
 
         return $query;
     }
 
-    public function getLastChangeDate($dateStr = null): string{
+    public function getLastChangeDate($dateStr = null): string
+    {
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $query->select('MAX('.$db->quoteName('changed_at').') AS last_change');
+        $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change');
         $query->from($db->quoteName('#__js_schedules'));
         $query->where($db->quoteName('published') . ' = 1');
         $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
@@ -254,12 +255,15 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $result = array();
         $i = 0;
         while ($i < $max) {
-            $a = $schedule[$i];
+            $a = &$schedule[$i];
             array_push($result, $a);
             for ($k = $i + 1; $k < $max; $k++) {
-                $b = $schedule[$k];
-                if ($this->equals($a, $b)) {
-                    $this->compact($a, $b);
+                $b = &$schedule[$k];
+                if ($this->equalsTeacher($a, $b)) {
+                    $this->compactTeacher($a, $b);
+                    $i++;
+                } elseif ($this->equalsBlock($a, $b)) {
+                    $this->compactBlock($a, $b);
                     $i++;
                 } else {
                     break;
@@ -270,37 +274,63 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return $result;
     }
 
-    private function compact(object &$a, object &$b): void
+    private function compactBlock(object &$a, object &$b): void
     {
         assert($a);
         assert($b);
         $delimiter = "/";
         $a->important = $a->important || $b->important;
         $a->hints .= $b->hints;
-        $a->hour .= $delimiter . $b->hour;
+        if (!strpos($a->hour, $b->hour)) {
+            $a->hour .= $delimiter . $b->hour;
+        }
         $parts = explode($delimiter, $a->block);
         if (end($parts) != $b->block) {
             $a->block .= $delimiter . $b->block;
         }
     }
 
-    private function equals(object &$a, object &$b): bool
+    private function equalsBlock(object &$a, object &$b): bool
     {
         assert($a);
         assert($b);
-        //TODO auf die richtigen Spalten umstellen (Surname)
-        $result = true;
-        if (
-            $a->date != $b->date ||
-            $a->teacher_token != $b->teacher_token ||
-            $a->sub_teacher_token != $b->sub_teacher_token ||
-            $a->sub_subject_token != $b->sub_subject_token ||
-            $a->class_token != $b->class_token ||
-            $a->sub_room_token != $b->sub_room_token
-        ) {
-            $result = false;
-        }
+        return ($a->date === $b->date &&
+            $a->block === $b->block &&
+            $a->teacher_token === $b->teacher_token
+        );
+    }
 
+    private function compactTeacher(object &$a, object &$b): void
+    {
+        assert($a);
+        assert($b);
+        $a->important = $a->important || $b->important;
+        $a->hints .= $b->hints;
+        $a->class_token = $this->getCompactedClass($a->class_token, $b->class_token);
+        $a->class_long = $this->getCompactedClass($a->class_long, $b->class_long);
+    }
+
+    private function getCompactedClass(string $class_a, string $class_b): string
+    {
+        $result = '';
+        for ($i = 0; $i < min(strlen($class_a), strlen($class_b)); ++$i) {
+            if ($class_a[$i] === $class_b[$i]) {
+                $result .= $class_a[$i];
+            }
+        }
+        $result = rtrim($result, '/');
+        $result = rtrim($result, '\\');
+        $result = rtrim($result, '_');
+        $result = rtrim($result, '-');
         return $result;
+    }
+
+    private function equalsTeacher(object &$a, object &$b): bool
+    {
+        assert($a);
+        assert($b);
+        return ($a->date === $b->date &&
+            $a->hour === $b->hour &&
+            $a->teacher_token === $b->teacher_token);
     }
 }
