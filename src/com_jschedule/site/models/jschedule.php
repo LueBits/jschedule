@@ -150,6 +150,21 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return $query;
     }
 
+    public function getLastChangeDate($dateStr = null): string{
+        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
+        // Create a new query object.
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->select('MAX('.$db->quoteName('changed_at').') AS last_change');
+        $query->from($db->quoteName('#__js_schedules'));
+        $query->where($db->quoteName('published') . ' = 1');
+        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+        $db->setQuery($query);
+        $result = $db->loadResult();
+        return is_null($result) ? "" : $result;
+    }
+
     /**
      * Get the hint from the day
      *

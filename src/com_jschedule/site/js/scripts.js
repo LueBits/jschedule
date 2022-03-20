@@ -85,6 +85,8 @@ function displaySchedule(result) {
 		jQuery("#hint").html(html);
 		html = Mustache.render(schedule_tpl, { data: result.data });
 		jQuery("#schedule").html(html);
+		html = Mustache.render(sum_tpl, { data: result.data });
+		jQuery("#sum").html(html);
 	} else {
 		var msg = result.message;
 		if ((result.messages) && (result.messages.error)) {
