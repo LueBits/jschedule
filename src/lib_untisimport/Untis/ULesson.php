@@ -5,7 +5,7 @@ namespace Untisimport\Untis;
 class ULesson
 {
   public string $teacherToken = '';
-  public int $weekDay = WeekDay::Monday; //1=Mo, 2=Di .. 7=So; TODO create enum for it
+  public int $weekDay = WeekDay::Monday; //1=Mo, 2=Di .. 7=So
   public int $classHour = 0;
   public string $subjectToken = '';
   public string $roomToken = '';
@@ -19,9 +19,14 @@ class ULesson
     $this->subjectToken = $subjectToken ?? '';
   }
 
-  public function getKey(int $week): string
+  public function getClassKey(int $week): string
   {
     return "$week-$this->weekDay-$this->classHour-$this->classToken";
+  }
+
+  public function getTeacherKey(int $week): string
+  {
+    return "$week-$this->weekDay-$this->classHour-$this->teacherToken";
   }
 
   public function readLine(string $line): bool

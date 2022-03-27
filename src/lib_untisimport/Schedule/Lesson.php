@@ -23,6 +23,7 @@ class Lesson
     public URoom $room;
     public URoom $subRoom;
     public string $comment;
+    public string $tag;
 
     function __construct()
     {
@@ -35,6 +36,7 @@ class Lesson
         $this->subRoom   = new URoom();
         $this->subSubject= new USubject();
         $this->comment   = '';
+        $this->tag       = '';
     }
 
     public function assignCanceledLesson(ULesson &$lesson, UDate &$date, string $comment='')
