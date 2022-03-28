@@ -167,8 +167,9 @@ class JScheduleModelUpload extends JModelItem
         foreach ($lessons as &$lesson) {
             $date = $lesson->date->format('Y-m-d');
             $hour = $lesson->hour;
+            $teacher = $lesson->teacher->token;
             $course = $lesson->course->token;
-            $key = hash('md5', "$date-$hour-$course");
+            $key = hash('md5', "$date-$hour-$teacher-$course");
             $result[$key] = $lesson;
         }
         return $result;

@@ -78,6 +78,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 }
             }
             // second run to create substituted lessons
+            $orphaned = array();
             foreach ($lessons as $lesson) {
                 if (!array_key_exists($date->week, $lesson->weeks)) {
                     continue;
@@ -93,6 +94,24 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                     if ($i >= 0) {
                         $replLesson = &$values[$i];
                         $replLesson->assignReplacementLesson($lesson, $date);
+                    } else {
+                        $orphaned[] = $lesson;
+                    }
+                } else {
+                    //     // TODO regular lessons?
+                    //     // echo "not catched!";
+                    //     // var_dump($lesson);
+                }
+            }
+            // process orphaned
+            foreach ($orphaned as $lesson) {
+                $key = $lesson->getClassKey($date->week);
+                if (array_key_exists($key, $buffer)) {
+                    $values = &$buffer[$key];
+                    $i = $this->getFirstMatchIndex($values);
+                    if ($i >= 0) {
+                        $replLesson = &$values[$i];
+                        $replLesson->assignReplacementLesson($lesson, $date);
                     }
                 } else {
                     //     // TODO regular lessons?
@@ -104,6 +123,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
 
         $result = array();
         $this->flattenBuffer($buffer, $result);
+        var_dump($result);
         return $result;
     }
 
@@ -160,6 +180,21 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 $value->tag = 'done';
                 break;
             }
+        }
+        return $result;
+    }
+
+    private function getFirstMatchIndex(array &$values): int
+    {
+        $result = -1;
+        for ($i = 0; $i < count($values); $i++) {
+            $value = &$values[$i];
+            if ($value->tag == 'done') {
+                continue;
+            }
+            $result = $i;
+            $value->tag = 'done';
+            break;
         }
         return $result;
     }
