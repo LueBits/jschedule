@@ -123,7 +123,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
 
         $result = array();
         $this->flattenBuffer($buffer, $result);
-        var_dump($result);
+        //$this->compress($result);
         return $result;
     }
 

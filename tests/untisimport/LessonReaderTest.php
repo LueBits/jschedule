@@ -28,6 +28,6 @@ final class LessonReaderTest extends TestCase
         $lessons = $this->sut->readLessons();
 
         $this->assertNotNull($lessons);
-        $this->assertCount(127, $lessons);
+        $this->assertCount(152, $lessons);
     }
 }
