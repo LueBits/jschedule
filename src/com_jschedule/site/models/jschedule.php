@@ -125,7 +125,6 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $this->setState('list.limit', 10000);   // prevent for useless pagination logic
         $items = parent::getItems();
         $items = $items ? $this->compactSchedule($items) : array();
-
         return $this->orderSchedule($items);
     }
 
@@ -259,10 +258,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
             array_push($result, $a);
             for ($k = $i + 1; $k < $max; $k++) {
                 $b = &$schedule[$k];
-                if ($this->equalsTeacher($a, $b)) {
-                    $this->compactTeacher($a, $b);
-                    $i++;
-                } elseif ($this->equalsBlock($a, $b)) {
+                if ($this->equalsBlock($a, $b)) {
                     $this->compactBlock($a, $b);
                     $i++;
                 } else {
@@ -297,40 +293,6 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return ($a->date === $b->date &&
             $a->block === $b->block &&
             $a->teacher_token === $b->teacher_token
-        );
-    }
-
-    private function compactTeacher(object &$a, object &$b): void
-    {
-        assert($a);
-        assert($b);
-        $a->important = $a->important || $b->important;
-        $a->hints .= $b->hints;
-        $a->class_token = $this->getCompactedClass($a->class_token, $b->class_token);
-        $a->class_long = $this->getCompactedClass($a->class_long, $b->class_long);
-    }
-
-    private function getCompactedClass(string $class_a, string $class_b): string
-    {
-        $result = '';
-        for ($i = 0; $i < min(strlen($class_a), strlen($class_b)); ++$i) {
-            if ($class_a[$i] === $class_b[$i]) {
-                $result .= $class_a[$i];
-            }
-        }
-        $result = rtrim($result, '/');
-        $result = rtrim($result, '\\');
-        $result = rtrim($result, '_');
-        $result = rtrim($result, '-');
-        return $result;
-    }
-
-    private function equalsTeacher(object &$a, object &$b): bool
-    {
-        assert($a);
-        assert($b);
-        return ($a->date === $b->date &&
-            $a->hour === $b->hour &&
-            $a->teacher_token === $b->teacher_token);
+            );
     }
 }

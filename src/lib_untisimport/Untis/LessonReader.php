@@ -68,12 +68,13 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 $replLesson = new Lesson();
                 $replLesson->assignCanceledLesson($lesson, $date, 'Ausfall');
                 $key = $lesson->getClassKey($date->week);
+
                 if (array_key_exists($key, $buffer)) {
                     $values = &$buffer[$key];
                     $values[] = $replLesson;
                 } else {
                     $values = array();
-                    array_push($values, $replLesson);
+                    $values[] = $replLesson;
                     $buffer[$key] = $values;
                 }
             }
@@ -123,7 +124,6 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
 
         $result = array();
         $this->flattenBuffer($buffer, $result);
-        //$this->compress($result);
         return $result;
     }
 

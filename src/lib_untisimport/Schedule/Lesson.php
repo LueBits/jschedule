@@ -30,16 +30,16 @@ class Lesson
         $this->date      = new \DateTime();
         $this->teacher   = new UTeacher();
         $this->course    = new UClass();
-        $this->subTeacher= new UTeacher();
+        $this->subTeacher = new UTeacher();
         $this->subject   = new USubject();
         $this->room      = new URoom();
         $this->subRoom   = new URoom();
-        $this->subSubject= new USubject();
+        $this->subSubject = new USubject();
         $this->comment   = '';
         $this->tag       = '';
     }
 
-    public function assignCanceledLesson(ULesson &$lesson, UDate &$date, string $comment='')
+    public function assignCanceledLesson(ULesson &$lesson, UDate &$date, string $comment = '')
     {
         $this->setDate($date, $lesson->weekDay - 1);
         $this->weekDay = $lesson->weekDay;
