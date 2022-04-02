@@ -28,12 +28,11 @@ CREATE TABLE `#__js_schedules` (
 	`changed_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`),
-	CONSTRAINT uc_date_hour_class UNIQUE (`date`, `hour`, `teacher_token`, `class_token`)
+	CONSTRAINT uc_date_hour_teacher_class UNIQUE (`date`, `hour`, `teacher_token`, `class_token`)
 ) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
 
 CREATE TABLE `#__js_tmp_schedules` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
-	`h_key`				CHAR(32) 	NOT NULL,
 	`date`				DATE 		NOT NULL,
 	`important` 		TINYINT(1)	NOT NULL DEFAULT '0',
 	`teacher_token` 	VARCHAR(10) NOT NULL,

@@ -140,11 +140,11 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $date = date_create($date_str);
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
-        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')));
-        $query->from($db->quoteName('#__js_schedules'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")));
-        $query->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
+        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')))
+            ->from($db->quoteName('#__js_schedules'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")))
+            ->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
 
         return $query;
     }
@@ -156,12 +156,15 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change');
-        $query->from($db->quoteName('#__js_schedules'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+        $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change')
+            ->from($db->quoteName('#__js_schedules'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
         $db->setQuery($query);
         $result = $db->loadResult();
+        $query->clear();
+        $query = null;
+        unset($db);
         return is_null($result) ? "" : $result;
     }
 
@@ -177,12 +180,16 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $query->select($db->quoteName(array('hints')));
-        $query->from($db->quoteName('#__js_hints'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+        $query->select($db->quoteName(array('hints')))
+            ->from($db->quoteName('#__js_hints'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+
         $db->setQuery($query);
         $result = $db->loadResult();
+        $query->clear();
+        $query=null;
+        unset($db);
         return is_null($result) ? "" : $result;
     }
 
@@ -293,6 +300,6 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return ($a->date === $b->date &&
             $a->block === $b->block &&
             $a->teacher_token === $b->teacher_token
-            );
+        );
     }
 }

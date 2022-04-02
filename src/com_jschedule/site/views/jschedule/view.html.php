@@ -38,9 +38,6 @@ class JScheduleViewJSchedule extends JViewLegacy
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         $state->set('list.date', $this->selectedDate);
         
-        // DEBUG TODO
-        $state->set('list.date', '2022-01-18');
-
         $hint = $this->get('Hint');
         $items = $this->get('Items');
         $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
