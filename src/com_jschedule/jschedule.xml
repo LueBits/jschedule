@@ -8,7 +8,7 @@
   <authorUrl>https://www.luehrix.de</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
-  <version>0.4.0-beta.5</version>
+  <version>0.5.0-52-fehlende-untis-daten-importieren.1</version>
   <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
@@ -64,6 +64,7 @@
       <filename>index.html</filename>
       <filename>jschedule.php</filename>
       <filename>controller.php</filename>
+      <filename>config.xml</filename>
       <folder>language</folder>
       <folder>models</folder>
       <folder>sql</folder>

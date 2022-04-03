@@ -43,14 +43,24 @@ class JScheduleViewJSchedule extends JViewLegacy
 
         $model = $this->getModel();
         $hint  = $model->getHint($selectedDate);
-        $items = $model->getItems();
+        $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
+        $items = $model->getItems();        
         if (!$items) {
             $app->enqueueMessage('No items found.');
             echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_ITEMS'), true);
             return;
         }
         MustacheFactory::enableCssClasses($items);
-        $data   = array('hint' => $hint, 'schedule' => $items);
+        $data   = array('hint' => $hint, 'schedule' => $items, 'sum' => $lastChange);
         echo new JResponseJson($data);
+    }
+
+    private function formatDateTime(string $dateStr): string
+    {
+        if (is_null($dateStr) || $dateStr === '') {
+            return '';
+        }
+        $date = date_create($dateStr);
+        return date_format($date, 'd.m.Y H:i:s');
     }
 }

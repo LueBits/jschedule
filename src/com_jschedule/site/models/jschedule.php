@@ -28,20 +28,79 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = array(
                 'important',
-                'teacher_token',
-                'substitute_token',
+                'teacher_surname',
+                'sub_teacher_surname',
                 'hour',
-                'lesson_token',
+                'sub_subject_token',
                 'class_token',
-                'room_token',
+                'sub_room_token',
                 'hints'
             );
         }
         parent::__construct($config);
     }
 
+    public function getNextScheduleDate(\DateTime $dt): \DateTime
+    {
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $query->select($db->quoteName(array('date')));
+        $query->from($db->quoteName('#__js_schedules'));
+        $query->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
+        $query->order('date ASC');
+        $query->setLimit(1, 0);
+        $db->setQuery($query);
+        $row = $db->loadRow();
+        if (is_null($row)) {
+            return $this->getNextWorkDay($dt);
+        }
+        return date_create($row[0]);
+    }
+
+    private function getNextWorkDay(\DateTime $dt): \DateTime
+    {
+        $result = $dt;
+        do {
+            $result->add(new DateInterval('P1D'));
+        } while ($this->isWeekend($result) || $this->isPublicHoliday($result));
+        return $result;
+    }
+
+    private function isWeekend(\DateTime $dt): bool
+    {
+        $weekday = $dt->format('N'); //1=Monday, 7=Sunday
+        return $weekday > 5;
+    }
+
+    private function isPublicHoliday(\DateTime $dt): bool
+    {
+        $result = false;
+        $short = $dt->format('d.m');
+        $result = $short == '01.01';
+        $result |= ($short == '01.05');
+        $result |= ($short == '03.10');
+        $result |= ($short == '31.10');
+        $result |= ($short == '25.12');
+        $result |= ($short == '26.12');
+        if ($result) {
+            return true;
+        }
+        $year = $dt->format('Y');
+        $st = easter_date($year);
+        $easter = new \DateTime("@$st");
+        if ($dt < $easter) {
+            return false;
+        }
+
+        $days = $dt->diff($easter)->days;
+        $result = ($days == -2);    // Karfreitag
+        $result |= ($days == 1);    // Ostermontag
+        $result |= ($days == 50);   // Pfingstmontag
+        return $result;
+    }
+
     protected function populateState($ordering = null, $direction = null)
-    {        
+    {
         parent::populateState('hour', 'ASC');
     }
 
@@ -66,28 +125,47 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $this->setState('list.limit', 10000);   // prevent for useless pagination logic
         $items = parent::getItems();
         $items = $items ? $this->compactSchedule($items) : array();
-
         return $this->orderSchedule($items);
     }
 
     protected function getListQuery()
     {
         $app = JFactory::getApplication();
-        $date = date_create($this->getState('list.date', null));
-        if (!$date) {
+        $date_str = $this->getState('list.date', null);
+        if (!$date_str) {
             $app->enqueueMessage('No date given.');
             return false;
         }
 
+        $date = date_create($date_str);
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
-        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_long', 'substitute_token', 'substitute_long', 'hour', 'block', 'lesson_token', 'lesson_long', 'class_token', 'class_long', 'hints', 'room_token', 'room_long', 'date')));
-        $query->from($db->quoteName('#__js_schedules'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")));
-        $query->order('class_token ASC,hour ASC,teacher_token ASC,lesson_token ASC,substitute_token ASC,room_token ASC');
+        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')))
+            ->from($db->quoteName('#__js_schedules'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")))
+            ->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
 
         return $query;
+    }
+
+    public function getLastChangeDate($dateStr = null): string
+    {
+        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
+        // Create a new query object.
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change')
+            ->from($db->quoteName('#__js_schedules'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+        $db->setQuery($query);
+        $result = $db->loadResult();
+        $query->clear();
+        $query = null;
+        unset($db);
+        return is_null($result) ? "" : $result;
     }
 
     /**
@@ -102,33 +180,17 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $query->select($db->quoteName(array('hints')));
-        $query->from($db->quoteName('#__js_hints'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+        $query->select($db->quoteName(array('hints')))
+            ->from($db->quoteName('#__js_hints'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+
         $db->setQuery($query);
         $result = $db->loadResult();
+        $query->clear();
+        $query=null;
+        unset($db);
         return is_null($result) ? "" : $result;
-    }
-
-    private function getSchedule($dateStr = null): array
-    {
-        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
-        if (JDEBUG) {
-            JLog::add("dateStr: " . $dateStr, JLog::DEBUG);
-        }
-        // Create a new query object.
-        $db = JFactory::getDBO();
-        $query = $db->getQuery(true);
-
-        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_long', 'substitute_token', 'substitute_long', 'hour', 'block', 'lesson_token', 'lesson_long', 'class_token', 'class_long', 'hints', 'room_token', 'room_long', 'date')));
-        $query->from($db->quoteName('#__js_schedules'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
-        $query->order('class_token ASC,hour ASC,teacher_token ASC,lesson_token ASC,substitute_token ASC,room_token ASC');
-        $db->setQuery($query);
-        $schedule = $db->loadObjectList();
-        return $schedule ? $this->compactSchedule($schedule) : array();
     }
 
     private function mapSortColumn(string $column): string
@@ -142,16 +204,16 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
                 $result = 'important';
                 break;
             case 'lesson':
-                $result = 'lesson_token';
+                $result = 'sub_subject_token';
                 break;
             case 'substitute':
-                $result = 'substitute_token';
+                $result = 'sub_teacher_surname';
                 break;
             case 'room':
-                $result =  'room_token';
+                $result =  'sub_room_token';
                 break;
             case 'teacher':
-                $result =  'teacher_token';
+                $result =  'teacher_surname';
                 break;
             default:
                 $result =  'block';
@@ -199,12 +261,12 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $result = array();
         $i = 0;
         while ($i < $max) {
-            $a = $schedule[$i];
+            $a = &$schedule[$i];
             array_push($result, $a);
             for ($k = $i + 1; $k < $max; $k++) {
-                $b = $schedule[$k];
-                if ($this->equals($a, $b)) {
-                    $this->compact($a, $b);
+                $b = &$schedule[$k];
+                if ($this->equalsBlock($a, $b)) {
+                    $this->compactBlock($a, $b);
                     $i++;
                 } else {
                     break;
@@ -215,37 +277,29 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return $result;
     }
 
-    private function compact(object &$a, object &$b): void
+    private function compactBlock(object &$a, object &$b): void
     {
         assert($a);
         assert($b);
         $delimiter = "/";
         $a->important = $a->important || $b->important;
         $a->hints .= $b->hints;
-        $a->hour .= $delimiter . $b->hour;
+        if (!strpos($a->hour, $b->hour)) {
+            $a->hour .= $delimiter . $b->hour;
+        }
         $parts = explode($delimiter, $a->block);
         if (end($parts) != $b->block) {
             $a->block .= $delimiter . $b->block;
         }
     }
 
-    private function equals(object &$a, object &$b): bool
+    private function equalsBlock(object &$a, object &$b): bool
     {
         assert($a);
         assert($b);
-
-        $result = true;
-        if (
-            $a->date != $b->date ||
-            $a->teacher_token != $b->teacher_token ||
-            $a->substitute_token != $b->substitute_token ||
-            $a->lesson_token != $b->lesson_token ||
-            $a->class_token != $b->class_token ||
-            $a->room_token != $b->room_token
-        ) {
-            $result = false;
-        }
-
-        return $result;
+        return ($a->date === $b->date &&
+            $a->block === $b->block &&
+            $a->teacher_token === $b->teacher_token
+        );
     }
 }

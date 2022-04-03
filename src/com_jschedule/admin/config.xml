@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fieldset name="sub_schedule" label="COM_JSCHEDULE_CONFIG_SCHEDULE_SETTINGS_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_SETTINGS_DESC">
+        <field name="switch_time" type="text" length="5" label="COM_JSCHEDULE_CONFIG_SCHEDULE_SWITCH_TIME_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_SWITCH_TIME_DESC" default="17:00" />
+        <field name="important_time" type="text" length="5" label="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORTANT_TIME_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORTANT_TIME_DESC" default="17:00" />
+    </fieldset>
+</config>
