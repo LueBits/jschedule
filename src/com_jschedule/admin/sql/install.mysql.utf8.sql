@@ -29,7 +29,7 @@ CREATE TABLE `#__js_schedules` (
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`),
 	CONSTRAINT uc_date_hour_teacher_class UNIQUE (`date`, `hour`, `teacher_token`, `class_token`)
-) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
 
 CREATE TABLE `#__js_tmp_schedules` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
@@ -55,7 +55,7 @@ CREATE TABLE `#__js_tmp_schedules` (
 	`sub_room_token`	VARCHAR(10),
 	`sub_room_long`		VARCHAR(30),
 	PRIMARY KEY (`id`)
-) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
 
 -- daily infos
 CREATE TABLE `#__js_hints` (
@@ -68,4 +68,4 @@ CREATE TABLE `#__js_hints` (
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`),
 	CONSTRAINT uc_date UNIQUE (`date`)
-) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;

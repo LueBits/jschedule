@@ -33,12 +33,12 @@ class JScheduleModelSchedules extends JModelList
                 'date',
                 'important',
                 'teacher_token',
-                'teacher_long',
-                'substitute_token',
-                'substitute_long',
+                'teacher_surname',
+                'sub_teacher_token',
+                'sub_teacher_surname',
                 'hour', 
                 'block',
-                'lesson_token',
+                'subject_token',
                 'class_token',
                 'room_token',
                 'hints',
@@ -48,6 +48,11 @@ class JScheduleModelSchedules extends JModelList
         }
 
         parent::__construct($config);
+    }
+
+    protected function populateState($ordering = null, $direction = null)
+    {
+        parent::populateState('date', 'ASC');
     }
 
     /**
@@ -89,7 +94,6 @@ class JScheduleModelSchedules extends JModelList
         // Add the list ordering clause.
         $orderCol    = $this->state->get('list.ordering', 'date');
         $orderDirn   = $this->state->get('list.direction', 'asc');
-
         $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
 
         return $query;
