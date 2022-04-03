@@ -82,6 +82,11 @@ class JScheduleModelHint extends JModelAdmin
         if (empty($data)) {
             $data = $this->getItem();
         }
+        
+        if ($data->id == 0) {
+            $data->date = date('Y-m-d');
+            $data->published = "1";
+        }
 
         return $data;
     }

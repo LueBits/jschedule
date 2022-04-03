@@ -11,9 +11,6 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use phpDocumentor\Reflection\DocBlock\Tags\Var_;
-use \Untisimport\Schedule\Lesson;
-
 /**
  * HelloWorld Model
  *
@@ -21,175 +18,372 @@ use \Untisimport\Schedule\Lesson;
  */
 class JScheduleModelUpload extends JModelItem
 {
-    private const MAX_VALUES = 200;
     private const TABLE_NAME = '#__js_schedules';
+    private const TMP_TABLE_NAME = '#__js_tmp_schedules';
     private string $encoding = "CP1252";
 
-    public function getEncoding(): string
+    public function import(string $folder): int
     {
-        return $this->encoding;
-    }
+        if ($folder == '') {
+            return 0;
+        }
+        $reader = \Untisimport\Factory::getLessonReader($folder, $this->encoding);
+        $lessons = $reader->readLessons();
+        $reader = null;
+        $this->saveTempLessons($lessons);
+        $lessons = null;
 
-    public function saveLessons(array &$lessons): int
-    {
-        if (JDEBUG) {
-            self::log();
+        $result = 0;
+        foreach ($this->getTempDates() as $date) {
+            $lessons = $this->loadTempLessons($date);
+            $zipped_lessons = $this->compressLessons($lessons);
+            $lessons = null;
+            $result += $this->saveLessons($zipped_lessons);
+            $zipped_lessons = null;
         }
-        $hashedLessons = $this->hashLessons($lessons);
-        if (JDEBUG) {
-            self::log();
-        }
-        $result = $this->saveHashedLessons($hashedLessons);
-        if (JDEBUG) {
-            self::log();
-        }
-        unset($hashedLessons);
-        if (JDEBUG) {
-            self::log();
-        }
+        $this->clearTempLessons();
+        $this->setState('upload', $result);
         return $result;
     }
 
-    private function saveHashedLessons(array &$lessons): int
+    private function insertTempLesson(\Untisimport\Schedule\Lesson &$lesson): bool
+    {
+        $table = self::TMP_TABLE_NAME;
+        // Get a db connection.
+        $db = JFactory::getDbo();
+
+        // Create a new query object.
+        $dbo = $this->mapToDbObject($lesson);
+        $result = $db->insertObject($table, $dbo);
+        $dbo = null;
+        unset($db);
+
+        return $result;
+    }
+
+    private function saveTempLessons(array &$lessons): int
     {
         $result = 0;
-        for ($i = 0; $i < count($lessons); $i += self::MAX_VALUES) {
-            $lessonSlice = array_slice($lessons, $i, min(self::MAX_VALUES, count($lessons) - $i));
-            $result += $this->saveHashedSlicedLessons($lessonSlice);
-            unset($lessonSlice);
+        foreach ($lessons as &$lesson) {
+            $result += $this->insertTempLesson($lesson) ? 1 : 0;
         }
-
+        unset($lesson);
+        $lessons = null;
         return $result;
     }
 
-    private function updateLesson(object &$lesson, int $id, string $hKey, string $date, bool $important, string $substituteToken): bool
-    {        
-        if (JDEBUG) {
-            self::log();
+    private function getTempDates(): array
+    {
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $query->select('DISTINCT date')
+            ->from($db->quoteName(self::TMP_TABLE_NAME))
+            ->order('date ASC');
+
+        $db->setQuery($query);
+        $result = $db->loadColumn();
+        $query->clear();
+        $query = null;
+        unset($db);
+        return is_null($result) ? array() : $result;
+    }
+
+    private function loadTempLessons(string $date): array
+    {
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'teacher_forename', 'sub_teacher_token', 'sub_teacher_forename', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'room_token', 'room_long', 'sub_room_token', 'sub_room_long', 'hints', 'date')))
+            ->from($db->quoteName(self::TMP_TABLE_NAME))
+            ->where($db->quoteName('date') . " = " . $db->quote($date))
+            ->order('date ASC, teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
+
+        $db->setQuery($query);
+        $rows = $db->loadObjectList();
+        $result = array();
+        foreach ($rows as $row) {
+            $lesson = $this->assignLesson($row);
+            $result[] = $lesson;
         }
+        $query->clear();
+        $query = null;
+        $rows = null;
+        unset($db);
+        return is_null($result) ? array() : $result;
+    }
+
+    private function assignLesson(object &$row): \Untisimport\Schedule\Lesson
+    {
+        $result = new \Untisimport\Schedule\Lesson();
+        $result->date = date_create($row->date);
+        $result->weekDay = date("w", strtotime($row->date));
+        $result->hour = (int)$row->hour;
+        $result->course->token = $row->class_token;
+        $result->course->name = $row->class_long;
+        $result->teacher->token = $row->teacher_token;
+        $result->teacher->firstName = $row->teacher_forename;
+        $result->teacher->lastName = $row->teacher_surname;
+        $result->subTeacher->token = $row->sub_teacher_token;
+        $result->subTeacher->firstName = $row->sub_teacher_forename;
+        $result->subTeacher->lastName = $row->sub_teacher_surname;
+        $result->subject->token = $row->subject_token;
+        $result->subject->name = $row->subject_long;
+        $result->subSubject->token = $row->sub_subject_token;
+        $result->subSubject->name = $row->sub_subject_long;
+        $result->room->token = $row->room_token;
+        $result->room->name = $row->room_long;
+        $result->subRoom->token = $row->sub_room_token;
+        $result->subRoom->long = $row->sub_room_long;
+        $result->comment = $row->hints;
+        unset($row);
+        return $result;
+    }
+
+    private function clearTempLessons(): int
+    {
+        $db = JFactory::getDbo();
+
+        $query = $db->getQuery(true);
+        $query->delete($db->quoteName(self::TMP_TABLE_NAME));
+        $db->setQuery($query);
+
+        return $db->execute();
+    }
+
+    /**
+     * filters out items with same bock number and same data. So only one line per block is left.
+     * @param   object list of lessons
+     * @return  object list of lessons
+     */
+    private function compressLessons(array &$lessons): array
+    {
+        assert($lessons);
+
+        $max = count($lessons);
+        if ($max == 1) {
+            return $lessons;
+        }
+        $result = array();
+        $i = 0;
+        while ($i < $max) {
+            $a = &$lessons[$i];
+            $result[] = $a;
+            for ($k = $i + 1; $k < $max; $k++) {
+                $b = &$lessons[$k];
+                if ($this->equalsTeacher($a, $b)) {
+                    $this->compactTeacher($a, $b);
+                    $i++;
+                } else {
+                    break;
+                }
+            }
+            $i++;
+        }
+        return $result;
+    }
+
+    private function compactTeacher(object &$a, object &$b): void
+    {
+        assert($a);
+        assert($b);
+        $a->comment .= $b->comment;
+        $a->course->token = $this->getCompactedClass($a->course->token, $b->course->token);
+        $a->course->name = $this->getCompactedClass($a->course->name, $b->course->name);
+    }
+
+    private function getCompactedClass(?string $class_a, ?string $class_b): string
+    {
+        if (is_null($class_a) && !is_null($class_b)) {
+            return $class_b;
+        } elseif (!is_null($class_a) && is_null($class_b)) {
+            return $class_a;
+        } elseif (is_null($class_a) && is_null($class_b)) {
+            return '';
+        }
+        $result = '';
+        for ($i = 0; $i < min(strlen($class_a), strlen($class_b)); ++$i) {
+            if ($class_a[$i] === $class_b[$i]) {
+                $result .= $class_a[$i];
+            }
+        }
+        $result = rtrim($result, '/');
+        $result = rtrim($result, '\\');
+        $result = rtrim($result, '_');
+        $result = rtrim($result, '-');
+        return $result;
+    }
+
+    private function equalsTeacher(object &$a, object &$b): bool
+    {
+        assert($a);
+        assert($b);
+        return ($a->date == $b->date &&
+            $a->hour == $b->hour &&
+            $a->teacher->token == $b->teacher->token);
+    }
+
+    private function updateLesson(\Untisimport\Schedule\Lesson &$lesson, int $id, string $hKey, string $date, bool $important): bool
+    {
+        $table = self::TABLE_NAME;
         // Get a db connection.
         $dbo = $this->mapToDbObject($lesson, $hKey);
         $dbo->id = $id;
         // changed for very date!
         $now = new \DateTime();
         $lessonDate = \DateTime::createFromFormat("Y-m-d", $date);
-        $dbo->important = $important || (date_diff($now->setTime(0,0,0), $lessonDate)->d == 0)
-                                     || (($lesson->substitute->token == 'A' || $substituteToken == 'A') && $lesson->substitute->token != $substituteToken);
+        $dbo->important = $important || (date_diff($now->setTime(0, 0, 0), $lessonDate)->d == 0);
         // don't allow to override the hints
         $dbo->hints = null;
         $db = JFactory::getDbo();
-        $result = $db->updateObject(self::TABLE_NAME, $dbo, 'id');
+        $result = $db->updateObject($table, $dbo, 'id');
 
-        unset($dbo);
+        $dbo = null;
         unset($db);
 
         return $result;
     }
 
-    private function insertLesson(object &$lesson, string $hKey): bool
+    private function insertLesson(\Untisimport\Schedule\Lesson &$lesson, string $hKey): bool
     {
-        if (JDEBUG) {
-            self::log();
-        }
-
+        $table = self::TABLE_NAME;
         // Get a db connection.
         $db = JFactory::getDbo();
-        // Create a new query object.
         $dbo = $this->mapToDbObject($lesson, $hKey);
-        $result = $db->insertObject(self::TABLE_NAME, $dbo);
+        $result = $db->insertObject($table, $dbo);
 
-        unset($dbo);
+        $dbo = null;
         unset($db);
 
         return $result;
     }
 
-    private function mapToDbObject(object &$lesson, string $hKey)
+    private function mapToDbObject(\Untisimport\Schedule\Lesson &$lesson, string $hKey = null)
     {
         $result = new stdClass();
-        $result->h_key = $hKey;
+        if (isset($hKey)) {
+            $result->h_key = $hKey;
+        }
         if (isset($lesson->comment)) {
             $result->hints = $lesson->comment;
         }
-        $result->substitute_token   = $lesson->substitute->token;
-        $result->substitute_long    = $lesson->substitute->getFullName();
         $result->date               = $lesson->date->format('Y-m-d');
         $result->hour               = $lesson->hour;
         $result->block              = intdiv($lesson->hour + 1, 2);
         $result->teacher_token      = $lesson->teacher->token;
-        $result->teacher_long       = $lesson->teacher->getFullName();
-        $result->lesson_token       = $lesson->lesson->subjectToken;
-        $result->lesson_long        = "";
+        $result->teacher_forename   = $lesson->teacher->firstName;
+        $result->teacher_surname    = $lesson->teacher->lastName;
+        $result->sub_teacher_token  = $lesson->subTeacher->token;
+        $result->sub_teacher_forename = $lesson->subTeacher->firstName;
+        $result->sub_teacher_surname = $lesson->subTeacher->lastName;
+        $result->subject_token      = $lesson->subject->token;
+        $result->subject_long       = $lesson->subject->name;
+        $result->sub_subject_token  = $lesson->subSubject->token;
+        $result->sub_subject_long   = $lesson->subSubject->name;
         $result->class_token        = $lesson->course->token;
         $result->class_long         = $lesson->course->name;
         $result->room_token         = $lesson->room->token;
         $result->room_long          = $lesson->room->name;
+        $result->sub_room_token     = $lesson->subRoom->token;
+        $result->sub_room_long      = $lesson->subRoom->name;
 
+        unset($lesson);
         return $result;
     }
 
-    private function saveHashedSlicedLessons(array &$lessons): int
+    private function getHKeys(array &$lessons)
     {
-        if (JDEBUG) {
-            self::log();
+        foreach ($lessons as &$lesson) {
+            yield $this->hashLesson($lesson);
+        }
+        unset($lesson);
+        unset($lessons);
+    }
+
+    private function getHKeysRows(array &$lessons): array
+    {
+        if (empty($lessons)) {
+            return array();
         }
 
-        $result = 0;
+        $table = self::TABLE_NAME;
+        $h_keys = '';
+        foreach ($this->getHKeys($lessons) as $key) {
+            $h_keys .= "'" . $key . "',";
+        }
+        $h_keys = rtrim($h_keys, ',');
+
         // Get a db connection.
         $db = JFactory::getDbo();
-        // Create a new query object.
         $query = $db->getQuery(true);
-        $hKeys = "'" . implode("','", array_keys($lessons)) . "'";
-        $query->select(array('id', 'h_key', 'date', 'substitute_token', 'important'))
-            ->from($db->quoteName(self::TABLE_NAME))
-            ->where($db->quoteName('h_key') . " IN (" . $hKeys . ')');
+        $query->select(array('id', 'h_key', 'date', 'sub_teacher_token', 'important'))
+            ->from($db->quoteName($table))
+            ->where($db->quoteName('h_key') . " IN (" . $h_keys . ')');
 
         $db->setQuery($query);
-        $hKeys = $db->loadAssocList('h_key');
+        $result = $db->loadAssocList('h_key');
 
-        if (JDEBUG) {
-            self::log();
-        }
         $query->clear();
         $query = null;
-        $db = null;
-        if (JDEBUG) {
-            self::log();
-        }
-        foreach ($lessons as $hKey => $lesson) {
-            $res = false;
-            if (array_key_exists($hKey, $hKeys)) {
-                $important = (bool)$hKeys[$hKey]['important'];
-                $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey, $hKeys[$hKey]['date'], $important, $hKeys[$hKey]['substitute_token']);
-            } else {
-                $res = $this->insertLesson($lesson, $hKey);
+        $h_keys = null;
+        unset($db);
+        return $result;
+    }
+
+    private function saveLessons(array &$lessons): int
+    {
+        $result = 0;
+        $hKeys = $this->getHKeysRows($lessons);
+        foreach ($lessons as &$lesson) {
+            // var_dump($lesson);
+            // if ($result == 27) die();
+            try {
+                $res = false;
+                $hKey = $this->hashLesson($lesson);
+                if (array_key_exists($hKey, $hKeys)) {
+                    $important = (bool)$hKeys[$hKey]['important'];
+                    $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey, $hKeys[$hKey]['date'], $important);
+                } else {
+                    $res = $this->insertLesson($lesson, $hKey);
+                }
+                if ($res) {
+                    $result++;
+                } else {
+                    //TODO ERROR HANDLING
+                }
+            } catch (Exeption $e) {
+                var_dump($lesson);
+                var_dump($e);
             }
-            if ($res) {
-                $result++;
-            } else {
-                //TODO ERROR HANDLING
-            }
         }
+        $hKeys = null;
 
         return $result;
     }
 
-    private function hashLessons(array &$lessons): array
+    private function hashLesson(\Untisimport\Schedule\Lesson &$lesson): string
     {
-        $result = array();
-        /* @var $lesson Lesson */
-        foreach ($lessons as $lesson) {
-            $date = $lesson->date->format('Y-m-d');
-            $hour = $lesson->hour;
-            $course = $lesson->course->token;
-            $key = hash('md5', "$date-$hour-$course");
-            $result[$key] = $lesson;
-        }
-        return $result;
+        $date = $lesson->date->format('Y-m-d');
+        $hour = $lesson->hour;
+        $teacher = $lesson->teacher->token;
+        $course = $lesson->course->token;
+        return hash('md5', "$date-$hour-$teacher-$course");
     }
 
-    private static function log()
+    // private function hashLessons(array &$lessons): array
+    // {
+    //     $result = array();
+    //     /* @var $lesson Lesson or db row */
+    //     foreach ($lessons as &$lesson) {
+    //         $key = $this->hashLesson($lesson);
+    //         $result[$key] = $lesson;
+    //     }
+    //     return $result;
+    // }
+
+    private static function log(string $message = null)
     {
+        if (isset($message)) {
+            echo $message . '<br>';
+        }
         $trace = debug_backtrace();
         $caller = $trace[1];
 

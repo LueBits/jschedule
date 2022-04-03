@@ -5,3 +5,4 @@ set -xe
 version=$( ./gitversion $CI_PROJECT_DIR /nonormalize /output buildserver /showvariable SemVer )
 sed -i 's/<version>.\+<\/version>/<version>$version<\/version>/' $1
 git commit -m "version"
+#git push

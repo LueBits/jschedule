@@ -21,7 +21,6 @@ require_once('MustacheFactory.php');
 class JScheduleViewJSchedule extends JViewLegacy
 {
     public $data;
-    public $title;
 
     /**
      * Display the Hello World view
@@ -33,18 +32,18 @@ class JScheduleViewJSchedule extends JViewLegacy
     public function display($tpl = null)
     {
         // Assign data to the view
-        $this->title = "Some Titel";
         $state = $this->get('State');
-        $this->sortDirection= $state->get('list.direction');
+        $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
-        $this->selectedDate = date('Y-m-d');
+        $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         $state->set('list.date', $this->selectedDate);
-
+        
         $hint = $this->get('Hint');
         $items = $this->get('Items');
+        $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
 
         MustacheFactory::enableCssClasses($items);
-        $this->data = array('hint' => $hint, 'schedule' => $items);
+        $this->data = array('hint' => $hint, 'schedule' => $items, 'sum' => $lastChange);
 
         // adding frameworks
         JHtml::_('jquery.framework');
@@ -62,6 +61,8 @@ class JScheduleViewJSchedule extends JViewLegacy
         $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
         $template = MustacheFactory::getScheduleTemplate();
         $document->AddScriptDeclaration("const schedule_tpl = `{$template}`;");
+        $template = MustacheFactory::getSumTemplate();
+        $document->AddScriptDeclaration("const sum_tpl = `{$template}`;");
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -71,5 +72,32 @@ class JScheduleViewJSchedule extends JViewLegacy
         }
         // Display the view
         parent::display($tpl);
+    }
+
+    private function formatDateTime(string $dateStr): string {
+        if (is_null($dateStr) || $dateStr === '') {
+            return '';
+        }
+        $date = date_create($dateStr);        
+        return date_format($date, 'd.m.Y H:i:s');
+    }
+
+    private function getSelectedDate(): \DateTime
+    {
+        $model = $this->getModel();
+        $app = JFactory::getApplication();
+        $params = $app->getParams();
+        $str = $params->get('switch_time');
+        if (strtotime($str) === false) {
+            return $model->getNextScheduleDate(date_create());
+        }
+        $date = \DateTime::createFromFormat('H:i', $str);
+        $now = date_create();
+        if ($now >= $date) {
+            return $model->getNextScheduleDate($date);
+        }
+        // go one day back to find the right interval
+        $date->sub(new DateInterval('P1D'));
+        return $model->getNextScheduleDate($date);
     }
 }

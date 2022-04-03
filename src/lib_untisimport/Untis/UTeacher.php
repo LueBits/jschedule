@@ -4,21 +4,21 @@ namespace Untisimport\Untis;
 
 class UTeacher
 {
-  public string $token = "";
-  public string $firstName = "";
-  public string $lastName = "";
+  public string $token = '';
+  public string $firstName = '';
+  public string $lastName = '';
 
-  function __construct(string $token = "", string $firstName = null, string $lastName = null)
+  function __construct(string $token = '', string $firstName = null, string $lastName = null)
   {
-    $this->token = $token ?? "";
-    $this->firstName = $firstName ?? "";
-    $this->lastName = $lastName ?? "";
+    $this->token = $token ?? '';
+    $this->firstName = $firstName ?? '';
+    $this->lastName = $lastName ?? '';
   }
 
   public function getFullName()
   {
-    $first = $this->firstName ?? "";
-    $last  = $this->lastName ?? "";
+    $first = $this->firstName ?? '';
+    $last  = $this->lastName ?? '';
     return trim("{$first} {$last}");
   }
 
@@ -32,7 +32,7 @@ class UTeacher
     if (count($words) < 4) {
       return false;
     }
-    
+
     $this->token      = $words[0];
     $this->lastName   = $words[1];
     $this->firstName  = $words[3];
@@ -41,8 +41,8 @@ class UTeacher
 
   public function assign(UTeacher $other): void
   {
-    $this->token      = $other->token ?? $this->token ?? "";
-    $this->firstName  = $other->firstName ?? $this->firstName ?? "";
-    $this->lastName   = $other->lastName ?? $this->lastName ?? "";
+    $this->token      = $other->token ?? $this->token ?? '';
+    $this->firstName  = $other->firstName ?? $this->firstName ?? '';
+    $this->lastName   = $other->lastName ?? $this->lastName ?? '';
   }
 }

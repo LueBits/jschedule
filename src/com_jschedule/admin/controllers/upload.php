@@ -94,7 +94,8 @@ class JScheduleControllerUpload extends JControllerLegacy
 
         // todo move unzip logik into model
         $model = $this->getModel('upload');
-        $result = $this->import($target, $model);
+        $target = $this->getTargetDir($target);
+        $result = $model->import($target, $model);
 
         $view = $this->getView('upload', 'html');
         $view->setModel($model, true);
@@ -128,18 +129,6 @@ class JScheduleControllerUpload extends JControllerLegacy
                 return $this->getTargetDir($fileInfo->getPathname());
             }
         }
-        return "";
-    }
-
-    private function import(string $folder, object $model): int
-    {
-        $folder = $this->getTargetDir($folder);
-        if ($folder == "") {
-            return 0;
-        }
-
-        $reader = \Untisimport\Factory::getLessonReader($folder, $model->getEncoding());
-        $lessons = $reader->readLessons();
-        return $model->saveLessons($lessons);
+        return '';
     }
 }

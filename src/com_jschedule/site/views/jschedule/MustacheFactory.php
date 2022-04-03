@@ -11,10 +11,7 @@ class MustacheFactory
 <div class="flex-container">
     <div class="dot {{important}}">&nbsp;</div>
     <div class="c2 js_tooltip">
-        {{teacher_token}}
-        {{#teacher_long}}
-            <span class="js_tooltiptext">{{.}}</span>
-        {{/teacher_long}}
+        {{teacher_surname}}
     </div>
     <div class="c3 js_tooltip">
         {{hour}}
@@ -29,22 +26,16 @@ class MustacheFactory
         {{/class_long}}
     </div>
     <div class="c5 js_tooltip">
-        {{substitute_token}}
-        {{#substitute_long}}
-            <span class="js_tooltiptext">{{.}}</span>
-        {{/substitute_long}}
+        {{sub_teacher_surname}}
     </div>
     <div class="c6 js_tooltip">
-        {{lesson_token}}
-        {{#lesson_long}}
-            <span class="js_tooltiptext">{{.}}</span>
-        {{/lesson_long}}
+        {{sub_subject_token}}
     </div>
     <div class="c7 js_tooltip">
-        {{room_token}}
-        {{#room_long}}
+        {{sub_room_token}}
+        {{#sub_room_long}}
             <span class="js_tooltiptext">{{.}}</span>
-        {{/room_long}}
+        {{/sub_room_long}}
     </div>
     <div class="c8">
         {{{hints}}}
@@ -64,6 +55,19 @@ TPL;
         {{{hint}}}
     </div>
 {{/hint}}
+{{/data}}
+TPL;
+    }
+
+    public static function getSumTemplate()
+    {
+        return <<<TPL
+{{#data}}        
+{{#sum}}
+    <div class="flex-container">
+        Letzte Änderung: {{{sum}}}
+    </div>
+{{/sum}}
 {{/data}}
 TPL;
     }

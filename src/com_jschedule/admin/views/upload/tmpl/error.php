@@ -12,4 +12,9 @@
 defined('_JEXEC') or die('Restricted Access');
 
 ?>
-ERROR
+<form action="index.php?option=com_jschedule&view=schedules" method="GET" id="adminForm" name="adminForm">
+    <?= JText::_('COM_JSCHEDULE_UPLOAD_NO_ITEMS_IMPORTED') ?>
+
+    <input type="hidden" name="task" value="" />
+    <?= JHtml::_('form.token') ?>
+</form>

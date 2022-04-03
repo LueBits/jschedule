@@ -5,8 +5,8 @@ namespace Untisimport\Untis;
 class UDate
 {
   public int $week = 0;
-  public string $dmDate = "";
-  public string $date = "";
+  public string $dmDate = '';
+  public string $date = '';
   public int $schoolWeek = 0;
 
   public function readLine(string $line): bool

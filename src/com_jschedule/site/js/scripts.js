@@ -2,7 +2,7 @@ jQuery(document).ready(function() {
 
 	// Initialize the datepicker
 	const weekend = [0, 6];
-	const initDate = new Date(new Date().toDateString());
+	const initDate = new Date(filter_date);
 	if (weekend.includes(initDate.getDay())) {
 		var offset = Math.abs(initDate.getDay() - 7) % 7;
 		initDate.setDate(initDate.getDate() + offset + 1);
@@ -46,7 +46,7 @@ function toggleOrder(dir) {
 }
 let lastId = "";
 function setHeaderDir(id, order) {
-	setHeaderDirInternal(lastId, "");
+	if (lastId) setHeaderDirInternal(lastId, "");
 	setHeaderDirInternal(id, order);
 	lastId = id;
 }
@@ -85,6 +85,8 @@ function displaySchedule(result) {
 		jQuery("#hint").html(html);
 		html = Mustache.render(schedule_tpl, { data: result.data });
 		jQuery("#schedule").html(html);
+		html = Mustache.render(sum_tpl, { data: result.data });
+		jQuery("#sum").html(html);
 	} else {
 		var msg = result.message;
 		if ((result.messages) && (result.messages.error)) {
