@@ -42,6 +42,7 @@ class JScheduleModelUpload extends JModelItem
             $zipped_lessons = null;
         }
         $this->clearTempLessons();
+        //TODO add error message
         $this->setState('upload', $result);
         return $result;
     }
@@ -181,7 +182,7 @@ class JScheduleModelUpload extends JModelItem
         return $result;
     }
 
-    private function compactTeacher(object &$a, object &$b): void
+    private function compactTeacher(\Untisimport\Schedule\Lesson &$a, \Untisimport\Schedule\Lesson &$b): void
     {
         assert($a);
         assert($b);
@@ -199,20 +200,27 @@ class JScheduleModelUpload extends JModelItem
         } elseif (is_null($class_a) && is_null($class_b)) {
             return '';
         }
+
         $result = '';
-        for ($i = 0; $i < min(strlen($class_a), strlen($class_b)); ++$i) {
-            if ($class_a[$i] === $class_b[$i]) {
-                $result .= $class_a[$i];
+        $pattern = '/(\d\d?)(.*)/';
+        if (preg_match($pattern, $class_a, $matches_a) && preg_match($pattern, $class_b, $matches_b)) {
+            if ($matches_a[1] == $matches_b[1]) {
+                $result = $matches_a[1];
+            } else {
+                $sort = array();
+                $sort[] = $matches_a[1];
+                $sort[] = $matches_b[1];
+                sort($sort,  SORT_NUMERIC);
+                $result = "{$sort[0]}/{$sort[1]}";
             }
         }
-        $result = rtrim($result, '/');
-        $result = rtrim($result, '\\');
-        $result = rtrim($result, '_');
-        $result = rtrim($result, '-');
+        else {
+            $result = "{$class_a}/{$class_b}";
+        }
         return $result;
     }
 
-    private function equalsTeacher(object &$a, object &$b): bool
+    private function equalsTeacher(\Untisimport\Schedule\Lesson &$a, \Untisimport\Schedule\Lesson &$b): bool
     {
         assert($a);
         assert($b);
