@@ -188,7 +188,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db->setQuery($query);
         $result = $db->loadResult();
         $query->clear();
-        $query=null;
+        $query = null;
         unset($db);
         return is_null($result) ? "" : $result;
     }
@@ -230,16 +230,20 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
         // getting sort column as array
         $sort1 = $this->mapSortColumn($column);
+        $flag1 =  SORT_LOCALE_STRING;
         $sort2 = 'block';
+        $flag2 =  SORT_NUMERIC;
         if ($sort1 == 'block') {
             $sort2 = 'teacher_token';
+            $flag1 = SORT_NUMERIC;
+            $flag2 = SORT_LOCALE_STRING;
         }
         $value = array_column($schedule, $sort1);
         $block = array_column($schedule, $sort2);
         if (strtolower($dir) == 'asc') {
-            array_multisort($value, SORT_ASC, $block, SORT_ASC, $schedule);
+            array_multisort($value, SORT_ASC, $flag1, $block, SORT_ASC, $flag2, $schedule);
         } else {
-            array_multisort($value, SORT_DESC, $block, SORT_ASC, $schedule);
+            array_multisort($value, SORT_DESC, $flag1, $block, SORT_ASC, $flag2, $schedule);
         }
 
         return $schedule;
