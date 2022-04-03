@@ -21,15 +21,23 @@ final class ULessonTest extends TestCase
         $this->assertEquals("", $sut->subjectToken);
     }
 
-    public function test_getKey_empty(): void
+    public function test_getClassKey_empty(): void
     {
         $sut = new \Untisimport\Untis\ULesson("");
         $expected = "1-1-0-";
 
-        $this->assertEquals($expected, $sut->getKey(1));
+        $this->assertEquals($expected, $sut->getClassKey(1));
     }
 
-    public function test_getKey_normal_2(): void
+    public function test_getTeacherKey_empty(): void
+    {
+        $sut = new \Untisimport\Untis\ULesson("");
+        $expected = "1-1-0-";
+
+        $this->assertEquals($expected, $sut->getTeacherKey(1));
+    }
+
+    public function test_getClassKey_normal_2(): void
     {
         $sut = new \Untisimport\Untis\ULesson("token");
         $sut->weekDay = WeekDay::Friday;
@@ -37,7 +45,18 @@ final class ULessonTest extends TestCase
         $sut->classToken = "9/3";
         $expected = "1-5-2-9/3";
 
-        $this->assertEquals($expected, $sut->getKey(1));
+        $this->assertEquals($expected, $sut->getClassKey(1));
+    }
+
+    public function test_getTeacherKey_normal_2(): void
+    {
+        $sut = new \Untisimport\Untis\ULesson("token");
+        $sut->weekDay = WeekDay::Friday;
+        $sut->classHour = 2;
+        $sut->teacherToken = "hero";
+        $expected = "1-5-2-hero";
+
+        $this->assertEquals($expected, $sut->getTeacherKey(1));
     }
 
     /**

@@ -14,7 +14,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
     {
         $this->untisDirectory = $this->getClensedPath($untisDirectory);
         $this->importer = new Importer($encoding);
-        $this->status = file_exists($this->untisDirectory. DIRECTORY_SEPARATOR . 'class.txt');
+        $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
     }
 
     private function getClensedPath(string $path): string
@@ -47,7 +47,7 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
 
     private function createReplacementLessons(array &$dates, array &$lessons): array
     {
-        $result = array();
+        $buffer = array();
         $validWeeks = array();
         foreach ($dates as $date) {
             if ($date->week == 0) {
@@ -67,9 +67,19 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 }
                 $replLesson = new Lesson();
                 $replLesson->assignCanceledLesson($lesson, $date, 'Ausfall');
-                $result[$lesson->getKey($date->week)] = $replLesson;
+                $key = $lesson->getClassKey($date->week);
+
+                if (array_key_exists($key, $buffer)) {
+                    $values = &$buffer[$key];
+                    $values[] = $replLesson;
+                } else {
+                    $values = array();
+                    $values[] = $replLesson;
+                    $buffer[$key] = $values;
+                }
             }
             // second run to create substituted lessons
+            $orphaned = array();
             foreach ($lessons as $lesson) {
                 if (!array_key_exists($date->week, $lesson->weeks)) {
                     continue;
@@ -78,18 +88,125 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
                 if ($lesson->weeks[$date->week] != '1') {
                     continue;
                 }
-                if (array_key_exists($lesson->getKey($date->week), $result)) {
-                    $replLesson = &$result[$lesson->getKey($date->week)];
-                    $replLesson->assignReplacementLesson($lesson, $date);
+                $key = $lesson->getClassKey($date->week);
+                if (array_key_exists($key, $buffer)) {
+                    $values = &$buffer[$key];
+                    $i = $this->getBestMatchIndex($values, $lesson);
+                    if ($i >= 0) {
+                        $replLesson = &$values[$i];
+                        $replLesson->assignReplacementLesson($lesson, $date);
+                    } else {
+                        $orphaned[] = $lesson;
+                    }
                 } else {
-                    // TODO regular lessons?
-                    // echo "not catched!";
-                    // var_dump($lesson);
+                    //     // TODO regular lessons?
+                    //     // echo "not catched!";
+                    //     // var_dump($lesson);
                 }
+            }
+            // process orphaned
+            foreach ($orphaned as $lesson) {
+                $key = $lesson->getClassKey($date->week);
+                if (array_key_exists($key, $buffer)) {
+                    $values = &$buffer[$key];
+                    $i = $this->getFirstMatchIndex($values);
+                    if ($i >= 0) {
+                        $replLesson = &$values[$i];
+                        $replLesson->assignReplacementLesson($lesson, $date);
+                    }
+                } else {
+                    //     // TODO regular lessons?
+                    //     // echo "not catched!";
+                    //     // var_dump($lesson);
+                }
+            }
+        }
+
+        $result = array();
+        $this->flattenBuffer($buffer, $result);
+        return $result;
+    }
+
+    private function flattenBuffer(array &$buffer, array &$result): int
+    {
+        $count = 0;
+        foreach ($buffer as &$values) {
+            foreach ($values as &$value) {
+                $result[] = $value;
+                $count++;
+            }
+        }
+        return $count;
+    }
+
+    private function getBestMatchIndex(array &$values, object &$lesson): int
+    {
+        $result = -1;
+        for ($i = 0; $i < count($values); $i++) {
+            $value = &$values[$i];
+            if ($value->tag == 'done') {
+                continue;
+            }
+            if ($value->subject->token == $lesson->subjectToken && $value->room->token == $lesson->roomToken) {
+                $result = $i;
+                $value->tag = 'done';
+                break;
+            }
+        }
+        if ($result >= 0) {
+            return $result;
+        }
+        for ($i = 0; $i < count($values); $i++) {
+            $value = &$values[$i];
+            if ($value->tag == 'done') {
+                continue;
+            }
+            if ($value->room->token == $lesson->roomToken) {
+                $result = $i;
+                $value->tag = 'done';
+                break;
+            }
+        }
+        if ($result >= 0) {
+            return $result;
+        }
+        for ($i = 0; $i < count($values); $i++) {
+            $value = &$values[$i];
+            if ($value->tag == 'done') {
+                continue;
+            }
+            if ($value->subject->token == $lesson->subjectToken) {
+                $result = $i;
+                $value->tag = 'done';
+                break;
             }
         }
         return $result;
     }
+
+    private function getFirstMatchIndex(array &$values): int
+    {
+        $result = -1;
+        for ($i = 0; $i < count($values); $i++) {
+            $value = &$values[$i];
+            if ($value->tag == 'done') {
+                continue;
+            }
+            $result = $i;
+            $value->tag = 'done';
+            break;
+        }
+        return $result;
+    }
+
+    // private function dump_for_class(array &$lessons, string $class): void
+    // {
+    //     foreach ($lessons as &$lesson) {
+    //         if ($lesson->course->token === $class) {
+    //             var_dump($lesson);
+    //         }
+    //     }
+    // }
 
     private function assignTeachers(array &$lessons, array &$teachers): void
     {

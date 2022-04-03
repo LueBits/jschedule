@@ -125,7 +125,6 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $this->setState('list.limit', 10000);   // prevent for useless pagination logic
         $items = parent::getItems();
         $items = $items ? $this->compactSchedule($items) : array();
-
         return $this->orderSchedule($items);
     }
 
@@ -141,11 +140,11 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $date = date_create($date_str);
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
-        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')));
-        $query->from($db->quoteName('#__js_schedules'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")));
-        $query->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
+        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')))
+            ->from($db->quoteName('#__js_schedules'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")))
+            ->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
 
         return $query;
     }
@@ -157,12 +156,15 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change');
-        $query->from($db->quoteName('#__js_schedules'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+        $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change')
+            ->from($db->quoteName('#__js_schedules'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
         $db->setQuery($query);
         $result = $db->loadResult();
+        $query->clear();
+        $query = null;
+        unset($db);
         return is_null($result) ? "" : $result;
     }
 
@@ -178,12 +180,16 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $query->select($db->quoteName(array('hints')));
-        $query->from($db->quoteName('#__js_hints'));
-        $query->where($db->quoteName('published') . ' = 1');
-        $query->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+        $query->select($db->quoteName(array('hints')))
+            ->from($db->quoteName('#__js_hints'))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+
         $db->setQuery($query);
         $result = $db->loadResult();
+        $query->clear();
+        $query=null;
+        unset($db);
         return is_null($result) ? "" : $result;
     }
 
@@ -259,10 +265,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
             array_push($result, $a);
             for ($k = $i + 1; $k < $max; $k++) {
                 $b = &$schedule[$k];
-                if ($this->equalsTeacher($a, $b)) {
-                    $this->compactTeacher($a, $b);
-                    $i++;
-                } elseif ($this->equalsBlock($a, $b)) {
+                if ($this->equalsBlock($a, $b)) {
                     $this->compactBlock($a, $b);
                     $i++;
                 } else {
@@ -298,39 +301,5 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
             $a->block === $b->block &&
             $a->teacher_token === $b->teacher_token
         );
-    }
-
-    private function compactTeacher(object &$a, object &$b): void
-    {
-        assert($a);
-        assert($b);
-        $a->important = $a->important || $b->important;
-        $a->hints .= $b->hints;
-        $a->class_token = $this->getCompactedClass($a->class_token, $b->class_token);
-        $a->class_long = $this->getCompactedClass($a->class_long, $b->class_long);
-    }
-
-    private function getCompactedClass(string $class_a, string $class_b): string
-    {
-        $result = '';
-        for ($i = 0; $i < min(strlen($class_a), strlen($class_b)); ++$i) {
-            if ($class_a[$i] === $class_b[$i]) {
-                $result .= $class_a[$i];
-            }
-        }
-        $result = rtrim($result, '/');
-        $result = rtrim($result, '\\');
-        $result = rtrim($result, '_');
-        $result = rtrim($result, '-');
-        return $result;
-    }
-
-    private function equalsTeacher(object &$a, object &$b): bool
-    {
-        assert($a);
-        assert($b);
-        return ($a->date === $b->date &&
-            $a->hour === $b->hour &&
-            $a->teacher_token === $b->teacher_token);
     }
 }
