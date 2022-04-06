@@ -70,18 +70,6 @@ class JScheduleModelSchedules extends JModelList
         $query->select('*')
               ->from($db->quoteName('#__js_schedules'));
 
-        // Filter: like / search
-        $search = $this->getState('filter.search');
-
-        if (!empty($search)) {
-            $like = $db->quote('%' . $search . '%');
-            $query->where('teacher_token LIKE ' . $like, 'OR')
-                  ->where('substitute_token LIKE ' . $like, 'OR')
-                  ->where('lesson_token LIKE ' . $like, 'OR')
-                  ->where('class_token LIKE ' . $like, 'OR')
-                  ->where('room_token LIKE ' . $like);
-        }
-
         // Filter by published state
         $published = $this->getState('filter.published');
 
@@ -89,6 +77,23 @@ class JScheduleModelSchedules extends JModelList
             $query->where('published = ' . (int) $published);
         } elseif ($published === '') {
             $query->where('(published IN (0, 1))');
+        }
+
+        // Filter: like / search
+        $search = $this->getState('filter.search');
+
+        if (!empty($search)) {
+            $like = $db->quote('%' . $search . '%');
+            $query->extendWhere('AND', 
+                        array(
+                            'teacher_token LIKE ' . $like,
+                            'teacher_surname LIKE ' . $like,
+                            'sub_teacher_token LIKE ' . $like,
+                            'sub_teacher_surname LIKE ' . $like,
+                            'subject_token LIKE ' . $like,
+                            'class_token LIKE ' . $like, 
+                            'room_token LIKE ' . $like),
+                        'OR');
         }
 
         // Add the list ordering clause.

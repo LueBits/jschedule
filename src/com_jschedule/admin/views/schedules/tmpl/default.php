@@ -37,6 +37,17 @@ $listDirn  = $this->escape($this->filter_order_Dir);
   </div>
 </div>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
+  <div class="row-fluid">
+    <div class="span6">
+      <?php echo JText::_('COM_JSCHEDULE_SCHEDULES_FILTER'); ?>
+      <?php
+      echo JLayoutHelper::render(
+        'joomla.searchtools.default',
+        array('view' => $this)
+      );
+      ?>
+    </div>
+  </div>
   <table class="table table-striped table-hover">
     <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION') ?></caption>
     <thead>
