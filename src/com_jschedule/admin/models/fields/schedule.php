@@ -36,15 +36,15 @@ class JFormFieldSchedule extends JFormFieldList
     {
         $db    = JFactory::getDBO();
         $query = $db->getQuery(true);
-        $query->select('id,date,important,teacher_token,teacher_long,substitute_token,substitute_long,hour,block,lesson_token,lesson_long,class_token,class_long,hints,room_token,room_long');
+        $query->select('id,date,important,teacher_token,teacher_surname,sub_teacher_token,sub_teacher_surname,hour,block,lesson_token,lesson_long,class_token,class_long,hints,room_token,room_long');
         $query->from('#__js_schedules');
-        $db->setQuery((string) $query);
+        $db->setQuery($query);
         $schedules = $db->loadObjectList();
         $options  = array();
 
         if ($schedules) {
             foreach ($schedules as $schedule) {
-                $options[] = JHtml::_('select.option', $schedule->id, $schedule->important, $schedule->teacher_token, $schedule->teacher_long, $schedule->substitute_token, $schedule->substitute_long, $schedule->hour, $schedule->block, $schedule->lesson_token, $schedule->lesson_long, $schedule->class_token, $schedule->class_long, $schedule->hints, $schedule->room_token, $schedule->room_long, $schedule->date);
+                $options[] = JHtml::_('select.option', $schedule->id, $schedule->important, $schedule->teacher_token, $schedule->teacher_surname, $schedule->sub_teacher_token, $schedule->sub_teacher_surname, $schedule->hour, $schedule->block, $schedule->lesson_token, $schedule->lesson_long, $schedule->class_token, $schedule->class_long, $schedule->hints, $schedule->room_token, $schedule->room_long, $schedule->date);
             }
         }
 

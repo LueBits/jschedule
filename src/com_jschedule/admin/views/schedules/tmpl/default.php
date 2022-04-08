@@ -37,6 +37,15 @@ $listDirn  = $this->escape($this->filter_order_Dir);
   </div>
 </div>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
+  <div class="row-fluid">
+    <div class="span12">
+      <?php
+      // Search tool bar
+      echo JLayoutHelper::render('joomla.searchtools.default', array('view' => $this));
+      ?>
+     
+    </div>
+  </div>
   <table class="table table-striped table-hover">
     <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION') ?></caption>
     <thead>
@@ -55,7 +64,6 @@ $listDirn  = $this->escape($this->filter_order_Dir);
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CLASS_TOKEN', 'class_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ROOM_TOKEN', 'room_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'hints', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SCHEDULES_CHANGED_AT', 'changed_at', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $this->sortDirection, $this->sortColumn) ?></th>
       </tr>
     </thead>
@@ -172,7 +180,6 @@ $listDirn  = $this->escape($this->filter_order_Dir);
               }
               ?>
             </td>
-            <td><?= JHTML::_('link', $link, $row->changed_at, array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE'))) ?></td>
             <td><?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', false, 'cb') ?></td>
           </tr>
         <?php endforeach ?>
