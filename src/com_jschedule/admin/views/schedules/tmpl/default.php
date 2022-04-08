@@ -38,7 +38,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
 </div>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
   <div class="row-fluid">
-    <div class="span6">
+    <div class="span12">
       <?php
       // Search tool bar
       echo JLayoutHelper::render('joomla.searchtools.default', array('view' => $this));

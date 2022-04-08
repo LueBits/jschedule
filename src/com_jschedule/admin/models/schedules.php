@@ -58,6 +58,10 @@ class JScheduleModelSchedules extends JModelList
 
         $date = $app->getUserStateFromRequest($this->context . 'filter.date', 'filter_date', '', 'string');
         $this->setState('filter.date', $date);
+        $teacher = $app->getUserStateFromRequest($this->context . 'filter.teacher', 'filter_teacher', '', 'string');
+        $this->setState('filter.teacher', $teacher);
+        $teacher = $app->getUserStateFromRequest($this->context . 'filter.sub_teacher', 'filter_sub_teacher', '', 'string');
+        $this->setState('filter.sub_teacher',$teacher);
 
         // List state information.
         parent::populateState('hour', 'ASC');
@@ -93,7 +97,19 @@ class JScheduleModelSchedules extends JModelList
             $date = "{$match[3]}-{$match[2]}-{$match[1]}";
         }
         if (strtotime($date)) {
-            $query->extendWhere('AND', array('date LIKE ' . $query->quote($date)));
+            $query->extendWhere('AND', array('date = ' . $query->quote($date)));
+        }
+
+        // Filter by teacher token
+        $teacher = $this->getState('filter.teacher');
+        if (!is_null($teacher) && $teacher !== '') {
+            $query->extendWhere('AND', array('teacher_token = ' . $query->quote($teacher)));
+        }
+
+        // Filter by teacher token
+        $teacher = $this->getState('filter.sub_teacher');
+        if (!is_null($teacher) && $teacher !== '') {
+            $query->extendWhere('AND', array('sub_teacher_token = ' . $query->quote($teacher)));
         }
 
         // Filter: like / search

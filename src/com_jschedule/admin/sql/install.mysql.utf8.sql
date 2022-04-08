@@ -69,3 +69,17 @@ CREATE TABLE `#__js_hints` (
 	INDEX idx_date(`date`, `published`),
 	CONSTRAINT uc_date UNIQUE (`date`)
 ) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
+
+CREATE VIEW `#__js_teachers` AS ( 
+	SELECT DISTINCT 
+		teacher_token AS value, 
+		(CASE WHEN teacher_forename IS NULL OR teacher_forename = '' THEN teacher_surname ELSE concat(substring(teacher_forename,1,1), '. ', teacher_surname) end) AS text, teacher_surname AS surname
+	FROM 
+		`#__js_schedules`
+UNION
+	SELECT DISTINCT 
+		sub_teacher_token AS value, 
+		(CASE WHEN sub_teacher_forename IS NULL OR sub_teacher_forename = '' THEN sub_teacher_surname ELSE concat(substring(sub_teacher_forename,1,1),'. ', sub_teacher_surname) end) AS text, sub_teacher_surname AS surname
+	FROM 
+		`#__js_schedules`
+);
