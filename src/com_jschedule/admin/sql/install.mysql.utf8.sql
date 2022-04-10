@@ -28,6 +28,8 @@ CREATE TABLE `#__js_schedules` (
 	`changed_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`),
+	INDEX idx_teacher_token(`teacher_token`),
+	INDEX idx_sub_teacher_token(`sub_teacher_token`),
 	CONSTRAINT uc_date_hour_teacher_class UNIQUE (`date`, `hour`, `teacher_token`, `class_token`)
 ) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
 

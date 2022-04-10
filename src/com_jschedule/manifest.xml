@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="component" method="upgrade">
-  <name>com_jschedule</name>
+  <name>JSchedule</name>
   <!-- The following elements are optional and free of formatting constraints -->
   <creationDate>August 2021</creationDate>
   <author>Mathias Lühr</author>
