@@ -180,6 +180,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      */
     public function getHint($dateStr = null): string
     {
+        // TODO add caching
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
         $db = JFactory::getDbo();
@@ -196,6 +197,31 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = null;
         unset($db);
         return is_null($result) ? "" : $result;
+    }
+
+    /**
+     * Get the room plan from the day
+     *
+     * @return  string        
+     */
+    public function getRooms($dateStr = null): array
+    {
+        // TODO add caching
+        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
+        // Create a new query object.
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->select($db->quoteName(array('hints')))
+        ->from($db->quoteName('#__js_rooms'))
+        ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+
+        $db->setQuery($query);
+        $result = $db->loadObjectList();
+        $query->clear();
+        $query = null;
+        unset($db);
+        return is_null($result) ? array() : $result;
     }
 
     private function mapSortColumn(string $column): string
