@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="component" version="3.0" method="upgrade">
-  <name>JSchedule</name>
+<extension type="component" method="upgrade">
+  <name>com_jschedule</name>
   <!-- The following elements are optional and free of formatting constraints -->
   <creationDate>August 2021</creationDate>
   <author>Mathias Lühr</author>
   <authorEmail>Mathias@luehrix.de</authorEmail>
-  <authorUrl>https://www.luehrix.de</authorUrl>
+  <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
-  <version>0.6.0-beta.22</version>
+  <version>0.6.0-54-ansicht-raumtausch-implementieren.1</version>
   <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
