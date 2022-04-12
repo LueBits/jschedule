@@ -103,7 +103,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
     protected function populateState($ordering = null, $direction = null)
     {
-        parent::populateState('hour', 'ASC');
+        parent::populateState('class', 'ASC');
     }
 
     /**
@@ -145,7 +145,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $date = date_create($date_str);
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
-        $query->select($db->quoteName(array('date', 'important', 'teacher_token', 'teacher_forename', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', "regexp_substr(class_token, '[0-9]{1,2}') AS class_order")))
+        $query->select($db->quoteName(array('date', 'important', 'teacher_token', 'teacher_forename', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long')))
             ->from($db->quoteName(self::$TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")))
@@ -227,6 +227,17 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return $result;
     }
 
+    private function extendByClassOrder(array &$schedule): void
+    {
+        foreach ($schedule as &$value) {
+            if (preg_match('/(\d+)\D*/', $value->class_token ?? '', $match)) {
+                $value->class_order = $match[1];
+            } else {
+                $value->class_order = $value->class_token;
+            }
+        }
+    }
+
     private function orderSchedule(array &$schedule): array
     {
         // getting the sort criteria
@@ -238,17 +249,29 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $flag1 =  SORT_LOCALE_STRING;
         $sort2 = 'block';
         $flag2 =  SORT_NUMERIC;
+        $sort3 = '';
+        $flag3 =  SORT_NUMERIC;
         if ($sort1 == 'block') {
             $sort2 = 'teacher_token';
             $flag1 = SORT_NUMERIC;
             $flag2 = SORT_LOCALE_STRING;
+        } elseif ($sort1 == 'class_token') {
+            $this->extendByClassOrder($schedule);
+            $sort1 = 'class_order';
+            $flag1 =  SORT_NUMERIC;
+            $sort2 = 'class_token';
+            $flag2 =  SORT_LOCALE_STRING;
+            $sort3 = 'block';
+            $flag3 =  SORT_NUMERIC;
         }
-        $value = array_column($schedule, $sort1);
-        $block = array_column($schedule, $sort2);
-        if (strtolower($dir) == 'asc') {
-            array_multisort($value, SORT_ASC, $flag1, $block, SORT_ASC, $flag2, $schedule);
+        $primary = array_column($schedule, $sort1);
+        $secondary = array_column($schedule, $sort2);
+        $sort = (strtolower($dir) == 'asc') ? SORT_ASC : SORT_DESC;
+        if ($sort3 == '') {
+            array_multisort($primary, $sort, $flag1, $secondary, SORT_ASC, $flag2, $schedule);
         } else {
-            array_multisort($value, SORT_DESC, $flag1, $block, SORT_ASC, $flag2, $schedule);
+            $additional = array_column($schedule, $sort3);
+            array_multisort($primary, $sort, $flag1, $secondary, $sort, $flag2, $additional, SORT_ASC, $flag3, $schedule);
         }
 
         return $schedule;
