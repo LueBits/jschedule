@@ -21,13 +21,18 @@ $listDirn  = $this->escape($this->filter_order_Dir);
 <div class="modal hide fade" id="collapseModal">
   <div class="modal-header">
     <button type="button" role="presentation" class="close" data-dismiss="modal">x</button>
-    <h3>Modal title</h3>
+    <h3>UNTIS-Datei hochladen</h3>
   </div>
   <div class="modal-body">
     <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload.process" method="POST">
       <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
-      <input type="file" name="file_upload" />
-      <input name="upload_button" type="submit" value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
+      <input type="file" id="file_upload" name="file_upload" />
+      <input type="submit" id="upload_button" name="upload_button" disabled value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
+      <script>
+        file_upload.oninput = function() {
+          upload_button.disabled = false;
+        };
+      </script>
     </form>
   </div>
   <div class="modal-footer">
@@ -43,7 +48,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
       // Search tool bar
       echo JLayoutHelper::render('joomla.searchtools.default', array('view' => $this));
       ?>
-     
+
     </div>
   </div>
   <table class="table table-striped table-hover">

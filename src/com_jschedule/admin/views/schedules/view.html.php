@@ -53,11 +53,22 @@ class JScheduleViewSchedules extends JViewLegacy
         // Set the toolbar and number of found items
         $this->addToolBar();
 
+        $this->addJavaScript();
+
         // Display the template
         parent::display($tpl);
 
         // Set the document
         $this->setDocument();
+    }
+
+    private function addJavaScript() {
+        $document = JFactory::getDocument();
+        $options = array("version" => "auto");
+
+        // Adding JS files
+        //$document->AddScript(JURI::root() . "components/com_jschedule/js/scripts.js", $options);
+
     }
 
     /**
