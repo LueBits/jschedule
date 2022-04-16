@@ -18,10 +18,10 @@ JHtml::_('formbehavior.chosen', 'select');
 $listOrder = $this->escape($this->filter_order);
 $listDirn  = $this->escape($this->filter_order_Dir);
 ?>
-<div class="modal hide fade" id="collapseModal">
+<div class="modal hide fade" id="uploadModal">
   <div class="modal-header">
     <button type="button" role="presentation" class="close" data-dismiss="modal">x</button>
-    <h3>UNTIS-Datei hochladen</h3>
+    <h3><?= JText::_('COM_JSCHEDULE_UPLOAD_TITLE') ?></h3>
   </div>
   <div class="modal-body">
     <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload.process" method="POST">
@@ -37,7 +37,31 @@ $listDirn  = $this->escape($this->filter_order_Dir);
   </div>
   <div class="modal-footer">
     <button class="btn" type="button" data-dismiss="modal">
-      <?php echo JText::_('JCANCEL'); ?>
+      <?= JText::_('JCANCEL') ?>
+    </button>
+  </div>
+</div>
+<div class="modal hide fade" id="cleanupModal">
+  <div class="modal-header">
+    <button type="button" role="presentation" class="close" data-dismiss="modal">x</button>
+    <h3><?= JText::_('COM_JSCHEDULE_CLEANUP_TITLE') ?></h3>
+  </div>
+  <div class="modal-body">
+    <form name="clear" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=clear&task=clear.process" method="POST">
+      <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
+      <label for="del_date"><?= JText::_('COM_JSCHEDULE_SCHEDULES_CLEAR_DATE') ?></label>
+      <input type="date" name="del_date" min="2013-06-01" max="2022-01-31" id="del_date">
+      <input type="submit" id="clear_button" name="clear_button" disabled value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_CLEAR') ?>">
+      <script>
+        del_date.oninput = function() {
+          clear_button.disabled = false;
+        };
+      </script>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button class="btn" type="button" data-dismiss="modal">
+      <?= JText::_('JCANCEL') ?>
     </button>
   </div>
 </div>
