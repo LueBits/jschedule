@@ -33,6 +33,7 @@ class JScheduleViewSchedules extends JViewLegacy
         $context = "jschedule.list.admin.schedule";
 
         // Get data from the model
+        $this->delDateMax       = date_create()->format("Y-m-d");
         $this->items            = $this->get('Items');
         $this->pagination       = $this->get('Pagination');
         $this->state            = $this->get('State');
