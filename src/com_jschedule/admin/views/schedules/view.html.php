@@ -33,6 +33,7 @@ class JScheduleViewSchedules extends JViewLegacy
         $context = "jschedule.list.admin.schedule";
 
         // Get data from the model
+        $this->delDateMax       = date_create()->format("Y-m-d");
         $this->items            = $this->get('Items');
         $this->pagination       = $this->get('Pagination');
         $this->state            = $this->get('State');
@@ -78,7 +79,8 @@ class JScheduleViewSchedules extends JViewLegacy
         JToolbarHelper::addNew('schedule.add');
         JToolbarHelper::editList('schedule.edit');
         JToolbarHelper::deleteList('', 'schedules.delete');
-        JToolbarHelper::modal('collapseModal', 'icon-upload', JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
+        JToolbarHelper::modal('uploadModal', 'icon-upload', JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
+        JToolbarHelper::modal('cleanupModal', 'icon-trash', JText::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
         JToolBarHelper::preferences('com_jschedule');
     }
 
