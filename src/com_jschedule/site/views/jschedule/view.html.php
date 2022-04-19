@@ -37,6 +37,10 @@ class JScheduleViewJSchedule extends JViewLegacy
         $this->sortColumn   = $state->get('list.ordering');
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         $state->set('list.date', $this->selectedDate);
+
+        $app = JFactory::getApplication();
+        $params = $app->getParams();
+        $this->title = $params->get('title');
         
         $hint = $this->get('Hint');
         $items = $this->get('Items');
