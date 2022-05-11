@@ -28,7 +28,7 @@ untisimport:
     when: always
     reports:
       junit: build/report.xml
-#      cobertura: build/cobertura.xml
+#      cobertura: build/cobertura.xml    
 
 php linter:
   stage: linting

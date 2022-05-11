@@ -32,8 +32,8 @@ class JScheduleControllerUpload extends JControllerLegacy
         // Retrieve file details from uploaded file, sent from upload form
         $file = $input->files->get('file_upload', null, 'RAW');
         if (empty($file)) {
-            // Reload or somthing like that
-            echo JText::_('No File added');
+            // Reload or something like that
+            echo JText::_('COM_JSCHEDULE_NO_FILE_ADDED');
             return;
         }
         $fileError = $file['error'];
@@ -92,7 +92,7 @@ class JScheduleControllerUpload extends JControllerLegacy
             die();
         }
 
-        // todo move unzip logik into model
+        // todo move unzip logic into model
         $model = $this->getModel('upload');
         $target = $this->getTargetDir($target);
         $result = $model->import($target, $model);

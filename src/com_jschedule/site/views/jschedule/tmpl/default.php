@@ -27,7 +27,9 @@ $schedule_tpl = MustacheFactory::getScheduleTemplate();
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
 <script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
-<h1><?= JText::_('COM_JSCHEDULE_SCHEDULE_TITLE') ?></h1>
+<?php if ($this->title): ?>
+<h1><?= htmlentities($this->title) ?></h1>
+<?php endif; ?>
 
 <div class="calendar-container">
     <input class=flatpickr type=text placeholder="Select Date.." />
