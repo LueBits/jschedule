@@ -83,7 +83,7 @@ class JScheduleViewJSchedule extends JViewLegacy
             return '';
         }
         $date = date_create($dateStr);        
-        return date_format($date, 'd.m.Y H:i:s');
+        return date_format($date, 'd.m.Y H:i:s');   //TODO use JDate
     }
 
     private function getSelectedDate(): \DateTime
