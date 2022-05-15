@@ -237,13 +237,14 @@ class JScheduleModelUpload extends JModelItem
         $dbo->id = $id;
         // changed for very date!
         $now = new \DateTime();
+        $changed = date_format($now, "Y-m-d H:i:s");
         $lessonDate = \DateTime::createFromFormat("Y-m-d", $date);
         $dbo->important = $important || (date_diff($now->setTime(0, 0, 0), $lessonDate)->d == 0);
-        $dbo->changed_at= $now;
         // don't allow to override the hints
         $dbo->hints = null;
+        $dbo->changed_at = $changed;
         $db = JFactory::getDbo();
-        $result = $db->updateObject($table, $dbo, 'id');
+        $result = $db->updateObject($table, $dbo, 'id', false);
 
         $dbo = null;
         unset($db);
