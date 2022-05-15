@@ -34,7 +34,13 @@ class MustacheFactory
         {{sub_subject_token}}
     </div>
     <div class="c7 js_tooltip">
+        {{#hl_room}}
+            <span class="js_highlight">
+        {{/hl_room}}
         {{sub_room_token}}
+        {{#hl_room}}
+            </span>
+        {{/hl_room}}
         {{#sub_room_long}}
             <span class="js_tooltiptext">{{.}}</span>
         {{/sub_room_long}}

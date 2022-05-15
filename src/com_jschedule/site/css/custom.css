@@ -32,6 +32,10 @@ body {
   background-color: #ff5200;
 }
 
+.js_highlight {
+  color: #ff5200;
+}
+
 /* tooltip*/
 .js_tooltip .js_tooltiptext {
   width: 120px;

@@ -145,7 +145,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $date = date_create($date_str);
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
-        $query->select($db->quoteName(array('date', 'important', 'teacher_token', 'teacher_forename', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long')))
+        $query->select($db->quoteName(array('date', 'important', 'teacher_token', 'teacher_forename', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'room_token', 'sub_room_token', 'sub_room_long')))
             ->from($db->quoteName(self::$TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")))
@@ -180,6 +180,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      */
     public function getHint($dateStr = null): string
     {
+        // TODO add caching
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
         $db = JFactory::getDbo();
@@ -196,6 +197,31 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = null;
         unset($db);
         return is_null($result) ? "" : $result;
+    }
+
+    /**
+     * Get the room plan from the day
+     *
+     * @return  string        
+     */
+    public function getRooms($dateStr = null): array
+    {
+        // TODO add caching
+        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
+        // Create a new query object.
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->select($db->quoteName(array('hints')))
+        ->from($db->quoteName('#__js_rooms'))
+        ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+
+        $db->setQuery($query);
+        $result = $db->loadObjectList();
+        $query->clear();
+        $query = null;
+        unset($db);
+        return is_null($result) ? array() : $result;
     }
 
     private function mapSortColumn(string $column): string
@@ -345,6 +371,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         }
         $item->teacher = $teacher;
         $item->sub_teacher = $sub_teacher;
+        $item->hl_room = ($item->room_token != $item->sub_room_token);
     }
 
     private function equalsBlock(object &$a, object &$b): bool

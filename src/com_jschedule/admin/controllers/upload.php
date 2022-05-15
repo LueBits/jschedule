@@ -72,7 +72,7 @@ class JScheduleControllerUpload extends JControllerLegacy
 
         // First verify that the file has the right extension. We need zip only.
         if (strtolower(JFile::getExt($filename)) != 'zip') {
-            echo JText::_('INVALID FILETYPE');
+            echo JText::_('COM_JSCHEDULE_INVALID_FILETYPE');
             //TODO redirect
             die();
         }
