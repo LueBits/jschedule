@@ -77,7 +77,6 @@ class JScheduleViewHints extends JViewLegacy
         JToolbarHelper::addNew('hint.add');
         JToolbarHelper::editList('hint.edit');
         JToolbarHelper::deleteList('', 'hints.delete');
-        JToolBarHelper::preferences('com_jschedule');
     }
 
     /**

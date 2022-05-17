@@ -81,7 +81,10 @@ class JScheduleViewSchedules extends JViewLegacy
         JToolbarHelper::deleteList('', 'schedules.delete');
         JToolbarHelper::modal('uploadModal', 'icon-upload', JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
         JToolbarHelper::modal('cleanupModal', 'icon-trash', JText::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
-        JToolBarHelper::preferences('com_jschedule');
+        // Options button.
+        if (JFactory::getUser()->authorise('core.admin', 'com_jschedule')) {
+            JToolBarHelper::preferences('com_jschedule');
+        }
     }
 
     /**
