@@ -18,25 +18,63 @@ JHtml::_('formbehavior.chosen', 'select');
 $listOrder = $this->escape($this->filter_order);
 $listDirn  = $this->escape($this->filter_order_Dir);
 ?>
-<div class="modal hide fade" id="collapseModal">
+<div class="modal hide fade" id="uploadModal">
   <div class="modal-header">
     <button type="button" role="presentation" class="close" data-dismiss="modal">x</button>
-    <h3>Modal title</h3>
+    <h3><?= JText::_('COM_JSCHEDULE_UPLOAD_TITLE') ?></h3>
   </div>
   <div class="modal-body">
     <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload.process" method="POST">
       <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
-      <input type="file" name="file_upload" />
-      <input name="upload_button" type="submit" value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
+      <input type="file" id="file_upload" name="file_upload" />
+      <input type="submit" id="upload_button" name="upload_button" disabled value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
+      <script>
+        file_upload.oninput = function() {
+          upload_button.disabled = false;
+        };
+      </script>
     </form>
   </div>
   <div class="modal-footer">
     <button class="btn" type="button" data-dismiss="modal">
-      <?php echo JText::_('JCANCEL'); ?>
+      <?= JText::_('JCANCEL') ?>
+    </button>
+  </div>
+</div>
+<div class="modal hide fade" id="cleanupModal">
+  <div class="modal-header">
+    <button type="button" role="presentation" class="close" data-dismiss="modal">x</button>
+    <h3><?= JText::_('COM_JSCHEDULE_CLEANUP_TITLE') ?></h3>
+  </div>
+  <div class="modal-body">
+    <form name="clear" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=cleanup&task=cleanup.process" method="POST">
+      <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
+      <label for="del_date"><?= JText::_('COM_JSCHEDULE_SCHEDULES_CLEAR_DATE') ?></label>
+      <input type="date" name="del_date" max="<?= $this->delDateMax ?>" id="del_date">
+      <input type="submit" id="clear_button" name="clear_button" disabled value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_CLEAR') ?>">
+      <script>
+        del_date.oninput = function() {
+          clear_button.disabled = false;
+        };
+      </script>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button class="btn" type="button" data-dismiss="modal">
+      <?= JText::_('JCANCEL') ?>
     </button>
   </div>
 </div>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
+  <div class="row-fluid">
+    <div class="span12">
+      <?php
+      // Search tool bar
+      echo JLayoutHelper::render('joomla.searchtools.default', array('view' => $this));
+      ?>
+
+    </div>
+  </div>
   <table class="table table-striped table-hover">
     <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION') ?></caption>
     <thead>
@@ -55,8 +93,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CLASS_TOKEN', 'class_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ROOM_TOKEN', 'room_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'hints', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SCHEDULES_CHANGED_AT', 'changed_at', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder) ?></th>
       </tr>
     </thead>
     <tfoot>
@@ -172,8 +209,10 @@ $listDirn  = $this->escape($this->filter_order_Dir);
               }
               ?>
             </td>
-            <td><?= JHTML::_('link', $link, $row->changed_at, array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE'))) ?></td>
-            <td><?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', false, 'cb') ?></td>
+            <td>
+              <div class="btn-group">
+              <?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', true, 'cb') ?>
+            </td>
           </tr>
         <?php endforeach ?>
       <?php endif ?>

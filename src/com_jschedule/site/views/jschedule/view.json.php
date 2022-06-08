@@ -47,7 +47,8 @@ class JScheduleViewJSchedule extends JViewLegacy
         $items = $model->getItems();        
         if (!$items) {
             $app->enqueueMessage('No items found.');
-            echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_ITEMS'), true);
+            //echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_ITEMS'), true);
+            echo new JResponseJson(null, '', true);
             return;
         }
         MustacheFactory::enableCssClasses($items);

@@ -11,7 +11,8 @@ class MustacheFactory
 <div class="flex-container">
     <div class="dot {{important}}">&nbsp;</div>
     <div class="c2 js_tooltip">
-        {{teacher_surname}}
+        {{teacher}}
+        <span class="js_tooltiptext">{{teacher_forename}} {{teacher_surname}}</span>
     </div>
     <div class="c3 js_tooltip">
         {{hour}}
@@ -26,13 +27,20 @@ class MustacheFactory
         {{/class_long}}
     </div>
     <div class="c5 js_tooltip">
-        {{sub_teacher_surname}}
+        {{sub_teacher}}
+        <span class="js_tooltiptext">{{sub_teacher_forename}} {{sub_teacher_surname}}</span>
     </div>
     <div class="c6 js_tooltip">
         {{sub_subject_token}}
     </div>
     <div class="c7 js_tooltip">
+        {{#hl_room}}
+            <span class="js_highlight">
+        {{/hl_room}}
         {{sub_room_token}}
+        {{#hl_room}}
+            </span>
+        {{/hl_room}}
         {{#sub_room_long}}
             <span class="js_tooltiptext">{{.}}</span>
         {{/sub_room_long}}

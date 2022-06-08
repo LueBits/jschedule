@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="component" version="3.0" method="upgrade">
+<extension type="component" method="upgrade">
   <name>JSchedule</name>
   <!-- The following elements are optional and free of formatting constraints -->
   <creationDate>August 2021</creationDate>
   <author>Mathias Lühr</author>
   <authorEmail>Mathias@luehrix.de</authorEmail>
-  <authorUrl>https://www.luehrix.de</authorUrl>
+  <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
-  <version>0.6.0-53-problemfall-mit-hrn-jandt-besprechen.1</version>
+  <version>0.6.0-60-published-funktion-aktivieren.1</version>
   <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
@@ -64,6 +64,7 @@
       <filename>index.html</filename>
       <filename>jschedule.php</filename>
       <filename>controller.php</filename>
+      <filename>access.xml</filename>
       <filename>config.xml</filename>
       <folder>language</folder>
       <folder>models</folder>

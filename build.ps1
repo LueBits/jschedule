@@ -8,7 +8,7 @@ if ($version -eq "git") {
 }
 
 $source = ".\src\${name}"
-$manifest = ".\src\${name}\$(($name -split "_")[1]).xml"
+$manifest = ".\src\${name}\manifest.xml"
 $destination = ".\build\${name}_${version}.zip"
 
 if ($patchManifest) {

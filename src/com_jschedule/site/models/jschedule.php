@@ -23,6 +23,8 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      */
     protected $schedules;
 
+    private static $TABLE_NAME = '#__js_schedules';
+
     public function __construct($config = array())
     {
         if (empty($config['filter_fields'])) {
@@ -45,7 +47,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('date')));
-        $query->from($db->quoteName('#__js_schedules'));
+        $query->from($db->quoteName(self::$TABLE_NAME));
         $query->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
         $query->order('date ASC');
         $query->setLimit(1, 0);
@@ -101,7 +103,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
     protected function populateState($ordering = null, $direction = null)
     {
-        parent::populateState('hour', 'ASC');
+        parent::populateState('class', 'ASC');
     }
 
     /**
@@ -125,7 +127,10 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $this->setState('list.limit', 10000);   // prevent for useless pagination logic
         $items = parent::getItems();
         $items = $items ? $this->compactSchedule($items) : array();
-        return $this->orderSchedule($items);
+        $result = $this->orderSchedule($items);
+        $items = null;
+        $this->prettifySchedule($result);
+        return $result;
     }
 
     protected function getListQuery()
@@ -140,8 +145,8 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $date = date_create($date_str);
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
-        $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'sub_room_token', 'sub_room_long', 'date')))
-            ->from($db->quoteName('#__js_schedules'))
+        $query->select($db->quoteName(array('date', 'important', 'teacher_token', 'teacher_forename', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'room_token', 'sub_room_token', 'sub_room_long')))
+            ->from($db->quoteName(self::$TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")))
             ->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
@@ -157,7 +162,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = $db->getQuery(true);
 
         $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change')
-            ->from($db->quoteName('#__js_schedules'))
+            ->from($db->quoteName(self::$TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
         $db->setQuery($query);
@@ -175,6 +180,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      */
     public function getHint($dateStr = null): string
     {
+        // TODO add caching
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
         $db = JFactory::getDbo();
@@ -188,9 +194,34 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db->setQuery($query);
         $result = $db->loadResult();
         $query->clear();
-        $query=null;
+        $query = null;
         unset($db);
         return is_null($result) ? "" : $result;
+    }
+
+    /**
+     * Get the room plan from the day
+     *
+     * @return  string        
+     */
+    public function getRooms($dateStr = null): array
+    {
+        // TODO add caching
+        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
+        // Create a new query object.
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->select($db->quoteName(array('hints')))
+        ->from($db->quoteName('#__js_rooms'))
+        ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+
+        $db->setQuery($query);
+        $result = $db->loadObjectList();
+        $query->clear();
+        $query = null;
+        unset($db);
+        return is_null($result) ? array() : $result;
     }
 
     private function mapSortColumn(string $column): string
@@ -222,6 +253,17 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return $result;
     }
 
+    private function extendByClassOrder(array &$schedule): void
+    {
+        foreach ($schedule as &$value) {
+            if (preg_match('/(\d+)\D*/', $value->class_token ?? '', $match)) {
+                $value->class_order = $match[1];
+            } else {
+                $value->class_order = $value->class_token;
+            }
+        }
+    }
+
     private function orderSchedule(array &$schedule): array
     {
         // getting the sort criteria
@@ -230,19 +272,42 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
         // getting sort column as array
         $sort1 = $this->mapSortColumn($column);
+        $flag1 =  SORT_LOCALE_STRING;
         $sort2 = 'block';
+        $flag2 =  SORT_NUMERIC;
+        $sort3 = '';
+        $flag3 =  SORT_NUMERIC;
         if ($sort1 == 'block') {
             $sort2 = 'teacher_token';
+            $flag1 = SORT_NUMERIC;
+            $flag2 = SORT_LOCALE_STRING;
+        } elseif ($sort1 == 'class_token') {
+            $this->extendByClassOrder($schedule);
+            $sort1 = 'class_order';
+            $flag1 =  SORT_NUMERIC;
+            $sort2 = 'class_token';
+            $flag2 =  SORT_LOCALE_STRING;
+            $sort3 = 'block';
+            $flag3 =  SORT_NUMERIC;
         }
-        $value = array_column($schedule, $sort1);
-        $block = array_column($schedule, $sort2);
-        if (strtolower($dir) == 'asc') {
-            array_multisort($value, SORT_ASC, $block, SORT_ASC, $schedule);
+        $primary = array_column($schedule, $sort1);
+        $secondary = array_column($schedule, $sort2);
+        $sort = (strtolower($dir) == 'asc') ? SORT_ASC : SORT_DESC;
+        if ($sort3 == '') {
+            array_multisort($primary, $sort, $flag1, $secondary, SORT_ASC, $flag2, $schedule);
         } else {
-            array_multisort($value, SORT_DESC, $block, SORT_ASC, $schedule);
+            $additional = array_column($schedule, $sort3);
+            array_multisort($primary, $sort, $flag1, $secondary, $sort, $flag2, $additional, SORT_ASC, $flag3, $schedule);
         }
 
         return $schedule;
+    }
+
+    private function prettifySchedule(array &$schedule): void
+    {
+        foreach ($schedule as $item) {
+            $this->prettifyItem($item);
+        }
     }
 
     /**
@@ -262,7 +327,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $i = 0;
         while ($i < $max) {
             $a = &$schedule[$i];
-            array_push($result, $a);
+            $result[] = $a;
             for ($k = $i + 1; $k < $max; $k++) {
                 $b = &$schedule[$k];
                 if ($this->equalsBlock($a, $b)) {
@@ -291,6 +356,22 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         if (end($parts) != $b->block) {
             $a->block .= $delimiter . $b->block;
         }
+    }
+
+    private function prettifyItem(object &$item): void
+    {
+        assert($item);
+        $teacher = $item->teacher_surname;
+        if (isset($item->teacher_forename) && $item->teacher_forename !== '') {
+            $teacher = mb_substr($item->teacher_forename, 0, 1) . ". {$item->teacher_surname}";
+        }
+        $sub_teacher = $item->sub_teacher_surname;
+        if (isset($item->sub_teacher_forename) && $item->sub_teacher_forename !== '') {
+            $sub_teacher = mb_substr($item->sub_teacher_forename, 0, 1) . ". {$item->sub_teacher_surname}";
+        }
+        $item->teacher = $teacher;
+        $item->sub_teacher = $sub_teacher;
+        $item->hl_room = ($item->room_token != $item->sub_room_token);
     }
 
     private function equalsBlock(object &$a, object &$b): bool

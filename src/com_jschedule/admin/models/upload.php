@@ -237,12 +237,14 @@ class JScheduleModelUpload extends JModelItem
         $dbo->id = $id;
         // changed for very date!
         $now = new \DateTime();
+        $changed = date_format($now, "Y-m-d H:i:s");
         $lessonDate = \DateTime::createFromFormat("Y-m-d", $date);
         $dbo->important = $important || (date_diff($now->setTime(0, 0, 0), $lessonDate)->d == 0);
         // don't allow to override the hints
         $dbo->hints = null;
+        $dbo->changed_at = $changed;
         $db = JFactory::getDbo();
-        $result = $db->updateObject($table, $dbo, 'id');
+        $result = $db->updateObject($table, $dbo, 'id', false);
 
         $dbo = null;
         unset($db);
@@ -341,8 +343,6 @@ class JScheduleModelUpload extends JModelItem
         $result = 0;
         $hKeys = $this->getHKeysRows($lessons);
         foreach ($lessons as &$lesson) {
-            // var_dump($lesson);
-            // if ($result == 27) die();
             try {
                 $res = false;
                 $hKey = $this->hashLesson($lesson);

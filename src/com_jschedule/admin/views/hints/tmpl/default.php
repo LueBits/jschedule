@@ -85,7 +85,7 @@ JHtml::_('formbehavior.chosen', 'select');
               }
               ?>
             </td>
-            <td><?= JHtml::_('jgrid.published', $row->published, $i, 'hints.', false, 'cb') ?></td>
+            <td><?= JHtml::_('jgrid.published', $row->published, $i, 'hints.', true, 'cb') ?></td>
           </tr>
         <?php endforeach ?>
       <?php endif ?>

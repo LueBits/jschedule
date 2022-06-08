@@ -5,7 +5,7 @@
  * @license     GNU General Public License version 2 or later.
  */
 
-defined('_JEXEC') or die;
+defined('_JEXEC') or die();
 
 /**
  * Mylib plugin class.
@@ -13,7 +13,7 @@ defined('_JEXEC') or die;
  * @package     Joomla.plugin
  * @subpackage  System.mylib
  */
-class plgSystemJSchedule extends JPlugin
+class PlgSystemJSchedule extends JPlugin
 {
     /**
      * Method to register custom library.
@@ -24,6 +24,5 @@ class plgSystemJSchedule extends JPlugin
     {
         JLoader::registerNamespace('Mustache', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne');
         JLoader::registerNamespace('Untisimport', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne');
-        //JLoader::registerNamespace('Untis', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne'. DIRECTORY_SEPARATOR .'Untis');        
     }
 }

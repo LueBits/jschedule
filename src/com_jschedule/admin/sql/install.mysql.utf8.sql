@@ -28,8 +28,11 @@ CREATE TABLE `#__js_schedules` (
 	`changed_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`),
+	INDEX idx_teacher_token(`teacher_token`),
+	INDEX idx_sub_teacher_token(`sub_teacher_token`),
+	INDEX idx_room(`room_token`, `sub_room_token`),
 	CONSTRAINT uc_date_hour_teacher_class UNIQUE (`date`, `hour`, `teacher_token`, `class_token`)
-) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
 
 CREATE TABLE `#__js_tmp_schedules` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
@@ -55,7 +58,7 @@ CREATE TABLE `#__js_tmp_schedules` (
 	`sub_room_token`	VARCHAR(10),
 	`sub_room_long`		VARCHAR(30),
 	PRIMARY KEY (`id`)
-) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
 
 -- daily infos
 CREATE TABLE `#__js_hints` (
@@ -68,4 +71,36 @@ CREATE TABLE `#__js_hints` (
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`),
 	CONSTRAINT uc_date UNIQUE (`date`)
-) ENGINE=INNODB DEFAULT CHARSET=utf8 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
+
+CREATE VIEW `#__js_teachers` AS ( 
+	SELECT DISTINCT 
+		teacher_token AS value, 
+		(CASE WHEN teacher_forename IS NULL OR teacher_forename = '' THEN teacher_surname ELSE concat(substring(teacher_forename,1,1), '. ', teacher_surname) end) AS text, teacher_surname AS surname
+	FROM 
+		`#__js_schedules`
+	WHERE
+		published = 1
+);
+
+CREATE VIEW `#__js_sub_teachers` AS ( 
+	SELECT DISTINCT 
+		sub_teacher_token AS value, 
+		(CASE WHEN sub_teacher_forename IS NULL OR sub_teacher_forename = '' THEN sub_teacher_surname ELSE concat(substring(sub_teacher_forename,1,1),'. ', sub_teacher_surname) end) AS text, sub_teacher_surname AS surname
+	FROM 
+		`#__js_schedules`
+	WHERE
+		published = 1
+);
+
+CREATE VIEW `#__js_rooms` AS (
+	SELECT 
+		`hour`, block, class_token, room_token, sub_room_token
+	FROM 
+		`w206s_js_schedules`
+	WHERE 
+		published = 1
+		AND room_token <> sub_room_token
+	ORDER BY 
+		`hour`, class_token, room_token
+);

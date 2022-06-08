@@ -33,21 +33,38 @@ class JScheduleModelSchedules extends JModelList
                 'date',
                 'important',
                 'teacher_token',
-                'teacher_long',
-                'substitute_token',
-                'substitute_long',
-                'hour', 
+                'teacher_surname',
+                'sub_teacher_token',
+                'sub_teacher_surname',
+                'hour',
                 'block',
-                'lesson_token',
+                'subject_token',
                 'class_token',
                 'room_token',
                 'hints',
-                'changed_at',
                 'published'
             );
         }
 
         parent::__construct($config);
+    }
+
+    protected function populateState($ordering = null, $direction = null)
+    {
+        // Initialise variables.
+        $app = JFactory::getApplication('administrator');
+
+        // Other code goes here
+
+        $date = $app->getUserStateFromRequest($this->context . 'filter.date', 'filter_date', '', 'string');
+        $this->setState('filter.date', $date);
+        $teacher = $app->getUserStateFromRequest($this->context . 'filter.teacher', 'filter_teacher', '', 'string');
+        $this->setState('filter.teacher', $teacher);
+        $teacher = $app->getUserStateFromRequest($this->context . 'filter.sub_teacher', 'filter_sub_teacher', '', 'string');
+        $this->setState('filter.sub_teacher',$teacher);
+
+        // List state information.
+        parent::populateState('hour', 'ASC');
     }
 
     /**
@@ -63,19 +80,7 @@ class JScheduleModelSchedules extends JModelList
 
         // Create the base select statement.
         $query->select('*')
-              ->from($db->quoteName('#__js_schedules'));
-
-        // Filter: like / search
-        $search = $this->getState('filter.search');
-
-        if (!empty($search)) {
-            $like = $db->quote('%' . $search . '%');
-            $query->where('teacher_token LIKE ' . $like, 'OR')
-                  ->where('substitute_token LIKE ' . $like, 'OR')
-                  ->where('lesson_token LIKE ' . $like, 'OR')
-                  ->where('class_token LIKE ' . $like, 'OR')
-                  ->where('room_token LIKE ' . $like);
-        }
+            ->from($db->quoteName('#__js_schedules'));
 
         // Filter by published state
         $published = $this->getState('filter.published');
@@ -86,10 +91,50 @@ class JScheduleModelSchedules extends JModelList
             $query->where('(published IN (0, 1))');
         }
 
+        // Filter by date
+        $date = $this->getState('filter.date');
+        if (preg_match('/(\d{1,2})\D(\d{1,2})\D(\d{4})/', $date, $match)) {
+            $date = "{$match[3]}-{$match[2]}-{$match[1]}";
+        }
+        if (strtotime($date)) {
+            $query->extendWhere('AND', array('date = ' . $query->quote($date)));
+        }
+
+        // Filter by teacher token
+        $teacher = $this->getState('filter.teacher');
+        if (!is_null($teacher) && $teacher !== '') {
+            $query->extendWhere('AND', array('teacher_token = ' . $query->quote($teacher)));
+        }
+
+        // Filter by teacher token
+        $teacher = $this->getState('filter.sub_teacher');
+        if (!is_null($teacher) && $teacher !== '') {
+            $query->extendWhere('AND', array('sub_teacher_token = ' . $query->quote($teacher)));
+        }
+
+        // Filter: like / search
+        $search = $this->getState('filter.search');
+
+        if (!empty($search)) {
+            $like = $db->quote('%' . $search . '%');
+            $query->extendWhere(
+                'AND',
+                array(
+                    'teacher_token LIKE ' . $like,
+                    'teacher_surname LIKE ' . $like,
+                    'sub_teacher_token LIKE ' . $like,
+                    'sub_teacher_surname LIKE ' . $like,
+                    'subject_token LIKE ' . $like,
+                    'class_token LIKE ' . $like,
+                    'room_token LIKE ' . $like
+                ),
+                'OR'
+            );
+        }
+
         // Add the list ordering clause.
         $orderCol    = $this->state->get('list.ordering', 'date');
         $orderDirn   = $this->state->get('list.direction', 'asc');
-
         $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
 
         return $query;
