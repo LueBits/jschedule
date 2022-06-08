@@ -93,7 +93,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CLASS_TOKEN', 'class_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ROOM_TOKEN', 'room_token', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'hints', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder) ?></th>
       </tr>
     </thead>
     <tfoot>
@@ -209,7 +209,10 @@ $listDirn  = $this->escape($this->filter_order_Dir);
               }
               ?>
             </td>
-            <td><?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', false, 'cb') ?></td>
+            <td>
+              <div class="btn-group">
+              <?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', true, 'cb') ?>
+            </td>
           </tr>
         <?php endforeach ?>
       <?php endif ?>
