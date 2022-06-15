@@ -3,8 +3,9 @@
 namespace Untisimport\Untis;
 
 use Untisimport\Schedule\Lesson;
+use Untisimport\Schedule\Supervision;
 
-class LessonReader implements \Untisimport\Schedule\ILessonReader
+class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\Schedule\ISupervisionReader
 {
     private string $untisDirectory;
     private Importer $importer;
@@ -12,19 +13,19 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
 
     function __construct(string $untisDirectory, string $encoding = "CP1252")
     {
-        $this->untisDirectory = $this->getClensedPath($untisDirectory);
+        $this->untisDirectory = $this->getCleansedPath($untisDirectory);
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
     }
-
-    private function getClensedPath(string $path): string
+    public function readSupervisions(): array
     {
-        $result = str_replace('/', DIRECTORY_SEPARATOR, $path);
-        $result = str_replace('\\', DIRECTORY_SEPARATOR, $result);
+        $rooms    = $this->importer->readRooms($this->untisDirectory . DIRECTORY_SEPARATOR . 'room.txt');
+        $teachers = $this->importer->readTeachers($this->untisDirectory . DIRECTORY_SEPARATOR . 'teacher.txt');
+        $superVisions  = $this->importer->readSuperVisions($this->untisDirectory . DIRECTORY_SEPARATOR . 'supervision.txt');
 
-        if (!empty($result) && substr($result, -1) == DIRECTORY_SEPARATOR) {
-            $result = substr($result, 0, -1);
-        }
+        $result = $this->createSupervisions($superVisions);
+        $this->assignTeachers($result, $teachers);
+        $this->assignRooms($result, $rooms);
         return $result;
     }
 
@@ -42,6 +43,32 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
         $this->assignRooms($result, $rooms);
         $this->assignSubjects($result, $subjects);
         $this->assignClasses($result, $classes);
+        return $result;
+    }
+
+    private function getCleansedPath(string $path): string
+    {
+        $result = str_replace('/', DIRECTORY_SEPARATOR, $path);
+        $result = str_replace('\\', DIRECTORY_SEPARATOR, $result);
+
+        if (!empty($result) && substr($result, -1) == DIRECTORY_SEPARATOR) {
+            $result = substr($result, 0, -1);
+        }
+        return $result;
+    }
+
+    private function createSupervisions(array &$supervisions): array
+    {
+        $result = array();
+        foreach ($supervisions as &$sv) {
+            if ($sv->mode == 0) {
+                continue;
+            }
+            $supervision = new Supervision();
+            $supervision->assignSupervision($sv);
+            $result[] = $supervision;
+        }
+
         return $result;
     }
 
@@ -227,8 +254,10 @@ class LessonReader implements \Untisimport\Schedule\ILessonReader
             if (!is_null($lesson->room) && array_key_exists($lesson->room->token, $rooms)) {
                 $lesson->room->assign($rooms[$lesson->room->token]);
             }
-            if (!is_null($lesson->subRoom) && array_key_exists($lesson->subRoom->token, $rooms)) {
-                $lesson->subRoom->assign($rooms[$lesson->subRoom->token]);
+            if (property_exists($lesson, 'subRoom')) {
+                if (!is_null($lesson->subRoom) && array_key_exists($lesson->subRoom->token, $rooms)) {
+                    $lesson->subRoom->assign($rooms[$lesson->subRoom->token]);
+                }
             }
         }
     }

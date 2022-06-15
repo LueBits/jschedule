@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Untisimport\Untis\LessonReader;
+use Untisimport\Untis\UntisReader;
 
-final class LessonReaderTest extends TestCase
+final class UntisReaderTest extends TestCase
 {
     private $sut;
 
     protected function setUp(): void
     {
-        $this->sut = new LessonReader(dirname(__FILE__) . DIRECTORY_SEPARATOR . "testdata");
+        $this->sut = new UntisReader(dirname(__FILE__) . DIRECTORY_SEPARATOR . "testdata");
     }
     protected function tearDown(): void
     {
@@ -23,11 +23,19 @@ final class LessonReaderTest extends TestCase
         $this->assertTrue($this->sut->status);
     }
 
-    public function test_read_testdata(): void
+    public function test_readLessons(): void
     {
         $lessons = $this->sut->readLessons();
 
         $this->assertNotNull($lessons);
         $this->assertCount(152, $lessons);
+    }
+
+    public function test_readSuperVisions(): void
+    {
+        $supervisions = $this->sut->readSuperVisions();
+
+        $this->assertNotNull($supervisions);
+        $this->assertCount(8, $supervisions);
     }
 }

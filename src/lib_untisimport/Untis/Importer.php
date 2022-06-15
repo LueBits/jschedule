@@ -87,4 +87,17 @@ class Importer
         }
         return $lessons;
     }
+
+    function readSupervisions(string $fileName): array
+    {
+        $it = new \Untisimport\Utils\TsvFileIterator($fileName, $this->encoding);
+        $result = array();
+        foreach ($it as $value) {
+            $sv = new USupervision();
+            if ($sv->readLine($value)) {
+                $result[] = $sv;
+            }
+        }
+        return $result;
+    }
 }

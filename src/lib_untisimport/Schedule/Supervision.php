@@ -1,0 +1,49 @@
+<?php
+
+namespace Untisimport\Schedule;
+
+use \Untisimport\Untis\ULesson;
+use \Untisimport\Untis\URoom;
+use \Untisimport\Untis\USupervision;
+use \Untisimport\Untis\UTeacher;
+use ValueError;
+
+class Supervision
+{
+    public \DateTime $date;
+    public int $hour = 0;
+    public UTeacher $teacher;
+    public UTeacher $subTeacher;
+    public URoom $room;
+
+    function __construct()
+    {
+        $this->date      = new \DateTime();
+        $this->teacher   = new UTeacher();
+        $this->subTeacher = new UTeacher();
+        $this->room      = new URoom();
+    }
+
+    public function assignSupervision(USupervision &$value)
+    {
+        $this->setDate($value->date);
+        $this->hour    = $value->hour;
+        $this->teacher = new UTeacher($value->teacherToken);
+        $this->subTeacher   = new UTeacher($value->subTeacherToken);
+        $this->room         = new URoom($value->roomToken);
+    }
+
+    private function setDate(string $date)
+    {
+        if ($date) {
+            $svDate = \DateTime::createFromFormat('Ymd', $date);
+            if ($svDate) {
+                $this->date = $svDate->setTime(0, 0, 0, 0);
+            } else {
+                throw new ValueError("Unknown date format!");
+            }
+        } else {
+            throw new ValueError("Unknown date!");
+        }
+    }
+}
