@@ -5,6 +5,11 @@ class Factory
 {
     public static function getLessonReader(string $untisFolder, string $encoding) : Schedule\ILessonReader
     {
-        return new Untis\LessonReader($untisFolder, $encoding);
+        return new Untis\UntisReader($untisFolder, $encoding);
+    }
+
+    public static function getSupervisionReader(string $untisFolder, string $encoding): Schedule\ISupervisionReader
+    {
+        return new Untis\UntisReader($untisFolder, $encoding);
     }
 }

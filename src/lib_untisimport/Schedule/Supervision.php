@@ -2,7 +2,6 @@
 
 namespace Untisimport\Schedule;
 
-use \Untisimport\Untis\ULesson;
 use \Untisimport\Untis\URoom;
 use \Untisimport\Untis\USupervision;
 use \Untisimport\Untis\UTeacher;
