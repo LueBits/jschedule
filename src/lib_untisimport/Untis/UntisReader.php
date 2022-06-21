@@ -19,13 +19,13 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
     }
     public function readSupervisions(): array
     {
-        $rooms    = $this->importer->readRooms($this->untisDirectory . DIRECTORY_SEPARATOR . 'room.txt');
+        $corridors= $this->importer->readCorridors($this->untisDirectory . DIRECTORY_SEPARATOR . 'corridor.txt');
         $teachers = $this->importer->readTeachers($this->untisDirectory . DIRECTORY_SEPARATOR . 'teacher.txt');
         $superVisions  = $this->importer->readSuperVisions($this->untisDirectory . DIRECTORY_SEPARATOR . 'supervision.txt');
 
         $result = $this->createSupervisions($superVisions);
         $this->assignTeachers($result, $teachers);
-        $this->assignRooms($result, $rooms);
+        $this->assignCorridors($result, $corridors);
         return $result;
     }
 
@@ -244,6 +244,15 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
 
             if (!is_null($lesson->subTeacher) && array_key_exists($lesson->subTeacher->token, $teachers)) {
                 $lesson->subTeacher->assign($teachers[$lesson->subTeacher->token]);
+            }
+        }
+    }
+
+    private function assignCorridors(array &$supervisions, array &$corridors): void
+    {
+        foreach ($supervisions as &$vision) {
+            if (!is_null($vision->corridor) && array_key_exists($vision->corridor->token, $corridors)) {
+                $vision->corridor->assign($corridors[$vision->corridor->token]);
             }
         }
     }

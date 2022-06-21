@@ -6,14 +6,14 @@ class USupervision
 {
   public string $date = '';
   public int $hour = 0;
-  public string $roomToken = '';
+  public string $corridorToken = '';
   public string $teacherToken = '';
   public string $subTeacherToken = '';
   public int $mode = 0; // 0 => regular, 1 => substitution, 2 => cancel
 
-  function __construct(string $roomToken = '', string $teacherToken = '', int $hour = 0)
+  function __construct(string $corridorToken = '', string $teacherToken = '', int $hour = 0)
   {
-    $this->roomToken = $roomToken ?? '';
+    $this->corridorToken = $corridorToken ?? '';
     $this->teacherToken = $teacherToken ?? '';
     $this->hour = $hour;
   }
@@ -31,7 +31,7 @@ class USupervision
 
     $this->date = $words[0];
     $this->hour = $words[1];
-    $this->roomToken = $words[2];
+    $this->corridorToken = $words[2];
     $this->teacherToken = $words[3];
     $this->subTeacherToken = $words[4];
     $this->mode = $words[5];
@@ -42,7 +42,7 @@ class USupervision
   {
     $this->hour = $other->hour;
     $this->date = $other->date ?? $this->date;
-    $this->roomToken = $other->roomToken ?? $this->roomToken;
+    $this->corridorToken = $other->corridorToken ?? $this->corridorToken;
     $this->teacherToken = $other->teacherToken ?? $this->teacherToken;
     $this->subTeacherToken = $other->subTeacherToken ?? $this->subTeacherToken;
     $this->mode = $other->mode;

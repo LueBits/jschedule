@@ -2,7 +2,7 @@
 
 namespace Untisimport\Schedule;
 
-use \Untisimport\Untis\URoom;
+use Untisimport\Untis\UCorridor;
 use \Untisimport\Untis\USupervision;
 use \Untisimport\Untis\UTeacher;
 use ValueError;
@@ -13,14 +13,14 @@ class Supervision
     public int $hour = 0;
     public UTeacher $teacher;
     public UTeacher $subTeacher;
-    public URoom $room;
+    public UCorridor $corridor;
 
     function __construct()
     {
         $this->date      = new \DateTime();
         $this->teacher   = new UTeacher();
         $this->subTeacher = new UTeacher();
-        $this->room      = new URoom();
+        $this->corridor   = new UCorridor();
     }
 
     public function assignSupervision(USupervision &$value)
@@ -29,7 +29,7 @@ class Supervision
         $this->hour    = $value->hour;
         $this->teacher = new UTeacher($value->teacherToken);
         $this->subTeacher   = new UTeacher($value->subTeacherToken);
-        $this->room         = new URoom($value->roomToken);
+        $this->corridor     = new UCorridor($value->corridorToken);
     }
 
     private function setDate(string $date)
