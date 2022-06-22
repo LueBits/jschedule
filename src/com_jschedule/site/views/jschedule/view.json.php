@@ -28,6 +28,7 @@ class JScheduleViewJSchedule extends JViewLegacy
         $app = JFactory::getApplication();
         $input = $app->input;
         $selectedDate = $input->get('date', null, 'string');
+        //$selectedDate = '2022-01-17';
         $sortColumn   = $input->get('order', null, 'string');
         $sortDirection= $input->get('dir', null, 'string');
         if (!$selectedDate) {
@@ -43,16 +44,17 @@ class JScheduleViewJSchedule extends JViewLegacy
 
         $model = $this->getModel();
         $hint  = $model->getHint($selectedDate);
+        $supervisions = $model->getSupervisions($selectedDate);
         $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
         $items = $model->getItems();        
-        if (!$items) {
-            $app->enqueueMessage('No items found.');
-            //echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_ITEMS'), true);
-            echo new JResponseJson(null, '', true);
-            return;
-        }
+        // if (!$items && !$supervisions && !$hint) {
+        //     $app->enqueueMessage('No items found.');
+        //     //echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_ITEMS'), true);
+        //     echo new JResponseJson(null, '', true);
+        //     return;
+        // }
         MustacheFactory::enableCssClasses($items);
-        $data   = array('hint' => $hint, 'schedule' => $items, 'sum' => $lastChange);
+        $data   = array('hint' => $hint, 'schedule' => $items, 'supervision' => $supervisions, 'sum' => $lastChange);
         echo new JResponseJson($data);
     }
 

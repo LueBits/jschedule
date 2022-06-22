@@ -54,6 +54,39 @@ class MustacheFactory
 TPL;
     }
 
+    public static function getSupervisionTemplate()
+    {
+        return <<<TPL
+{{#data}}
+{{#supervision}}
+<div class="flex-container">
+    <div class="s1 js_tooltip">
+        {{#del}}
+            <del>
+        {{/del}}
+        {{teacher}}
+        {{#del}}
+            </del>
+        {{/del}}
+        <span class="js_tooltiptext">{{teacher_forename}} {{teacher_surname}}</span>
+    </div>
+    <div class="s2 js_tooltip">
+        {{hour_label}}
+    </div>
+    <div class="s3 js_tooltip">
+        {{sub_teacher}}
+        <span class="js_tooltiptext">{{sub_teacher_forename}} {{sub_teacher_surname}}</span>
+    </div>
+    <div class="s4 js_tooltip">
+        {{corridor_long}}
+        <span class="js_tooltiptext">{{corridor_token}} {{corridor_long}}</span>
+    </div>
+</div>
+{{/supervision}}
+{{/data}}
+TPL;
+    }
+
     public static function getHintTemplate()
     {
         return <<<TPL

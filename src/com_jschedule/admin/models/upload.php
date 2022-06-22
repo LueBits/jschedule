@@ -42,17 +42,6 @@ class JScheduleModelUpload extends JModelItem
         return $result;
     }
 
-    // private function hashLessons(array &$lessons): array
-    // {
-    //     $result = array();
-    //     /* @var $lesson Lesson or db row */
-    //     foreach ($lessons as &$lesson) {
-    //         $key = $this->hashLesson($lesson);
-    //         $result[$key] = $lesson;
-    //     }
-    //     return $result;
-    // }
-
     private static function log(string $message = null)
     {
         if (isset($message)) {

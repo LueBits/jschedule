@@ -18,6 +18,7 @@ $mustache   = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
 $hint_tpl   = MustacheFactory::getHintTemplate();
 $sum_tpl    = MustacheFactory::getSumTemplate();
 $schedule_tpl = MustacheFactory::getScheduleTemplate();
+$supervision_tpl = MustacheFactory::getSupervisionTemplate();
 ?>
 <script>
     let filter_date = "<?php echo $this->selectedDate; ?>";
@@ -27,8 +28,8 @@ $schedule_tpl = MustacheFactory::getScheduleTemplate();
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
 <script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
-<?php if ($this->title): ?>
-<h1><?= htmlentities($this->title) ?></h1>
+<?php if ($this->title) : ?>
+    <h1><?= htmlentities($this->title) ?></h1>
 <?php endif; ?>
 
 <div class="calendar-container">
@@ -50,6 +51,15 @@ $schedule_tpl = MustacheFactory::getScheduleTemplate();
 </div>
 <div id="schedule" class="schedule-container">
     <?php echo $mustache->render($schedule_tpl, array('data' => $this->data)); ?>
+</div>
+<div id="supervision" class="supervision-container">
+    <div class="flex-container heading">
+        <div class="s1">Lehrer</div>
+        <div class="s2">Zeit</div>
+        <div class="s3">Vertretung</div>
+        <div class="s4">Ort</div>
+    </div>
+    <?php echo $mustache->render($supervision_tpl, array('data' => $this->data)); ?>
 </div>
 <div id="sum" class="sum-container">
     <?php echo $mustache->render($sum_tpl, array('data' => $this->data)); ?>

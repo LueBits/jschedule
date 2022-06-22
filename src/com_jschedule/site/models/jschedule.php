@@ -200,6 +200,57 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     }
 
     /**
+     * Get the supervisions from the day
+     *
+     * @return  array        
+     */
+    public function getSupervisions($dateStr = null): array
+    {
+        // TODO add caching
+        $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
+        // Create a new query object.
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+
+        $query->select($db->quoteName(array('hour','hour_label','teacher_token','teacher_surname','teacher_forename','sub_teacher_token','sub_teacher_surname','sub_teacher_forename','corridor_token','corridor_long','mode')))
+        ->from($db->quoteName('#__js_supervisions'))
+        ->where($db->quoteName('published') . ' = 1')
+        ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr))
+        ->order('hour ASC,sub_teacher_token ASC');
+
+        $db->setQuery($query);
+        $result = $db->loadObjectList();
+        $query->clear();
+        $query = null;
+        unset($db);
+        $this->prettifySupervisions($result);
+        return is_null($result) ? array() : $result;
+    }
+
+    private function prettifySupervisions(array &$items): void
+    {
+        foreach ($items as $item) {
+            $this->prettifySuperItem($item);
+        }
+    }
+
+    private function prettifySuperItem(object &$item): void
+    {
+        assert($item);
+        $teacher = $item->teacher_surname;
+        if (isset($item->teacher_forename) && $item->teacher_forename !== '') {
+            $teacher = mb_substr($item->teacher_forename, 0, 1) . ". {$item->teacher_surname}";
+        }
+        $sub_teacher = $item->sub_teacher_surname;
+        if (isset($item->sub_teacher_forename) && $item->sub_teacher_forename !== '') {
+            $sub_teacher = mb_substr($item->sub_teacher_forename, 0, 1) . ". {$item->sub_teacher_surname}";
+        }
+        $item->teacher = $teacher;
+        $item->sub_teacher = $sub_teacher;
+        $item->del = ($item->mode == 2);
+    }
+
+    /**
      * Get the room plan from the day
      *
      * @return  string        

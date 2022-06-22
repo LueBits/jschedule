@@ -35,6 +35,7 @@ class JScheduleViewJSchedule extends JViewLegacy
         $state = $this->get('State');
         $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
+        //$this->selectedDate = '2022-01-17';
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         $state->set('list.date', $this->selectedDate);
 
@@ -44,10 +45,11 @@ class JScheduleViewJSchedule extends JViewLegacy
         
         $hint = $this->get('Hint');
         $items = $this->get('Items');
+        $supervisions = $this->get('Supervisions');
         $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
 
         MustacheFactory::enableCssClasses($items);
-        $this->data = array('hint' => $hint, 'schedule' => $items, 'sum' => $lastChange);
+        $this->data = array('hint' => $hint, 'schedule' => $items, 'supervision' => $supervisions, 'sum' => $lastChange);
 
         // adding frameworks
         JHtml::_('jquery.framework');
@@ -65,6 +67,8 @@ class JScheduleViewJSchedule extends JViewLegacy
         $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
         $template = MustacheFactory::getScheduleTemplate();
         $document->AddScriptDeclaration("const schedule_tpl = `{$template}`;");
+        $template = MustacheFactory::getSupervisionTemplate();
+        $document->AddScriptDeclaration("const supervision_tpl = `{$template}`;");
         $template = MustacheFactory::getSumTemplate();
         $document->AddScriptDeclaration("const sum_tpl = `{$template}`;");
 
