@@ -14,6 +14,7 @@ class Supervision
     public UTeacher $teacher;
     public UTeacher $subTeacher;
     public UCorridor $corridor;
+    public int $mode;   // 1 => substitution; 2 => cancel
 
     function __construct()
     {
@@ -21,6 +22,7 @@ class Supervision
         $this->teacher   = new UTeacher();
         $this->subTeacher = new UTeacher();
         $this->corridor   = new UCorridor();
+        $this->mode     = 1;
     }
 
     public function assignSupervision(USupervision &$value)
@@ -30,6 +32,7 @@ class Supervision
         $this->teacher = new UTeacher($value->teacherToken);
         $this->subTeacher   = new UTeacher($value->subTeacherToken);
         $this->corridor     = new UCorridor($value->corridorToken);
+        $this->mode         = $value->mode;
     }
 
     private function setDate(string $date)
