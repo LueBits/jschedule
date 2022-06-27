@@ -54,7 +54,14 @@ class JScheduleViewJSchedule extends JViewLegacy
         //     return;
         // }
         MustacheFactory::enableCssClasses($items);
-        $data   = array('hint' => $hint, 'schedule' => $items, 'supervision' => $supervisions, 'sum' => $lastChange);
+        $data   = array(
+            'hint' => $hint, 
+            'schedule' => $items, 
+            'supervision' => $supervisions, 
+            'sum' => $lastChange,
+            'schedule_enabled' => !is_null($items) && !empty($items),
+            'supervision_enabled' => !is_null($supervisions) && !empty($supervisions)
+        );
         echo new JResponseJson($data);
     }
 

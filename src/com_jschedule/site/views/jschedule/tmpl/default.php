@@ -39,26 +39,10 @@ $supervision_tpl = MustacheFactory::getSupervisionTemplate();
 <div id="hint" class="hint-container">
     <?php echo $mustache->render($hint_tpl, array('data' => $this->data)); ?>
 </div>
-<div class="flex-container heading">
-    <div class="c1" id="c1"><?= renderSortHeader('c1', 'important', '!') ?></div>
-    <div class="c2" id="c2"><?= renderSortHeader('c2', 'teacher', 'Lehrer') ?></div>
-    <div class="c3" id="c3"><?= renderSortHeader('c3', 'hour', 'Std.') ?></div>
-    <div class="c4" id="c4"><?= renderSortHeader('c4', 'class', 'Kurs') ?></div>
-    <div class="c5" id="c5"><?= renderSortHeader('c5', 'substitute', 'Vertretung') ?></div>
-    <div class="c6" id="c6"><?= renderSortHeader('c6', 'lesson', 'Fach') ?></div>
-    <div class="c7" id="c7"><?= renderSortHeader('c7', 'room', 'Raum') ?></div>
-    <div class="c8" id="c8">Hinweise</div>
-</div>
 <div id="schedule" class="schedule-container">
     <?php echo $mustache->render($schedule_tpl, array('data' => $this->data)); ?>
 </div>
 <div id="supervision" class="supervision-container">
-    <div class="flex-container heading">
-        <div class="s1">Lehrer</div>
-        <div class="s2">Zeit</div>
-        <div class="s3">Vertretung</div>
-        <div class="s4">Ort</div>
-    </div>
     <?php echo $mustache->render($supervision_tpl, array('data' => $this->data)); ?>
 </div>
 <div id="sum" class="sum-container">
