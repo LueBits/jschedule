@@ -74,9 +74,9 @@ class JScheduleViewSupervisions extends JViewLegacy
         }
 
         JToolBarHelper::title($title);
-        JToolbarHelper::addNew('vision.add');
-        JToolbarHelper::editList('vision.edit');
-        JToolbarHelper::deleteList('', 'vision.delete');
+        JToolbarHelper::addNew('supervision.add');
+        JToolbarHelper::editList('supervision.edit');
+        JToolbarHelper::deleteList('', 'supervision.delete');
     }
 
     /**

@@ -75,10 +75,10 @@ class JScheduleViewSupervision extends JViewLegacy
             $title = JText::_('COM_JSCHEDULE_MANAGER_SUPERVISION_EDIT');
         }
 
-        JToolbarHelper::title($title, 'vision');
-        JToolbarHelper::save('vision.save');
+        JToolbarHelper::title($title, 'supervision');
+        JToolbarHelper::save('supervision.save');
         JToolbarHelper::cancel(
-            'vision.cancel',
+            'supervision.cancel',
             $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE'
         );
     }

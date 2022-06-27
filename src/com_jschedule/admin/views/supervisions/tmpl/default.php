@@ -17,7 +17,7 @@ JHtml::_('formbehavior.chosen', 'select');
 
 ?>
 
-<form action="index.php?option=com_jschedule&view=vision" method="post" id="adminForm" name="adminForm">
+<form action="index.php?option=com_jschedule&view=supervisions" method="post" id="adminForm" name="adminForm">
   <table class="table table-striped table-hover">
     <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION') ?></caption>
     <thead>
@@ -25,10 +25,17 @@ JHtml::_('formbehavior.chosen', 'select');
         <th scope="col"><?= JText::_('COM_JSCHEDULE_NUM') ?></th>
         <th scope="col"><?= JHtml::_('grid.checkall') ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'vision', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_TOKEN', 'teacher_token', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_SURNAME', 'teacher_surname', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUB_TEACHER_TOKEN', 'sub_teacher_token', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUB_TEACHER_SURNAME', 'sub_teacher_surname', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HOUR', 'hour', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HOUR_LABEL', 'hour_label', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CORRIDOR_TOKEN', 'corridor_token', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CORRIDOR_LONG', 'corridor_long', $this->sortDirection, $this->sortColumn) ?></th>
         <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_LAST_CHANGE', 'changed_at', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at',$this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published',$this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $this->sortDirection, $this->sortColumn) ?></th>
+        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $this->sortDirection, $this->sortColumn) ?></th>
       </tr>
     </thead>
     <tfoot>
@@ -41,7 +48,7 @@ JHtml::_('formbehavior.chosen', 'select');
     <tbody>
       <?php if (!empty($this->items)) : ?>
         <?php foreach ($this->items as $i => $row) :
-          $link = JRoute::_('index.php?option=com_jschedule&task=vision.edit&id=' . $row->id);
+          $link = JRoute::_('index.php?option=com_jschedule&task=supervision.edit&id=' . $row->id);
         ?>
           <tr>
             <td><?= $this->pagination->getRowOffset($i) ?></td>
@@ -57,9 +64,48 @@ JHtml::_('formbehavior.chosen', 'select');
               ?>
             </td>
             <td>
+              <?= JHTML::_('link', $link, htmlspecialchars($row->teacher_token), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT'))) ?>
+            </td>
+            <td>
               <?php
-              if (!empty($row->hints)) {
-                echo JHTML::_('link', $link, shortenHint($row->hints, 20), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT')));
+              if (!empty($row->teacher_surname)) {
+                echo JHTML::_('link', $link, htmlspecialchars($row->teacher_surname), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT')));
+              } else {
+                echo '&nbsp;';
+              }
+              ?>
+            </td>
+            <td>
+              <?php
+              if (!empty($row->sub_teacher_token)) {
+                echo JHTML::_('link', $link, htmlspecialchars($row->sub_teacher_token), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT')));
+              } else {
+                echo '&nbsp;';
+              }
+              ?>
+            </td>
+            <td>
+              <?php
+              if (!empty($row->sub_teacher_surname)) {
+                echo JHTML::_('link', $link, htmlspecialchars($row->sub_teacher_surname), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT')));
+              } else {
+                echo '&nbsp;';
+              }
+              ?>
+            </td>
+            <td>
+              <?= JHTML::_('link', $link, htmlspecialchars($row->hour), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT'))) ?>
+            </td>
+            <td>
+              <?= JHTML::_('link', $link, htmlspecialchars($row->hour_label), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT'))); ?>
+            </td>
+            <td>
+              <?= JHTML::_('link', $link, htmlspecialchars($row->corridor_token), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT'))) ?>
+            </td>
+            <td>
+              <?php
+              if (!empty($row->corridor_long)) {
+                echo JHTML::_('link', $link, htmlspecialchars($row->corridor_long), array('title' => JText::_('COM_JSCHEDULE_SUPERVISIONS_EDIT')));
               } else {
                 echo '&nbsp;';
               }

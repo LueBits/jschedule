@@ -49,8 +49,8 @@ class JScheduleModelSupervision extends JModelAdmin
     {
         // Get the form.
         $form = $this->loadForm(
-            'com_jschedule.vision',
-            'vision',
+            'com_jschedule.supervision',
+            'supervision',
             array(
                 'control' => 'jform',
                 'load_data' => $loadData
@@ -75,7 +75,7 @@ class JScheduleModelSupervision extends JModelAdmin
     {
         // Check the session for previously entered form data.
         $data = JFactory::getApplication()->getUserState(
-            'com_schedule.edit.vision.data',
+            'com_schedule.edit.supervision.data',
             array()
         );
 
@@ -103,40 +103,5 @@ class JScheduleModelSupervision extends JModelAdmin
     protected function prepareTable($table)
     {
         $table->changed_at = null;
-    }
-
-    /**
-     * Method to validate the form data.
-     *
-     * @param   JForm   $form   The form to validate against.
-     * @param   array   $data   The data to validate.
-     * @param   string  $group  The name of the field group to validate.
-     *
-     * @return  array|boolean  Array of filtered data if valid, false otherwise.
-     *
-     * @see     JFormRule
-     * @see     JFilterInput
-     * @since   3.9.25
-     */
-    public function validate($form, $data, $group = null)
-    {
-        var_dump($data);
-        if ($data['id'] == 0) {
-            $date = date_create($data['date']);
-            // check whether the das is already in use
-            $db = $this->getDbo();
-            $query = $db->getQuery(true);
-            $query->select(array('id'))
-                ->from($db->quoteName(self::TABLE_NAME))
-                ->where($db->quoteName('date') . " = '" . date_format($date, "Y-m-d") . "'");
-
-            $db->setQuery($query);
-            $result = $db->loadResult();
-            if (!is_null($result)) {
-                return false;
-            }
-        }
-
-        return parent::validate($form, $data, $group);
     }
 }

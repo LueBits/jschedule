@@ -15,7 +15,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleTableHint extends JTable
+class JScheduleTableSupervision extends JTable
 {
     /**
      * Constructor
@@ -24,6 +24,6 @@ class JScheduleTableHint extends JTable
      */
     function __construct(&$db)
     {
-        parent::__construct('#__js_hints', 'id', $db);
+        parent::__construct('#__js_supervisions', 'id', $db);
     }
 }

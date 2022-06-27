@@ -27,6 +27,6 @@ defined('_JEXEC') or die('Restricted access');
             </div>
         </fieldset>
     </div>
-    <input type="hidden" name="task" value="vision.edit" />
+    <input type="hidden" name="task" value="supervision.edit" />
     <?php echo JHtml::_('form.token'); ?>
 </form>

@@ -36,15 +36,25 @@ class JFormFieldSupervision extends JFormFieldList
     {
         $db    = JFactory::getDBO();
         $query = $db->getQuery(true);
-        $query->select('id,date,hints');
+        $query->select('id,date,teacher_token,teacher_surname,sub_teacher_token,sub_teacher_surname,hour,hour_label,corridor_token,corridor_long');
         $query->from('#__js_supervisions');
         $db->setQuery((string) $query);
-        $hints = $db->loadObjectList();
+        $visions = $db->loadObjectList();
         $options  = array();
 
-        if ($hints) {
-            foreach ($hints as $hint) {
-                $options[] = JHtml::_('select.option', $hint->id, $hint->date, $hint->hints);
+        if ($visions) {
+            foreach ($visions as $vision) {
+                $options[] = JHtml::_('select.option', 
+                    $vision->id, 
+                    $vision->date, 
+                    $vision->teacher_token,
+                    $vision->teacher_surname,
+                    $vision->sub_teacher_token,
+                    $vision->sub_teacher_surname,
+                    $vision->hour,
+                    $vision->hour_label,
+                    $vision->corridor_token,
+                    $vision->corridor_long);
             }
         }
 

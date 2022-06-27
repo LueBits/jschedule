@@ -31,7 +31,14 @@ class JScheduleModelSupervisions extends JModelList
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = array(
                 'date',
-                'hints',
+                'teacher_token',
+                'teacher_surname',
+                'sub_teacher_token',
+                'sub_teacher_surname',
+                'corridor_token',
+                'corridor_long',
+                'hour',
+                'hour_label',
                 'changed_at',
                 'created_at',
                 'published'
@@ -61,14 +68,6 @@ class JScheduleModelSupervisions extends JModelList
         $query->select('*')
               ->from($db->quoteName(self::TABLE_NAME));
 
-        // Filter: like / search
-        $search = $this->getState('filter.search');
-
-        if (!empty($search)) {
-            $like = $db->quote('%' . $search . '%');
-            $query->where('hints LIKE ' . $like);
-        }
-
         // Filter by published state
         $published = $this->getState('filter.published');
 
@@ -76,6 +75,48 @@ class JScheduleModelSupervisions extends JModelList
             $query->where('published = ' . (int) $published);
         } elseif ($published === '') {
             $query->where('(published IN (0, 1))');
+        }
+
+        // Filter by date
+        $date = $this->getState('filter.date');
+        if (preg_match('/(\d{1,2})\D(\d{1,2})\D(\d{4})/', $date, $match)) {
+            $date = "{$match[3]}-{$match[2]}-{$match[1]}";
+        }
+        if (strtotime($date)) {
+            $query->extendWhere('AND', array('date = ' . $query->quote($date)));
+        }
+
+        // Filter by teacher token
+        $teacher = $this->getState('filter.teacher');
+        if (!is_null($teacher) && $teacher !== '') {
+            $query->extendWhere('AND', array('teacher_token = ' . $query->quote($teacher)));
+        }
+
+        // Filter by sub teacher token
+        $teacher = $this->getState('filter.sub_teacher');
+        if (!is_null($teacher) && $teacher !== '') {
+            $query->extendWhere('AND', array('sub_teacher_token = ' . $query->quote($teacher)));
+        }
+
+        // Filter: like / search
+        $search = $this->getState('filter.search');
+
+        if (!empty($search)) {
+            $like = $db->quote('%' . $search . '%');
+            $query->extendWhere(
+                'AND',
+                array(
+                    'teacher_token LIKE ' . $like,
+                    'teacher_surname LIKE ' . $like,
+                    'sub_teacher_token LIKE ' . $like,
+                    'sub_teacher_surname LIKE ' . $like,
+                    'corridor_token LIKE ' . $like,
+                    'corridor_long LIKE ' . $like,
+                    'hour LIKE ' . $like,
+                    'hour_label LIKE ' . $like,
+                ),
+                'OR'
+            );
         }
 
         // Add the list ordering clause.
