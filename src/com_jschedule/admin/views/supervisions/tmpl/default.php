@@ -18,6 +18,15 @@ JHtml::_('formbehavior.chosen', 'select');
 ?>
 
 <form action="index.php?option=com_jschedule&view=supervisions" method="post" id="adminForm" name="adminForm">
+  <div class="row-fluid">
+    <div class="span12">
+      <?php
+      // Search tool bar
+      echo JLayoutHelper::render('joomla.searchtools.default', array('view' => $this));
+      ?>
+
+    </div>
+  </div>
   <table class="table table-striped table-hover">
     <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION') ?></caption>
     <thead>

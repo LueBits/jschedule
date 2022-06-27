@@ -29,7 +29,7 @@ class JScheduleViewSupervisions extends JViewLegacy
     {
         // Get application
         $app = JFactory::getApplication();
-        $context = "jschedule.list.admin.hint";
+        $context = "jschedule.list.admin.supervision";
 
         // Get data from the model
         $this->items            = $this->get('Items');
