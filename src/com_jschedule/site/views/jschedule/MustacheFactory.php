@@ -71,6 +71,7 @@ TPL;
         return <<<TPL
 {{#data}}
 {{#supervision_enabled}}
+<h2>Pausenaufsicht</h2>
 <div class="flex-container heading">
     <div class="s1">Lehrer</div>
     <div class="s2">Zeit</div>

@@ -47,12 +47,6 @@ class JScheduleViewJSchedule extends JViewLegacy
         $supervisions = $model->getSupervisions($selectedDate);
         $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
         $items = $model->getItems();        
-        // if (!$items && !$supervisions && !$hint) {
-        //     $app->enqueueMessage('No items found.');
-        //     //echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_ITEMS'), true);
-        //     echo new JResponseJson(null, '', true);
-        //     return;
-        // }
         MustacheFactory::enableCssClasses($items);
         $data   = array(
             'hint' => $hint, 
