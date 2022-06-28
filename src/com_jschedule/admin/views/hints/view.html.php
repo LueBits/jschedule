@@ -87,6 +87,6 @@ class JScheduleViewHints extends JViewLegacy
     protected function setDocument()
     {
         $document = JFactory::getDocument();
-        $document->setTitle(JText::_('COM_JSCHEDULE_ADMINISTRATION'));
+        $document->setTitle(JText::_('COM_JSCHEDULE_MANAGER_HINTS'));
     }
 }
