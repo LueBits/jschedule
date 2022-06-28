@@ -11,6 +11,8 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+jimport('joomla.html.parameter');
+
 require_once 'upload.supervision.php';
 require_once 'upload.lesson.php';
 
@@ -28,14 +30,22 @@ class JScheduleModelUpload extends JModelItem
         if ($folder == '') {
             return 0;
         }
-        $handler = new LessonHandler();
-        $result = $handler->import($folder, $this->encoding);
-        unset($handler);
-
-        // importing the supervisions
-        $handler = new SupervisionHandler();
-        $result += $handler->import($folder, $this->encoding);
-        unset($handler);
+        $result = 0;
+        $params = JComponentHelper::getParams('com_jschedule');
+        $enabled = $params->get('schedule_import_enabled', 0, 'int');
+        if ($enabled) {
+            // import schedules
+            $handler = new LessonHandler();
+            $result += $handler->import($folder, $this->encoding);
+            unset($handler);
+        }
+        $enabled = $params->get('supervision_import_enabled', 0, 'int');
+        if ($enabled) {
+            // import supervisions
+            $handler = new SupervisionHandler();
+            $result += $handler->import($folder, $this->encoding);
+            unset($handler);
+        }
         
         //TODO add error message
         $this->setState('upload', $result);

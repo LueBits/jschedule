@@ -3,9 +3,10 @@
 	<layout title="COM_JSCHEDULE_SCHEDULE_VIEW_DEFAULT_TITLE">
 		<message>COM_JSCHEDULE_SCHEDULE_VIEW_DEFAULT_DESC</message>
 	</layout>
-	<fields name="request" addfieldpath="/administrator/components/com_jschedule/models/fields">
+	<fields name="request">
 		<fieldset name="request">
-			<field name="id" type="helloworld" label="COM_JSCHEDULE_SCHEDULE_FIELD_GREETING_LABEL" description="COM_SCHEDULE_SCHEDULE_FIELD_GREETING_DESC" />
+			<field name="sc_on" type="checkbox" label="COM_JSCHEDULE_SHOW_SCHEDULE_LABEL" description="COM_JSCHEDULE_SHOW_SCHEDULE_DESC" default="1" />
+			<field name="sv_on" type="checkbox" label="COM_JSCHEDULE_SHOW_SUPERVISION_LABEL" description="COM_JSCHEDULE_SHOW_SUPERVISION_DESC" default="1" />
 		</fieldset>
 	</fields>
 </metadata>

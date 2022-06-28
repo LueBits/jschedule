@@ -124,6 +124,12 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
     public function getItems()
     {
+        $jinput = JFactory::getApplication()->input;
+        $enabled = $jinput->get('sc_on', 0, 'int');
+        if (!$enabled) {
+            return array();
+        }
+
         $this->setState('list.limit', 10000);   // prevent for useless pagination logic
         $items = parent::getItems();
         $items = $items ? $this->compactSchedule($items) : array();
@@ -206,6 +212,11 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      */
     public function getSupervisions($dateStr = null): array
     {
+        $jinput = JFactory::getApplication()->input;
+        $enabled= $jinput->get('sv_on', 0, 'int');
+        if (!$enabled) {
+            return array();
+        }
         // TODO add caching
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
