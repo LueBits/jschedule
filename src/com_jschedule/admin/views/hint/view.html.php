@@ -24,7 +24,8 @@ class JScheduleViewHint extends JViewLegacy
      * @var         form
      */
     protected $form = null;
-
+    protected $canDo;
+    
     /**
      * Display the Hello World view
      *
@@ -37,6 +38,8 @@ class JScheduleViewHint extends JViewLegacy
         // Get the Data
         $this->form = $this->get('Form');
         $this->item = $this->get('Item');
+        // What Access Permissions does this user have? What can (s)he do?
+        $this->canDo = JHelperContent::getActions('com_jschedule', 'schedule', $this->item->id);
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -76,7 +79,9 @@ class JScheduleViewHint extends JViewLegacy
         }
 
         JToolbarHelper::title($title, 'hint');
-        JToolbarHelper::save('hint.save');
+        if (($isNew && $this->canDo->get('core.create')) || (!$isNew && $this->canDo->get('core.edit'))) {
+            JToolbarHelper::save('hint.save');
+        }
         JToolbarHelper::cancel(
             'hint.cancel',
             $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE'
