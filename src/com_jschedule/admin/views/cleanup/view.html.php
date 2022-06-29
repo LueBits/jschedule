@@ -34,12 +34,6 @@ class JScheduleViewCleanup extends JViewLegacy
    */
   public function display($tpl = null)
   {
-    // $model = $this->getModel();
-    // $this->count = $model->getState('cleanup', 0);
-    // $error = $this->count <= 0;
-    // if ($error) {
-    //   $this->setLayout("error");
-    // }
     // Set the toolbar
     $this->addToolBar();
 

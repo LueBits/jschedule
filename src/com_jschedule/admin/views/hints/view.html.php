@@ -42,6 +42,9 @@ class JScheduleViewHints extends JViewLegacy
         $this->filterForm       = $this->get('FilterForm');
         $this->activeFilters    = $this->get('ActiveFilters');
 
+        // What Access Permissions does this user have? What can (s)he do?
+        $this->canDo = JHelperContent::getActions('com_jschedule');
+
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
             JError::raiseError(500, implode('<br />', $errors));
@@ -74,9 +77,15 @@ class JScheduleViewHints extends JViewLegacy
         }
 
         JToolBarHelper::title($title);
-        JToolbarHelper::addNew('hint.add');
-        JToolbarHelper::editList('hint.edit');
-        JToolbarHelper::deleteList('', 'hints.delete');
+        if ($this->canDo->get('core.create')) {
+            JToolbarHelper::addNew('hint.add');
+        }
+        if ($this->canDo->get('core.edit')) {
+            JToolbarHelper::editList('hint.edit');
+        }
+        if ($this->canDo->get('core.delete')) {
+            JToolbarHelper::deleteList('', 'hints.delete');
+        }
     }
 
     /**

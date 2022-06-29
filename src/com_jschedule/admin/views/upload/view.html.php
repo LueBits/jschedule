@@ -36,6 +36,7 @@ class JScheduleViewUpload extends JViewLegacy
   {
     $model = $this->getModel();
     $this->count = $model->getState('upload', 0);
+
     $error = $this->count <= 0;
     if ($error) {
       $this->setLayout("error");

@@ -42,6 +42,9 @@ class JScheduleViewSupervisions extends JViewLegacy
         $this->filterForm       = $this->get('FilterForm');
         $this->activeFilters    = $this->get('ActiveFilters');
 
+        // What Access Permissions does this user have? What can (s)he do?
+        $this->canDo = JHelperContent::getActions('com_jschedule');
+
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
             JError::raiseError(500, implode('<br />', $errors));
@@ -74,9 +77,15 @@ class JScheduleViewSupervisions extends JViewLegacy
         }
 
         JToolBarHelper::title($title);
-        JToolbarHelper::addNew('supervision.add');
-        JToolbarHelper::editList('supervision.edit');
-        JToolbarHelper::deleteList('', 'supervision.delete');
+        if ($this->canDo->get('core.create')) {
+            JToolbarHelper::addNew('supervision.add');
+        }
+        if ($this->canDo->get('core.edit')) {
+            JToolbarHelper::editList('supervision.edit');
+        }
+        if ($this->canDo->get('core.delete')) {
+            JToolbarHelper::deleteList('', 'supervision.delete');
+        }
     }
 
     /**
