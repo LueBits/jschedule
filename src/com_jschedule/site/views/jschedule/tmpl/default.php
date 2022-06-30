@@ -14,9 +14,10 @@ defined('_JEXEC') or die('Restricted access');
 require_once(JPATH_COMPONENT . "/views/jschedule/MustacheFactory.php");
 require_once(JPATH_COMPONENT . "/views/jschedule/helpers.php");
 
-$mustache   = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
-$hint_tpl   = MustacheFactory::getHintTemplate();
-$sum_tpl    = MustacheFactory::getSumTemplate();
+$tparams = $this->params;
+$mustache = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
+$hint_tpl = MustacheFactory::getHintTemplate();
+$sum_tpl  = MustacheFactory::getSumTemplate();
 $schedule_tpl = MustacheFactory::getScheduleTemplate();
 $supervision_tpl = MustacheFactory::getSupervisionTemplate();
 ?>
@@ -28,8 +29,8 @@ $supervision_tpl = MustacheFactory::getSupervisionTemplate();
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
 <script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
-<?php if ($this->title) : ?>
-    <h1><?= htmlentities($this->title) ?></h1>
+<?php if ($tparams->get('show_page_heading')) : ?>
+    <h1><?= $this->escape($tparams->get('page_heading')) ?></h1>
 <?php endif; ?>
 
 <div class="calendar-container">
