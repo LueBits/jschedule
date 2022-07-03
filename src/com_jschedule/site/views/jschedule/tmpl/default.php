@@ -30,7 +30,7 @@ $supervision_tpl = MustacheFactory::getSupervisionTemplate();
 <script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
 <?php if ($tparams->get('show_page_heading')) : ?>
-    <h1><?= $this->escape($tparams->get('page_heading')) ?></h1>
+    <h1><?= $this->escape($tparams->get('page_heading') ?? $tparams->get('page_title')) ?></h1>
 <?php endif; ?>
 
 <div class="calendar-container">
