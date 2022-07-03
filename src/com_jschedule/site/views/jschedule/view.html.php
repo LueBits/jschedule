@@ -20,8 +20,15 @@ require_once('MustacheFactory.php');
  */ // Componentname-View-Viewname
 class JScheduleViewJSchedule extends JViewLegacy
 {
-    public $data;
-
+    protected $data;
+    protected $params;
+    /**
+     * The item model state
+     *
+     * @var    \Joomla\Registry\Registry
+     * @since  1.6
+     */
+    protected $state;
     /**
      * Display the Hello World view
      *
@@ -33,6 +40,8 @@ class JScheduleViewJSchedule extends JViewLegacy
     {
         // Assign data to the view
         $state = $this->get('State');
+        $params = $state->get('params');
+
         $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
         //$this->selectedDate = '2022-01-17';
@@ -41,7 +50,6 @@ class JScheduleViewJSchedule extends JViewLegacy
 
         $app = JFactory::getApplication();
         $params = $app->getParams();
-        $this->title = $params->get('title');
         
         $hint = $this->get('Hint');
         $items = $this->get('Items');
@@ -49,7 +57,7 @@ class JScheduleViewJSchedule extends JViewLegacy
         $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
 
         MustacheFactory::enableCssClasses($items);
-        $this->data = array(
+        $data = array(
             'hint' => $hint, 
             'schedule' => $items, 
             'supervision' => $supervisions, 
@@ -85,6 +93,10 @@ class JScheduleViewJSchedule extends JViewLegacy
 
             return false;
         }
+
+        $this->params= &$params;
+        $this->state = &$state;
+        $this->data  = &$data;
         // Display the view
         parent::display($tpl);
     }
