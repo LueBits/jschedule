@@ -63,7 +63,7 @@ CREATE TABLE `#__js_tmp_schedules` (
 -- daily infos
 CREATE TABLE `#__js_hints` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
-	`date`				DATE 		NOT NULL,
+	`date`				DATE		NOT NULL,
 	`hints`				VARCHAR(3000),
 	`published` 	    TINYINT(4) 	NOT NULL DEFAULT '1',
 	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
