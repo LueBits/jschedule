@@ -11,6 +11,9 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+use Joomla\CMS\Date\Date;
+use Joomla\CMS\Factory;
+
 /**
  * HelloWorld Model
  *
@@ -83,5 +86,24 @@ class JScheduleModelSchedule extends JModelAdmin
         }
 
         return $data;
+    }
+
+    /**
+     * Prepare and sanitise the table prior to saving.
+     *
+     * @param   JTable  $table  A JTable object.
+     *
+     * @return  void
+     *
+     * @since   1.6
+     */
+    protected function prepareTable($table)
+    {
+        // fix UTC-bug
+        $timezone = Factory::getUser()->getTimezone();
+        $date = new Date($table->date);
+        $date->setTimezone($timezone);
+        $table->date = $date->toSQL(true);
+        $table->changed_at = null;
     }
 }

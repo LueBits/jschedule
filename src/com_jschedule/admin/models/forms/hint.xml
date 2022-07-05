@@ -3,8 +3,14 @@
   <fieldset
       name="details" 
       label="COM_JSCHEDULE_HINT_DETAILS">
-   <field name="id" type="hidden"/>
-    <field name="date" type="calendar" class="input-small" required="true" filter="user_utc" translateformat="true" label="COM_JSCHEDULE_SCHEDULE_DATE_LABEL" description="COM_JSCHEDULE_SCHEDULE_DATE_DESC" maxlength="50" size="50" default=""/>
+    <field name="id" type="hidden"/>
+    <field 
+      name="date" 
+      type="calendar" 
+      required="true" 
+      filter="user_utc" 
+      translateformat="true" 
+      label="COM_JSCHEDULE_SCHEDULE_DATE_LABEL" description="COM_JSCHEDULE_SCHEDULE_DATE_DESC"/>
     <field name="hints" type="editor" filter="safehtml" label="COM_JSCHEDULE_SCHEDULE_HINTS_LABEL" description="COM_JSCHEDULE_SCHEDULE_HINTS_DESC" maxlength="1000" default=""/>
   </fieldset>
 </form>

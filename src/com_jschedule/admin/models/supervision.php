@@ -11,6 +11,9 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+use Joomla\CMS\Date\Date;
+use Joomla\CMS\Factory;
+
 /**
  * HelloWorld Model
  *
@@ -18,7 +21,6 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JScheduleModelSupervision extends JModelAdmin
 {
-    private const TABLE_NAME = '#__js_supervisions';
     /**
      * Method to get a table object, load it if necessary.
      *
@@ -102,6 +104,11 @@ class JScheduleModelSupervision extends JModelAdmin
      */
     protected function prepareTable($table)
     {
+        // fix UTC-bug
+        $timezone = Factory::getUser()->getTimezone();
+        $date = new Date($table->date);
+        $date->setTimezone($timezone);        
+        $table->date = $date->toSQL(true);
         $table->changed_at = null;
     }
 }
