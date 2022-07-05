@@ -49,6 +49,19 @@ class Importer
         return $subjects;
     }
 
+    function readCorridors(string $corridorFile): array
+    {
+        $it = new \Untisimport\Utils\TsvFileIterator($corridorFile, $this->encoding);
+        $result = array();
+        foreach ($it as $value) {
+            $corridor = new UCorridor();
+            if ($corridor->readLine($value)) {
+                $result[$corridor->token] = $corridor;
+            }
+        }
+        return $result;
+    }
+
     function readRooms(string $roomFile): array
     {
         $roomIt = new \Untisimport\Utils\TsvFileIterator($roomFile, $this->encoding);
@@ -86,5 +99,18 @@ class Importer
             }
         }
         return $lessons;
+    }
+
+    function readSupervisions(string $fileName): array
+    {
+        $it = new \Untisimport\Utils\TsvFileIterator($fileName, $this->encoding);
+        $result = array();
+        foreach ($it as $value) {
+            $sv = new USupervision();
+            if ($sv->readLine($value)) {
+                $result[] = $sv;
+            }
+        }
+        return $result;
     }
 }

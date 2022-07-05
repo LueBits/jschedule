@@ -17,6 +17,7 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JScheduleModelHints extends JModelList
 {
+    private const TABLE_NAME = '#__js_hints';
     /**
      * Constructor.
      *
@@ -58,7 +59,7 @@ class JScheduleModelHints extends JModelList
 
         // Create the base select statement.
         $query->select('*')
-              ->from($db->quoteName('#__js_hints'));
+              ->from($db->quoteName(self::TABLE_NAME));
 
         // Filter: like / search
         $search = $this->getState('filter.search');

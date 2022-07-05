@@ -11,6 +11,9 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+use Joomla\CMS\Date\Date;
+use Joomla\CMS\Factory;
+
 /**
  * HelloWorld Model
  *
@@ -102,6 +105,11 @@ class JScheduleModelHint extends JModelAdmin
      */
     protected function prepareTable($table)
     {
+        // fix UTC-bug
+        $timezone = Factory::getUser()->getTimezone();
+        $date = new Date($table->date);
+        $date->setTimezone($timezone);        
+        $table->date = $date->toSQL(true);
         $table->changed_at = null;
     }
 
@@ -120,7 +128,6 @@ class JScheduleModelHint extends JModelAdmin
      */
     public function validate($form, $data, $group = null)
     {
-        var_dump($data);
         if ($data['id'] == 0) {
             $date = date_create($data['date']);
             // check whether the das is already in use

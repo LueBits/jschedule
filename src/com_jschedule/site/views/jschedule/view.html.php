@@ -20,8 +20,15 @@ require_once('MustacheFactory.php');
  */ // Componentname-View-Viewname
 class JScheduleViewJSchedule extends JViewLegacy
 {
-    public $data;
-
+    protected $data;
+    protected $params;
+    /**
+     * The item model state
+     *
+     * @var    \Joomla\Registry\Registry
+     * @since  1.6
+     */
+    protected $state;
     /**
      * Display the Hello World view
      *
@@ -33,21 +40,31 @@ class JScheduleViewJSchedule extends JViewLegacy
     {
         // Assign data to the view
         $state = $this->get('State');
+        $params = $state->get('params');
+
         $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
+        //$this->selectedDate = '2022-01-17';
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         $state->set('list.date', $this->selectedDate);
 
         $app = JFactory::getApplication();
         $params = $app->getParams();
-        $this->title = $params->get('title');
         
         $hint = $this->get('Hint');
         $items = $this->get('Items');
+        $supervisions = $this->get('Supervisions');
         $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
 
         MustacheFactory::enableCssClasses($items);
-        $this->data = array('hint' => $hint, 'schedule' => $items, 'sum' => $lastChange);
+        $data = array(
+            'hint' => $hint, 
+            'schedule' => $items, 
+            'supervision' => $supervisions, 
+            'sum' => $lastChange,
+            'schedule_enabled' => !is_null($items) && !empty($items),
+            'supervision_enabled' => !is_null($supervisions) && !empty($supervisions)
+        );
 
         // adding frameworks
         JHtml::_('jquery.framework');
@@ -65,6 +82,8 @@ class JScheduleViewJSchedule extends JViewLegacy
         $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
         $template = MustacheFactory::getScheduleTemplate();
         $document->AddScriptDeclaration("const schedule_tpl = `{$template}`;");
+        $template = MustacheFactory::getSupervisionTemplate();
+        $document->AddScriptDeclaration("const supervision_tpl = `{$template}`;");
         $template = MustacheFactory::getSumTemplate();
         $document->AddScriptDeclaration("const sum_tpl = `{$template}`;");
 
@@ -74,6 +93,10 @@ class JScheduleViewJSchedule extends JViewLegacy
 
             return false;
         }
+
+        $this->params= &$params;
+        $this->state = &$state;
+        $this->data  = &$data;
         // Display the view
         parent::display($tpl);
     }

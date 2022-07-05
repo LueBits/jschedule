@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <config>
     <fieldset name="sub_schedule" label="COM_JSCHEDULE_CONFIG_SCHEDULE_SETTINGS_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_SETTINGS_DESC">
+        <field name="schedule_import_enabled" type="checkbox" label="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORT_ENABLED_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORT_ENABLED_DESC" default="1" />
         <field name="switch_time" type="text" length="5" label="COM_JSCHEDULE_CONFIG_SCHEDULE_SWITCH_TIME_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_SWITCH_TIME_DESC" default="17:00" />
         <field name="important_time" type="text" length="5" label="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORTANT_TIME_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORTANT_TIME_DESC" default="17:00" />
-        <field name="title" type="text" length="35" label="COM_JSCHEDULE_CONFIG_SCHEDULE_TITLE_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_TITLE_DESC" default="" />
+    </fieldset>
+    <fieldset name="sub_supervision" label="COM_JSCHEDULE_CONFIG_SUPERVISION_SETTINGS_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_SETTINGS_DESC">
+        <field name="supervision_import_enabled" type="checkbox" label="COM_JSCHEDULE_CONFIG_SUPERVISION_IMPORT_ENABLED_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_IMPORT_ENABLED_DESC" default="1" />
     </fieldset>
     <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
         <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" class="inputbox" validate="rules" filter="rules" component="com_jschedule" section="component" />
