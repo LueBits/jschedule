@@ -106,7 +106,7 @@ class JScheduleModelSchedules extends JModelList
             $query->extendWhere('AND', array('teacher_token = ' . $query->quote($teacher)));
         }
 
-        // Filter by teacher token
+        // Filter by sub teacher token
         $teacher = $this->getState('filter.sub_teacher');
         if (!is_null($teacher) && $teacher !== '') {
             $query->extendWhere('AND', array('sub_teacher_token = ' . $query->quote($teacher)));

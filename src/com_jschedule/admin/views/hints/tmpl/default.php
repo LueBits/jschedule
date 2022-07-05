@@ -50,7 +50,7 @@ JHtml::_('formbehavior.chosen', 'select');
               <?php
               if (!empty($row->date)) {
                 $date = date_create($row->date);
-                echo JHTML::_('link', $link, date_format($date, "d.m.Y"), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                echo JHTML::_('link', $link, date_format($date, "d.m.Y"), array('title' => JText::_('COM_JSCHEDULE_HINTS_EDIT')));
               } else {
                 echo '&nbsp;';
               }
@@ -59,7 +59,7 @@ JHtml::_('formbehavior.chosen', 'select');
             <td>
               <?php
               if (!empty($row->hints)) {
-                echo JHTML::_('link', $link, shortenHint($row->hints, 20), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                echo JHTML::_('link', $link, shortenHint($row->hints, 20), array('title' => JText::_('COM_JSCHEDULE_HINTS_EDIT')));
               } else {
                 echo '&nbsp;';
               }
@@ -69,7 +69,7 @@ JHtml::_('formbehavior.chosen', 'select');
               <?php
               if (!empty($row->changed_at)) {
                 $date = date_create($row->changed_at);
-                echo JHTML::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                echo JHTML::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => JText::_('COM_JSCHEDULE_HINTS_EDIT')));
               } else {
                 echo '&nbsp;';
               }
@@ -79,7 +79,7 @@ JHtml::_('formbehavior.chosen', 'select');
               <?php
               if (!empty($row->created_at)) {
                 $date = date_create($row->created_at);
-                echo JHTML::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                echo JHTML::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => JText::_('COM_JSCHEDULE_HINTS_EDIT')));
               } else {
                 echo '&nbsp;';
               }

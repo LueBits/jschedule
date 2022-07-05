@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+  <fieldset
+      name="details" 
+      label="COM_JSCHEDULE_SUPERVISION_DETAILS">
+    <field name="id" type="hidden"/>
+    <field name="date" type="calendar" class="input-small" required="true" filter="user_utc" translateformat="true" label="COM_JSCHEDULE_SCHEDULE_DATE_LABEL" description="COM_JSCHEDULE_SCHEDULE_DATE_DESC" maxlength="50" size="50" default=""/>
+    <field name="teacher_token" type="text" required="true" label="COM_JSCHEDULE_SCHEDULE_TEACHER_TOKEN_LABEL" description="COM_JSCHEDULE_SCHEDULE_TEACHER_TOKEN_DESC" maxlength="10" size="50" default=""/>
+    <field name="teacher_forename" type="text" label="COM_JSCHEDULE_SCHEDULE_TEACHER_FORENAME_LABEL" description="COM_JSCHEDULE_SCHEDULE_TEACHER_FORENAME_DESC" maxlength="30" size="50" default=""/>
+    <field name="teacher_surname" type="text" label="COM_JSCHEDULE_SCHEDULE_TEACHER_SURNAME_LABEL" description="COM_JSCHEDULE_SCHEDULE_TEACHER_SURNAME_DESC" maxlength="30" size="50" default=""/>
+    <field name="sub_teacher_token" type="text" label="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_TOKEN_LABEL" description="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_TOKEN_DESC" maxlength="10" size="50" default=""/>
+    <field name="sub_teacher_forename" type="text" label="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_FORENAME_LABEL" description="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_FORENAME_DESC" maxlength="30" size="50" default=""/>
+    <field name="sub_teacher_surname" type="text" label="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_SURNAME_LABEL" description="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_SURNAME_DESC" maxlength="30" size="50" default=""/>
+    <field name="hour" type="combo" required="true" label="COM_JSCHEDULE_SUPERVISION_HOUR_LABEL" description="COM_JSCHEDULE_SUPERVISION_HOUR_DESC" maxlength="2" size="2" default="1">
+      <option value="0">0</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+      <option value="10">10</option>
+    </field>
+    <field name="hour_label" type="text" label="COM_JSCHEDULE_SUPERVISION_HOUR_LABEL_LABEL" description="COM_JSCHEDULE_SUPERVISION_HOUR_LABEL_DESC" maxlength="30" size="50" default=""/>
+    <field name="corridor_token" type="text" required="true" label="COM_JSCHEDULE_SUPERVISION_CORRIDOR_TOKEN_LABEL" description="COM_JSCHEDULE_SCHEDULE_CLASS_TOKEN_DESC" maxlength="10" size="50" default=""/>
+    <field name="corridor_long" type="text" label="COM_JSCHEDULE_SUPERVISION_CORRIDOR_LONG_LABEL" description="COM_JSCHEDULE_SUPERVISION_CORRIDOR_LONG_DESC" maxlength="30" size="50" default=""/>
+  </fieldset>
+</form>

@@ -63,7 +63,7 @@ CREATE TABLE `#__js_tmp_schedules` (
 -- daily infos
 CREATE TABLE `#__js_hints` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
-	`date`				DATE 		NOT NULL,
+	`date`				DATE		NOT NULL,
 	`hints`				VARCHAR(3000),
 	`published` 	    TINYINT(4) 	NOT NULL DEFAULT '1',
 	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -71,6 +71,29 @@ CREATE TABLE `#__js_hints` (
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`),
 	CONSTRAINT uc_date UNIQUE (`date`)
+) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
+
+-- daily infos
+CREATE TABLE `#__js_supervisions` (
+	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
+	`h_key`				CHAR(32) 	NOT NULL,
+	`date`				DATE 		NOT NULL,
+	`teacher_token` 	VARCHAR(10) NOT NULL,
+	`teacher_surname`  	VARCHAR(30),
+	`teacher_forename` 	VARCHAR(30),
+	`sub_teacher_token`	VARCHAR(10),
+	`sub_teacher_surname` 	VARCHAR(30),
+	`sub_teacher_forename` 	VARCHAR(30),
+	`hour` 				TINYINT 	NOT NULL,
+	`hour_label` 		VARCHAR(30),
+	`corridor_token`	VARCHAR(10),
+	`corridor_long`		VARCHAR(30),
+	`mode` 				TINYINT 	NOT NULL,
+	`published` 	    TINYINT(4) 	NOT NULL DEFAULT '1',
+	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`changed_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+	PRIMARY KEY (`id`),
+	INDEX idx_date(`date`, `published`)
 ) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
 
 CREATE VIEW `#__js_teachers` AS ( 

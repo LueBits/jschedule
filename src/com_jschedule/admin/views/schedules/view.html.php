@@ -44,6 +44,9 @@ class JScheduleViewSchedules extends JViewLegacy
         $this->filterForm       = $this->get('FilterForm');
         $this->activeFilters    = $this->get('ActiveFilters');
 
+        // What Access Permissions does this user have? What can (s)he do?
+        $this->canDo = JHelperContent::getActions('com_jschedule');
+
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
             JError::raiseError(500, implode('<br />', $errors));
@@ -76,15 +79,24 @@ class JScheduleViewSchedules extends JViewLegacy
         }
 
         JToolBarHelper::title($title);
-        JToolbarHelper::addNew('schedule.add');
-        JToolbarHelper::editList('schedule.edit');
-        JToolbarHelper::deleteList('', 'schedules.delete');
+
+        if ($this->canDo->get('core.create')) {
+            JToolbarHelper::addNew('schedule.add');
+        }
+        if ($this->canDo->get('core.edit')) {
+            JToolbarHelper::editList('schedule.edit');
+        }
+        if ($this->canDo->get('core.delete')) {
+            JToolbarHelper::deleteList('', 'schedules.delete');
+        }
         JToolbarHelper::modal('uploadModal', 'icon-upload', JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
-        JToolbarHelper::modal('cleanupModal', 'icon-trash', JText::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
+        if ($this->canDo->get('core.delete')) {
+            JToolbarHelper::modal('cleanupModal', 'icon-trash', JText::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
+        }
         // Options button.
-        //if (JFactory::getUser()->authorise('core.admin', 'com_jschedule')) {
+        if ($this->canDo->get('core.admin')) {
             JToolBarHelper::preferences('com_jschedule');
-        //}
+        }
     }
 
     /**
