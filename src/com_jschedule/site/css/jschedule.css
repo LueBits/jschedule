@@ -9,7 +9,7 @@
 /* schedule */
 .flex-container {
   display: flex;
-  flex-wrap: wrap;  
+  flex-wrap: wrap;
 }
 
 .flex-container.heading {
@@ -17,18 +17,49 @@
   flex-wrap: wrap;
 }
 
-.flex-container .c1 { width: 10px;}
-.flex-container .c2 { width: 20%;}
-.flex-container .c3 { width: 5%;}
-.flex-container .c4 { width: 5%;}
-.flex-container .c5 { width: 20%;}
-.flex-container .c6 { width: 5%;}
-.flex-container .c7 { width: 5%;}
+.flex-container .c1 {
+  width: 10px;
+}
 
-.flex-container .s1 { width: 20%; }
-.flex-container .s2 { width: 15%; }
-.flex-container .s3 { width: 20%; }
-.flex-container .s4 { width: 30%; }
+.flex-container .c2 {
+  width: 20%;
+}
+
+.flex-container .c3 {
+  width: 5%;
+}
+
+.flex-container .c4 {
+  width: 5%;
+}
+
+.flex-container .c5 {
+  width: 20%;
+}
+
+.flex-container .c6 {
+  width: 5%;
+}
+
+.flex-container .c7 {
+  width: 5%;
+}
+
+.flex-container .s1 {
+  width: 20%;
+}
+
+.flex-container .s2 {
+  width: 15%;
+}
+
+.flex-container .s3 {
+  width: 20%;
+}
+
+.flex-container .s4 {
+  width: 30%;
+}
 
 .dot {
   display: inline-block;
@@ -45,4 +76,16 @@
 
 .js_tooltip:hover .js_tooltiptext {
   visibility: visible;
+}
+
+/* flatpickr */
+.calendar-container * {
+  cursor: pointer !important;
+  display: unset !important;
+  width: unset !important;
+  height: unset !important;
+}
+
+.flatpickr-monthDropdown-months {
+  display: revert !important;
 }
