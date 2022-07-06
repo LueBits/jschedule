@@ -21,40 +21,20 @@
   width: 10px;
 }
 
-.flex-container .c2 {
+.flex-container .c2,.c5 {
   width: 20%;
 }
 
-.flex-container .c3 {
+.flex-container .c3,.c4,.c6,.c7 {
   width: 5%;
 }
 
-.flex-container .c4 {
-  width: 5%;
-}
-
-.flex-container .c5 {
-  width: 20%;
-}
-
-.flex-container .c6 {
-  width: 5%;
-}
-
-.flex-container .c7 {
-  width: 5%;
-}
-
-.flex-container .s1 {
+.flex-container .s1,.s3 {
   width: 20%;
 }
 
 .flex-container .s2 {
   width: 15%;
-}
-
-.flex-container .s3 {
-  width: 20%;
 }
 
 .flex-container .s4 {
