@@ -227,7 +227,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         ->from($db->quoteName('#__js_supervisions'))
         ->where($db->quoteName('published') . ' = 1')
         ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr))
-        ->order('hour ASC,sub_teacher_token ASC');
+        ->order('teacher_surname ASC,hour ASC,sub_teacher_token ASC');
 
         $db->setQuery($query);
         $result = $db->loadObjectList();
