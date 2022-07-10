@@ -84,7 +84,7 @@ class JScheduleViewSupervisions extends JViewLegacy
             JToolbarHelper::editList('supervision.edit');
         }
         if ($this->canDo->get('core.delete')) {
-            JToolbarHelper::deleteList('', 'supervision.delete');
+            JToolbarHelper::deleteList('', 'supervisions.delete');
         }
     }
 
