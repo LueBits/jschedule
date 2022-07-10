@@ -23,7 +23,9 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      */
     protected $schedules;
 
-    private static $TABLE_NAME = '#__js_schedules';
+    private static $SCHEDULES_TABLE_NAME = '#__js_schedules';
+    private static $HINTS_TABLE_NAME = '#__js_hints';
+    private static $SUPERVISIONS_TABLE_NAME = '#__js_supervisions';
 
     public function __construct($config = array())
     {
@@ -47,7 +49,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('date')));
-        $query->from($db->quoteName(self::$TABLE_NAME));
+        $query->from($db->quoteName(self::$SCHEDULES_TABLE_NAME));
         $query->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
         $query->order('date ASC');
         $query->setLimit(1, 0);
@@ -152,7 +154,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('date', 'important', 'teacher_token', 'teacher_forename', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'room_token', 'sub_room_token', 'sub_room_long')))
-            ->from($db->quoteName(self::$TABLE_NAME))
+            ->from($db->quoteName(self::$SCHEDULES_TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")))
             ->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
@@ -160,7 +162,17 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         return $query;
     }
 
-    public function getLastChangeDate($dateStr = null): string
+    public function getLastSupervisionChangeDate($dateStr = null): string
+    {
+        return $this->getLastChangeDate(self::$SUPERVISIONS_TABLE_NAME, $dateStr);
+    }
+
+    public function getLastScheduleChangeDate($dateStr = null): string
+    {
+        return $this->getLastChangeDate(self::$SCHEDULES_TABLE_NAME, $dateStr);
+    }
+
+    private function getLastChangeDate($table, $dateStr = null): string
     {
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
@@ -168,7 +180,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = $db->getQuery(true);
 
         $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change')
-            ->from($db->quoteName(self::$TABLE_NAME))
+        ->from($db->quoteName($table))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
         $db->setQuery($query);
@@ -193,7 +205,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hints')))
-            ->from($db->quoteName('#__js_hints'))
+            ->from($db->quoteName(self::$HINTS_TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
 
@@ -224,7 +236,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hour','hour_label','teacher_token','teacher_surname','teacher_forename','sub_teacher_token','sub_teacher_surname','sub_teacher_forename','corridor_token','corridor_long','mode')))
-        ->from($db->quoteName('#__js_supervisions'))
+        ->from($db->quoteName(self::$SUPERVISIONS_TABLE_NAME))
         ->where($db->quoteName('published') . ' = 1')
         ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr))
         ->order('teacher_surname ASC,hour ASC,sub_teacher_token ASC');

@@ -120,9 +120,9 @@ TPL;
 TPL;
     }
 
-    public static function getSumTemplate()
+    public static function getSumTemplate($dataName)
     {
-        return <<<TPL
+        $result = <<<TPL
 {{#data}}        
 {{#sum}}
     <div class="flex-container">
@@ -131,6 +131,7 @@ TPL;
 {{/sum}}
 {{/data}}
 TPL;
+        return str_replace('sum', $dataName, $result);
     }
 
     public static function enableCssClasses(&$records)

@@ -54,14 +54,16 @@ class JScheduleViewJSchedule extends JViewLegacy
         $hint = $this->get('Hint');
         $items = $this->get('Items');
         $supervisions = $this->get('Supervisions');
-        $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
+        $lastChangeSchedule = $this->formatDateTime($this->get('LastScheduleChangeDate'));
+        $lastChangeSupervision = $this->formatDateTime($this->get('LastSupervisionChangeDate'));
 
         MustacheFactory::enableCssClasses($items);
         $data = array(
             'hint' => $hint, 
             'schedule' => $items, 
             'supervision' => $supervisions, 
-            'sum' => $lastChange,
+            'schedule_sum' => $lastChangeSchedule,
+            'supervision_sum' => $lastChangeSupervision,
             'schedule_enabled' => !is_null($items) && !empty($items),
             'supervision_enabled' => !is_null($supervisions) && !empty($supervisions)
         );
@@ -84,8 +86,10 @@ class JScheduleViewJSchedule extends JViewLegacy
         $document->AddScriptDeclaration("const schedule_tpl = `{$template}`;");
         $template = MustacheFactory::getSupervisionTemplate();
         $document->AddScriptDeclaration("const supervision_tpl = `{$template}`;");
-        $template = MustacheFactory::getSumTemplate();
-        $document->AddScriptDeclaration("const sum_tpl = `{$template}`;");
+        $template = MustacheFactory::getSumTemplate('schedule_sum');
+        $document->AddScriptDeclaration("const schedule_sum_tpl = `{$template}`;");
+        $template = MustacheFactory::getSumTemplate('supervision_sum');
+        $document->AddScriptDeclaration("const supervision_sum_tpl = `{$template}`;");
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {

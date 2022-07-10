@@ -8,7 +8,7 @@
   <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
-  <version>0.6.0-70-mapping-pausenaufsicht-erweitern.1</version>
+  <version>0.7.0-62-feld--letzte-anderung--fur-pausenaufsichten.1</version>
   <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->

@@ -30,6 +30,7 @@ class JScheduleModelHints extends JModelList
     {
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = array(
+                'id',
                 'date',
                 'hints',
                 'changed_at',
