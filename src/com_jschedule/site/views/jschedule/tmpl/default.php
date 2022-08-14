@@ -2,7 +2,7 @@
 
 /**
  * @package     Joomla.Administrator
- * @subpackage  com_helloworld
+ * @subpackage  com_jschedule
  *
  * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
@@ -10,6 +10,25 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+$app = JFactory::getApplication();
+$verified = $app->getUserState('login.verified', 'false');
+if ($verified == 'false')
+{
+    $user = $_SERVER['PHP_AUTH_USER'];
+    $pass = $_SERVER['PHP_AUTH_PW'];
+
+    $validated = array_key_exists($user, $this->validUser) && ($pass == $this->validUser[$user]);
+
+    if (!$validated) {
+        header('WWW-Authenticate: Basic realm="Vertretungsplan"');
+        header('HTTP/1.0 401 Unauthorized');
+    } else {
+         $app->setUserState('login.verified', 'true');
+         header('Refresh: 0');
+    }
+    die();
+}
 
 require_once(JPATH_COMPONENT . "/views/jschedule/MustacheFactory.php");
 require_once(JPATH_COMPONENT . "/views/jschedule/helpers.php");

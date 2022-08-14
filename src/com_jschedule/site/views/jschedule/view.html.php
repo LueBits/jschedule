@@ -22,6 +22,8 @@ class JScheduleViewJSchedule extends JViewLegacy
 {
     protected $data;
     protected $params;
+    protected $validUser;
+
     /**
      * The item model state
      *
@@ -38,19 +40,26 @@ class JScheduleViewJSchedule extends JViewLegacy
      */
     public function display($tpl = null)
     {
+        $this->configureAthentification();
+
+        $app = JFactory::getApplication();
+        $verified = $app->getUserState( 'login.verified', 'false' );
+        if ($verified == 'false') {
+            // Display the view
+            parent::display($tpl);
+            return;
+        }       
+
         // Assign data to the view
         $state = $this->get('State');
-        $params = $state->get('params');
+        $params = $app->getParams();
 
         $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
         //$this->selectedDate = '2022-01-17';
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         $state->set('list.date', $this->selectedDate);
-
-        $app = JFactory::getApplication();
-        $params = $app->getParams();
-        
+                
         $hint = $this->get('Hint');
         $items = $this->get('Items');
         $supervisions = $this->get('Supervisions');
@@ -130,5 +139,18 @@ class JScheduleViewJSchedule extends JViewLegacy
         // go one day back to find the right interval
         $date->sub(new DateInterval('P1D'));
         return $model->getNextScheduleDate($date);
+    }
+
+    private function configureAthentification() {
+        $app = JFactory::getApplication();
+        $params = $app->getParams();
+
+        $auth_user = $params->get('schedule_user');
+        $auth_pass = $params->get('schedule_password');        
+        $this->validUser = array($auth_user => $auth_pass);
+
+        if (strlen($auth_pass) == 0) {
+            $app->setUserState('login.verified', 'true');
+        }
     }
 }
