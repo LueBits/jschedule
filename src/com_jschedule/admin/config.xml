@@ -4,9 +4,21 @@
         <field name="schedule_import_enabled" type="checkbox" label="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORT_ENABLED_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORT_ENABLED_DESC" default="1" />
         <field name="switch_time" type="text" length="5" label="COM_JSCHEDULE_CONFIG_SCHEDULE_SWITCH_TIME_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_SWITCH_TIME_DESC" default="17:00" />
         <field name="important_time" type="text" length="5" label="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORTANT_TIME_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_IMPORTANT_TIME_DESC" default="17:00" />
+        <field name="schedule_user" type="text" length="20" label="COM_JSCHEDULE_CONFIG_SCHEDULE_USER_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_USER_DESC" default="vertretung" />
+        <field name="schedule_password" type="password" length="20" label="COM_JSCHEDULE_CONFIG_SCHEDULE_PASSWORD_LABEL" description="COM_JSCHEDULE_CONFIG_SCHEDULE_PASSWORD_DESC" />
     </fieldset>
     <fieldset name="sub_supervision" label="COM_JSCHEDULE_CONFIG_SUPERVISION_SETTINGS_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_SETTINGS_DESC">
         <field name="supervision_import_enabled" type="checkbox" label="COM_JSCHEDULE_CONFIG_SUPERVISION_IMPORT_ENABLED_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_IMPORT_ENABLED_DESC" default="1" />
+        <field name="supervision_hour_1" type="text" default="Frühaufsicht" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_1_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_1_DESC"/>
+        <field name="supervision_hour_2" type="text" default="" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_2_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_2_DESC"/>
+        <field name="supervision_hour_3" type="text" default="Frühstückspause" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_3_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_3_DESC"/>
+        <field name="supervision_hour_4" type="text" default="" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_4_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_4_DESC"/>
+        <field name="supervision_hour_5" type="text" default="" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_5_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_5_DESC"/>
+        <field name="supervision_hour_6" type="text" default="" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_6_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_6_DESC"/>
+        <field name="supervision_hour_7" type="text" default="Mittagspause" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_7_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_7_DESC"/>
+        <field name="supervision_hour_8" type="text" default="" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_8_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_8_DESC"/>
+        <field name="supervision_hour_9" type="text" default="" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_9_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_9_DESC"/>
+        <field name="supervision_hour_10" type="text" default="" label="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_10_LABEL" description="COM_JSCHEDULE_CONFIG_SUPERVISION_HOUR_10_DESC"/>
     </fieldset>
     <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
         <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" class="inputbox" validate="rules" filter="rules" component="com_jschedule" section="component" />

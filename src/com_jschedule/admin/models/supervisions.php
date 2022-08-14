@@ -30,6 +30,7 @@ class JScheduleModelSupervisions extends JModelList
     {
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = array(
+                'id',
                 'date',
                 'teacher_token',
                 'teacher_surname',

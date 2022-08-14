@@ -16,7 +16,6 @@ class MustacheFactory
     <div class="c5" id="c5"><a href='#' onclick="tableOrdering('substitute','desc','c5');return false;" class="hasPopover" title='' data-content="Sortiere nach dieser Spalte" data-placement="top" data-original-title="Vertretung">Vertretung<span class="_"></span></a></div>
     <div class="c6" id="c6"><a href='#' onclick="tableOrdering('lesson','desc','c6');return false;" class="hasPopover" title='' data-content="Sortiere nach dieser Spalte" data-placement="top" data-original-title="Fach">Fach<span class="_"></span></a></div>
     <div class="c7" id="c7"><a href='#' onclick="tableOrdering('room','desc','c7');return false;" class="hasPopover" title='' data-content="Sortiere nach dieser Spalte" data-placement="top" data-original-title="Raum">Raum<span class="_"></span></a></div>
-    <div class="c8" id="c8">Hinweise</div>
 </div>
 {{/schedule_enabled}}
 {{#schedule}}
@@ -121,9 +120,9 @@ TPL;
 TPL;
     }
 
-    public static function getSumTemplate()
+    public static function getSumTemplate($dataName)
     {
-        return <<<TPL
+        $result = <<<TPL
 {{#data}}        
 {{#sum}}
     <div class="flex-container">
@@ -132,6 +131,7 @@ TPL;
 {{/sum}}
 {{/data}}
 TPL;
+        return str_replace('sum', $dataName, $result);
     }
 
     public static function enableCssClasses(&$records)

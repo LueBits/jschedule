@@ -14,11 +14,24 @@ defined('_JEXEC') or die('Restricted access');
 class SupervisionHandler
 {
     private const SUPERVISION_TABLE_NAME = '#__js_supervisions';
-    private $hourMaps = array(
-        1 => "Frühaufsicht",
-        3 => "Frühstückspause",
-        7 => "Mittagspause"
-    );
+    private $hourMaps;
+
+    function __construct()
+    {
+        $this->hourMaps = $this->createMapping();
+    }
+
+    private function createMapping()
+    {
+        $params = JComponentHelper::getParams('com_jschedule');
+        $key_pattern = "supervision_hour_";
+        $result = array();
+        for ($i = 1; $i < 11; $i++) {
+            $key = "$key_pattern{$i}";
+            $result[$i] = $params->get($key, "", 'string');
+        }
+        return $result;
+    }
 
     public function import(string $folder, string $encoding): int
     {
@@ -32,7 +45,7 @@ class SupervisionHandler
     {
         $table = self::SUPERVISION_TABLE_NAME;
         // Get a db connection.
-        $db = JFactory::getDbo();        
+        $db = JFactory::getDbo();
         $dbo = $this->mapSupervisionToDbObject($item, $hKey);
         $result = $db->insertObject($table, $dbo);
 
@@ -74,8 +87,7 @@ class SupervisionHandler
         $result->hour = $vision->hour;
         if (array_key_exists($vision->hour, $this->hourMaps)) {
             $result->hour_label = $this->hourMaps[$vision->hour];
-        }
-        else {
+        } else {
             $result->hour_label = $vision->hour;
         }
         $result->teacher_token      = $vision->teacher->token;

@@ -9,7 +9,7 @@
 /* schedule */
 .flex-container {
   display: flex;
-  flex-wrap: wrap;  
+  flex-wrap: wrap;
 }
 
 .flex-container.heading {
@@ -17,13 +17,40 @@
   flex-wrap: wrap;
 }
 
-.flex-container .c1 { width: 10px;}
-.flex-container .c2 { width: 20%;}
-.flex-container .c3 { width: 5%;}
-.flex-container .c4 { width: 5%;}
-.flex-container .c5 { width: 20%;}
-.flex-container .c6 { width: 5%;}
-.flex-container .c7 { width: 5%;}
+.flex-container .c1 {
+  width: 10px;
+}
+
+.flex-container .c2,
+.c5 {
+  width: 20%;
+}
+
+.flex-container .c3,
+.c4,
+.c6,
+.c7 {
+  width: 5%;
+}
+
+.flex-container .c8 {
+  padding-left: 40px;
+  margin: 0px !important;
+  width: 80%;
+}
+
+.flex-container .s1,
+.s3 {
+  width: 20%;
+}
+
+.flex-container .s2 {
+  width: 15%;
+}
+
+.flex-container .s4 {
+  width: 30%;
+}
 
 .flex-container .s1 { width: 20%; }
 .flex-container .s2 { width: 15%; }
@@ -45,4 +72,43 @@
 
 .js_tooltip:hover .js_tooltiptext {
   visibility: visible;
+}
+
+/* sum-container */
+.sum-container {
+  margin-top: 1em;
+}
+
+/* flatpickr */
+.calendar-container * {
+  cursor: pointer !important;
+  display: unset !important;
+  width: unset !important;
+  height: unset !important;
+}
+
+.flatpickr-monthDropdown-months {
+  display: revert !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected.inRange,
+.flatpickr-day.startRange.inRange,
+.flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus,
+.flatpickr-day.startRange:focus,
+.flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover,
+.flatpickr-day.selected.prevMonthDay,
+.flatpickr-day.startRange.prevMonthDay,
+.flatpickr-day.endRange.prevMonthDay,
+.flatpickr-day.selected.nextMonthDay,
+.flatpickr-day.startRange.nextMonthDay,
+.flatpickr-day.endRange.nextMonthDay {
+  background: #ff5200 !important;
+  border-color: #ff5200 !important;
 }

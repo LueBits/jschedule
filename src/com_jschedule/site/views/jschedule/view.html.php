@@ -22,6 +22,8 @@ class JScheduleViewJSchedule extends JViewLegacy
 {
     protected $data;
     protected $params;
+    protected $validUser;
+
     /**
      * The item model state
      *
@@ -38,30 +40,39 @@ class JScheduleViewJSchedule extends JViewLegacy
      */
     public function display($tpl = null)
     {
+        $this->configureAthentification();
+
+        $app = JFactory::getApplication();
+        $verified = $app->getUserState( 'login.verified', 'false' );
+        if ($verified == 'false') {
+            // Display the view
+            parent::display($tpl);
+            return;
+        }       
+
         // Assign data to the view
         $state = $this->get('State');
-        $params = $state->get('params');
+        $params = $app->getParams();
 
         $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
         //$this->selectedDate = '2022-01-17';
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         $state->set('list.date', $this->selectedDate);
-
-        $app = JFactory::getApplication();
-        $params = $app->getParams();
-        
+                
         $hint = $this->get('Hint');
         $items = $this->get('Items');
         $supervisions = $this->get('Supervisions');
-        $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
+        $lastChangeSchedule = $this->formatDateTime($this->get('LastScheduleChangeDate'));
+        $lastChangeSupervision = $this->formatDateTime($this->get('LastSupervisionChangeDate'));
 
         MustacheFactory::enableCssClasses($items);
         $data = array(
             'hint' => $hint, 
             'schedule' => $items, 
             'supervision' => $supervisions, 
-            'sum' => $lastChange,
+            'schedule_sum' => $lastChangeSchedule,
+            'supervision_sum' => $lastChangeSupervision,
             'schedule_enabled' => !is_null($items) && !empty($items),
             'supervision_enabled' => !is_null($supervisions) && !empty($supervisions)
         );
@@ -84,8 +95,10 @@ class JScheduleViewJSchedule extends JViewLegacy
         $document->AddScriptDeclaration("const schedule_tpl = `{$template}`;");
         $template = MustacheFactory::getSupervisionTemplate();
         $document->AddScriptDeclaration("const supervision_tpl = `{$template}`;");
-        $template = MustacheFactory::getSumTemplate();
-        $document->AddScriptDeclaration("const sum_tpl = `{$template}`;");
+        $template = MustacheFactory::getSumTemplate('schedule_sum');
+        $document->AddScriptDeclaration("const schedule_sum_tpl = `{$template}`;");
+        $template = MustacheFactory::getSumTemplate('supervision_sum');
+        $document->AddScriptDeclaration("const supervision_sum_tpl = `{$template}`;");
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -126,5 +139,18 @@ class JScheduleViewJSchedule extends JViewLegacy
         // go one day back to find the right interval
         $date->sub(new DateInterval('P1D'));
         return $model->getNextScheduleDate($date);
+    }
+
+    private function configureAthentification() {
+        $app = JFactory::getApplication();
+        $params = $app->getParams();
+
+        $auth_user = $params->get('schedule_user');
+        $auth_pass = $params->get('schedule_password');        
+        $this->validUser = array($auth_user => $auth_pass);
+
+        if (strlen($auth_pass) == 0) {
+            $app->setUserState('login.verified', 'true');
+        }
     }
 }
