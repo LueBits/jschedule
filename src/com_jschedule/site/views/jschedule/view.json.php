@@ -43,16 +43,18 @@ class JScheduleViewJSchedule extends JViewLegacy
         $state->set('list.date', $selectedDate);
 
         $model = $this->getModel();
+        $items = $model->getItems();
+        MustacheFactory::enableCssClasses($items);
         $hint  = $model->getHint($selectedDate);
         $supervisions = $model->getSupervisions($selectedDate);
-        $lastChange = $this->formatDateTime($this->get('LastChangeDate'));
-        $items = $model->getItems();        
-        MustacheFactory::enableCssClasses($items);
+        $lastChangeSchedule = $this->formatDateTime($this->get('LastScheduleChangeDate'));
+        $lastChangeSupervision = $this->formatDateTime($this->get('LastSupervisionChangeDate'));
         $data   = array(
             'hint' => $hint, 
             'schedule' => $items, 
-            'supervision' => $supervisions, 
-            'sum' => $lastChange,
+            'supervision' => $supervisions,
+            'schedule_sum' => $lastChangeSchedule,
+            'supervision_sum' => $lastChangeSupervision,
             'schedule_enabled' => !is_null($items) && !empty($items),
             'supervision_enabled' => !is_null($supervisions) && !empty($supervisions)
         );
