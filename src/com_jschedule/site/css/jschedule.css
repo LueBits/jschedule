@@ -17,6 +17,7 @@
   flex-wrap: wrap;
 }
 
+<<<<<<< src/com_jschedule/site/css/jschedule.css
 .flex-container .c1 {
   width: 10px;
 }
@@ -51,6 +52,20 @@
 .flex-container .s4 {
   width: 30%;
 }
+=======
+.flex-container .c1 { width: 10px;}
+.flex-container .c2 { width: 20%;}
+.flex-container .c3 { width: 5%;}
+.flex-container .c4 { width: 5%;}
+.flex-container .c5 { width: 20%;}
+.flex-container .c6 { width: 5%;}
+.flex-container .c7 { width: 5%;}
+>>>>>>> src/com_jschedule/site/css/jschedule.css
+
+.flex-container .s1 { width: 20%; }
+.flex-container .s2 { width: 15%; }
+.flex-container .s3 { width: 20%; }
+.flex-container .s4 { width: 30%; }
 
 .dot {
   display: inline-block;

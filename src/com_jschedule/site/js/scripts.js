@@ -85,12 +85,19 @@ function displaySchedule(result) {
 		jQuery("#hint").html(html);
 		html = Mustache.render(schedule_tpl, { data: result.data });
 		jQuery("#schedule").html(html);
+<<<<<<< src/com_jschedule/site/js/scripts.js
 		html = Mustache.render(schedule_sum_tpl, { data: result.data });
 		jQuery("#sum1").html(html);
 		html = Mustache.render(supervision_tpl, { data: result.data });
 		jQuery("#supervision").html(html);
 		html = Mustache.render(supervision_sum_tpl, { data: result.data });
 		jQuery("#sum2").html(html);
+=======
+		html = Mustache.render(supervision_tpl, { data: result.data });
+		jQuery("#supervision").html(html);
+		html = Mustache.render(sum_tpl, { data: result.data });
+		jQuery("#sum").html(html);
+>>>>>>> src/com_jschedule/site/js/scripts.js
 	} else {
 		var msg = result.message;
 		if ((result.messages) && (result.messages.error)) {

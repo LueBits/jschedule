@@ -236,10 +236,17 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hour','hour_label','teacher_token','teacher_surname','teacher_forename','sub_teacher_token','sub_teacher_surname','sub_teacher_forename','corridor_token','corridor_long','mode')))
+<<<<<<< src/com_jschedule/site/models/jschedule.php
         ->from($db->quoteName(self::$SUPERVISIONS_TABLE_NAME))
         ->where($db->quoteName('published') . ' = 1')
         ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr))
         ->order('teacher_surname ASC,hour ASC,sub_teacher_token ASC');
+=======
+        ->from($db->quoteName('#__js_supervisions'))
+        ->where($db->quoteName('published') . ' = 1')
+        ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr))
+        ->order('hour ASC,sub_teacher_token ASC');
+>>>>>>> src/com_jschedule/site/models/jschedule.php
 
         $db->setQuery($query);
         $result = $db->loadObjectList();
