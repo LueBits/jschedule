@@ -110,9 +110,9 @@ TPL;
     public static function getHintTemplate()
     {
         return <<<TPL
-{{#data}}        
+{{#data}}
 {{#hint}}
-    <div class="flex-container">
+    <div>
         {{{hint}}}
     </div>
 {{/hint}}
@@ -123,9 +123,9 @@ TPL;
     public static function getSumTemplate($dataName)
     {
         $result = <<<TPL
-{{#data}}        
+{{#data}}
 {{#sum}}
-    <div class="flex-container">
+    <div>
         Letzte Änderung: {{{sum}}}
     </div>
 {{/sum}}
