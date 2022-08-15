@@ -4,24 +4,24 @@ jQuery(document).ready(function() {
 	const weekend = [0, 6];
 	const initDate = new Date(filter_date);
 	if (weekend.includes(initDate.getDay())) {
-		var offset = Math.abs(initDate.getDay() - 7) % 7;
+		let offset = Math.abs(initDate.getDay() - 7) % 7;
 		initDate.setDate(initDate.getDate() + offset + 1);
 	}
 	flatpickr.localize(flatpickr.l10ns.de);
-	var config = {
+	let config = {
 		dateFormat: "d.m.Y",
 		weekNumbers: true,
 		defaultDate: initDate,
 		minDate: new Date().setDate(new Date().getDate() - 365),
-		maxDate: new Date().setDate(new Date().getDate() + 7),
+		maxDate: new Date().setDate(new Date().getDate() + 90),
 		disable: [
 			function (date) {
 				// return true to disable weekend
 				return (date.getDay() === 0 || date.getDay() === 6);
 			}
 		],
-		onChange: function (selectedDates, dateStr, instance) {
-			var selectedDate = selectedDates[0];	
+		onChange: function (selectedDates, _dateStr, _instance) {
+			let selectedDate = selectedDates[0];	
 			filter_date = `${selectedDate.getFullYear()}-${selectedDate.getMonth() + 1}-${selectedDate.getDate()}`;
 			updateSchedule(filter_date, filter_order, filter_order_dir);
 		},
@@ -68,11 +68,11 @@ function setHeaderDirInternal(id, order) {
 }
 
 function updateSchedule(selectedDate, order, dir) {
-	var token = jQuery("#token").attr("name");
+	let token = jQuery("#token").attr("name");
 	jQuery.ajax({
 		type: "GET",
 		data: { [token]: "1", task: "updateSchedule", format: "json", date: selectedDate, order: order, dir: dir },
-		success: function (result, status, xhr) {
+		success: function (result, _status, _xhr) {
 			displaySchedule(result);
 		},
 		error: function () { console.log('ajax call failed'); },
@@ -81,7 +81,7 @@ function updateSchedule(selectedDate, order, dir) {
 
 function displaySchedule(result) {
 	if (result.success) {
-		var html = Mustache.render(hint_tpl, { data: result.data });
+		let html = Mustache.render(hint_tpl, { data: result.data });
 		jQuery("#hint").html(html);
 		html = Mustache.render(schedule_tpl, { data: result.data });
 		jQuery("#schedule").html(html);
@@ -92,7 +92,7 @@ function displaySchedule(result) {
 		html = Mustache.render(supervision_sum_tpl, { data: result.data });
 		jQuery("#sum2").html(html);
 	} else {
-		var msg = result.message;
+		let msg = result.message;
 		if ((result.messages) && (result.messages.error)) {
 			for (let value of result.messages.error) {
 				msg += "<br/>" + value;
