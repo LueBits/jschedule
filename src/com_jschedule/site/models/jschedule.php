@@ -44,15 +44,32 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         parent::__construct($config);
     }
 
+    /**
+     * Fetches the next day containing data (schedule, hints and supervision)
+     */
     public function getNextScheduleDate(\DateTime $dt): \DateTime
     {
         $db = JFactory::getDbo();
-        $query = $db->getQuery(true);
-        $query->select($db->quoteName(array('date')));
-        $query->from($db->quoteName(self::$SCHEDULES_TABLE_NAME));
-        $query->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
-        $query->order('date ASC');
-        $query->setLimit(1, 0);
+        $schedule = $db->getQuery(true);
+        $schedule->select($db->quoteName(array('date')));
+        $schedule->from($db->quoteName(self::$SCHEDULES_TABLE_NAME));
+        $schedule->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
+        $schedule->order('date ASC');
+        $schedule->setLimit(1, 0);
+        $hint = $db->getQuery(true);
+        $hint->select($db->quoteName(array('date')));
+        $hint->from($db->quoteName(self::$HINTS_TABLE_NAME));
+        $hint->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
+        $hint->order('date ASC');
+        $hint->setLimit(1, 0);
+        $sv = $db->getQuery(true);
+        $sv->select($db->quoteName(array('date')));
+        $sv->from($db->quoteName(self::$SUPERVISIONS_TABLE_NAME));
+        $sv->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
+        $sv->order('date ASC');
+        $sv->setLimit(1, 0);
+        $query = $schedule->unionAll($hint)->unionAll($sv);
+        $query->order('date ASC')->setLimit(1, 0);
         $db->setQuery($query);
         $row = $db->loadRow();
         if (is_null($row)) {
