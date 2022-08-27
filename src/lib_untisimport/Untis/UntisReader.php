@@ -14,17 +14,16 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
 
     function __construct(string $untisDirectory, string $encoding = "CP1252", array $params = null)
     {
-        $this->untisDirectory = $this->getCleansedPath($untisDirectory);        
+        $this->untisDirectory = $this->getCleansedPath($untisDirectory);
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
         if ($params != null) {
             $this->eventFilter = array_key_exists('filter', $params) && $params['filter'] == 'events';
-
         }
     }
     public function readSupervisions(): array
     {
-        $corridors= $this->importer->readCorridors($this->untisDirectory . DIRECTORY_SEPARATOR . 'corridor.txt');
+        $corridors = $this->importer->readCorridors($this->untisDirectory . DIRECTORY_SEPARATOR . 'corridor.txt');
         $teachers = $this->importer->readTeachers($this->untisDirectory . DIRECTORY_SEPARATOR . 'teacher.txt');
         $superVisions  = $this->importer->readSuperVisions($this->untisDirectory . DIRECTORY_SEPARATOR . 'supervision.txt');
 
@@ -43,11 +42,67 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $teachers = $this->importer->readTeachers($this->untisDirectory . DIRECTORY_SEPARATOR . 'teacher.txt');
         $lessons  = $this->importer->readLessons($this->untisDirectory . DIRECTORY_SEPARATOR . 'lesson.txt');
 
+        if ($this->eventFilter) {
+            $lessons = $this->filterEventLessons($dates, $lessons);
+        }
+
         $result = $this->createReplacementLessons($dates, $lessons);
         $this->assignTeachers($result, $teachers);
         $this->assignRooms($result, $rooms);
         $this->assignSubjects($result, $subjects);
         $this->assignClasses($result, $classes);
+        return $result;
+    }
+
+    private function filterEventLessons(array &$dates, array &$lessons): array
+    {
+        $buffer = array();
+        $validWeeks = array();
+        $result = array();
+        foreach ($dates as $date) {
+            if ($date->week == 0) {
+                continue;
+            }
+            if (in_array($date->week, $validWeeks)) {
+                continue;
+            }
+            $validWeeks[] = $date->week;
+            // need to find lessons without substitution
+            foreach ($lessons as $lesson) {
+                if (!array_key_exists($date->week, $lesson->weeks)) {
+                    continue;
+                }
+                if ($lesson->weeks[$date->week] != 'x') {
+                    continue;
+                }
+                $key = $lesson->getClassKey($date->week);
+                if (!array_key_exists($key, $buffer)) {
+                    $buffer[$key] = true;
+                }
+            }
+            foreach ($lessons as $lesson) {
+                if (!array_key_exists($date->week, $lesson->weeks)) {
+                    continue;
+                }
+                if ($lesson->weeks[$date->week] == 'x') {
+                    continue;
+                }
+                $key = $lesson->getClassKey($date->week);
+                if (array_key_exists($key, $buffer)) {
+                    unset($buffer[$key]);
+                }
+            }
+            foreach ($lessons as $lesson) {
+                if (!array_key_exists($date->week, $lesson->weeks)) {
+                    continue;
+                }
+                $key = $lesson->getClassKey($date->week);
+                if (!array_key_exists($key, $buffer)) {
+                    $result[] = $lesson;
+                }
+            }
+        }
+
         return $result;
     }
 
