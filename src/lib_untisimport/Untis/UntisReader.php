@@ -8,14 +8,19 @@ use Untisimport\Schedule\Supervision;
 class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\Schedule\ISupervisionReader
 {
     private string $untisDirectory;
+    private bool $eventFilter;
     private Importer $importer;
     public bool $status;
 
-    function __construct(string $untisDirectory, string $encoding = "CP1252")
+    function __construct(string $untisDirectory, string $encoding = "CP1252", array $params = null)
     {
-        $this->untisDirectory = $this->getCleansedPath($untisDirectory);
+        $this->untisDirectory = $this->getCleansedPath($untisDirectory);        
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
+        if ($params != null) {
+            $this->eventFilter = array_key_exists('filter', $params) && $params['filter'] == 'events';
+
+        }
     }
     public function readSupervisions(): array
     {

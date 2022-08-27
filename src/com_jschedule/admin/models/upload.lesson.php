@@ -21,7 +21,7 @@ class LessonHandler
         if ($folder == '') {
             return 0;
         }
-        $reader = \Untisimport\Factory::getLessonReader($folder, $encoding);
+        $reader = \Untisimport\Factory::getLessonReader($folder, $encoding, array('filter'=>'events'));
         $lessons = $reader->readLessons();
         $reader = null;
         $this->saveTempLessons($lessons);
