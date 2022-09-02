@@ -35,7 +35,7 @@ class JScheduleModelUpload extends JModelItem
         $enabled = $params->get('schedule_import_enabled', 0, 'int');
         if ($enabled) {
             // import schedules
-            $handler = new LessonHandler();
+            $handler = new LessonHandler($params);
             $result += $handler->import($folder, $this->encoding);
             unset($handler);
         }
