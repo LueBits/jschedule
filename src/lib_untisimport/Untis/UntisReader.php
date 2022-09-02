@@ -10,6 +10,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
     private string $untisDirectory;
     private bool $eventFilter;
     private Importer $importer;
+
     public bool $status;
 
     function __construct(string $untisDirectory, string $encoding = "CP1252", array $params = null)
@@ -17,8 +18,9 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $this->untisDirectory = $this->getCleansedPath($untisDirectory);
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
+        $this->eventFilter = false;
         if ($params != null) {
-            $this->eventFilter = array_key_exists('filter', $params) && $params['filter'] == 'events';
+            $this->eventFilter = array_key_exists('filter', $params) && $params['filter'] == 'events';            
         }
     }
     public function readSupervisions(): array
@@ -72,12 +74,13 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                 if (!array_key_exists($date->week, $lesson->weeks)) {
                     continue;
                 }
+
                 if ($lesson->weeks[$date->week] != 'x') {
                     continue;
                 }
                 $key = $lesson->getClassKey($date->week);
                 if (!array_key_exists($key, $buffer)) {
-                    $buffer[$key] = true;
+                    $buffer[$key] = $lesson->weeks[$date->week];
                 }
             }
             foreach ($lessons as $lesson) {
@@ -85,6 +88,9 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                     continue;
                 }
                 if ($lesson->weeks[$date->week] == 'x') {
+                    continue;
+                }
+                if ($lesson->isValid()) {
                     continue;
                 }
                 $key = $lesson->getClassKey($date->week);
@@ -96,13 +102,16 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                 if (!array_key_exists($date->week, $lesson->weeks)) {
                     continue;
                 }
+                if (!$lesson->isValid()) {
+                    continue;
+                }
                 $key = $lesson->getClassKey($date->week);
-                if (!array_key_exists($key, $buffer)) {
+                if (array_key_exists($key, $buffer)) {
                     $result[] = $lesson;
                 }
             }
         }
-
+        unset($buffer);
         return $result;
     }
 

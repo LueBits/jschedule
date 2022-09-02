@@ -11,17 +11,30 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+jimport('joomla.html.parameter');
+
 class LessonHandler
 {
     private const TABLE_NAME = '#__js_schedules';
     private const TMP_TABLE_NAME = '#__js_tmp_schedules';
+    private bool $eventFilter = false;
+
+    function __construct($params)
+    {
+        $params = $params ?? new \Joomla\Registry\Registry();
+        $this->eventFilter = $params->get('event_filter_enabled', 0, 'int');
+    }
 
     public function import(string $folder, string $encoding): int
     {
         if ($folder == '') {
             return 0;
         }
-        $reader = \Untisimport\Factory::getLessonReader($folder, $encoding, array('filter'=>'events'));
+        $params = array();
+        if ($this->eventFilter) {
+            $params['filter'] = 'events';
+        }
+        $reader = \Untisimport\Factory::getLessonReader($folder, $encoding, $params);
         $lessons = $reader->readLessons();
         $reader = null;
         $this->saveTempLessons($lessons);
