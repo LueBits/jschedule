@@ -49,6 +49,7 @@ class JScheduleControllerCleanup extends JControllerLegacy
 
         $model->deleteSchedulesBefore($del_date);
         $model->deleteHintsBefore($del_date);
+        $model->deleteSupervisionsBefore($del_date);
 
         $view = $this->getView('cleanup', 'html');
         $view->setModel($model, true);
