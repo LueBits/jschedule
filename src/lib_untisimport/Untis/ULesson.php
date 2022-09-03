@@ -51,6 +51,10 @@ class ULesson
     return true;
   }
 
+  public function isValid(): bool {
+    return !(empty($this->teacherToken) && empty($this->subjectToken) && empty($this->roomToken));
+  }
+
   private function getWeeks(string $weekCode): array
   {
     $parts = str_split($weekCode);
@@ -63,4 +67,5 @@ class ULesson
     }
     return $result;
   }
+
 }
