@@ -7,6 +7,11 @@ body {
 }
 
 /* schedule */
+
+.hint-container {
+  margin:2em 0;
+}
+
 .flex-container.heading {
   color: #ff5200;
   font-weight: bold;
