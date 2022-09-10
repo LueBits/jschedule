@@ -20,6 +20,7 @@ class JScheduleModelAdmin extends JModelItem
 {
     private const TABLE_SCHEDULES = '#__js_schedules';
     private const TABLE_HINTS = '#__js_hints';
+    private const TABLE_SUPERVISIONS = '#__js_supervisions';
 
     public function deleteSchedulesBefore(string $deleteDate) {
         $db = JFactory::getDbo();
@@ -50,4 +51,18 @@ class JScheduleModelAdmin extends JModelItem
         return $result;
     }
 
+    public function deleteSupervisionsBefore(string $deleteDate)
+    {
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $query->delete($db->quoteName(self::TABLE_SUPERVISIONS))
+            ->where($db->quoteName('date') . " < " . $db->quote($deleteDate));
+
+        $db->setQuery($query);
+        $result = $db->execute();
+        $query->clear();
+        $query = null;
+        unset($db);
+        return $result;
+    }
 }
