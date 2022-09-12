@@ -17,12 +17,16 @@ class LessonHandler
 {
     private const TABLE_NAME = '#__js_schedules';
     private const TMP_TABLE_NAME = '#__js_tmp_schedules';
-    private bool $eventFilter = false;
+    private array $readerParams;
 
     function __construct($params)
     {
         $params = $params ?? new \Joomla\Registry\Registry();
-        $this->eventFilter = $params->get('event_filter_enabled', 0, 'int');
+        $this->readerParams = array();
+        if ($params->get('event_filter_enabled', 0, 'int')) {
+            $this->readerParams['filter'] = 'events';
+        }
+        $this->readerParams['default_sub'] = $params->get('schedule_default_sub', '', 'string');
     }
 
     public function import(string $folder, string $encoding): int
@@ -30,11 +34,7 @@ class LessonHandler
         if ($folder == '') {
             return 0;
         }
-        $params = array();
-        if ($this->eventFilter) {
-            $params['filter'] = 'events';
-        }
-        $reader = \Untisimport\Factory::getLessonReader($folder, $encoding, $params);
+        $reader = \Untisimport\Factory::getLessonReader($folder, $encoding, $this->readerParams);
         $lessons = $reader->readLessons();
         $reader = null;
         $this->saveTempLessons($lessons);

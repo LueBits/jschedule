@@ -9,6 +9,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
 {
     private string $untisDirectory;
     private bool $eventFilter;
+    private string $defaultSub;
     private Importer $importer;
 
     public bool $status;
@@ -19,8 +20,10 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
         $this->eventFilter = false;
+        $this->defaultSub = '';
         if ($params != null) {
-            $this->eventFilter = array_key_exists('filter', $params) && $params['filter'] == 'events';            
+            $this->eventFilter = array_key_exists('filter', $params) && $params['filter'] == 'events';
+            $this->defaultSub = array_key_exists('default_sub', $params) ? $params['default_sub'] : '';
         }
     }
     public function readSupervisions(): array
@@ -162,7 +165,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                     continue;
                 }
                 $replLesson = new Lesson();
-                $replLesson->assignCanceledLesson($lesson, $date, 'Ausfall');
+                $replLesson->assignCanceledLesson($lesson, $date, $this->defaultSub);
                 $key = $lesson->getClassKey($date->week);
 
                 if (array_key_exists($key, $buffer)) {

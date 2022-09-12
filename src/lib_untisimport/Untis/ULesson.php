@@ -29,6 +29,11 @@ class ULesson
     return "$week-$this->weekDay-$this->classHour-$this->teacherToken";
   }
 
+  public function getTeacherClassKey(int $week): string
+  {
+    return "$week-$this->weekDay-$this->classHour-$this->teacherToken-$this->classToken";
+  }
+
   public function readLine(string $line): bool
   {
     if (empty($line)) {
