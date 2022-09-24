@@ -51,7 +51,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
             $lessons = $this->filterPureCancelledLessons($dates, $lessons);
         }
 
-        $result = $this->filterPureCancelledLessons($dates, $lessons);
+        $result = $this->createReplacementLessons($dates, $lessons);
         $this->assignTeachers($result, $teachers);
         $this->assignRooms($result, $rooms);
         $this->assignSubjects($result, $subjects);
