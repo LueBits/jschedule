@@ -11,6 +11,10 @@
     margin-bottom: 1em;
   }
 
+  .flex-container.new {
+    border: 1px solid #ff5200;
+  }
+
   .schedule-container .flex-container .c1,
   .c2,
   .c3,

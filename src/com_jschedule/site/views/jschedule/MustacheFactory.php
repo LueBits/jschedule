@@ -19,7 +19,7 @@ class MustacheFactory
 </div>
 {{/schedule_enabled}}
 {{#schedule}}
-<div class="flex-container">
+<div class="flex-container {{important}}">
     <div class="dot {{important}}">&nbsp;</div>
     <div data-content="Lehrer" class="c2 responsive js_tooltip">
         {{teacher}}
