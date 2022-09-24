@@ -8,7 +8,7 @@
   <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
-  <version>0.8.0-beta.8</version>
+  <version>0.8.0-85-signalmarkierung-wird-nicht-gesetzt.11</version>
   <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
