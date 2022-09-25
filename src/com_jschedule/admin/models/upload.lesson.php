@@ -24,7 +24,7 @@ class LessonHandler
         $params = $params ?? new \Joomla\Registry\Registry();
         $this->readerParams = array();
         if ($params->get('event_filter_enabled', 0, 'int')) {
-            $this->readerParams['filter'] = 'cancelled';
+            $this->readerParams['filterCancelled'] = '1';
         }
         $this->readerParams['default_sub'] = $params->get('schedule_default_sub', '', 'string');
     }

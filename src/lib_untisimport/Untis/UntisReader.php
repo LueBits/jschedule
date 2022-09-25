@@ -9,6 +9,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
 {
     private string $untisDirectory;
     private bool $filterCancelled;
+    private bool $filterOutdated;
     private string $defaultSub;
     private Importer $importer;
 
@@ -20,9 +21,16 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
         $this->filterCancelled = false;
+        $this->filterOutdated = true;
         $this->defaultSub = '';
         if ($params != null) {
-            $this->filterCancelled = array_key_exists('filter', $params) && $params['filter'] == 'cancelled';
+            if (array_key_exists('filterCancelled', $params)) {
+                $this->filterCancelled = $params['filterCancelled'] == '1';
+            }
+            // TODO add filterOutdated to params
+            if (array_key_exists('filterOutdated', $params)) {
+                $this->filterOutdated = $params['filterOutdated'] == '1';
+            }
             $this->defaultSub = array_key_exists('default_sub', $params) ? $params['default_sub'] : '';
         }
     }
@@ -65,9 +73,11 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $validWeeks = array();
         $result = array();
         foreach ($dates as $date) {
+            // invalid
             if ($date->week == 0) {
                 continue;
             }
+            // already handled
             if (in_array($date->week, $validWeeks)) {
                 continue;
             }
@@ -78,42 +88,29 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                     continue;
                 }
 
-                if ($lesson->weeks[$date->week] != 'x') {
-                    continue;
-                }
                 $key = $lesson->getClassKey($date->week);
                 if (!array_key_exists($key, $buffer)) {
-                    $buffer[$key] = $lesson->weeks[$date->week];
-                }
-            }
-            foreach ($lessons as $lesson) {
-                if (!array_key_exists($date->week, $lesson->weeks)) {
-                    continue;
-                }
-                if ($lesson->weeks[$date->week] == 'x') {
-                    continue;
-                }
-                if ($lesson->isValid()) {
-                    continue;
-                }
-                $key = $lesson->getClassKey($date->week);
-                if (array_key_exists($key, $buffer)) {
-                    unset($buffer[$key]);
-                }
-            }
-            foreach ($lessons as $lesson) {
-                if (!array_key_exists($date->week, $lesson->weeks)) {
-                    continue;
-                }
-                if (!$lesson->isValid()) {
-                    continue;
-                }
-                $key = $lesson->getClassKey($date->week);
-                if (array_key_exists($key, $buffer)) {
-                    $result[] = $lesson;
+                    $buffer[$key] = array($lesson);
+                } else {
+                    $buffer[$key][] = $lesson;
                 }
             }
         }
+        // search for substituded lessons ('x' cancel + '1' sub)
+        foreach ($buffer as $key => $group) {
+            $x = false;
+            $week = explode('-', $key)[0];
+            foreach ($group as $lesson) {
+                if ($lesson->getLessonValue($week) == 'x') {
+                    $x = true;
+                    break;
+                }
+            }
+            if ($x && count($group) > 1) {
+                $result = array_merge($result, $group);
+            }
+        }
+
         unset($buffer);
         return $result;
     }
@@ -148,6 +145,8 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
     {
         $buffer = array();
         $validWeeks = array();
+        //$refDate= (new \DateTime())->setTime(0, 0, 0);
+
         foreach ($dates as $date) {
             if ($date->week == 0) {
                 continue;
