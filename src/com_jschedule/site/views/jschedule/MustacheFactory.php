@@ -19,32 +19,32 @@ class MustacheFactory
 </div>
 {{/schedule_enabled}}
 {{#schedule}}
-<div class="flex-container">
+<div class="flex-container {{important}}">
     <div class="dot {{important}}">&nbsp;</div>
-    <div class="c2 js_tooltip">
+    <div data-content="Lehrer" class="c2 responsive js_tooltip">
         {{teacher}}
         <span class="js_tooltiptext">{{teacher_forename}} {{teacher_surname}}</span>
     </div>
-    <div class="c3 js_tooltip">
+    <div data-content="Stunde" class="c3 responsive js_tooltip">
         {{hour}}
         {{#block}}
             <span class="js_tooltiptext">{{.}}. Block</span>
         {{/block}}
     </div>
-    <div class="c4 js_tooltip">
+    <div data-content="Kurs" class="c4 responsive js_tooltip">
         {{class_token}}
         {{#class_long}}
             <span class="js_tooltiptext">{{.}}</span>
         {{/class_long}}
     </div>
-    <div class="c5 js_tooltip">
+    <div data-content="Vertretung" class="c5 responsive js_tooltip">
         {{sub_teacher}}
         <span class="js_tooltiptext">{{sub_teacher_forename}} {{sub_teacher_surname}}</span>
     </div>
-    <div class="c6 js_tooltip">
+    <div data-content="Fach" class="c6 responsive js_tooltip">
         {{sub_subject_token}}
     </div>
-    <div class="c7 js_tooltip">
+    <div data-content="Raum" class="c7 responsive js_tooltip">
         {{#hl_room}}
             <span class="js_highlight">
         {{/hl_room}}
@@ -56,7 +56,7 @@ class MustacheFactory
             <span class="js_tooltiptext">{{.}}</span>
         {{/sub_room_long}}
     </div>
-    <div class="c8">
+    <div data-content="Hinweis" class="c8 responsive">
         {{{hints}}}
     </div>
 </div>
@@ -80,7 +80,7 @@ TPL;
 {{/supervision_enabled}}
 {{#supervision}}
 <div class="flex-container">
-    <div class="s1 js_tooltip">
+    <div data-content="Lehrer" class="s1 responsive js_tooltip">
         {{#del}}
             <del>
         {{/del}}
@@ -90,14 +90,14 @@ TPL;
         {{/del}}
         <span class="js_tooltiptext">{{teacher_forename}} {{teacher_surname}}</span>
     </div>
-    <div class="s2 js_tooltip">
+    <div data-content="Zeit" class="s2 responsive js_tooltip">
         {{hour_label}}
     </div>
-    <div class="s3 js_tooltip">
+    <div data-content="Vertretung" class="s3 responsive js_tooltip">
         {{sub_teacher}}
         <span class="js_tooltiptext">{{sub_teacher_forename}} {{sub_teacher_surname}}</span>
     </div>
-    <div class="s4 js_tooltip">
+    <div data-content="Ort" class="s4 responsive js_tooltip">
         {{corridor_long}}
         <span class="js_tooltiptext">{{corridor_token}} {{corridor_long}}</span>
     </div>

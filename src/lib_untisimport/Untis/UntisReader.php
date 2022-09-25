@@ -8,7 +8,7 @@ use Untisimport\Schedule\Supervision;
 class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\Schedule\ISupervisionReader
 {
     private string $untisDirectory;
-    private bool $eventFilter;
+    private bool $filterCancelled;
     private string $defaultSub;
     private Importer $importer;
 
@@ -19,10 +19,10 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $this->untisDirectory = $this->getCleansedPath($untisDirectory);
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
-        $this->eventFilter = false;
+        $this->filterCancelled = false;
         $this->defaultSub = '';
         if ($params != null) {
-            $this->eventFilter = array_key_exists('filter', $params) && $params['filter'] == 'events';
+            $this->filterCancelled = array_key_exists('filter', $params) && $params['filter'] == 'cancelled';
             $this->defaultSub = array_key_exists('default_sub', $params) ? $params['default_sub'] : '';
         }
     }
@@ -47,8 +47,8 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $teachers = $this->importer->readTeachers($this->untisDirectory . DIRECTORY_SEPARATOR . 'teacher.txt');
         $lessons  = $this->importer->readLessons($this->untisDirectory . DIRECTORY_SEPARATOR . 'lesson.txt');
 
-        if ($this->eventFilter) {
-            $lessons = $this->filterEventLessons($dates, $lessons);
+        if ($this->filterCancelled) {
+            $lessons = $this->filterPureCancelledLessons($dates, $lessons);
         }
 
         $result = $this->createReplacementLessons($dates, $lessons);
@@ -59,7 +59,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         return $result;
     }
 
-    private function filterEventLessons(array &$dates, array &$lessons): array
+    private function filterPureCancelledLessons(array &$dates, array &$lessons): array
     {
         $buffer = array();
         $validWeeks = array();
