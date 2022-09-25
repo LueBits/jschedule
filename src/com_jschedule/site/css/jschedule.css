@@ -58,7 +58,6 @@
 }
 
 .flex-container>div {
-  margin: 10px 10px 0 10px;
   text-align: left;
   font-size: 14px;
 }
@@ -158,6 +157,10 @@
 
   .flex-container .s4 {
     width: 30%;
+  }
+
+  .flex-container>div {
+    margin: 10px 10px 0 10px;
   }
 }
 
