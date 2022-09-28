@@ -260,7 +260,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         return $count;
     }
 
-    private function getBestMatch(array &$values, object &$lesson): object
+    private function getBestMatch(array &$values, object &$lesson): ?object
     {        
         foreach ($values as $candidate) {
             $rating = 0;
