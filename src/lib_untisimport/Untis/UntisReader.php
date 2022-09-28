@@ -170,7 +170,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                 }
             }
             foreach ($buffer as $key => $group) {
-                while (count($group) > 0) {
+                while (!empty($group)) {
                     $lesson = array_shift($group);
                     if ($lesson->getLessonValue($date->week) == 'x') {
                         $rplLesson = new Lesson();
@@ -183,85 +183,13 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                     }
                 }
             }
-
-            //         if ($lesson->weeks[$date->week] != 'x') {
-            //             continue;
-            //         }
-            //         $replLesson = new Lesson();
-            //         $replLesson->assignCanceledLesson($lesson, $date, $this->defaultSub);
-            //         $key = $lesson->getClassKey($date->week);
-
-            //         if (array_key_exists($key, $buffer)) {
-            //             $values = &$buffer[$key];
-            //             $values[] = $replLesson;
-            //         } else {
-            //             $values = array();
-            //             $values[] = $replLesson;
-            //             $buffer[$key] = $values;
-            //         }
-            //     }
-            //     // second run to create substituted lessons
-            //     $orphaned = array();
-            //     foreach ($lessons as $lesson) {
-            //         if (!array_key_exists($date->week, $lesson->weeks)) {
-            //             continue;
-            //         }
-
-            //         if ($lesson->weeks[$date->week] != '1') {
-            //             continue;
-            //         }
-            //         $key = $lesson->getClassKey($date->week);
-            //         if (array_key_exists($key, $buffer)) {
-            //             $values = &$buffer[$key];
-            //             $i = $this->getBestMatchIndex($values, $lesson);
-            //             if ($i >= 0) {
-            //                 $replLesson = &$values[$i];
-            //                 $replLesson->assignReplacementLesson($lesson, $date);
-            //             } else {
-            //                 $orphaned[] = $lesson;
-            //             }
-            //         } else {
-            //             //     // TODO regular lessons?
-            //             //     // echo "not catched!";
-            //             //     // var_dump($lesson);
-            //         }
-            //     }
-            //     // process orphaned
-            //     foreach ($orphaned as $lesson) {
-            //         $key = $lesson->getClassKey($date->week);
-            //         if (array_key_exists($key, $buffer)) {
-            //             $values = &$buffer[$key];
-            //             $i = $this->getFirstMatchIndex($values);
-            //             if ($i >= 0) {
-            //                 $replLesson = &$values[$i];
-            //                 $replLesson->assignReplacementLesson($lesson, $date);
-            //             }
-            //         } else {
-            //             //     // TODO regular lessons?
-            //             //     // echo "not catched!";
-            //             //     // var_dump($lesson);
-            //         }
-            //     }
         }
-        // $result = array();
-        // $this->flattenBuffer($buffer, $result);
         return $result;
     }
 
-    private function flattenBuffer(array &$buffer, array &$result): int
-    {
-        $count = 0;
-        foreach ($buffer as &$values) {
-            foreach ($values as &$value) {
-                $result[] = $value;
-                $count++;
-            }
-        }
-        return $count;
-    }
-
     private function getBestMatch(array &$values, object &$lesson): ?object
-    {        
+    {
+        if (empty($values)) return null;
         foreach ($values as $candidate) {
             $rating = 0;
             if ($lesson->subjectToken == $candidate->subjectToken) {
