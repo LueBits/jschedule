@@ -20,9 +20,12 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
         $this->filterCancelled = false;
+        $this->filterOutdated = true;
         $this->defaultSub = '';
         if ($params != null) {
-            $this->filterCancelled = array_key_exists('filter', $params) && $params['filter'] == 'cancelled';
+            if (array_key_exists('filterCancelled', $params)) {
+                $this->filterCancelled = $params['filterCancelled'] == '1';
+            }
             $this->defaultSub = array_key_exists('default_sub', $params) ? $params['default_sub'] : '';
         }
     }
@@ -47,9 +50,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         $teachers = $this->importer->readTeachers($this->untisDirectory . DIRECTORY_SEPARATOR . 'teacher.txt');
         $lessons  = $this->importer->readLessons($this->untisDirectory . DIRECTORY_SEPARATOR . 'lesson.txt');
 
-        if ($this->filterCancelled) {
-            $lessons = $this->filterPureCancelledLessons($dates, $lessons);
-        }
+        $lessons = $this->filterLessons($dates, $lessons);
 
         $result = $this->createReplacementLessons($dates, $lessons);
         $this->assignTeachers($result, $teachers);
@@ -59,15 +60,17 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
         return $result;
     }
 
-    private function filterPureCancelledLessons(array &$dates, array &$lessons): array
+    private function filterLessons(array &$dates, array &$lessons): array
     {
         $buffer = array();
         $validWeeks = array();
         $result = array();
         foreach ($dates as $date) {
+            // invalid
             if ($date->week == 0) {
                 continue;
             }
+            // already handled
             if (in_array($date->week, $validWeeks)) {
                 continue;
             }
@@ -78,42 +81,36 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                     continue;
                 }
 
-                if ($lesson->weeks[$date->week] != 'x') {
-                    continue;
-                }
                 $key = $lesson->getClassKey($date->week);
                 if (!array_key_exists($key, $buffer)) {
-                    $buffer[$key] = $lesson->weeks[$date->week];
-                }
-            }
-            foreach ($lessons as $lesson) {
-                if (!array_key_exists($date->week, $lesson->weeks)) {
-                    continue;
-                }
-                if ($lesson->weeks[$date->week] == 'x') {
-                    continue;
-                }
-                if ($lesson->isValid()) {
-                    continue;
-                }
-                $key = $lesson->getClassKey($date->week);
-                if (array_key_exists($key, $buffer)) {
-                    unset($buffer[$key]);
-                }
-            }
-            foreach ($lessons as $lesson) {
-                if (!array_key_exists($date->week, $lesson->weeks)) {
-                    continue;
-                }
-                if (!$lesson->isValid()) {
-                    continue;
-                }
-                $key = $lesson->getClassKey($date->week);
-                if (array_key_exists($key, $buffer)) {
-                    $result[] = $lesson;
+                    $buffer[$key] = array($lesson);
+                } else {
+                    $buffer[$key][] = $lesson;
                 }
             }
         }
+        // search for substituded lessons ('x' cancel + '1' sub)
+        foreach ($buffer as $key => $group) {
+            $x = false;
+            $subOnly = true;
+            $week = explode('-', $key)[0];
+            foreach ($group as $lesson) {
+                if ($lesson->getLessonValue($week) == 'x') {
+                    $x = true;
+                    $subOnly = false;
+                    break;
+                }
+            }
+            $takeIt = true;
+            if ($this->filterCancelled) {
+                $takeIt = $x && count($group) > 1;
+            }
+            $takeIt &= !$subOnly;
+            if ($takeIt) {
+                $result = array_merge($result, $group);
+            }
+        }
+
         unset($buffer);
         return $result;
     }
@@ -148,6 +145,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
     {
         $buffer = array();
         $validWeeks = array();
+        $result = array();
         foreach ($dates as $date) {
             if ($date->week == 0) {
                 continue;
@@ -156,156 +154,65 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                 continue;
             }
             $validWeeks[] = $date->week;
-            // first run to create cancelled lessons
-            foreach ($lessons as $lesson) {
-                if (!array_key_exists($date->week, $lesson->weeks)) {
-                    continue;
-                }
-                if ($lesson->weeks[$date->week] != 'x') {
-                    continue;
-                }
-                $replLesson = new Lesson();
-                $replLesson->assignCanceledLesson($lesson, $date, $this->defaultSub);
-                $key = $lesson->getClassKey($date->week);
-
-                if (array_key_exists($key, $buffer)) {
-                    $values = &$buffer[$key];
-                    $values[] = $replLesson;
-                } else {
-                    $values = array();
-                    $values[] = $replLesson;
-                    $buffer[$key] = $values;
-                }
-            }
-            // second run to create substituted lessons
-            $orphaned = array();
+            // first run in order to create class wise groups
             foreach ($lessons as $lesson) {
                 if (!array_key_exists($date->week, $lesson->weeks)) {
                     continue;
                 }
 
-                if ($lesson->weeks[$date->week] != '1') {
-                    continue;
-                }
                 $key = $lesson->getClassKey($date->week);
-                if (array_key_exists($key, $buffer)) {
-                    $values = &$buffer[$key];
-                    $i = $this->getBestMatchIndex($values, $lesson);
-                    if ($i >= 0) {
-                        $replLesson = &$values[$i];
-                        $replLesson->assignReplacementLesson($lesson, $date);
-                    } else {
-                        $orphaned[] = $lesson;
-                    }
+                if (!array_key_exists($key, $buffer)) {
+                    $buffer[$key] = array($lesson);
+                } elseif ($lesson->getLessonValue($date->week) == 'x') {
+                    array_unshift($buffer[$key], $lesson);
                 } else {
-                    //     // TODO regular lessons?
-                    //     // echo "not catched!";
-                    //     // var_dump($lesson);
+                    $buffer[$key][] = $lesson;
                 }
             }
-            // process orphaned
-            foreach ($orphaned as $lesson) {
-                $key = $lesson->getClassKey($date->week);
-                if (array_key_exists($key, $buffer)) {
-                    $values = &$buffer[$key];
-                    $i = $this->getFirstMatchIndex($values);
-                    if ($i >= 0) {
-                        $replLesson = &$values[$i];
-                        $replLesson->assignReplacementLesson($lesson, $date);
+            foreach ($buffer as $key => $group) {
+                while (!empty($group)) {
+                    $lesson = array_shift($group);
+                    if ($lesson->getLessonValue($date->week) == 'x') {
+                        $rplLesson = new Lesson();
+                        $rplLesson->assignCanceledLesson($lesson, $date, $this->defaultSub);
+                        $result[] = $rplLesson;
+                        $subLesson = $this->getBestMatch($group, $lesson);
+                        if (!is_null($subLesson)) {
+                            $rplLesson->assignReplacementLesson($subLesson, $date);                            
+                        }
                     }
-                } else {
-                    //     // TODO regular lessons?
-                    //     // echo "not catched!";
-                    //     // var_dump($lesson);
                 }
             }
         }
-
-        $result = array();
-        $this->flattenBuffer($buffer, $result);
         return $result;
     }
 
-    private function flattenBuffer(array &$buffer, array &$result): int
+    private function getBestMatch(array &$values, object &$lesson): ?object
     {
-        $count = 0;
-        foreach ($buffer as &$values) {
-            foreach ($values as &$value) {
-                $result[] = $value;
-                $count++;
+        if (empty($values)) return null;
+        foreach ($values as $candidate) {
+            $rating = 0;
+            if ($lesson->subjectToken == $candidate->subjectToken) {
+                $rating += 1;
+            }
+            if ($lesson->roomToken == $candidate->roomToken) {
+                $rating += 1;
+            }
+            if ($lesson->teacherToken == $candidate->teacherToken) {
+                $rating += 1;
+            }
+            $candidate->tag = $rating;
+        }
+        $rated = $values[0];
+        for ($i=1; $i < count($values); $i++) { 
+            if (((int)$rated->tag) < ((int)($values[$i]->tag)) )
+            {
+                $rated = $values[$i];
             }
         }
-        return $count;
-    }
 
-    private function getBestMatchIndex(array &$values, object &$lesson): int
-    {
-        $result = -1;
-        for ($i = 0; $i < count($values); $i++) {
-            $value = &$values[$i];
-            if ($value->tag == 'done') {
-                continue;
-            }
-            if ($value->subject->token == $lesson->subjectToken && $value->room->token == $lesson->roomToken) {
-                $result = $i;
-                $value->tag = 'done';
-                break;
-            }
-        }
-        if ($result >= 0) {
-            return $result;
-        }
-        for ($i = 0; $i < count($values); $i++) {
-            $value = &$values[$i];
-            if ($value->tag == 'done') {
-                continue;
-            }
-            if ($value->room->token == $lesson->roomToken) {
-                $result = $i;
-                $value->tag = 'done';
-                break;
-            }
-        }
-        if ($result >= 0) {
-            return $result;
-        }
-        for ($i = 0; $i < count($values); $i++) {
-            $value = &$values[$i];
-            if ($value->tag == 'done') {
-                continue;
-            }
-            if ($value->subject->token == $lesson->subjectToken) {
-                $result = $i;
-                $value->tag = 'done';
-                break;
-            }
-        }
-        return $result;
+        return $rated;
     }
-
-    private function getFirstMatchIndex(array &$values): int
-    {
-        $result = -1;
-        for ($i = 0; $i < count($values); $i++) {
-            $value = &$values[$i];
-            if ($value->tag == 'done') {
-                continue;
-            }
-            $result = $i;
-            $value->tag = 'done';
-            break;
-        }
-        return $result;
-    }
-
-    // private function dump_for_class(array &$lessons, string $class): void
-    // {
-    //     foreach ($lessons as &$lesson) {
-    //         if ($lesson->course->token === $class) {
-    //             var_dump($lesson);
-    //         }
-    //     }
-    // }
 
     private function assignTeachers(array &$lessons, array &$teachers): void
     {

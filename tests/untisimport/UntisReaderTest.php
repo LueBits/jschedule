@@ -28,7 +28,7 @@ final class UntisReaderTest extends TestCase
         $lessons = $this->sut->readLessons();
 
         $this->assertNotNull($lessons);
-        $this->assertCount(152, $lessons);
+        $this->assertCount(158, $lessons);
     }
 
     public function test_readSuperVisions(): void

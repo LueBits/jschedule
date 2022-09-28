@@ -18,15 +18,17 @@ class LessonHandler
     private const TABLE_NAME = '#__js_schedules';
     private const TMP_TABLE_NAME = '#__js_tmp_schedules';
     private array $readerParams;
+    private bool $overwriteOld = false;
 
     function __construct($params)
     {
         $params = $params ?? new \Joomla\Registry\Registry();
         $this->readerParams = array();
         if ($params->get('event_filter_enabled', 0, 'int')) {
-            $this->readerParams['filter'] = 'cancelled';
+            $this->readerParams['filterCancelled'] = '1';
         }
         $this->readerParams['default_sub'] = $params->get('schedule_default_sub', '', 'string');
+        $this->overwriteOld = $params->get('overwrite_old', '0', 'int');
     }
 
     public function import(string $folder, string $encoding): int
@@ -37,6 +39,7 @@ class LessonHandler
         $reader = \Untisimport\Factory::getLessonReader($folder, $encoding, $this->readerParams);
         $lessons = $reader->readLessons();
         $reader = null;
+        $this->filterLessons($lessons);
         $this->saveTempLessons($lessons);
         $lessons = null;
 
@@ -339,6 +342,25 @@ class LessonHandler
         $query = null;
         $h_keys = null;
         unset($db);
+        return $result;
+    }
+
+    private function filterLessons(array &$lessons): int
+    {
+        if ($this->overwriteOld) {
+            return 0;
+        }
+
+        $result = 0;
+        $today = (new \DateTime())->setTime(0, 0, 0);
+        for ($i=count($lessons)-1; $i >= 0 ; $i--) { 
+            $lesson = &$lessons[$i];
+            if ($today > $lesson->date) {
+                $result += 1;
+                unset($lessons[$i]);
+            }
+        }
+
         return $result;
     }
 

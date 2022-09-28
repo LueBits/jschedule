@@ -60,6 +60,10 @@ class ULesson
     return !(empty($this->teacherToken) && empty($this->subjectToken) && empty($this->roomToken));
   }
 
+  public function getLessonValue(int $week): string {
+    return $this->weeks[$week];
+  }
+
   private function getWeeks(string $weekCode): array
   {
     $parts = str_split($weekCode);

@@ -1,0 +1,6 @@
+SH	Schulhaus
+SH1	vorderer Schulhof
+SH2	hinterer Schulhof
+M	Mehrzweckraum Mittagspause
+EW	Erweiterungsbau
+IF	Computerräume
