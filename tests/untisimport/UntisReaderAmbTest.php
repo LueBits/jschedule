@@ -13,8 +13,7 @@ final class UntisReaderAmbTest extends TestCase
     {
         $params =
             [
-                'filterCancelled' => '0',
-                'filterOutdated' => '0'
+                'filterCancelled' => '1',
             ];
         $this->sut = new UntisReader(dirname(__FILE__) . DIRECTORY_SEPARATOR . "testdata_ambiguous", "CP1252", $params);
     }
