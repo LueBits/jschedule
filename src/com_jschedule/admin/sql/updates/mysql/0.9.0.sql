@@ -1,0 +1,1 @@
+ALTER TABLE `#__js_schedules` DROP INDEX uc_date_hour_teacher_class; 
