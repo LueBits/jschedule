@@ -32,6 +32,6 @@ final class UntisReaderPureTest extends TestCase
         $lessons = $this->sut->readLessons();
 
         $this->assertNotNull($lessons);
-        $this->assertCount(281, $lessons);
+        $this->assertCount(310, $lessons);
     }
 }

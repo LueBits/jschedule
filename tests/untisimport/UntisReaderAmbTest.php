@@ -13,7 +13,7 @@ final class UntisReaderAmbTest extends TestCase
     {
         $params =
             [
-                'filterCancelled' => '1',
+                'filterCancelled' => '0',
             ];
         $this->sut = new UntisReader(dirname(__FILE__) . DIRECTORY_SEPARATOR . "testdata_ambiguous", "CP1252", $params);
     }
@@ -32,6 +32,6 @@ final class UntisReaderAmbTest extends TestCase
         $lessons = $this->sut->readLessons();
 
         $this->assertNotNull($lessons);
-        $this->assertCount(319, $lessons);
+        $this->assertCount(327, $lessons);
     }
 }
