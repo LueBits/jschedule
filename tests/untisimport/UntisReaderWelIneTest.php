@@ -13,7 +13,8 @@ final class UntisReaderWelIneTest extends TestCase
     {
         $params =
             [
-                'filterCancelled' => '1'
+                'filterCancelled' => '1',
+                'heavyTeachers' => 'SSA'
             ];
         $this->sut = new UntisReader(dirname(__FILE__) . DIRECTORY_SEPARATOR . "welder_10_04", "CP1252", $params);
     }
@@ -33,5 +34,10 @@ final class UntisReaderWelIneTest extends TestCase
 
         $this->assertNotNull($lessons);
         $this->assertCount(6, $lessons);
+        $this->assertEquals('IF', $lessons[0]->subject->token);
+        $this->assertEquals('IF2', $lessons[0]->room->token);
+        $this->assertEquals('IF', $lessons[0]->subSubject->token);
+        $this->assertEquals('SSA', $lessons[0]->subTeacher->token);
+        $this->assertEquals('IF1', $lessons[0]->subRoom->token);
     }
 }
