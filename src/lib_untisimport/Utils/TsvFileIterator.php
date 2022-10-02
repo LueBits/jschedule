@@ -30,7 +30,11 @@ class TsvFileIterator implements \Iterator
     }
 
     $contents = mb_convert_encoding($contents, "UTF8", $encoding);
-    return explode("\r\n", $contents);
+    if (strpos($contents, "\r\n")) {
+      return explode("\r\n", $contents);
+    } else {
+      return explode("\n", $contents);
+    }
   }
 
   public function current()

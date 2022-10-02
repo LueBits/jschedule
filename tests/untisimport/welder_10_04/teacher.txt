@@ -1,0 +1,91 @@
+!Information	!Information		
+A	Ausfall		
+AppAnd	Appelt		Andrea
+BauDag	Bauch		Dagmar
+BecKer	Becker		Kerstin
+BenLin	Bendt		Linda
+BerAxe	Berndt		Axel
+BoeHei	Boersch		Heiko
+BraUta	Brandner		Uta
+BöhKat	Böhne		Katharina
+CUlrich	Ulrich		Caja
+Campen	Campen		Edda
+DieMir	Diedering		Mira Luisa
+ElIs	El-Issa		Natascha
+FecJen	Fechner		Jenny-Jeanette
+Fehlau	Fehlau		Laureen
+FilOli	Filthuth-von Berg		Oliver
+FriKat	Friesz		Katrin
+Fritzsche	Fritzsche		EVA
+Fuchs	Fuchs		Maren
+GliJen	Glinkowski		Jens
+Gnadt	Gnadt		
+GraDag	Graefe		Dagmar
+GraPet	Grabowski		Petra
+Gust	Gust		Florian
+Hanel	Hanel		
+Haucke	Merten-Haucke		Marie
+HeuJea	Heuschneider		Jeanette
+HilChr	Hildebrandt		Christina
+Hillmann	Hillmann		Tina
+HolBir	Holz		Birgit
+JanTho	Jandt		Thomas
+KeiSab	Keilhold		Sabine
+KirFab	Kirchenberger		Fabian
+Kleebaum	Kleebaum		Ina
+KohAbc	Kohlbacher		Carolin
+KreAbc	Krekeler		Sophia
+KreAnk	Kreuzberger		Anke
+KroAri	Krone		Ariane
+Krug	Krug		
+Kuschnier	Kuschnier		
+KöhUlr	Köhler		Ulrike
+LAK	LAK		
+Lauermann	Lauermann		Pia
+Lauritsen	Lauritsen		Mareike
+LemGab	Lemke		Gabriele
+Lochau	Lochau		
+LütWan	Lütke		Wanda Silva Manon
+Marks	Marks		Andrea
+MasOli	Mast		Oliver
+MatRoy	Matthes		Roy
+Meyer	Meyer		Srah
+MicAbc	Michel		Mathias
+MorBen	Morawe		Benita
+Müchler	Müchler		Wiebke
+Neumann	Neumann		
+ObsIri	Obst		Iris
+OhlJan	Ohlert		Jana
+PfeKat	Pfefferkorn		Katharina
+PriJör	Pries		Jörg
+ProSte	Probst		Stefan
+ReiAbc	Reinke		Christian
+RoßAnd	Roßland		Andrea
+RusBjö	Rusch		Björn
+Röder	Röder		Michaela
+SSA	Aufgaben		
+SchUrs	Scharfenberg		Ursula
+SelFlo	Selbiger		Florian
+Simon	Simon		Bianka
+Sobottke	Sobottke		Axel
+SteFlo	Stephan		Florian Philipp
+Steinhoff	Steinhoff		Julia
+Sto	Stoffl		Annika
+StoDar	Storm		Darja
+Tzitschke	Tzitschke		Jonas
+UlrHei	Ulrich		Heike
+Unger	Unger		Dorothé
+WegPet	Weggässer		Petra
+Wegner	Wegner		
+Wei	Weise		
+WelIne	Welder		Ines
+Wienceck	Wienceck		Hendrik
+WilKat	Wilke		Katrin
+WojReb	Wojciechowski		Rebecca
+WosAst	Woske		Astrid
+ZarTim	Zaruba		Tim-Malte
+ZenAbc	Zenß		Antje
+ZieAnt	Ziethen		Antje
+Zimmermann	Zimmermann		Tony
+onl	online-Unterricht		
+planm	planmäßig		

@@ -178,7 +178,7 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
                         $result[] = $rplLesson;
                         $subLesson = $this->getBestMatch($group, $lesson);
                         if (!is_null($subLesson)) {
-                            $rplLesson->assignReplacementLesson($subLesson, $date);                            
+                            $rplLesson->assignReplacementLesson($subLesson, $date);
                         }
                     }
                 }
@@ -189,24 +189,28 @@ class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\S
 
     private function getBestMatch(array &$values, object &$lesson): ?object
     {
-        if (empty($values)) return null;
+        if (empty($values)) {
+            return null;
+        }
         foreach ($values as $candidate) {
             $rating = 0;
             if ($lesson->subjectToken == $candidate->subjectToken) {
                 $rating += 1;
             }
             if ($lesson->roomToken == $candidate->roomToken) {
-                $rating += 1;
+                $rating += 1.1;
             }
             if ($lesson->teacherToken == $candidate->teacherToken) {
+                $rating += 1.2;
+            }
+            if ($lesson->lessonCode == $candidate->lessonCode) {
                 $rating += 1;
             }
             $candidate->tag = $rating;
         }
         $rated = $values[0];
-        for ($i=1; $i < count($values); $i++) { 
-            if (((int)$rated->tag) < ((int)($values[$i]->tag)) )
-            {
+        for ($i = 1; $i < count($values); $i++) {
+            if (((float)$rated->tag) < ((float)($values[$i]->tag))) {
                 $rated = $values[$i];
             }
         }
