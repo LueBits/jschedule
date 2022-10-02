@@ -27,7 +27,8 @@ class LessonHandler
         if ($params->get('event_filter_enabled', 0, 'int')) {
             $this->readerParams['filterCancelled'] = '1';
         }
-        $this->readerParams['default_sub'] = $params->get('schedule_default_sub', '', 'string');
+        $this->readerParams['defaultSub'] = $params->get('schedule_default_sub', '', 'string');
+        $this->readerParams['heavyTeachers'] = $params->get('heavy_teachers', '', 'string');
         $this->overwriteOld = $params->get('overwrite_old', '0', 'int');
     }
 
