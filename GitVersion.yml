@@ -1,8 +1,10 @@
 branches:
   main:
-    regex: "^master$"
+    regex: "^main$"
     tag: ''
-  develop:
+  feature:
+    regex: "^[0-9]+-"
+    mode: ContinuousDeployment 
     tag: beta
   pull-request:
     tag: pr
