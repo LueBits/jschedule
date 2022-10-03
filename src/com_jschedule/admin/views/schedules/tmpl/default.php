@@ -66,161 +66,166 @@ $listDirn  = $this->escape($this->filter_order_Dir);
   </div>
 </div>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
-  <div class="row-fluid">
-    <div class="span12">
-      <?php
-      // Search tool bar
-      echo JLayoutHelper::render('joomla.searchtools.default', array('view' => $this));
-      ?>
-
-    </div>
+  <div id="j-sidebar-container" class="span2">
+    <?php echo JHtmlSidebar::render(); ?>
   </div>
-  <table class="table table-striped table-hover">
-    <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION') ?></caption>
-    <thead>
-      <tr>
-        <th scope="col"><?= JText::_('COM_JSCHEDULE_NUM') ?></th>
-        <th scope="col"><?= JHtml::_('grid.checkall') ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_IMPORTANT', 'important', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_TOKEN', 'teacher_token', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_SURNAME', 'teacher_surname', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUB_TEACHER_TOKEN', 'sub_teacher_token', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUB_TEACHER_SURNAME', 'sub_teacher_surname', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HOUR', 'hour', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_BLOCK', 'block', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUBJECT_TOKEN', 'subject_token', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CLASS_TOKEN', 'class_token', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ROOM_TOKEN', 'room_token', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'hints', $this->sortDirection, $this->sortColumn) ?></th>
-        <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder) ?></th>
-      </tr>
-    </thead>
-    <tfoot>
-      <tr>
-        <td colspan="19">
-          <?= $this->pagination->getListFooter(); ?>
-        </td>
-      </tr>
-    </tfoot>
-    <tbody>
-      <?php if (!empty($this->items)) : ?>
-        <?php foreach ($this->items as $i => $row) :
-          $link = JRoute::_('index.php?option=com_jschedule&task=schedule.edit&id=' . $row->id);
+  <div id="j-main-container" class="span10">
+    <div class="row-fluid">
+      <div class="span12">
+        <?php
+        // Search tool bar
+        echo JLayoutHelper::render('joomla.searchtools.default', array('view' => $this));
         ?>
-          <tr>
-            <td><?= $this->pagination->getRowOffset($i) ?></td>
-            <td><?= JHtml::_('grid.id', $i, $row->id) ?></td>
-            <td>
-              <?php
-              if (!empty($row->date)) {
-                echo JHTML::_('date', $row->date, "d.m.Y", false);
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <input type="checkbox" name="important" <?php if ($row->important) {
-                                                        echo "checked";
-                                                      } ?> readonly>
-            </td>
-            <td>
-              <?= JHTML::_('link', $link, htmlspecialchars($row->teacher_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE'))) ?>
-            </td>
-            <td>
-              <?php
-              if (!empty($row->teacher_surname)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->teacher_surname), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <?php
-              if (!empty($row->sub_teacher_token)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->sub_teacher_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <?php
-              if (!empty($row->sub_teacher_surname)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->sub_teacher_surname), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <?php
-              if (!is_null($row->hour)) {
-                echo $row->hour;
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <?php
-              if (!is_null($row->block)) {
-                echo $row->block;
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <?php
-              if (!empty($row->subject_token)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->subject_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <?php
-              if (!empty($row->class_token)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->class_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <?php
-              if (!empty($row->room_token)) {
-                echo JHTML::_('link', $link, htmlspecialchars($row->room_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <?php
-              if (!empty($row->hints)) {
-                echo JHTML::_('link', $link, shortenHint($row->hints, 20), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
-              } else {
-                echo '&nbsp;';
-              }
-              ?>
-            </td>
-            <td>
-              <div class="btn-group">
-              <?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', true, 'cb') ?>
-            </td>
-          </tr>
-        <?php endforeach ?>
-      <?php endif ?>
-    </tbody>
-  </table>
-  <input type="hidden" name="task" value="" />
-  <input type="hidden" name="boxchecked" value="0" />
-  <input type="hidden" name="filter_order" value="<?php echo $this->sortColumn; ?>" />
-  <input type="hidden" name="filter_order_Dir" value="<?php echo $this->sortDirection; ?>" />
-  <?= JHtml::_('form.token') ?>
+
+      </div>
+    </div>
+    <table class="table table-striped table-hover">
+      <caption><?= JText::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION') ?></caption>
+      <thead>
+        <tr>
+          <th scope="col"><?= JText::_('COM_JSCHEDULE_NUM') ?></th>
+          <th scope="col"><?= JHtml::_('grid.checkall') ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_IMPORTANT', 'important', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_TOKEN', 'teacher_token', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_TEACHER_SURNAME', 'teacher_surname', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUB_TEACHER_TOKEN', 'sub_teacher_token', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUB_TEACHER_SURNAME', 'sub_teacher_surname', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HOUR', 'hour', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_BLOCK', 'block', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_SUBJECT_TOKEN', 'subject_token', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_CLASS_TOKEN', 'class_token', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_ROOM_TOKEN', 'room_token', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_HINTS', 'hints', $this->sortDirection, $this->sortColumn) ?></th>
+          <th scope="col"><?= JHtml::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder) ?></th>
+        </tr>
+      </thead>
+      <tfoot>
+        <tr>
+          <td colspan="19">
+            <?= $this->pagination->getListFooter(); ?>
+          </td>
+        </tr>
+      </tfoot>
+      <tbody>
+        <?php if (!empty($this->items)) : ?>
+          <?php foreach ($this->items as $i => $row) :
+            $link = JRoute::_('index.php?option=com_jschedule&task=schedule.edit&id=' . $row->id);
+          ?>
+            <tr>
+              <td><?= $this->pagination->getRowOffset($i) ?></td>
+              <td><?= JHtml::_('grid.id', $i, $row->id) ?></td>
+              <td>
+                <?php
+                if (!empty($row->date)) {
+                  echo JHTML::_('date', $row->date, "d.m.Y", false);
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <input type="checkbox" name="important" <?php if ($row->important) {
+                                                          echo "checked";
+                                                        } ?> readonly>
+              </td>
+              <td>
+                <?= JHTML::_('link', $link, htmlspecialchars($row->teacher_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE'))) ?>
+              </td>
+              <td>
+                <?php
+                if (!empty($row->teacher_surname)) {
+                  echo JHTML::_('link', $link, htmlspecialchars($row->teacher_surname), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <?php
+                if (!empty($row->sub_teacher_token)) {
+                  echo JHTML::_('link', $link, htmlspecialchars($row->sub_teacher_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <?php
+                if (!empty($row->sub_teacher_surname)) {
+                  echo JHTML::_('link', $link, htmlspecialchars($row->sub_teacher_surname), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <?php
+                if (!is_null($row->hour)) {
+                  echo $row->hour;
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <?php
+                if (!is_null($row->block)) {
+                  echo $row->block;
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <?php
+                if (!empty($row->subject_token)) {
+                  echo JHTML::_('link', $link, htmlspecialchars($row->subject_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <?php
+                if (!empty($row->class_token)) {
+                  echo JHTML::_('link', $link, htmlspecialchars($row->class_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <?php
+                if (!empty($row->room_token)) {
+                  echo JHTML::_('link', $link, htmlspecialchars($row->room_token), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <?php
+                if (!empty($row->hints)) {
+                  echo JHTML::_('link', $link, shortenHint($row->hints, 20), array('title' => JText::_('COM_JSCHEDULE_EDIT_SCHEDULE')));
+                } else {
+                  echo '&nbsp;';
+                }
+                ?>
+              </td>
+              <td>
+                <div class="btn-group">
+                  <?= JHtml::_('jgrid.published', $row->published, $i, 'schedules.', true, 'cb') ?>
+              </td>
+            </tr>
+          <?php endforeach ?>
+        <?php endif ?>
+      </tbody>
+    </table>
+    <input type="hidden" name="task" value="" />
+    <input type="hidden" name="boxchecked" value="0" />
+    <input type="hidden" name="filter_order" value="<?php echo $this->sortColumn; ?>" />
+    <input type="hidden" name="filter_order_Dir" value="<?php echo $this->sortDirection; ?>" />
+    <?= JHtml::_('form.token') ?>
+  </div>
 </form>

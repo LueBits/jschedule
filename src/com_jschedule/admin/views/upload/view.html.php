@@ -26,7 +26,7 @@ class JScheduleViewUpload extends JViewLegacy
   protected $form = null;
 
   /**
-   * Display the Hello World view
+   * Display the uploads view
    *
    * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
    *
@@ -40,6 +40,8 @@ class JScheduleViewUpload extends JViewLegacy
     $error = $this->count <= 0;
     if ($error) {
       $this->setLayout("error");
+    } else {
+      $this->setLayout("success");
     }
     // Set the toolbar
     $this->addToolBar($error);
@@ -65,7 +67,7 @@ class JScheduleViewUpload extends JViewLegacy
 
     $title = $error ? JText::_('COM_JSCHEDULE_UPLOAD_ERROR') : JText::_('COM_JSCHEDULE_UPLOAD_SUCCESS');
 
-    $url = JRoute::_('index.php?option=com_jschedule', false);
+    $url = JRoute::_('index.php?option=com_jschedule&view=management', false);
     //$app->redirect($url);
 
     JToolBarHelper::title($title, 'upload');

@@ -52,6 +52,9 @@ class JScheduleViewHints extends JViewLegacy
             return false;
         }
 
+        // Set the submenu
+        JScheduleHelper::addSubmenu('hints');
+
         // Set the toolbar and number of found items
         $this->addToolBar();
 
@@ -71,7 +74,7 @@ class JScheduleViewHints extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $title = JText::_('COM_JSCHEDULE_MANAGER_HINTS');
+        $title = JText::_('COM_JSCHEDULE_HINTS_TITLE');
         if ($this->pagination->total) {
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
@@ -96,6 +99,6 @@ class JScheduleViewHints extends JViewLegacy
     protected function setDocument()
     {
         $document = JFactory::getDocument();
-        $document->setTitle(JText::_('COM_JSCHEDULE_MANAGER_HINTS'));
+        $document->setTitle(JText::_('COM_JSCHEDULE_HINTS_TITLE'));
     }
 }

@@ -11,7 +11,6 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-JHtml::_('bootstrap.modal');
 /**
  * Schedules View
  *
@@ -54,6 +53,9 @@ class JScheduleViewSchedules extends JViewLegacy
             return false;
         }
 
+        // Set the submenu
+        JScheduleHelper::addSubmenu('schedules');
+
         // Set the toolbar and number of found items
         $this->addToolBar();
 
@@ -73,7 +75,7 @@ class JScheduleViewSchedules extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $title = JText::_('COM_JSCHEDULE_MANAGER_SCHEDULES');
+        $title = JText::_('COM_JSCHEDULE_SCHEDULES_TITLE');
         if ($this->pagination->total) {
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
@@ -89,10 +91,6 @@ class JScheduleViewSchedules extends JViewLegacy
         if ($this->canDo->get('core.delete')) {
             JToolbarHelper::deleteList('', 'schedules.delete');
         }
-        JToolbarHelper::modal('uploadModal', 'icon-upload', JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
-        if ($this->canDo->get('core.delete')) {
-            JToolbarHelper::modal('cleanupModal', 'icon-trash', JText::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
-        }
         // Options button.
         if ($this->canDo->get('core.admin')) {
             JToolBarHelper::preferences('com_jschedule');
@@ -107,6 +105,6 @@ class JScheduleViewSchedules extends JViewLegacy
     protected function setDocument()
     {
         $document = JFactory::getDocument();
-        $document->setTitle(JText::_('COM_JSCHEDULE_ADMINISTRATION'));
+        $document->setTitle(JText::_('COM_JSCHEDULE_SCHEDULES_TITLE'));
     }
 }
