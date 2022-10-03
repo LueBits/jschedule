@@ -197,7 +197,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = $db->getQuery(true);
 
         $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change')
-        ->from($db->quoteName($table))
+            ->from($db->quoteName($table))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
         $db->setQuery($query);
@@ -242,7 +242,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     public function getSupervisions($dateStr = null): array
     {
         $jinput = JFactory::getApplication()->input;
-        $enabled= $jinput->get('sv_on', 0, 'int');
+        $enabled = $jinput->get('sv_on', 0, 'int');
         if (!$enabled) {
             return array();
         }
@@ -252,11 +252,11 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $query->select($db->quoteName(array('hour','hour_label','teacher_token','teacher_surname','teacher_forename','sub_teacher_token','sub_teacher_surname','sub_teacher_forename','corridor_token','corridor_long','mode')))
-        ->from($db->quoteName(self::$SUPERVISIONS_TABLE_NAME))
-        ->where($db->quoteName('published') . ' = 1')
-        ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr))
-        ->order('teacher_surname ASC,hour ASC,sub_teacher_token ASC');
+        $query->select($db->quoteName(array('hour', 'hour_label', 'teacher_token', 'teacher_surname', 'teacher_forename', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'corridor_token', 'corridor_long', 'mode')))
+            ->from($db->quoteName(self::$SUPERVISIONS_TABLE_NAME))
+            ->where($db->quoteName('published') . ' = 1')
+            ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr))
+            ->order('teacher_surname ASC,hour ASC,sub_teacher_token ASC');
 
         $db->setQuery($query);
         $result = $db->loadObjectList();
@@ -269,12 +269,12 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
     private function prettifySupervisions(array &$items): void
     {
-        foreach ($items as $item) {
-            $this->prettifySuperItem($item);
-        }
+        array_walk($items, function ($value, $key) {
+            $this->prettifySupervisionItem($value);
+        });
     }
 
-    private function prettifySuperItem(object &$item): void
+    private function prettifySupervisionItem(object &$item): void
     {
         assert($item);
         $teacher = $item->teacher_surname;
@@ -304,8 +304,8 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hints')))
-        ->from($db->quoteName('#__js_rooms'))
-        ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
+            ->from($db->quoteName('#__js_rooms'))
+            ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
 
         $db->setQuery($query);
         $result = $db->loadObjectList();
@@ -396,13 +396,13 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
     private function prettifySchedule(array &$schedule): void
     {
-        foreach ($schedule as $item) {
-            $this->prettifyItem($item);
-        }
+        array_walk($schedule, function ($value, $key) {
+            $this->prettifyItem($value);
+        });
     }
 
     /**
-     * filters out items with same bock number and same data. So only one line per block is left.
+     * Filters out items with same date, same bock number, same lesson, same teacher. So only one line per block is left.
      * @param   object list of schedule
      * @return  object list of schedule
      */
@@ -471,7 +471,10 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         assert($b);
         return ($a->date === $b->date &&
             $a->block === $b->block &&
-            $a->teacher_token === $b->teacher_token
+            $a->teacher_token === $b->teacher_token &&
+            $a->class_token === $b->class_token &&
+            $a->subject_token === $b->subject_token &&
+            $a->room_token === $b->room_token
         );
     }
 }
