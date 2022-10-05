@@ -10,7 +10,7 @@ CREATE TABLE `#__js_schedules` (
 	`sub_teacher_token`	VARCHAR(10),
 	`sub_teacher_surname` 	VARCHAR(30),
 	`sub_teacher_forename` 	VARCHAR(30),
-	`hour` 				TINYINT 	NOT NULL,
+	`hour` 				VARCHAR(5)	NOT NULL,
 	`block` 			TINYINT 	NOT NULL,
 	`subject_token`		VARCHAR(10) NOT NULL,
 	`subject_long`		VARCHAR(30),
