@@ -15,13 +15,16 @@ defined('_JEXEC') or die('Restricted access');
 $document = JFactory::getDocument();
 $document->addStyleDeclaration('.icon-jschedule {background-image: url(../media/com_jschedule/images/Tux-16x16.png);}');
 
+// Require helper file
+JLoader::register('JScheduleHelper', JPATH_COMPONENT . '/helpers/jschedule.php');
+
 // Access check: is this user allowed to access the backend of this component?
 if (!JFactory::getUser()->authorise('core.manage', 'com_jschedule')) {
     throw new Exception(JText::_('JERROR_ALERTNOAUTHOR'));
 }
 
 // Get an instance of the controller prefixed by HelloWorld
-$controller = JControllerLegacy::getInstance('jschedule');
+$controller = JControllerLegacy::getInstance('JSchedule');
 
 // Perform the Request task
 $input = JFactory::getApplication()->input;

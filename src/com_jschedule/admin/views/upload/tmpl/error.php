@@ -10,7 +10,6 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
-
 ?>
 <form action="index.php?option=com_jschedule&view=schedules" method="GET" id="adminForm" name="adminForm">
     <?= JText::_('COM_JSCHEDULE_UPLOAD_NO_ITEMS_IMPORTED') ?>

@@ -52,6 +52,9 @@ class JScheduleViewSupervisions extends JViewLegacy
             return false;
         }
 
+        // Set the submenu
+        JScheduleHelper::addSubmenu('supervisions');
+
         // Set the toolbar and number of found items
         $this->addToolBar();
 
@@ -71,7 +74,7 @@ class JScheduleViewSupervisions extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $title = JText::_('COM_JSCHEDULE_MANAGER_SUPERVISION');
+        $title = JText::_('COM_JSCHEDULE_SUPERVISIONS_TITLE');
         if ($this->pagination->total) {
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
@@ -86,6 +89,10 @@ class JScheduleViewSupervisions extends JViewLegacy
         if ($this->canDo->get('core.delete')) {
             JToolbarHelper::deleteList('', 'supervisions.delete');
         }
+        // Options button.
+        if ($this->canDo->get('core.admin')) {
+            JToolBarHelper::preferences('com_jschedule');
+        }
     }
 
     /**
@@ -96,6 +103,6 @@ class JScheduleViewSupervisions extends JViewLegacy
     protected function setDocument()
     {
         $document = JFactory::getDocument();
-        $document->setTitle(JText::_('COM_JSCHEDULE_MANAGER_SUPERVISION'));
+        $document->setTitle(JText::_('COM_JSCHEDULE_SUPERVISIONS_TITLE'));
     }
 }

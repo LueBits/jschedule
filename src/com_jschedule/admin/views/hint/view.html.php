@@ -73,9 +73,9 @@ class JScheduleViewHint extends JViewLegacy
         $isNew = ($this->item->id == 0);
 
         if ($isNew) {
-            $title = JText::_('COM_JSCHEDULE_MANAGER_HINTS_NEW');
+            $title = JText::_('COM_JSCHEDULE_HINT_NEW');
         } else {
-            $title = JText::_('COM_JSCHEDULE_MANAGER_HINTS_EDIT');
+            $title = JText::_('COM_JSCHEDULE_HINT_EDIT');
         }
 
         JToolbarHelper::title($title, 'hint');

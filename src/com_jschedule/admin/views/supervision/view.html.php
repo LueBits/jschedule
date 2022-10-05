@@ -48,7 +48,6 @@ class JScheduleViewSupervision extends JViewLegacy
             return false;
         }
 
-
         // Set the toolbar
         $this->addToolBar();
 
@@ -73,9 +72,9 @@ class JScheduleViewSupervision extends JViewLegacy
         $isNew = ($this->item->id == 0);
 
         if ($isNew) {
-            $title = JText::_('COM_JSCHEDULE_MANAGER_SUPERVISION_NEW');
+            $title = JText::_('COM_JSCHEDULE_SUPERVISION_NEW');
         } else {
-            $title = JText::_('COM_JSCHEDULE_MANAGER_SUPERVISION_EDIT');
+            $title = JText::_('COM_JSCHEDULE_SUPERVISION_EDIT');
         }
 
         JToolbarHelper::title($title, 'supervision');

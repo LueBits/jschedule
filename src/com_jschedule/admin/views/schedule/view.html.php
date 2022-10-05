@@ -72,9 +72,9 @@ class JScheduleViewSchedule extends JViewLegacy
         $isNew = ($this->item->id == 0);
 
         if ($isNew) {
-            $title = JText::_('COM_JSCHEDULE_MANAGER_SCHEDULE_NEW');
+            $title = JText::_('COM_JSCHEDULE_SCHEDULE_NEW');
         } else {
-            $title = JText::_('COM_JSCHEDULE_MANAGER_SCHEDULE_EDIT');
+            $title = JText::_('COM_JSCHEDULE_SCHEDULE_EDIT');
         }
 
         JToolbarHelper::title($title, 'schedule');
