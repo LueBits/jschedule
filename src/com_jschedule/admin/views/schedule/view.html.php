@@ -38,6 +38,8 @@ class JScheduleViewSchedule extends JViewLegacy
         // Get the Data
         $this->form = $this->get('Form');
         $this->item = $this->get('Item');
+        $this->script = $this->get('Script');
+
         // What Access Permissions does this user have? What can (s)he do?
         $this->canDo = JHelperContent::getActions('com_jschedule', 'schedule', $this->item->id);
 
@@ -77,6 +79,10 @@ class JScheduleViewSchedule extends JViewLegacy
             $title = JText::_('COM_JSCHEDULE_SCHEDULE_EDIT');
         }
 
+        // $document = JFactory::getDocument();
+        // $document->addScript(JURI::root() . "administrator/components/com_jschedule"
+        //                                   . "/views/schedule/submitbutton.js", 
+        //                                   array('version' => 'auto'));
         JToolbarHelper::title($title, 'schedule');
         if (($isNew && $this->canDo->get('core.create')) || (!$isNew && $this->canDo->get('core.edit'))) {
             JToolbarHelper::save('schedule.save');
@@ -85,5 +91,6 @@ class JScheduleViewSchedule extends JViewLegacy
             'schedule.cancel',
             $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE'
         );
+        JText::script('COM_JSCHEDULE_PATTERN_ERROR_HOUR');
     }
 }
