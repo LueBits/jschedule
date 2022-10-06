@@ -8,7 +8,11 @@
   <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
+<<<<<<< src/com_jschedule/manifest.xml
+  <version>1.0.1-beta.2</version>
+=======
   <version>1.0.0</version>
+>>>>>>> src/com_jschedule/manifest.xml
   <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
