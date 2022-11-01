@@ -120,7 +120,7 @@ CREATE VIEW `#__js_rooms` AS (
 	SELECT 
 		`hour`, block, class_token, room_token, sub_room_token
 	FROM 
-		`w206s_js_schedules`
+		`#__js_schedules`
 	WHERE 
 		published = 1
 		AND room_token <> sub_room_token
