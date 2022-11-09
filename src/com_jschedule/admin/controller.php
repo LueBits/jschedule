@@ -1,5 +1,5 @@
 <?php
-
+    use Joomla\CMS\MVC\Controller\BaseController;
 /**
  * @package Joomla.Administrator
  * @subpackage com_jschedule
@@ -18,7 +18,7 @@ defined('_JEXEC') or die('Restricted access');
  * @subpackage com_jschedule
  * @since 0.0.7
  */
-class JScheduleController extends JControllerLegacy
+class JScheduleController extends BaseController
 {
     /**
      * The default view for the display method.

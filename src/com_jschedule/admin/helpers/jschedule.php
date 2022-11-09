@@ -1,4 +1,7 @@
 <?php
+    use Joomla\CMS\Helper\ContentHelper;
+    use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Administrator
@@ -19,7 +22,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since   1.6
  */
-abstract class JScheduleHelper extends JHelperContent
+abstract class JScheduleHelper extends ContentHelper
 {
     /**
      * Configure the Linkbar.
@@ -30,31 +33,31 @@ abstract class JScheduleHelper extends JHelperContent
     public static function addSubmenu($submenu)
     {
         JHtmlSidebar::addEntry(
-            JText::_('COM_JSCHEDULE_SUBMENU_MANAGEMENT'),
+            Text::_('COM_JSCHEDULE_SUBMENU_MANAGEMENT'),
             'index.php?option=com_jschedule&view=management',
             $submenu == 'manage'
         );
 
         JHtmlSidebar::addEntry(
-            JText::_('COM_JSCHEDULE_SUBMENU_SCHEDULES'),
+            Text::_('COM_JSCHEDULE_SUBMENU_SCHEDULES'),
             'index.php?option=com_jschedule',
             $submenu == 'schedules'
         );
 
         JHtmlSidebar::addEntry(
-            JText::_('COM_JSCHEDULE_SUBMENU_HINTS'),
+            Text::_('COM_JSCHEDULE_SUBMENU_HINTS'),
             'index.php?option=com_jschedule&view=hints',
             $submenu == 'hints'
         );
 
         JHtmlSidebar::addEntry(
-            JText::_('COM_JSCHEDULE_SUBMENU_SUPERVISIONS'),
+            Text::_('COM_JSCHEDULE_SUBMENU_SUPERVISIONS'),
             'index.php?option=com_jschedule&view=supervisions',
             $submenu == 'supervisions'
         );
 
         // Set some global property
-        $document = JFactory::getDocument();
+        $document = Factory::getDocument();
         $document->addStyleDeclaration('.icon-48-helloworld ' .
             '{background-image: url(../media/com_helloworld/images/tux-48x48.png);}');
     }

@@ -1,4 +1,8 @@
 <?php
+    use Joomla\CMS\MVC\View\HtmlView;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Helper\ContentHelper;
+    use Joomla\CMS\Language\Text;
 
 /**
  * @package     Joomla.Administrator
@@ -16,7 +20,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleViewSchedules extends JViewLegacy
+class JScheduleViewSchedules extends HtmlView
 {
     /**
      * Display the Schedules view
@@ -28,7 +32,7 @@ class JScheduleViewSchedules extends JViewLegacy
     public function display($tpl = null)
     {
         // Get application
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         $context = "jschedule.list.admin.schedule";
 
         // Get data from the model
@@ -44,7 +48,7 @@ class JScheduleViewSchedules extends JViewLegacy
         $this->activeFilters    = $this->get('ActiveFilters');
 
         // What Access Permissions does this user have? What can (s)he do?
-        $this->canDo = JHelperContent::getActions('com_jschedule');
+        $this->canDo = ContentHelper::getActions('com_jschedule');
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -75,7 +79,7 @@ class JScheduleViewSchedules extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $title = JText::_('COM_JSCHEDULE_SCHEDULES_TITLE');
+        $title = Text::_('COM_JSCHEDULE_SCHEDULES_TITLE');
         if ($this->pagination->total) {
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
@@ -104,7 +108,7 @@ class JScheduleViewSchedules extends JViewLegacy
      */
     protected function setDocument()
     {
-        $document = JFactory::getDocument();
-        $document->setTitle(JText::_('COM_JSCHEDULE_SCHEDULES_TITLE'));
+        $document = Factory::getDocument();
+        $document->setTitle(Text::_('COM_JSCHEDULE_SCHEDULES_TITLE'));
     }
 }

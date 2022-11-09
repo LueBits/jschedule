@@ -1,5 +1,7 @@
 <?php
 
+    use Joomla\CMS\MVC\Controller\FormController;
+
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_jschedule
@@ -17,6 +19,6 @@ defined('_JEXEC') or die('Restricted access');
  * @subpackage  com_jschedule
  * @since       0.0.9
  */
-class JScheduleControllerHint extends JControllerForm
+class JScheduleControllerHint extends FormController
 {
 }

@@ -1,4 +1,8 @@
 <?php
+    use Joomla\CMS\MVC\View\HtmlView;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Response\JsonResponse;
 
 /**
  * @package     Joomla.Administrator
@@ -18,14 +22,14 @@ require_once('MustacheFactory.php');
  *
  * @since  0.0.2
  */ // Componentname-View-Viewname
-class JScheduleViewJSchedule extends JViewLegacy
+class JScheduleViewJSchedule extends HtmlView
 {
     /**
      * Returns the schedule in JSON format.
      */
     function display($tpl = null)
     {
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         $input = $app->input;
         $selectedDate = $input->get('date', null, 'string');
         //$selectedDate = '2022-01-17';
@@ -33,7 +37,7 @@ class JScheduleViewJSchedule extends JViewLegacy
         $sortDirection= $input->get('dir', null, 'string');
         if (!$selectedDate) {
             $app->enqueueMessage('No date given');
-            echo new JResponseJson(null, JText::_('COM_JSCHEDULE_ERROR_NO_DATE'), true);
+            echo new JsonResponse(null, Text::_('COM_JSCHEDULE_ERROR_NO_DATE'), true);
             return;
         }
 
@@ -58,7 +62,7 @@ class JScheduleViewJSchedule extends JViewLegacy
             'schedule_enabled' => !is_null($items) && !empty($items),
             'supervision_enabled' => !is_null($supervisions) && !empty($supervisions)
         );
-        echo new JResponseJson($data);
+        echo new JsonResponse($data);
     }
 
     private function formatDateTime(string $dateStr): string

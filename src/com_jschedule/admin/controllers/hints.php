@@ -1,4 +1,5 @@
 <?php
+    use Joomla\CMS\MVC\Controller\AdminController;
 
 /**
  * @package     Joomla.Administrator
@@ -15,7 +16,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleControllerHints extends JControllerAdmin
+class JScheduleControllerHints extends AdminController
 {
     /**
      * Proxy for getModel.

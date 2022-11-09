@@ -1,4 +1,8 @@
 <?php
+    use Joomla\CMS\MVC\Model\ItemModel;
+    use Joomla\CMS\MVC\Model\ListModel;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Table\Table;
 
 /**
  * @package     Joomla.Administrator
@@ -16,7 +20,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleModelJSchedule extends JModelList //JModelItem
+class JScheduleModelJSchedule extends ListModel //ItemModel
 {
     /**
      * @var array schedules
@@ -49,7 +53,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      */
     public function getNextScheduleDate(\DateTime $dt): \DateTime
     {
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $schedule = $db->getQuery(true);
         $schedule->select($db->quoteName(array('date')));
         $schedule->from($db->quoteName(self::$SCHEDULES_TABLE_NAME));
@@ -132,18 +136,18 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      * @param   string  $prefix  The class prefix. Optional.
      * @param   array   $config  Configuration array for model. Optional.
      *
-     * @return  JTable  A JTable object
+     * @return  Table  A Table object
      *
      * @since   1.6
      */
     public function getTable($type = 'JSchedule', $prefix = 'JScheduleTable', $config = array())
     {
-        return JTable::getInstance($type, $prefix, $config);
+        return Table::getInstance($type, $prefix, $config);
     }
 
     public function getItems()
     {
-        $jinput = JFactory::getApplication()->input;
+        $jinput = Factory::getApplication()->input;
         $enabled = $jinput->get('sc_on', 0, 'int');
         if (!$enabled) {
             return array();
@@ -160,7 +164,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
 
     protected function getListQuery()
     {
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         $date_str = $this->getState('list.date', null);
         if (!$date_str) {
             $app->enqueueMessage('No date given.');
@@ -168,7 +172,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         }
 
         $date = date_create($date_str);
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('date', 'important', 'teacher_token', 'teacher_forename', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'room_token', 'sub_room_token', 'sub_room_long')))
             ->from($db->quoteName(self::$SCHEDULES_TABLE_NAME))
@@ -193,7 +197,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
     {
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
 
         $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change')
@@ -218,7 +222,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         // TODO add caching
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hints')))
@@ -241,7 +245,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
      */
     public function getSupervisions($dateStr = null): array
     {
-        $jinput = JFactory::getApplication()->input;
+        $jinput = Factory::getApplication()->input;
         $enabled = $jinput->get('sv_on', 0, 'int');
         if (!$enabled) {
             return array();
@@ -249,7 +253,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         // TODO add caching
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hour', 'hour_label', 'teacher_token', 'teacher_surname', 'teacher_forename', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'corridor_token', 'corridor_long', 'mode')))
@@ -300,7 +304,7 @@ class JScheduleModelJSchedule extends JModelList //JModelItem
         // TODO add caching
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
         // Create a new query object.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hints')))

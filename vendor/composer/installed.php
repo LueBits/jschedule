@@ -1,12 +1,12 @@
 <?php return array (
   'root' => 
   array (
-    'pretty_version' => 'dev-develop',
-    'version' => 'dev-develop',
+    'pretty_version' => 'dev-main',
+    'version' => 'dev-main',
     'aliases' => 
     array (
     ),
-    'reference' => 'eb620664d2caec715ea17adb15eef4d16ad653ec',
+    'reference' => '23262a7f2c226c00b02fc6a985114d5f474c31bc',
     'name' => 'lenne/untis',
   ),
   'versions' => 
@@ -22,12 +22,12 @@
     ),
     'lenne/untis' => 
     array (
-      'pretty_version' => 'dev-develop',
-      'version' => 'dev-develop',
+      'pretty_version' => 'dev-main',
+      'version' => 'dev-main',
       'aliases' => 
       array (
       ),
-      'reference' => 'eb620664d2caec715ea17adb15eef4d16ad653ec',
+      'reference' => '23262a7f2c226c00b02fc6a985114d5f474c31bc',
     ),
     'myclabs/deep-copy' => 
     array (
@@ -458,6 +458,15 @@
       array (
       ),
       'reference' => '34a41e998c2183e22995f158c581e7b5e755ab9e',
+    ),
+    'vortrixs/joomla-namespace-checker' => 
+    array (
+      'pretty_version' => '1.3.1',
+      'version' => '1.3.1.0',
+      'aliases' => 
+      array (
+      ),
+      'reference' => 'f42c729c27b3d5fb6f9ad3707129110664947e2d',
     ),
     'webmozart/assert' => 
     array (

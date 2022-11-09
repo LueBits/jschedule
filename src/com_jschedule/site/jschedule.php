@@ -1,4 +1,6 @@
 <?php
+    use Joomla\CMS\MVC\Controller\BaseController;
+    use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Administrator
@@ -12,10 +14,10 @@
 defined('_JEXEC') or die('Restricted access');
 
 // Get an instance of the controller prefixed by HelloWorld
-$controller = JControllerLegacy::getInstance('JSchedule');
+$controller = BaseController::getInstance('JSchedule');
 
 // Perform the Request task
-$input = JFactory::getApplication()->input;
+$input = Factory::getApplication()->input;
 $controller->execute($input->getCmd('task')); //display / save / edit / new
 
 // Redirect if set by the controller

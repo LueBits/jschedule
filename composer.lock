@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "da61ff7a3a1b3f6a0167edee026cdfb9",
+    "content-hash": "da443bfbaf506cee3ad84564e6b3b841",
     "packages": [
         {
             "name": "doctrine/instantiator",
@@ -3208,6 +3208,51 @@
                 }
             ],
             "time": "2022-01-26T16:32:32+00:00"
+        },
+        {
+            "name": "vortrixs/joomla-namespace-checker",
+            "version": "1.3.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/vortrixs/joomla-namespace-checker.git",
+                "reference": "f42c729c27b3d5fb6f9ad3707129110664947e2d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/vortrixs/joomla-namespace-checker/zipball/f42c729c27b3d5fb6f9ad3707129110664947e2d",
+                "reference": "f42c729c27b3d5fb6f9ad3707129110664947e2d",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.0"
+            },
+            "bin": [
+                "bin/jnsc"
+            ],
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Hans Erik Jepsen",
+                    "email": "hanserikjepsen@hotmail.com",
+                    "homepage": "http://he-jepsen.dk",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Checks for correct namespace usage in Joomla projects",
+            "homepage": "https://github.com/vortrixs/joomla-namespace-checker",
+            "keywords": [
+                "joomla",
+                "namespace"
+            ],
+            "support": {
+                "issues": "https://github.com/vortrixs/joomla-namespace-checker/issues",
+                "source": "https://github.com/vortrixs/joomla-namespace-checker/tree/1.3.1"
+            },
+            "time": "2020-06-16T11:21:47+00:00"
         }
     ],
     "aliases": [],

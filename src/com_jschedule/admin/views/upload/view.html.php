@@ -1,4 +1,8 @@
 <?php
+  use Joomla\CMS\MVC\View\HtmlView;
+  use Joomla\CMS\Factory;
+  use Joomla\CMS\Language\Text;
+  use Joomla\CMS\Router\Route;
 
 /**
  * @package     Joomla.Administrator
@@ -16,7 +20,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleViewUpload extends JViewLegacy
+class JScheduleViewUpload extends HtmlView
 {
   /**
    * View form
@@ -59,15 +63,15 @@ class JScheduleViewUpload extends JViewLegacy
    */
   protected function addToolBar(bool $error)
   {
-    $app = JFactory::getApplication();
+    $app = Factory::getApplication();
     $input = $app->input;
 
     // Hide Joomla Administrator Main menu
     $input->set('hidemainmenu', true);
 
-    $title = $error ? JText::_('COM_JSCHEDULE_UPLOAD_ERROR') : JText::_('COM_JSCHEDULE_UPLOAD_SUCCESS');
+    $title = $error ? Text::_('COM_JSCHEDULE_UPLOAD_ERROR') : Text::_('COM_JSCHEDULE_UPLOAD_SUCCESS');
 
-    $url = JRoute::_('index.php?option=com_jschedule&view=management', false);
+    $url = Route::_('index.php?option=com_jschedule&view=management', false);
     //$app->redirect($url);
 
     JToolBarHelper::title($title, 'upload');

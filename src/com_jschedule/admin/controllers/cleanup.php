@@ -1,4 +1,7 @@
 <?php
+    use Joomla\CMS\MVC\Controller\BaseController;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Language\Text;
 
 /**
  * @package     Joomla.Administrator
@@ -18,7 +21,7 @@ jimport('joomla.filesystem.file');
  * @subpackage  com_jschedule
  * @since       0.0.9
  */
-class JScheduleControllerCleanup extends JControllerLegacy
+class JScheduleControllerCleanup extends BaseController
 {
     protected $default_view = 'schedules';
 
@@ -27,13 +30,13 @@ class JScheduleControllerCleanup extends JControllerLegacy
         //Enable error reporting.
         error_reporting(E_ALL);
 
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         $input = $app->input;
         // Retrieve file details from uploaded file, sent from upload form
         $del_date = $input->get('del_date');
         if (empty($del_date)) {
             // Reload or something like that
-            echo JText::_('COM_JSCHEDULE_NO_DATE_GIVEN');
+            echo Text::_('COM_JSCHEDULE_NO_DATE_GIVEN');
             return;
         }
 
@@ -41,7 +44,7 @@ class JScheduleControllerCleanup extends JControllerLegacy
             $del_date = "{$match[3]}-{$match[2]}-{$match[1]}";
         }
         if (!strtotime($del_date)) {
-            echo JText::_('COM_JSCHEDULE_DATE_NOT_READABLE');
+            echo Text::_('COM_JSCHEDULE_DATE_NOT_READABLE');
             return;
         }
 

@@ -1,4 +1,8 @@
 <?php
+    use Joomla\CMS\MVC\Controller\BaseController;
+    use Joomla\CMS\Session\Session;
+    use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Response\JsonResponse;
 
 /**
  * @package     Joomla.Administrator
@@ -14,12 +18,12 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleController extends JControllerLegacy
+class JScheduleController extends BaseController
 {
     public function updateSchedule()
     {
-        if (!JSession::checkToken('get')) {
-            echo new JResponseJson(null, JText::_('JINVALID_TOKEN'), true);
+        if (!Session::checkToken('get')) {
+            echo new JsonResponse(null, Text::_('JINVALID_TOKEN'), true);
         } else {
             parent::display();
         }

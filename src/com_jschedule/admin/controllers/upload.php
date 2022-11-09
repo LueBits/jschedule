@@ -1,4 +1,10 @@
 <?php
+    use Joomla\CMS\MVC\Controller\BaseController;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Filesystem\File;
+    use Joomla\CMS\Filesystem\Folder;
+    //use Joomla\CMS\Router\Route;
 
 /**
  * @package     Joomla.Administrator
@@ -18,7 +24,7 @@ jimport('joomla.filesystem.file');
  * @subpackage  com_jschedule
  * @since       0.0.9
  */
-class JScheduleControllerUpload extends JControllerLegacy
+class JScheduleControllerUpload extends BaseController
 {
     protected $default_view = 'schedules';
 
@@ -27,13 +33,13 @@ class JScheduleControllerUpload extends JControllerLegacy
         //Enable error reporting.
         error_reporting(E_ALL);
 
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         $input = $app->input;
         // Retrieve file details from uploaded file, sent from upload form
         $file = $input->files->get('file_upload', null, 'RAW');
         if (empty($file)) {
             // Reload or something like that
-            echo JText::_('COM_JSCHEDULE_NO_FILE_ADDED');
+            echo Text::_('COM_JSCHEDULE_NO_FILE_ADDED');
             return;
         }
         $fileError = $file['error'];
@@ -41,28 +47,28 @@ class JScheduleControllerUpload extends JControllerLegacy
         if ($fileError > 0) {
             switch (true) {
                 case $fileError == 1:
-                    echo JText::_('FILE TO LARGE THAN PHP INI ALLOWS');
+                    echo Text::_('FILE TO LARGE THAN PHP INI ALLOWS');
                     return;
 
                 case $fileError == 2:
-                    echo JText::_('FILE TO LARGE THAN HTML FORM ALLOWS');
+                    echo Text::_('FILE TO LARGE THAN HTML FORM ALLOWS');
                     return;
 
                 case $fileError == 3:
-                    echo JText::_('ERROR PARTIAL UPLOAD');
+                    echo Text::_('ERROR PARTIAL UPLOAD');
                     return;
 
                 case $fileError == 4:
-                    echo JText::_('ERROR NO FILE');
+                    echo Text::_('ERROR NO FILE');
                     return;
                 default:
-                    echo JText::_('ERROR');
+                    echo Text::_('ERROR');
                     return;
             }
         }
 
         // Clean up filename to get rid of strange characters like spaces etc.
-        $filename = JFile::makeSafe($file['name']);
+        $filename = File::makeSafe($file['name']);
         // Set up the source and destination of the file
         $src = $file['tmp_name'];
         $dest = JPATH_COMPONENT . DIRECTORY_SEPARATOR . "uploads" . DIRECTORY_SEPARATOR . $filename;
@@ -71,21 +77,21 @@ class JScheduleControllerUpload extends JControllerLegacy
         }
 
         // First verify that the file has the right extension. We need zip only.
-        if (strtolower(JFile::getExt($filename)) != 'zip') {
-            echo JText::_('COM_JSCHEDULE_INVALID_FILETYPE');
+        if (strtolower(File::getExt($filename)) != 'zip') {
+            echo Text::_('COM_JSCHEDULE_INVALID_FILETYPE');
             //TODO redirect
             die();
         }
 
         $result = false;
         $target = $dest . '_';
-        if (JFile::upload($src, $dest)) {
+        if (File::upload($src, $dest)) {
             $result = $this->unzip($dest, $target);
             // Redirect to a page of your choice.
         } else {
             // Redirect and throw an error message.
             echo "error in upload!";
-            //$this->setRedirect(JRoute::_('index.php?option=com_name&view=confirmation&filename='.$name.'&filesize='.$size.'&tmp='.$fileTemp.'&dir=', false));
+            //$this->setRedirect(Route::_('index.php?option=com_name&view=confirmation&filename='.$name.'&filesize='.$size.'&tmp='.$fileTemp.'&dir=', false));
         }
         if (!$result) {
             //TODO redirect
@@ -107,10 +113,10 @@ class JScheduleControllerUpload extends JControllerLegacy
     {
         $za = new JArchiveZip();
         if (!$za->extract($file, $target)) {
-            echo JText::_("ARCHIVE_IS_CORRUPT");
+            echo Text::_("ARCHIVE_IS_CORRUPT");
             return false;
         }
-        return count(JFolder::files($target, 'txt', true, true, [])) > 0;
+        return count(Folder::files($target, 'txt', true, true, [])) > 0;
     }
 
     private function getTargetDir(string $folder): string

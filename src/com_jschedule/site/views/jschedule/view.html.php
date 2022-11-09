@@ -1,4 +1,9 @@
 <?php
+    use Joomla\CMS\MVC\View\HtmlView;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\HTML\HTMLHelper;
+    use Joomla\CMS\Log\Log;
+    //use Joomla\CMS\Date\Date;
 
 /**
  * @package     Joomla.Administrator
@@ -18,7 +23,7 @@ require_once('MustacheFactory.php');
  *
  * @since  0.0.2
  */ // Componentname-View-Viewname
-class JScheduleViewJSchedule extends JViewLegacy
+class JScheduleViewJSchedule extends HtmlView
 {
     protected $data;
     protected $params;
@@ -42,7 +47,7 @@ class JScheduleViewJSchedule extends JViewLegacy
     {
         $this->configureAthentification();
 
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         $verified = $app->getUserState( 'login.verified', 'false' );
         if ($verified == 'false') {
             // Display the view
@@ -78,10 +83,10 @@ class JScheduleViewJSchedule extends JViewLegacy
         );
 
         // adding frameworks
-        JHtml::_('jquery.framework');
+        HTMLHelper::_('jquery.framework');
 
         // Adding CSS files
-        $document = JFactory::getDocument();
+        $document = Factory::getDocument();
         $options = array("version" => "auto");
         $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/jschedule.css", $options);
         $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/custom.css", $options);
@@ -102,7 +107,7 @@ class JScheduleViewJSchedule extends JViewLegacy
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
-            JLog::add(implode('<br />', $errors), JLog::WARNING, __CLASS__);
+            Log::add(implode('<br />', $errors), Log::WARNING, __CLASS__);
 
             return false;
         }
@@ -119,13 +124,13 @@ class JScheduleViewJSchedule extends JViewLegacy
             return '';
         }
         $date = date_create($dateStr);        
-        return date_format($date, 'd.m.Y H:i:s');   //TODO use JDate
+        return date_format($date, 'd.m.Y H:i:s');   //TODO use Date
     }
 
     private function getSelectedDate(): \DateTime
     {
         $model = $this->getModel();
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         $params = $app->getParams();
         $str = $params->get('switch_time');
         if (strtotime($str) === false) {
@@ -142,7 +147,7 @@ class JScheduleViewJSchedule extends JViewLegacy
     }
 
     private function configureAthentification() {
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         $params = $app->getParams();
 
         $auth_user = $params->get('schedule_user');

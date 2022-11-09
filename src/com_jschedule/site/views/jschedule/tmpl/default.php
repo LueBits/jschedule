@@ -1,6 +1,8 @@
 <?php
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Session\Session;
 
-/**
+    /**
  * @package     Joomla.Administrator
  * @subpackage  com_jschedule
  *
@@ -11,7 +13,7 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-$app = JFactory::getApplication();
+$app = Factory::getApplication();
 $verified = $app->getUserState('login.verified', 'false');
 if ($verified == 'false')
 {
@@ -56,7 +58,7 @@ $supervision_tpl = MustacheFactory::getSupervisionTemplate();
 
 <div class="calendar-container">
     <input class=flatpickr type=text placeholder="Select Date.." />
-    <input id="token" type="hidden" name="<?= JSession::getFormToken() ?>" value="1" />
+    <input id="token" type="hidden" name="<?= Session::getFormToken() ?>" value="1" />
 </div>
 <div id="hint" class="hint-container">
     <?php echo $mustache->render($hint_tpl, array('data' => $this->data)); ?>

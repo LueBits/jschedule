@@ -1,4 +1,7 @@
 <?php
+    use Joomla\CMS\Router\Route;
+    use Joomla\CMS\Language\Text;
+    use Joomla\CMS\HTML\HTMLHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -12,10 +15,10 @@
 defined('_JEXEC') or die('Restricted access');
 
 ?>
-<form action="<?php echo JRoute::_('index.php?option=com_jschedule&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm">
+<form action="<?php echo Route::_('index.php?option=com_jschedule&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm">
     <div class="form-horizontal">
         <fieldset class="adminform">
-            <legend><?php echo JText::_('COM_JSCHEDULE_SCHEDULE_DETAILS'); ?></legend>
+            <legend><?php echo Text::_('COM_JSCHEDULE_SCHEDULE_DETAILS'); ?></legend>
             <div class="row-fluid">
                 <div class="span6">
                     <?php
@@ -28,5 +31,5 @@ defined('_JEXEC') or die('Restricted access');
         </fieldset>
     </div>
     <input type="hidden" name="task" value="supervision.edit" />
-    <?php echo JHtml::_('form.token'); ?>
+    <?php echo HTMLHelper::_('form.token'); ?>
 </form>
