@@ -1,5 +1,6 @@
 param([String]$name, [String]$version = "")
 Add-Type -assembly 'System.IO.Compression.FileSystem'
+[System.AppContext]::SetSwitch('Switch.System.IO.Compression.ZipFile.UseBackslash', $false)
 
 $patchManifest = $false
 if ($version -eq "git") {
@@ -8,11 +9,11 @@ if ($version -eq "git") {
 }
 
 $source = ".\src\${name}"
-$manifest = ".\src\${name}\manifest.xml"
+$manifest = ".\src\${name}\${name}.xml"
 $destination = ".\build\${name}_${version}.zip"
 
 if ($patchManifest) {
-    # patching manifest file
+    Write-Host "patching manifest file: " $manifest
     (Get-Content $manifest) -replace '<version>.+</version>', "<version>$version</version>" | Set-Content $manifest
 }
 
