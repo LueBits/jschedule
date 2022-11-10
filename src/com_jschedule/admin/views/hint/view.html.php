@@ -1,4 +1,8 @@
 <?php
+    use Joomla\CMS\MVC\View\HtmlView;
+    use Joomla\CMS\Helper\ContentHelper;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Language\Text;
 
 /**
  * @package     Joomla.Administrator
@@ -16,7 +20,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleViewHint extends JViewLegacy
+class JScheduleViewHint extends HtmlView
 {
     /**
      * View form
@@ -39,7 +43,7 @@ class JScheduleViewHint extends JViewLegacy
         $this->form = $this->get('Form');
         $this->item = $this->get('Item');
         // What Access Permissions does this user have? What can (s)he do?
-        $this->canDo = JHelperContent::getActions('com_jschedule', 'schedule', $this->item->id);
+        $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule', $this->item->id);
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -65,7 +69,7 @@ class JScheduleViewHint extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $input = JFactory::getApplication()->input;
+        $input = Factory::getApplication()->input;
 
         // Hide Joomla Administrator Main menu
         $input->set('hidemainmenu', true);
@@ -73,9 +77,9 @@ class JScheduleViewHint extends JViewLegacy
         $isNew = ($this->item->id == 0);
 
         if ($isNew) {
-            $title = JText::_('COM_JSCHEDULE_HINT_NEW');
+            $title = Text::_('COM_JSCHEDULE_HINT_NEW');
         } else {
-            $title = JText::_('COM_JSCHEDULE_HINT_EDIT');
+            $title = Text::_('COM_JSCHEDULE_HINT_EDIT');
         }
 
         JToolbarHelper::title($title, 'hint');
