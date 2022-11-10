@@ -1,4 +1,6 @@
 <?php
+    use Joomla\CMS\Component\ComponentHelper;
+    use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Administrator
@@ -23,7 +25,7 @@ class SupervisionHandler
 
     private function createMapping()
     {
-        $params = JComponentHelper::getParams('com_jschedule');
+        $params = ComponentHelper::getParams('com_jschedule');
         $key_pattern = "supervision_hour_";
         $result = array();
         for ($i = 1; $i < 11; $i++) {
@@ -45,7 +47,7 @@ class SupervisionHandler
     {
         $table = self::SUPERVISION_TABLE_NAME;
         // Get a db connection.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $dbo = $this->mapSupervisionToDbObject($item, $hKey);
         $result = $db->insertObject($table, $dbo);
 
@@ -65,7 +67,7 @@ class SupervisionHandler
         $now = new \DateTime();
         $changed = date_format($now, "Y-m-d H:i:s");
         $dbo->changed_at = $changed;
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $result = $db->updateObject($table, $dbo, 'id', false);
 
         $dbo = null;
@@ -127,7 +129,7 @@ class SupervisionHandler
         $h_keys = rtrim($h_keys, ',');
 
         // Get a db connection.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->select(array('id', 'h_key', 'date', 'sub_teacher_token'))
             ->from($db->quoteName($table))

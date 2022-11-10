@@ -1,4 +1,6 @@
 <?php
+    use Joomla\CMS\MVC\Model\ListModel;
+    use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Administrator
@@ -15,7 +17,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleModelSupervisions extends JModelList
+class JScheduleModelSupervisions extends ListModel
 {
     private const TABLE_NAME = '#__js_supervisions';
     /**
@@ -62,7 +64,7 @@ class JScheduleModelSupervisions extends JModelList
     protected function getListQuery()
     {
         // Initialize variables.
-        $db    = JFactory::getDbo();
+        $db    = Factory::getDbo();
         $query = $db->getQuery(true);
 
         // Create the base select statement.

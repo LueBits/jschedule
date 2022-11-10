@@ -13,13 +13,16 @@ defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\Model\AdminModel;
+use Joomla\CMS\Table\Table;
+use Joomla\CMS\Form\Form;
 
 /**
  * HelloWorld Model
  *
  * @since  0.0.1
  */
-class JScheduleModelHint extends JModelAdmin
+class JScheduleModelHint extends AdminModel
 {
     private const TABLE_NAME = '#__js_hints';
     /**
@@ -29,13 +32,13 @@ class JScheduleModelHint extends JModelAdmin
      * @param   string  $prefix  The class prefix. Optional.
      * @param   array   $config  Configuration array for model. Optional.
      *
-     * @return  JTable  A JTable object
+     * @return  Table  A Table object
      *
      * @since   1.6
      */
     public function getTable($type = 'Hint', $prefix = 'JScheduleTable', $config = array())
     {
-        return JTable::getInstance($type, $prefix, $config);
+        return Table::getInstance($type, $prefix, $config);
     }
 
     /**
@@ -44,7 +47,7 @@ class JScheduleModelHint extends JModelAdmin
      * @param   array    $data      Data for the form.
      * @param   boolean  $loadData  True if the form is to load its own data (default case), false if not.
      *
-     * @return  mixed    A JForm object on success, false on failure
+     * @return  mixed    A Form object on success, false on failure
      *
      * @since   1.6
      */
@@ -55,7 +58,8 @@ class JScheduleModelHint extends JModelAdmin
             'com_jschedule.hint',
             'hint',
             array(
-                'control' => 'jform',
+                //'control' => 'jform',
+                'control' => 'form',
                 'load_data' => $loadData
             )
         );
@@ -77,7 +81,7 @@ class JScheduleModelHint extends JModelAdmin
     protected function loadFormData()
     {
         // Check the session for previously entered form data.
-        $data = JFactory::getApplication()->getUserState(
+        $data = Factory::getApplication()->getUserState(
             'com_schedule.edit.hint.data',
             array()
         );
@@ -97,7 +101,7 @@ class JScheduleModelHint extends JModelAdmin
     /**
      * Prepare and sanitise the table prior to saving.
      *
-     * @param   JTable  $table  A JTable object.
+     * @param   Table  $table  A Table object.
      *
      * @return  void
      *
@@ -116,14 +120,14 @@ class JScheduleModelHint extends JModelAdmin
     /**
      * Method to validate the form data.
      *
-     * @param   JForm   $form   The form to validate against.
+     * @param   Form   $form   The form to validate against.
      * @param   array   $data   The data to validate.
      * @param   string  $group  The name of the field group to validate.
      *
      * @return  array|boolean  Array of filtered data if valid, false otherwise.
      *
-     * @see     JFormRule
-     * @see     JFilterInput
+     * @see     FormRule
+     * @see     FilterInput
      * @since   3.9.25
      */
     public function validate($form, $data, $group = null)

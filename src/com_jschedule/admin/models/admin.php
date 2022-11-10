@@ -10,20 +10,22 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+use Joomla\CMS\MVC\Model\ItemModel;
+use Joomla\CMS\Factory;
 
 /**
  * HelloWorld Model
  *
  * @since  0.0.1
  */
-class JScheduleModelAdmin extends JModelItem
+class JScheduleModelAdmin extends ItemModel
 {
     private const TABLE_SCHEDULES = '#__js_schedules';
     private const TABLE_HINTS = '#__js_hints';
     private const TABLE_SUPERVISIONS = '#__js_supervisions';
 
     public function deleteSchedulesBefore(string $deleteDate) {
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->delete($db->quoteName(self::TABLE_SCHEDULES))
             ->where($db->quoteName('date') . " < " . $db->quote($deleteDate));
@@ -38,7 +40,7 @@ class JScheduleModelAdmin extends JModelItem
 
     public function deleteHintsBefore(string $deleteDate)
     {
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->delete($db->quoteName(self::TABLE_HINTS))
             ->where($db->quoteName('date') . " < " . $db->quote($deleteDate));
@@ -53,7 +55,7 @@ class JScheduleModelAdmin extends JModelItem
 
     public function deleteSupervisionsBefore(string $deleteDate)
     {
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->delete($db->quoteName(self::TABLE_SUPERVISIONS))
             ->where($db->quoteName('date') . " < " . $db->quote($deleteDate));

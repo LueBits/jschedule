@@ -9,13 +9,15 @@
  */
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+use Joomla\CMS\MVC\Model\ListModel;
+use Joomla\CMS\Factory;
 
 /**
  * HelloWorldList Model
  *
  * @since  0.0.1
  */
-class JScheduleModelSchedules extends JModelList
+class JScheduleModelSchedules extends ListModel
 {
     /**
      * Constructor.
@@ -52,7 +54,7 @@ class JScheduleModelSchedules extends JModelList
     protected function populateState($ordering = null, $direction = null)
     {
         // Initialise variables.
-        $app = JFactory::getApplication('administrator');
+        $app = Factory::getApplication('administrator');
 
         // Other code goes here
 
@@ -75,7 +77,7 @@ class JScheduleModelSchedules extends JModelList
     protected function getListQuery()
     {
         // Initialize variables.
-        $db    = JFactory::getDbo();
+        $db    = Factory::getDbo();
         $query = $db->getQuery(true);
 
         // Create the base select statement.

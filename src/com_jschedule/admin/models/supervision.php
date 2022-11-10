@@ -1,5 +1,5 @@
 <?php
-
+    
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_JSchedule
@@ -12,6 +12,9 @@
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Date\Date;
+use Joomla\CMS\MVC\Model\AdminModel;
+use Joomla\CMS\Table\Table;
+use Joomla\CMS\Form\Form;
 use Joomla\CMS\Factory;
 
 /**
@@ -19,7 +22,7 @@ use Joomla\CMS\Factory;
  *
  * @since  0.0.1
  */
-class JScheduleModelSupervision extends JModelAdmin
+class JScheduleModelSupervision extends AdminModel
 {
     /**
      * Method to get a table object, load it if necessary.
@@ -28,13 +31,13 @@ class JScheduleModelSupervision extends JModelAdmin
      * @param   string  $prefix  The class prefix. Optional.
      * @param   array   $config  Configuration array for model. Optional.
      *
-     * @return  JTable  A JTable object
+     * @return  Table  A Table object
      *
      * @since   1.6
      */
     public function getTable($type = 'Supervision', $prefix = 'JScheduleTable', $config = array())
     {
-        return JTable::getInstance($type, $prefix, $config);
+        return Table::getInstance($type, $prefix, $config);
     }
 
     /**
@@ -43,7 +46,7 @@ class JScheduleModelSupervision extends JModelAdmin
      * @param   array    $data      Data for the form.
      * @param   boolean  $loadData  True if the form is to load its own data (default case), false if not.
      *
-     * @return  mixed    A JForm object on success, false on failure
+     * @return  mixed    A Form object on success, false on failure
      *
      * @since   1.6
      */
@@ -54,7 +57,8 @@ class JScheduleModelSupervision extends JModelAdmin
             'com_jschedule.supervision',
             'supervision',
             array(
-                'control' => 'jform',
+                //'control' => 'jform',
+                'control' => 'form',
                 'load_data' => $loadData
             )
         );
@@ -76,7 +80,7 @@ class JScheduleModelSupervision extends JModelAdmin
     protected function loadFormData()
     {
         // Check the session for previously entered form data.
-        $data = JFactory::getApplication()->getUserState(
+        $data = Factory::getApplication()->getUserState(
             'com_schedule.edit.supervision.data',
             array()
         );
@@ -96,7 +100,7 @@ class JScheduleModelSupervision extends JModelAdmin
     /**
      * Prepare and sanitise the table prior to saving.
      *
-     * @param   JTable  $table  A JTable object.
+     * @param   Table  $table  A Table object.
      *
      * @return  void
      *

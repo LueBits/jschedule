@@ -1,4 +1,6 @@
 <?php
+    use Joomla\CMS\MVC\Model\ItemModel;
+    use Joomla\CMS\Component\ComponentHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -21,7 +23,7 @@ require_once 'upload.lesson.php';
  *
  * @since  0.0.1
  */
-class JScheduleModelUpload extends JModelItem
+class JScheduleModelUpload extends ItemModel
 {
     private string $encoding = "CP1252";
 
@@ -31,7 +33,7 @@ class JScheduleModelUpload extends JModelItem
             return 0;
         }
         $result = 0;
-        $params = JComponentHelper::getParams('com_jschedule');
+        $params = ComponentHelper::getParams('com_jschedule');
         $enabled = $params->get('schedule_import_enabled', 0, 'int');
         if ($enabled) {
             // import schedules

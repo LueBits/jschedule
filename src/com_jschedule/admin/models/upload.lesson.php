@@ -1,4 +1,5 @@
 <?php
+    use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Administrator
@@ -60,7 +61,7 @@ class LessonHandler
     {
         $table = self::TMP_TABLE_NAME;
         // Get a db connection.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
 
         // Create a new query object.
         $dbo = $this->mapLessonToDbObject($lesson);
@@ -84,7 +85,7 @@ class LessonHandler
 
     private function getTempDates(): array
     {
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->select('DISTINCT date')
             ->from($db->quoteName(self::TMP_TABLE_NAME))
@@ -100,7 +101,7 @@ class LessonHandler
 
     private function loadTempLessons(string $date): array
     {
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('important', 'teacher_token', 'teacher_surname', 'teacher_forename', 'sub_teacher_token', 'sub_teacher_forename', 'sub_teacher_surname', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'room_token', 'room_long', 'sub_room_token', 'sub_room_long', 'hints', 'date')))
             ->from($db->quoteName(self::TMP_TABLE_NAME))
@@ -150,7 +151,7 @@ class LessonHandler
 
     private function clearTempLessons(): int
     {
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
 
         $query = $db->getQuery(true);
         $query->delete($db->quoteName(self::TMP_TABLE_NAME));
@@ -251,7 +252,7 @@ class LessonHandler
         // don't allow to override the hints
         $dbo->hints = null;
         $dbo->changed_at = $changed;
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $result = $db->updateObject($table, $dbo, 'id', false);
 
         $dbo = null;
@@ -264,7 +265,7 @@ class LessonHandler
     {
         $table = self::TABLE_NAME;
         // Get a db connection.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $dbo = $this->mapLessonToDbObject($lesson, $hKey);
         $result = $db->insertObject($table, $dbo);
 
@@ -330,7 +331,7 @@ class LessonHandler
         $h_keys = rtrim($h_keys, ',');
 
         // Get a db connection.
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->select(array('id', 'h_key', 'date', 'sub_teacher_token', 'important'))
             ->from($db->quoteName($table))

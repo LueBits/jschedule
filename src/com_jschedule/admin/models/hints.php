@@ -9,13 +9,15 @@
  */
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+use Joomla\CMS\MVC\Model\ListModel;
+use Joomla\CMS\Factory;
 
 /**
  * HelloWorldList Model
  *
  * @since  0.0.1
  */
-class JScheduleModelHints extends JModelList
+class JScheduleModelHints extends ListModel
 {
     private const TABLE_NAME = '#__js_hints';
     /**
@@ -55,7 +57,7 @@ class JScheduleModelHints extends JModelList
     protected function getListQuery()
     {
         // Initialize variables.
-        $db    = JFactory::getDbo();
+        $db    = Factory::getDbo();
         $query = $db->getQuery(true);
 
         // Create the base select statement.
