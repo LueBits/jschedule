@@ -1,5 +1,10 @@
 <?php
-
+    use Joomla\CMS\HTML\HTMLHelper;
+    use Joomla\CMS\MVC\View\HtmlView;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Helper\ContentHelper;
+    use Joomla\CMS\Language\Text;
+    
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_JSchedule
@@ -11,13 +16,13 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-JHtml::_('bootstrap.modal');
+HTMLHelper::_('bootstrap.modal');
 /**
  * Schedules View
  *
  * @since  0.0.1
  */
-class JScheduleViewManagement extends JViewLegacy
+class JScheduleViewManagement extends HtmlView
 {
     /**
      * Display the Schedules view
@@ -29,13 +34,13 @@ class JScheduleViewManagement extends JViewLegacy
     public function display($tpl = null)
     {
         // Get application
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
 
         // Get data from the model
         $this->delDateMax = date_create()->format("Y-m-d");
 
         // What Access Permissions does this user have? What can (s)he do?
-        $this->canDo = JHelperContent::getActions('com_jschedule');
+        $this->canDo = ContentHelper::getActions('com_jschedule');
 
         // Check for errors.
         // if (count($errors = $this->get('Errors'))) {
@@ -66,13 +71,13 @@ class JScheduleViewManagement extends JViewLegacy
      */
     protected function addToolBar()
     {
-        $title = JText::_('COM_JSCHEDULE_MANAGEMENT');
+        $title = Text::_('COM_JSCHEDULE_MANAGEMENT');
 
         JToolBarHelper::title($title);
 
-        JToolbarHelper::modal('uploadModal', 'icon-upload', JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
+        JToolbarHelper::modal('uploadModal', 'icon-upload', Text::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
         if ($this->canDo->get('core.delete')) {
-            JToolbarHelper::modal('cleanupModal', 'icon-trash', JText::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
+            JToolbarHelper::modal('cleanupModal', 'icon-trash', Text::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
         }
         // Options button.
         if ($this->canDo->get('core.admin')) {
@@ -87,7 +92,7 @@ class JScheduleViewManagement extends JViewLegacy
      */
     protected function setDocument()
     {
-        $document = JFactory::getDocument();
-        $document->setTitle(JText::_('COM_JSCHEDULE_MANAGEMENT'));
+        $document = Factory::getDocument();
+        $document->setTitle(Text::_('COM_JSCHEDULE_MANAGEMENT'));
     }
 }

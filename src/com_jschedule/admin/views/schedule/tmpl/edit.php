@@ -1,4 +1,7 @@
 <?php
+    use Joomla\CMS\HTML\HTMLHelper;
+    use Joomla\CMS\Router\Route;
+    use Joomla\CMS\Language\Text;
 
 /**
  * @package     Joomla.Administrator
@@ -10,12 +13,12 @@
 
 // No direct access
 defined('_JEXEC') or die('Restricted access');
-JHtml::_('behavior.formvalidator');
+HTMLHelper::_('behavior.formvalidator');
 ?>
-<form action="<?php echo JRoute::_('index.php?option=com_jschedule&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm" class="form-validate">
+<form action="<?php echo Route::_('index.php?option=com_jschedule&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm" class="form-validate">
     <div class="form-horizontal">
         <fieldset class="adminform">
-            <legend><?php echo JText::_('COM_JSCHEDULE_SCHEDULE_DETAILS'); ?></legend>
+            <legend><?php echo Text::_('COM_JSCHEDULE_SCHEDULE_DETAILS'); ?></legend>
             <div class="row-fluid">
                 <div class="span10">
                     <?php
@@ -28,7 +31,7 @@ JHtml::_('behavior.formvalidator');
         </fieldset>
     </div>
     <input type="hidden" name="task" value="schedule.edit" />
-    <?= JHtml::_('form.token'); ?>
-    <?= JHtml::_('script', Juri::root() . $this->script, array('version' => 'auto')); ?>
-    <?= JHtml::_('script', Juri::root() . 'administrator/components/com_jschedule/views/schedule/submitbutton.js', array('version' => 'auto')); ?>
+    <?= HTMLHelper::_('form.token'); ?>
+    <?= HTMLHelper::_('script', Juri::root() . $this->script, array('version' => 'auto')); ?>
+    <?= HTMLHelper::_('script', Juri::root() . 'administrator/components/com_jschedule/views/schedule/submitbutton.js', array('version' => 'auto')); ?>
 </form>
