@@ -1,4 +1,5 @@
 <?php
+    use Joomla\CMS\Table\Table;
 
 /**
  * @package     Joomla.Administrator
@@ -15,7 +16,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleTableSchedule extends JTable
+class JScheduleTableSchedule extends Table
 {
     /**
      * Constructor
