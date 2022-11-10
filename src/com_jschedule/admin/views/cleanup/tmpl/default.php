@@ -1,4 +1,5 @@
 <?php
+    use Joomla\CMS\HTML\HTMLHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -14,5 +15,5 @@ defined('_JEXEC') or die('Restricted Access');
 <form action="index.php?option=com_jschedule&view=schedules" method="GET" id="adminForm" name="adminForm">
     
     <input type="hidden" name="task" value="" />
-    <?= JHtml::_('form.token') ?>
+    <?= HTMLHelper::_('form.token') ?>
 </form>

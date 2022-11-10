@@ -1,4 +1,8 @@
 <?php
+  use Joomla\CMS\MVC\View\HtmlView;
+  use Joomla\CMS\Factory;
+  use Joomla\CMS\Language\Text;
+  use Joomla\CMS\Router\Route;
 
 /**
  * @package     Joomla.Administrator
@@ -16,7 +20,7 @@ defined('_JEXEC') or die('Restricted access');
  *
  * @since  0.0.1
  */
-class JScheduleViewCleanup extends JViewLegacy
+class JScheduleViewCleanup extends HtmlView
 {
   /**
    * View form
@@ -50,15 +54,15 @@ class JScheduleViewCleanup extends JViewLegacy
    */
   protected function addToolBar()
   {
-    $app = JFactory::getApplication();
+    $app = Factory::getApplication();
     $input = $app->input;
 
     // Hide Joomla Administrator Main menu
     $input->set('hidemainmenu', true);
 
-    $title = JText::_('COM_JSCHEDULE_CLEANUP_SUCCESS');
+    $title = Text::_('COM_JSCHEDULE_CLEANUP_SUCCESS');
 
-    $url = JRoute::_('index.php?option=com_jschedule', false);
+    $url = Route::_('index.php?option=com_jschedule', false);
     //$app->redirect($url);
 
     JToolBarHelper::title($title, 'cleanup');
