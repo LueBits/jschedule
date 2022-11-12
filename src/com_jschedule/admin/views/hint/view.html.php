@@ -3,6 +3,7 @@
     use Joomla\CMS\Helper\ContentHelper;
     use Joomla\CMS\Factory;
     use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Toolbar\ToolbarHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -82,11 +83,11 @@ class JScheduleViewHint extends HtmlView
             $title = Text::_('COM_JSCHEDULE_HINT_EDIT');
         }
 
-        JToolbarHelper::title($title, 'hint');
+        ToolbarHelper::title($title, 'hint');
         if (($isNew && $this->canDo->get('core.create')) || (!$isNew && $this->canDo->get('core.edit'))) {
-            JToolbarHelper::save('hint.save');
+            ToolbarHelper::save('hint.save');
         }
-        JToolbarHelper::cancel(
+        ToolbarHelper::cancel(
             'hint.cancel',
             $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE'
         );

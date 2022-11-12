@@ -3,6 +3,7 @@
   use Joomla\CMS\Factory;
   use Joomla\CMS\Language\Text;
   use Joomla\CMS\Router\Route;
+use Joomla\CMS\Toolbar\ToolbarHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -74,7 +75,7 @@ class JScheduleViewUpload extends HtmlView
     $url = Route::_('index.php?option=com_jschedule&view=management', false);
     //$app->redirect($url);
 
-    JToolBarHelper::title($title, 'upload');
-    JToolBarHelper::back('JTOOLBAR_BACK', $url);
+    ToolbarHelper::title($title, 'upload');
+    ToolbarHelper::back('JTOOLBAR_BACK', $url);
   }
 }

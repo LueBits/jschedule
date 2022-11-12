@@ -4,6 +4,7 @@
     use Joomla\CMS\Factory;
     use Joomla\CMS\Helper\ContentHelper;
     use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Toolbar\ToolbarHelper;
     
 /**
  * @package     Joomla.Administrator
@@ -73,15 +74,15 @@ class JScheduleViewManagement extends HtmlView
     {
         $title = Text::_('COM_JSCHEDULE_MANAGEMENT');
 
-        JToolBarHelper::title($title);
+        ToolbarHelper::title($title);
 
-        JToolbarHelper::modal('uploadModal', 'icon-upload', Text::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
+        ToolbarHelper::modal('uploadModal', 'icon-upload', Text::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
         if ($this->canDo->get('core.delete')) {
-            JToolbarHelper::modal('cleanupModal', 'icon-trash', Text::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
+            ToolbarHelper::modal('cleanupModal', 'icon-trash', Text::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
         }
         // Options button.
         if ($this->canDo->get('core.admin')) {
-            JToolBarHelper::preferences('com_jschedule');
+            ToolbarHelper::preferences('com_jschedule');
         }
     }
 

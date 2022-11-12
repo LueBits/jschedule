@@ -3,6 +3,7 @@
     use Joomla\CMS\Helper\ContentHelper;
     use Joomla\CMS\Factory;
     use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Toolbar\ToolbarHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -87,11 +88,11 @@ class JScheduleViewSchedule extends HtmlView
         // $document->addScript(JURI::root() . "administrator/components/com_jschedule"
         //                                   . "/views/schedule/submitbutton.js", 
         //                                   array('version' => 'auto'));
-        JToolbarHelper::title($title, 'schedule');
+        ToolbarHelper::title($title, 'schedule');
         if (($isNew && $this->canDo->get('core.create')) || (!$isNew && $this->canDo->get('core.edit'))) {
-            JToolbarHelper::save('schedule.save');
+            ToolbarHelper::save('schedule.save');
         }
-        JToolbarHelper::cancel(
+        ToolbarHelper::cancel(
             'schedule.cancel',
             $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE'
         );

@@ -1,6 +1,8 @@
 <?php
-  use Joomla\CMS\HTML\HTMLHelper;
-  use Joomla\CMS\Language\Text;
+
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Version;
 
 /**
  * @package     Joomla.Administrator
@@ -64,17 +66,21 @@ HTMLHelper::_('formbehavior.chosen', 'select');
   </div>
 </div>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
-  <div id="j-sidebar-container" class="span2">
-    <?php echo HTMLHelperSidebar::render(); ?>
-  </div>
-  <div id="j-main-container" class="span10">
-    <div class="row-fluid">
-      <div class="span12">
-
-      </div>
+  <?php if (Version::MAJOR_VERSION == 3) : ?>
+    <div id="j-sidebar-container" class="col-md-2">
+      <?php echo JHtmlSidebar::render(); ?>
     </div>
+    <div id="j-main-container" class="col-md-10">
+  <?php else : ?>
+    <div id="j-main-container" class="col-md-12">
+  <?php endif; ?>
+      <div class="row-fluid">
+        <div class="col-md-12">
 
-    <input type="hidden" name="task" value="" />
-    <?= HTMLHelper::_('form.token') ?>
-  </div>
+        </div>
+      </div>
+
+      <input type="hidden" name="task" value="" />
+      <?= HTMLHelper::_('form.token') ?>
+      </div>
 </form>

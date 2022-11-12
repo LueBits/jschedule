@@ -3,6 +3,7 @@
     use Joomla\CMS\Factory;
     use Joomla\CMS\Helper\ContentHelper;
     use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Toolbar\ToolbarHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -83,15 +84,15 @@ class JScheduleViewHints extends HtmlView
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
 
-        JToolBarHelper::title($title);
+        ToolbarHelper::title($title);
         if ($this->canDo->get('core.create')) {
-            JToolbarHelper::addNew('hint.add');
+            ToolbarHelper::addNew('hint.add');
         }
         if ($this->canDo->get('core.edit')) {
-            JToolbarHelper::editList('hint.edit');
+            ToolbarHelper::editList('hint.edit');
         }
         if ($this->canDo->get('core.delete')) {
-            JToolbarHelper::deleteList('', 'hints.delete');
+            ToolbarHelper::deleteList('', 'hints.delete');
         }
     }
 

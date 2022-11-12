@@ -3,6 +3,7 @@
     use Joomla\CMS\Factory;
     use Joomla\CMS\Helper\ContentHelper;
     use Joomla\CMS\Language\Text;
+use Joomla\CMS\Toolbar\ToolbarHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -83,19 +84,19 @@ class JScheduleViewSupervisions extends HtmlView
             $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
         }
 
-        JToolBarHelper::title($title);
+        ToolbarHelper::title($title);
         if ($this->canDo->get('core.create')) {
-            JToolbarHelper::addNew('supervision.add');
+            ToolbarHelper::addNew('supervision.add');
         }
         if ($this->canDo->get('core.edit')) {
-            JToolbarHelper::editList('supervision.edit');
+            ToolbarHelper::editList('supervision.edit');
         }
         if ($this->canDo->get('core.delete')) {
-            JToolbarHelper::deleteList('', 'supervisions.delete');
+            ToolbarHelper::deleteList('', 'supervisions.delete');
         }
         // Options button.
         if ($this->canDo->get('core.admin')) {
-            JToolBarHelper::preferences('com_jschedule');
+            ToolbarHelper::preferences('com_jschedule');
         }
     }
 

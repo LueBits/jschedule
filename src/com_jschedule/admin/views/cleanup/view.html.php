@@ -3,6 +3,7 @@
   use Joomla\CMS\Factory;
   use Joomla\CMS\Language\Text;
   use Joomla\CMS\Router\Route;
+use Joomla\CMS\Toolbar\ToolbarHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -65,7 +66,7 @@ class JScheduleViewCleanup extends HtmlView
     $url = Route::_('index.php?option=com_jschedule', false);
     //$app->redirect($url);
 
-    JToolBarHelper::title($title, 'cleanup');
-    JToolBarHelper::back('JTOOLBAR_BACK', $url);
+    ToolbarHelper::title($title, 'cleanup');
+    ToolbarHelper::back('JTOOLBAR_BACK', $url);
   }
 }

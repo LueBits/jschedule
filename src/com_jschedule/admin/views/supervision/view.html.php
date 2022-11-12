@@ -3,6 +3,7 @@
     use Joomla\CMS\Helper\ContentHelper;
     use Joomla\CMS\Factory;
     use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Toolbar\ToolbarHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -81,11 +82,11 @@ class JScheduleViewSupervision extends HtmlView
             $title = Text::_('COM_JSCHEDULE_SUPERVISION_EDIT');
         }
 
-        JToolbarHelper::title($title, 'supervision');
+        ToolbarHelper::title($title, 'supervision');
         if (($isNew && $this->canDo->get('core.create')) || (!$isNew && $this->canDo->get('core.edit'))) {
-            JToolbarHelper::save('supervision.save');
+            ToolbarHelper::save('supervision.save');
         }
-        JToolbarHelper::cancel(
+        ToolbarHelper::cancel(
             'supervision.cancel',
             $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE'
         );
