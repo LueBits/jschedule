@@ -1,5 +1,5 @@
 <?php
-namespace \Mustache\Cache;
+namespace Mustache\Cache;
 
 /*
  * This file is part of Mustache.php.

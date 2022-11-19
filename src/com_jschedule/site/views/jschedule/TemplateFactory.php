@@ -1,7 +1,7 @@
 <?php
 defined('_JEXEC') or die('Restricted access');
 
-class MustacheFactory
+class TemplateFactory
 {
     public static function getScheduleTemplate()
     {

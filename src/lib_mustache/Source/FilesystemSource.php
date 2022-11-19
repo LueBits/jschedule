@@ -1,5 +1,5 @@
 <?php
-namespace \Mustache\Source;
+namespace Mustache\Source;
 
 /*
  * This file is part of Mustache.php.

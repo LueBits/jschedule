@@ -1,5 +1,5 @@
 <?php
-namespace \Mustache\Logger;
+namespace Mustache\Logger;
 
 /*
  * This file is part of Mustache.php.

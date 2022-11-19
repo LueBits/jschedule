@@ -1,6 +1,6 @@
 <?php
-namespace \Mustache\Loader;
 
+namespace Mustache\Loader;
 /*
  * This file is part of Mustache.php.
  *
@@ -9,7 +9,6 @@ namespace \Mustache\Loader;
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 /**
  * Mustache Template string Loader implementation.
  *

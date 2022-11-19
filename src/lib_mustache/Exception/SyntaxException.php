@@ -1,5 +1,5 @@
 <?php
-namespace \Mustache\Exception;
+namespace Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.

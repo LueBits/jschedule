@@ -15,11 +15,6 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-var_dump(JLoader::getNamespaces());
-$t = new \Mustache\Test();
-$mustache = new \Mustache\Mustache_Engine(array('entity_flags' => ENT_QUOTES));
-die();
-
 $app = Factory::getApplication();
 $verified = $app->getUserState('login.verified', 'false');
 if ($verified == 'false')
@@ -39,16 +34,16 @@ if ($verified == 'false')
     die();
 }
 
-require_once(JPATH_COMPONENT . "/views/jschedule/MustacheFactory.php");
+require_once(JPATH_COMPONENT . "/views/jschedule/TemplateFactory.php");
 require_once(JPATH_COMPONENT . "/views/jschedule/helpers.php");
 
 $tparams = $this->params;
-$mustache = new Mustache_Engine(array('entity_flags' => ENT_QUOTES));
-$hint_tpl = MustacheFactory::getHintTemplate();
-$schedule_sum_tpl  = MustacheFactory::getSumTemplate('schedule_sum');
-$supervision_sum_tpl  = MustacheFactory::getSumTemplate('supervision_sum');
-$schedule_tpl = MustacheFactory::getScheduleTemplate();
-$supervision_tpl = MustacheFactory::getSupervisionTemplate();
+$mustache = new \Mustache\Engine(array('entity_flags' => ENT_QUOTES));
+$hint_tpl = TemplateFactory::getHintTemplate();
+$schedule_sum_tpl  = TemplateFactory::getSumTemplate('schedule_sum');
+$supervision_sum_tpl  = TemplateFactory::getSumTemplate('supervision_sum');
+$schedule_tpl = TemplateFactory::getScheduleTemplate();
+$supervision_tpl = TemplateFactory::getSupervisionTemplate();
 ?>
 <script>
     let filter_date = "<?php echo $this->selectedDate; ?>";

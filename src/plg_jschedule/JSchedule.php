@@ -23,7 +23,7 @@ class PlgSystemJSchedule extends JPlugin
     public function onAfterInitialise()
     {
         JLoader::registerNamespace('Mustache', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne'. DIRECTORY_SEPARATOR . 'Mustache');
-        JLoader::registerAlias('Engine', '\\Mustache\\Mustache_Engine');
+//        JLoader::registerAlias('Engine', '\\Mustache\\Mustache_Engine');
         JLoader::registerNamespace('Untisimport', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne' . DIRECTORY_SEPARATOR . 'Untisimport');
     }
 }
