@@ -1,5 +1,5 @@
 <?php
-namespace Mustache\Loader;
+namespace Lenne\Mustache\Loader;
 
 /*
  * This file is part of Mustache.php.
@@ -45,7 +45,7 @@ class ProductionFilesystemLoader extends FilesystemLoader
      * YOU MUST CLEAR THE TEMPLATE CACHE YOURSELF when your templates change. Make it part of your build or deploy
      * process so you don't forget!
      *
-     * @throws \Mustache\Exception\RuntimeException if $baseDir does not exist.
+     * @throws \Lenne\Mustache\Exception\RuntimeException if $baseDir does not exist.
      *
      * @param string $baseDir Base directory containing Mustache template files.
      * @param array  $options Array of Loader options (default: array())
@@ -68,20 +68,20 @@ class ProductionFilesystemLoader extends FilesystemLoader
     /**
      * Helper function for loading a Mustache file by name.
      *
-     * @throws \Mustache\Exception\UnknownTemplateException If a template file is not found.
+     * @throws \Lenne\Mustache\Exception\UnknownTemplateException If a template file is not found.
      *
      * @param string $name
      *
-     * @return \Mustache\Source Mustache Template source
+     * @return \Lenne\Mustache\Source Mustache Template source
      */
     protected function loadFile($name)
     {
         $fileName = $this->getFileName($name);
 
         if (!file_exists($fileName)) {
-            throw new \Mustache\Exception\UnknownTemplateException($name);
+            throw new \Lenne\Mustache\Exception\UnknownTemplateException($name);
         }
 
-        return new \Mustache\Source\FilesystemSource($fileName, $this->statProps);
+        return new \Lenne\Mustache\Source\FilesystemSource($fileName, $this->statProps);
     }
 }

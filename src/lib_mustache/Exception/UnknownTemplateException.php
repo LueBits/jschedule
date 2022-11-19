@@ -1,5 +1,5 @@
 <?php
-namespace Mustache\Exception;
+namespace Lenne\Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -13,7 +13,7 @@ namespace Mustache\Exception;
 /**
  * Unknown template exception.
  */
-class UnknownTemplateException extends \InvalidArgumentException implements \Mustache\Exception
+class UnknownTemplateException extends \InvalidArgumentException implements \Lenne\Mustache\Exception
 {
     protected $templateName;
 

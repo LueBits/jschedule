@@ -7,6 +7,7 @@
 
 defined('_JEXEC') or die();
 
+use Joomla\CMS\Version;
 /**
  * Mylib plugin class.
  *
@@ -22,8 +23,14 @@ class PlgSystemJSchedule extends JPlugin
      */
     public function onAfterInitialise()
     {
-        JLoader::registerNamespace('Mustache', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne'. DIRECTORY_SEPARATOR . 'Mustache');
-//        JLoader::registerAlias('Engine', '\\Mustache\\Mustache_Engine');
-        JLoader::registerNamespace('Untisimport', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne' . DIRECTORY_SEPARATOR . 'Untisimport');
+        if (Version::MAJOR_VERSION == 3) {
+            JLoader::registerNamespace('Lenne', JPATH_LIBRARIES);
+            // JLoader::registerNamespace('Mustache', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne');
+            // JLoader::registerNamespace('Untisimport', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne');
+        } else {
+            JLoader::registerNamespace('Lenne', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne');
+            // JLoader::registerNamespace('Mustache', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne' . DIRECTORY_SEPARATOR . 'Mustache');
+            // JLoader::registerNamespace('Untisimport', JPATH_LIBRARIES . DIRECTORY_SEPARATOR . 'Lenne' . DIRECTORY_SEPARATOR . 'Untisimport');
+        }
     }
 }

@@ -6,7 +6,7 @@
     <copyright>Copyright (C) 2005 - 2013 Open Source Matters. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later.</license>
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
-    <version>1.1.1</version>
+    <version>1.2.0</version>
     <description>Registers libraries.</description>
 
     <files>

@@ -1,5 +1,5 @@
 <?php
-namespace Mustache;
+namespace Lenne\Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -18,7 +18,7 @@ interface Loader
     /**
      * Load a Template by name.
      *
-     * @throws \Mustache\Exception\UnknownTemplateException If a template file is not found
+     * @throws \Lenne\Mustache\Exception\UnknownTemplateException If a template file is not found
      *
      * @param string $name
      *

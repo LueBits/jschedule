@@ -1,5 +1,5 @@
 <?php
-namespace Mustache;
+namespace Lenne\Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -149,9 +149,9 @@ class Context
      * stack for the first value, rather than searching the whole context stack
      * and starting from there.
      *
-     * @see Mustache_Context::findDot
+     * @see Mustache\Context::findDot
      *
-     * @throws \Mustache\Exception\InvalidArgumentException if given an invalid anchored dot $id
+     * @throws \Lenne\Mustache\Exception\InvalidArgumentException if given an invalid anchored dot $id
      *
      * @param string $id Dotted variable selector
      *
@@ -162,7 +162,7 @@ class Context
         $chunks = explode('.', $id);
         $first  = array_shift($chunks);
         if ($first !== '') {
-            throw new \Mustache\Exception\InvalidArgumentException(sprintf('Unexpected id for findAnchoredDot: %s', $id));
+            throw new \Lenne\Mustache\Exception\InvalidArgumentException(sprintf('Unexpected id for findAnchoredDot: %s', $id));
         }
 
         $value  = $this->last();
@@ -199,7 +199,7 @@ class Context
     /**
      * Helper function to find a variable in the Context stack.
      *
-     * @see Mustache_Context::find
+     * @see Mustache\Context::find
      *
      * @param string $id    Variable name
      * @param array  $stack Context stack

@@ -1,6 +1,6 @@
 <?php
 
-namespace Mustache;
+namespace Lenne\Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -45,7 +45,7 @@ abstract class Template
      *     $tpl = $m->loadTemplate('Hello, {{ name }}!');
      *     echo $tpl(array('name' => 'World')); // "Hello, World!"
      *
-     * @see Mustache_Template::render
+     * @see Mustache\Template::render
      *
      * @param mixed $context Array or object rendering context (default: array())
      *

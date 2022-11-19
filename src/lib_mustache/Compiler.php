@@ -1,5 +1,5 @@
 <?php
-namespace Mustache;
+namespace Lenne\Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -76,7 +76,7 @@ class Compiler
     /**
      * Helper function for walking the Mustache token parse tree.
      *
-     * @throws Mustache_Exception_SyntaxException upon encountering unknown token types
+     * @throws Mustache\Exception\SyntaxException upon encountering unknown token types
      *
      * @param array $tree  Parse tree of Mustache tokens
      * @param int   $level (default: 0)
@@ -175,7 +175,7 @@ class Compiler
                     break;
 
                 default:
-                    throw new \Mustache\Exception\SyntaxException(sprintf('Unknown token type: %s', $node[Tokenizer::TYPE]), $node);
+                    throw new \Lenne\Mustache\Exception\SyntaxException(sprintf('Unknown token type: %s', $node[Tokenizer::TYPE]), $node);
             }
         }
 
@@ -184,13 +184,13 @@ class Compiler
 
     const KLASS = '<?php
 
-        class %s extends \Mustache\Template
+        class %s extends \Lenne\Mustache\Template
         {
             private $lambdaHelper;%s
 
-            public function renderInternal(\Mustache\Context $context, $indent = \'\')
+            public function renderInternal(\Lenne\Mustache\Context $context, $indent = \'\')
             {
-                $this->lambdaHelper = new \Mustache\LambdaHelper($this->mustache, $context);
+                $this->lambdaHelper = new \Lenne\Mustache\LambdaHelper($this->mustache, $context);
                 $buffer = \'\';
         %s
 
@@ -202,9 +202,9 @@ class Compiler
 
     const KLASS_NO_LAMBDAS = '<?php
 
-        class %s extends \Mustache\Template
+        class %s extends \Lenne\Mustache\Template
         {%s
-            public function renderInternal(\Mustache\Context $context, $indent = \'\')
+            public function renderInternal(\Lenne\Mustache\Context $context, $indent = \'\')
             {
                 $buffer = \'\';
         %s
@@ -328,7 +328,7 @@ class Compiler
     ';
 
     const SECTION = '
-        private function section%s(\Mustache\Context $context, $indent, $value)
+        private function section%s(\Lenne\Mustache\Context $context, $indent, $value)
         {
             $buffer = \'\';
 
@@ -534,7 +534,7 @@ class Compiler
     const FILTER = '
         $filter = $context->%s(%s);
         if (!(%s)) {
-            throw new \Mustache\Exception\UnknownFilterException(%s);
+            throw new \Lenne\Mustache\Exception\UnknownFilterException(%s);
         }
         $value = call_user_func($filter, $value);%s
     ';
@@ -629,9 +629,9 @@ class Compiler
      *
      * The return value will be one of `find`, `findDot`, `findAnchoredDot` or `last`.
      *
-     * @see Mustache_Context::find
-     * @see Mustache_Context::findDot
-     * @see Mustache_Context::last
+     * @see Mustache\Context::find
+     * @see Mustache\Context::findDot
+     * @see Mustache\Context::last
      *
      * @param string $id Variable name
      *

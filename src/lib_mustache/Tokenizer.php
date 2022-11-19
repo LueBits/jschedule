@@ -1,6 +1,6 @@
 <?php
 
-namespace Mustache;
+namespace Lenne\Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -86,8 +86,8 @@ class Tokenizer
     /**
      * Scan and tokenize template source.
      *
-     * @throws \Mustache\Exception\SyntaxException when mismatched section tags are encountered
-     * @throws \Mustache\Exception\InvalidArgumentException when $delimiters string is invalid
+     * @throws \Lenne\Mustache\Exception\SyntaxException when mismatched section tags are encountered
+     * @throws \Lenne\Mustache\Exception\InvalidArgumentException when $delimiters string is invalid
      *
      * @param string $text       Mustache template source to tokenize
      * @param string $delimiters Optionally, pass initial opening and closing delimiters (default: null)
@@ -183,7 +183,7 @@ class Tokenizer
                                         $token[self::LINE]
                                     );
 
-                                    throw new \Mustache\Exception\SyntaxException($msg, $token);
+                                    throw new \Lenne\Mustache\Exception\SyntaxException($msg, $token);
                                 }
                             } else {
                                 $lastName = $token[self::NAME];
@@ -196,7 +196,7 @@ class Tokenizer
                                         $token[self::LINE]
                                     );
 
-                                    throw new \Mustache\Exception\SyntaxException($msg, $token);
+                                    throw new \Lenne\Mustache\Exception\SyntaxException($msg, $token);
                                 }
                             }
                         }
@@ -263,7 +263,7 @@ class Tokenizer
     /**
      * Change the current Mustache delimiters. Set new `otag` and `ctag` values.
      *
-     * @throws \Mustache\Exception\SyntaxException when delimiter string is invalid
+     * @throws \Lenne\Mustache\Exception\SyntaxException when delimiter string is invalid
      *
      * @param string $text  Mustache template source
      * @param int    $index Current tokenizer index
@@ -283,8 +283,8 @@ class Tokenizer
 
         try {
             $this->setDelimiters(trim(substr($text, $startIndex, $closeIndex - $startIndex)));
-        } catch (\Mustache\Exception\InvalidArgumentException $e) {
-            throw new \Mustache\Exception\SyntaxException($e->getMessage(), $token);
+        } catch (\Lenne\Mustache\Exception\InvalidArgumentException $e) {
+            throw new \Lenne\Mustache\Exception\SyntaxException($e->getMessage(), $token);
         }
 
         $this->tokens[] = $token;
@@ -295,14 +295,14 @@ class Tokenizer
     /**
      * Set the current Mustache `otag` and `ctag` delimiters.
      *
-     * @throws \Mustache\Exception\InvalidArgumentException when delimiter string is invalid
+     * @throws \Lenne\Mustache\Exception\InvalidArgumentException when delimiter string is invalid
      *
      * @param string $delimiters
      */
     private function setDelimiters($delimiters)
     {
         if (!preg_match('/^\s*(\S+)\s+(\S+)\s*$/', $delimiters, $matches)) {
-            throw new \Mustache\Exception\InvalidArgumentException(sprintf('Invalid delimiters: %s', $delimiters));
+            throw new \Lenne\Mustache\Exception\InvalidArgumentException(sprintf('Invalid delimiters: %s', $delimiters));
         }
 
         list($_, $otag, $ctag) = $matches;

@@ -1,5 +1,5 @@
 <?php
-namespace Mustache\Logger;
+namespace Lenne\Mustache\Logger;
 
 /*
  * This file is part of Mustache.php.
@@ -42,7 +42,7 @@ class StreamLogger extends AbstractLogger
      * @param resource|string $stream Resource instance or URL
      * @param int             $level  The minimum logging level at which this handler will be triggered
      */
-    public function __construct($stream, $level = \Mustache\Logger::ERROR)
+    public function __construct($stream, $level = \Lenne\Mustache\Logger::ERROR)
     {
         $this->setLevel($level);
 
@@ -66,14 +66,14 @@ class StreamLogger extends AbstractLogger
     /**
      * Set the minimum logging level.
      *
-     * @throws \Mustache\Exception\InvalidArgumentException if the logging level is unknown
+     * @throws \Lenne\Mustache\Exception\InvalidArgumentException if the logging level is unknown
      *
      * @param int $level The minimum logging level which will be written
      */
     public function setLevel($level)
     {
         if (!array_key_exists($level, self::$levels)) {
-            throw new \Mustache\Exception\InvalidArgumentException(sprintf('Unexpected logging level: %s', $level));
+            throw new \Lenne\Mustache\Exception\InvalidArgumentException(sprintf('Unexpected logging level: %s', $level));
         }
 
         $this->level = $level;
@@ -92,7 +92,7 @@ class StreamLogger extends AbstractLogger
     /**
      * Logs with an arbitrary level.
      *
-     * @throws \Mustache\Exception\InvalidArgumentException if the logging level is unknown
+     * @throws \Lenne\Mustache\Exception\InvalidArgumentException if the logging level is unknown
      *
      * @param mixed  $level
      * @param string $message
@@ -101,7 +101,7 @@ class StreamLogger extends AbstractLogger
     public function log($level, $message, array $context = array())
     {
         if (!array_key_exists($level, self::$levels)) {
-            throw new \Mustache\Exception\InvalidArgumentException(sprintf('Unexpected logging level: %s', $level));
+            throw new \Lenne\Mustache\Exception\InvalidArgumentException(sprintf('Unexpected logging level: %s', $level));
         }
 
         if (self::$levels[$level] >= self::$levels[$this->level]) {
@@ -112,8 +112,8 @@ class StreamLogger extends AbstractLogger
     /**
      * Write a record to the log.
      *
-     * @throws \Mustache\Exception\LogicException   If neither a stream resource nor url is present
-     * @throws \Mustache\Exception\RuntimeException If the stream url cannot be opened
+     * @throws \Lenne\Mustache\Exception\LogicException   If neither a stream resource nor url is present
+     * @throws \Lenne\Mustache\Exception\RuntimeException If the stream url cannot be opened
      *
      * @param int    $level   The logging level
      * @param string $message The log message
@@ -123,13 +123,13 @@ class StreamLogger extends AbstractLogger
     {
         if (!is_resource($this->stream)) {
             if (!isset($this->url)) {
-                throw new \Mustache\Exception\LogicException('Missing stream url, the stream can not be opened. This may be caused by a premature call to close().');
+                throw new \Lenne\Mustache\Exception\LogicException('Missing stream url, the stream can not be opened. This may be caused by a premature call to close().');
             }
 
             $this->stream = fopen($this->url, 'a');
             if (!is_resource($this->stream)) {
                 // @codeCoverageIgnoreStart
-                throw new \Mustache\Exception\RuntimeException(sprintf('The stream or file "%s" could not be opened.', $this->url));
+                throw new \Lenne\Mustache\Exception\RuntimeException(sprintf('The stream or file "%s" could not be opened.', $this->url));
                 // @codeCoverageIgnoreEnd
             }
         }

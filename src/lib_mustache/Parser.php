@@ -1,6 +1,6 @@
 <?php
 
-namespace Mustache;
+namespace Lenne\Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -65,7 +65,7 @@ class Parser
     /**
      * Helper method for recursively building a parse tree.
      *
-     * @throws \Mustache\Exception\SyntaxException when nesting errors or mismatched section tags are encountered
+     * @throws \Lenne\Mustache\Exception\SyntaxException when nesting errors or mismatched section tags are encountered
      *
      * @param array &$tokens Set of Mustache tokens
      * @param array $parent  Parent token (default: null)
@@ -114,7 +114,7 @@ class Parser
                             $token[Tokenizer::NAME],
                             $token[Tokenizer::LINE]
                         );
-                        throw new \Mustache\Exception\SyntaxException($msg, $token);
+                        throw new \Lenne\Mustache\Exception\SyntaxException($msg, $token);
                     }
 
                     if ($token[Tokenizer::NAME] !== $parent[Tokenizer::NAME]) {
@@ -125,7 +125,7 @@ class Parser
                             $token[Tokenizer::NAME],
                             $token[Tokenizer::LINE]
                         );
-                        throw new \Mustache\Exception\SyntaxException($msg, $token);
+                        throw new \Lenne\Mustache\Exception\SyntaxException($msg, $token);
                     }
 
                     $this->clearStandaloneLines($nodes, $tokens);
@@ -186,7 +186,7 @@ class Parser
                 $parent[Tokenizer::NAME],
                 $parent[Tokenizer::LINE]
             );
-            throw new \Mustache\Exception\SyntaxException($msg, $parent);
+            throw new \Lenne\Mustache\Exception\SyntaxException($msg, $parent);
         }
 
         return $nodes;
@@ -270,7 +270,7 @@ class Parser
     /**
      * Check whether a token is allowed inside a parent tag.
      *
-     * @throws \Mustache\Exception\SyntaxException if an invalid token is found inside a parent tag
+     * @throws \Lenne\Mustache\Exception\SyntaxException if an invalid token is found inside a parent tag
      *
      * @param array|null $parent
      * @param array      $token
@@ -278,7 +278,7 @@ class Parser
     private function checkIfTokenIsAllowedInParent($parent, array $token)
     {
         if (isset($parent) && $parent[Tokenizer::TYPE] === Tokenizer::T_PARENT) {
-            throw new \Mustache\Exception\SyntaxException('Illegal content in < parent tag', $token);
+            throw new \Lenne\Mustache\Exception\SyntaxException('Illegal content in < parent tag', $token);
         }
     }
 

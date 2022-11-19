@@ -1,10 +1,6 @@
 <?php
-    use Joomla\CMS\Factory;
-    use Joomla\CMS\Session\Session;
-//use \Mustache\Mustache_Engine;
 
-
-    /**
+/**
  * @package     Joomla.Administrator
  * @subpackage  com_jschedule
  *
@@ -14,6 +10,9 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+use Joomla\CMS\Factory;
+use Joomla\CMS\Session\Session;
 
 $app = Factory::getApplication();
 $verified = $app->getUserState('login.verified', 'false');
@@ -38,7 +37,7 @@ require_once(JPATH_COMPONENT . "/views/jschedule/TemplateFactory.php");
 require_once(JPATH_COMPONENT . "/views/jschedule/helpers.php");
 
 $tparams = $this->params;
-$mustache = new \Mustache\Engine(array('entity_flags' => ENT_QUOTES));
+$mustache = new \Lenne\Mustache\Engine(array('entity_flags' => ENT_QUOTES));
 $hint_tpl = TemplateFactory::getHintTemplate();
 $schedule_sum_tpl  = TemplateFactory::getSumTemplate('schedule_sum');
 $supervision_sum_tpl  = TemplateFactory::getSumTemplate('supervision_sum');

@@ -1,6 +1,6 @@
 <?php
 
-namespace Mustache;
+namespace Lenne\Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -23,7 +23,7 @@ class HelperCollection
      *
      * Optionally accepts an array (or Traversable) of `$name => $helper` pairs.
      *
-     * @throws \Mustache\Exception\InvalidArgumentException if the $helpers argument isn't an array or Traversable
+     * @throws \Lenne\Mustache\Exception\InvalidArgumentException if the $helpers argument isn't an array or Traversable
      *
      * @param array|Traversable $helpers (default: null)
      */
@@ -34,7 +34,7 @@ class HelperCollection
         }
 
         if (!is_array($helpers) && !$helpers instanceof Traversable) {
-            throw new \Mustache\Exception\InvalidArgumentException('HelperCollection constructor expects an array of helpers');
+            throw new \Lenne\Mustache\Exception\InvalidArgumentException('HelperCollection constructor expects an array of helpers');
         }
 
         foreach ($helpers as $name => $helper) {
@@ -45,7 +45,7 @@ class HelperCollection
     /**
      * Magic mutator.
      *
-     * @see Mustache_HelperCollection::add
+     * @see Mustache\HelperCollection::add
      *
      * @param string $name
      * @param mixed  $helper
@@ -69,7 +69,7 @@ class HelperCollection
     /**
      * Magic accessor.
      *
-     * @see Mustache_HelperCollection::get
+     * @see Mustache\HelperCollection::get
      *
      * @param string $name
      *
@@ -83,7 +83,7 @@ class HelperCollection
     /**
      * Get a helper by name.
      *
-     * @throws \Mustache\Exception\UnknownHelperException If helper does not exist
+     * @throws \Lenne\Mustache\Exception\UnknownHelperException If helper does not exist
      *
      * @param string $name
      *
@@ -92,7 +92,7 @@ class HelperCollection
     public function get($name)
     {
         if (!$this->has($name)) {
-            throw new \Mustache\Exception\UnknownHelperException($name);
+            throw new \Lenne\Mustache\Exception\UnknownHelperException($name);
         }
 
         return $this->helpers[$name];
@@ -101,7 +101,7 @@ class HelperCollection
     /**
      * Magic isset().
      *
-     * @see Mustache_HelperCollection::has
+     * @see Mustache\HelperCollection::has
      *
      * @param string $name
      *
@@ -127,7 +127,7 @@ class HelperCollection
     /**
      * Magic unset().
      *
-     * @see Mustache_HelperCollection::remove
+     * @see Mustache\HelperCollection::remove
      *
      * @param string $name
      */
@@ -139,14 +139,14 @@ class HelperCollection
     /**
      * Check whether a given helper is present in the collection.
      *
-     * @throws \Mustache\Exception\UnknownHelperException if the requested helper is not present
+     * @throws \Lenne\Mustache\Exception\UnknownHelperException if the requested helper is not present
      *
      * @param string $name
      */
     public function remove($name)
     {
         if (!$this->has($name)) {
-            throw new \Mustache\Exception\UnknownHelperException($name);
+            throw new \Lenne\Mustache\Exception\UnknownHelperException($name);
         }
 
         unset($this->helpers[$name]);

@@ -1,5 +1,5 @@
 <?php
-namespace Mustache\Cache;
+namespace Lenne\Mustache\Cache;
 
 /*
  * This file is part of Mustache.php.
@@ -39,7 +39,7 @@ class NoopCache extends AbstractCache
     public function cache($key, $value)
     {
         $this->log(
-            \Mustache\Logger::WARNING,
+            \Lenne\Mustache\Logger::WARNING,
             'Template cache disabled, evaluating "{className}" class at runtime',
             array('className' => $key)
         );

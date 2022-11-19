@@ -1,5 +1,5 @@
 <?php
-namespace Mustache\Source;
+namespace Lenne\Mustache\Source;
 
 /*
  * This file is part of Mustache.php.
@@ -18,7 +18,7 @@ namespace Mustache\Source;
  * It is more suitable for production use, and is used by default in the
  * ProductionFilesystemLoader.
  */
-class FilesystemSource implements \Mustache\Source
+class FilesystemSource implements \Lenne\Mustache\Source
 {
     private $fileName;
     private $statProps;
@@ -39,7 +39,7 @@ class FilesystemSource implements \Mustache\Source
     /**
      * Get the Source key (used to generate the compiled class name).
      *
-     * @throws \Mustache\Exception\RuntimeException when a source file cannot be read
+     * @throws \Lenne\Mustache\Exception\RuntimeException when a source file cannot be read
      *
      * @return string
      */
@@ -55,7 +55,7 @@ class FilesystemSource implements \Mustache\Source
             }
 
             if ($this->stat === false) {
-                throw new \Mustache\Exception\RuntimeException(sprintf('Failed to read source file "%s".', $this->fileName));
+                throw new \Lenne\Mustache\Exception\RuntimeException(sprintf('Failed to read source file "%s".', $this->fileName));
             }
 
             foreach ($this->statProps as $prop) {

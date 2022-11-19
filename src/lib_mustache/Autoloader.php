@@ -1,5 +1,5 @@
 <?php
-namespace Mustache;
+namespace Lenne\Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -50,7 +50,7 @@ class Autoloader
      *
      * @param string $baseDir Mustache library base directory (default: dirname(__FILE__).'/..')
      *
-     * @return \Mustache\Autoloader Registered Autoloader instance
+     * @return \Lenne\Mustache\Autoloader Registered Autoloader instance
      */
     public static function register($baseDir = null)
     {
