@@ -1,6 +1,8 @@
 <?php
     use Joomla\CMS\Factory;
     use Joomla\CMS\Session\Session;
+//use \Mustache\Mustache_Engine;
+
 
     /**
  * @package     Joomla.Administrator
@@ -12,6 +14,11 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+var_dump(JLoader::getNamespaces());
+$t = new \Mustache\Test();
+$mustache = new \Mustache\Mustache_Engine(array('entity_flags' => ENT_QUOTES));
+die();
 
 $app = Factory::getApplication();
 $verified = $app->getUserState('login.verified', 'false');

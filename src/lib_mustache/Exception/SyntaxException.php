@@ -1,4 +1,5 @@
 <?php
+namespace \Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -12,16 +13,16 @@
 /**
  * Mustache syntax exception.
  */
-class Mustache_Exception_SyntaxException extends LogicException implements Mustache_Exception
+class SyntaxException extends \LogicException implements \Mustache\Exception
 {
     protected $token;
 
     /**
      * @param string    $msg
      * @param array     $token
-     * @param Exception $previous
+     * @param \Exception $previous
      */
-    public function __construct($msg, array $token, Exception $previous = null)
+    public function __construct($msg, array $token, \Exception $previous = null)
     {
         $this->token = $token;
         if (version_compare(PHP_VERSION, '5.3.0', '>=')) {

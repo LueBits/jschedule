@@ -1,4 +1,5 @@
 <?php
+namespace \Mustache\Loader;
 
 /*
  * This file is part of Mustache.php.
@@ -24,7 +25,7 @@
  * The ArrayLoader is used internally as a partials loader by Mustache_Engine instance when an array of partials
  * is set. It can also be used as a quick-and-dirty Template loader.
  */
-class Mustache_Loader_ArrayLoader implements Mustache_Loader, Mustache_Loader_MutableLoader
+class ArrayLoader implements \Mustache\Loader, MutableLoader
 {
     private $templates;
 
@@ -50,7 +51,7 @@ class Mustache_Loader_ArrayLoader implements Mustache_Loader, Mustache_Loader_Mu
     public function load($name)
     {
         if (!isset($this->templates[$name])) {
-            throw new Mustache_Exception_UnknownTemplateException($name);
+            throw new \Mustache\Exception\UnknownTemplateException($name);
         }
 
         return $this->templates[$name];
