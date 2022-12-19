@@ -1,11 +1,12 @@
 <?php
+namespace Lenne\Untisimport\Untis;
 
-namespace Untisimport\Untis;
+use \Lenne\Untisimport\Schedule\Lesson;
+use \Lenne\Untisimport\Schedule\Supervision;
+use \Lenne\Untisimport\Schedule\ILessonReader;
+use \Lenne\Untisimport\Schedule\ISupervisionReader;
 
-use Untisimport\Schedule\Lesson;
-use Untisimport\Schedule\Supervision;
-
-class UntisReader implements \Untisimport\Schedule\ILessonReader, \Untisimport\Schedule\ISupervisionReader
+class UntisReader implements ILessonReader, ISupervisionReader
 {
     private string $untisDirectory;
     private bool $filterCancelled;

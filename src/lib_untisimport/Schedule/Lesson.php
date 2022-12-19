@@ -1,13 +1,12 @@
 <?php
+namespace Lenne\Untisimport\Schedule;
 
-namespace Untisimport\Schedule;
-
-use \Untisimport\Untis\UClass;
-use \Untisimport\Untis\UDate;
-use \Untisimport\Untis\ULesson;
-use \Untisimport\Untis\URoom;
-use \Untisimport\Untis\USubject;
-use \Untisimport\Untis\UTeacher;
+use \Lenne\Untisimport\Untis\UClass;
+use \Lenne\Untisimport\Untis\UDate;
+use \Lenne\Untisimport\Untis\ULesson;
+use \Lenne\Untisimport\Untis\URoom;
+use \Lenne\Untisimport\Untis\USubject;
+use \Lenne\Untisimport\Untis\UTeacher;
 use ValueError;
 
 class Lesson

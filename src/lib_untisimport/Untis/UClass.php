@@ -1,6 +1,5 @@
 <?php
-
-namespace Untisimport\Untis;
+namespace Lenne\Untisimport\Untis;
 
 class UClass
 {

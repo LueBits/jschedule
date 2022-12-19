@@ -1,6 +1,7 @@
 <?php
+namespace Lenne\Untisimport\Untis;
 
-namespace Untisimport\Untis;
+use \Lenne\Untisimport\Utils\TsvFileIterator;
 
 class Importer
 {
@@ -12,7 +13,7 @@ class Importer
 
     function readClasses(string $classFile): array
     {
-        $classIt = new \Untisimport\Utils\TsvFileIterator($classFile, $this->encoding);
+        $classIt = new TsvFileIterator($classFile, $this->encoding);
         $classes = array();
         foreach ($classIt as $value) {
             $class = new UClass();
@@ -25,7 +26,7 @@ class Importer
 
     function readDates(string $dateFile): array
     {
-        $dateIt = new \Untisimport\Utils\TsvFileIterator($dateFile, $this->encoding);
+        $dateIt = new TsvFileIterator($dateFile, $this->encoding);
         $dates = array();
         foreach ($dateIt as $value) {
             $date = new UDate();
@@ -38,7 +39,7 @@ class Importer
 
     function readSubjects(string $subjectFile): array
     {
-        $subjectIt = new \Untisimport\Utils\TsvFileIterator($subjectFile, $this->encoding);
+        $subjectIt = new TsvFileIterator($subjectFile, $this->encoding);
         $subjects = array();
         foreach ($subjectIt as $value) {
             $subject = new USubject();
@@ -51,7 +52,7 @@ class Importer
 
     function readCorridors(string $corridorFile): array
     {
-        $it = new \Untisimport\Utils\TsvFileIterator($corridorFile, $this->encoding);
+        $it = new TsvFileIterator($corridorFile, $this->encoding);
         $result = array();
         foreach ($it as $value) {
             $corridor = new UCorridor();
@@ -64,7 +65,7 @@ class Importer
 
     function readRooms(string $roomFile): array
     {
-        $roomIt = new \Untisimport\Utils\TsvFileIterator($roomFile, $this->encoding);
+        $roomIt = new TsvFileIterator($roomFile, $this->encoding);
         $rooms = array();
         foreach ($roomIt as $value) {
             $room = new URoom();
@@ -77,7 +78,7 @@ class Importer
 
     function readTeachers(string $teacherFile): array
     {
-        $teacherIt = new \Untisimport\Utils\TsvFileIterator($teacherFile, $this->encoding);
+        $teacherIt = new TsvFileIterator($teacherFile, $this->encoding);
         $teachers = array();
         foreach ($teacherIt as $value) {
             $teacher = new UTeacher();
@@ -90,7 +91,7 @@ class Importer
 
     function readLessons(string $lessonFile): array
     {
-        $lessonIt = new \Untisimport\Utils\TsvFileIterator($lessonFile, $this->encoding);
+        $lessonIt = new TsvFileIterator($lessonFile, $this->encoding);
         $lessons = array();
         foreach ($lessonIt as $value) {
             $lesson = new ULesson();
@@ -103,7 +104,7 @@ class Importer
 
     function readSupervisions(string $fileName): array
     {
-        $it = new \Untisimport\Utils\TsvFileIterator($fileName, $this->encoding);
+        $it = new TsvFileIterator($fileName, $this->encoding);
         $result = array();
         foreach ($it as $value) {
             $sv = new USupervision();

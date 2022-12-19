@@ -1,5 +1,5 @@
 <?php
-namespace Untisimport\Schedule;
+namespace Lenne\Untisimport\Schedule;
 
 interface ILessonReader {
     public function readLessons() : array;
