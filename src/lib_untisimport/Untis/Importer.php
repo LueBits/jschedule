@@ -1,7 +1,7 @@
 <?php
-namespace Lenne\Untisimport\Untis;
+namespace Untisimport\Untis;
 
-use \Lenne\Untisimport\Utils\TsvFileIterator;
+use Untisimport\Utils\TsvFileIterator;
 
 class Importer
 {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
 use Untisimport\Schedule\Lesson;
-use \Untisimport\Untis\UDate;
-use \Untisimport\Untis\ULesson;
+use Untisimport\Untis\UDate;
+use Untisimport\Untis\ULesson;
 
 final class LessonTest extends TestCase
 {

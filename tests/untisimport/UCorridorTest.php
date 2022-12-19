@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
+use Untisimport\Untis\UCorridor;
 
 final class UCorridorTest extends TestCase
 {
     public function test_constructor_normal(): void
     {
-        $sut = new \Untisimport\Untis\UCorridor("token", "name");
+        $sut = new UCorridor("token", "name");
 
         $this->assertEquals("token", $sut->token);
         $this->assertEquals("name", $sut->name);
@@ -16,7 +17,7 @@ final class UCorridorTest extends TestCase
 
     public function test_constructor_empty(): void
     {
-        $sut = new \Untisimport\Untis\UCorridor();
+        $sut = new UCorridor();
 
         $this->assertEquals("", $sut->token);
         $this->assertEquals("", $sut->name);
@@ -24,8 +25,8 @@ final class UCorridorTest extends TestCase
 
     public function test_assign(): void
     {
-        $sut    = new \Untisimport\Untis\UCorridor("token", "name");
-        $other  = new \Untisimport\Untis\UCorridor("otherToken", "otherName");
+        $sut    = new UCorridor("token", "name");
+        $other  = new UCorridor("otherToken", "otherName");
         $sut->assign($other);
         $this->assertEquals("otherToken", $other->token);
         $this->assertEquals("otherName", $other->name);
@@ -36,7 +37,7 @@ final class UCorridorTest extends TestCase
      */
     public function test_readLine_normal(string $input, string $token, string $name): void
     {
-        $sut = new \Untisimport\Untis\UCorridor();
+        $sut = new UCorridor();
         $result = $sut->readLine($input);
         $this->assertTrue($result);
         $this->assertEquals($token, $sut->token);
@@ -45,14 +46,14 @@ final class UCorridorTest extends TestCase
 
     public function test_readLine_empty(): void
     {
-        $sut = new \Untisimport\Untis\UCorridor();
+        $sut = new UCorridor();
         $result = $sut->readLine("");
         $this->assertFalse($result);
     }
 
     public function test_readLine_error(): void
     {
-        $sut = new \Untisimport\Untis\UCorridor();
+        $sut = new UCorridor();
         $result = $sut->readLine("no tabs");
         $this->assertFalse($result);
     }

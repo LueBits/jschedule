@@ -1,9 +1,9 @@
 <?php
-namespace Lenne\Untisimport\Schedule;
+namespace Untisimport\Schedule;
 
-use \Lenne\Untisimport\Untis\UCorridor;
-use \Lenne\Untisimport\Untis\USupervision;
-use \Lenne\Untisimport\Untis\UTeacher;
+use Untisimport\Untis\UCorridor;
+use Untisimport\Untis\USupervision;
+use Untisimport\Untis\UTeacher;
 use ValueError;
 
 class Supervision

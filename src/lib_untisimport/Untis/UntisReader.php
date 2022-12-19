@@ -1,10 +1,10 @@
 <?php
-namespace Lenne\Untisimport\Untis;
+namespace Untisimport\Untis;
 
-use \Lenne\Untisimport\Schedule\Lesson;
-use \Lenne\Untisimport\Schedule\Supervision;
-use \Lenne\Untisimport\Schedule\ILessonReader;
-use \Lenne\Untisimport\Schedule\ISupervisionReader;
+use Untisimport\Schedule\Lesson;
+use Untisimport\Schedule\Supervision;
+use Untisimport\Schedule\ILessonReader;
+use Untisimport\Schedule\ISupervisionReader;
 
 class UntisReader implements ILessonReader, ISupervisionReader
 {

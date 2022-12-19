@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Untisimport\Utils;
+namespace Untisimport\Utils;
 
 use Exception;
 

@@ -1,7 +1,7 @@
 <?php
-namespace Lenne\Untisimport;
+namespace Untisimport;
 
-use \Lenne\Untisimport\Untis\UntisReader;
+use Untisimport\Untis\UntisReader;
 
 class Factory
 {

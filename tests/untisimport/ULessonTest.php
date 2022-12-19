@@ -4,26 +4,27 @@ declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
 use Untisimport\Untis\WeekDay;
+use Untisimport\Untis\ULesson;
 
 final class ULessonTest extends TestCase
 {
     public function test_constructor_normal(): void
     {
-        $sut = new \Untisimport\Untis\ULesson("subject");
+        $sut = new ULesson("subject");
 
         $this->assertEquals("subject", $sut->subjectToken);
     }
 
     public function test_constructor_empty(): void
     {
-        $sut = new \Untisimport\Untis\ULesson();
+        $sut = new ULesson();
 
         $this->assertEquals("", $sut->subjectToken);
     }
 
     public function test_getClassKey_empty(): void
     {
-        $sut = new \Untisimport\Untis\ULesson("");
+        $sut = new ULesson("");
         $expected = "1-1-0-";
 
         $this->assertEquals($expected, $sut->getClassKey(1));
@@ -31,7 +32,7 @@ final class ULessonTest extends TestCase
 
     public function test_getTeacherKey_empty(): void
     {
-        $sut = new \Untisimport\Untis\ULesson("");
+        $sut = new ULesson("");
         $expected = "1-1-0-";
 
         $this->assertEquals($expected, $sut->getTeacherKey(1));
@@ -39,7 +40,7 @@ final class ULessonTest extends TestCase
 
     public function test_getClassKey_normal_2(): void
     {
-        $sut = new \Untisimport\Untis\ULesson("token");
+        $sut = new ULesson("token");
         $sut->weekDay = WeekDay::Friday;
         $sut->classHour = 2;
         $sut->classToken = "9/3";
@@ -50,7 +51,7 @@ final class ULessonTest extends TestCase
 
     public function test_getTeacherKey_normal_2(): void
     {
-        $sut = new \Untisimport\Untis\ULesson("token");
+        $sut = new ULesson("token");
         $sut->weekDay = WeekDay::Friday;
         $sut->classHour = 2;
         $sut->teacherToken = "hero";
@@ -73,7 +74,7 @@ final class ULessonTest extends TestCase
         string $classToken,
         string $weekCode
     ): void {
-        $sut = new \Untisimport\Untis\ULesson();
+        $sut = new ULesson();
         $result = $sut->readLine($input);
         $this->assertTrue($result);
         $this->assertEquals($teacherToken, $sut->teacherToken);
@@ -88,14 +89,14 @@ final class ULessonTest extends TestCase
 
     public function test_readLine_empty(): void
     {
-        $sut = new \Untisimport\Untis\ULesson();
+        $sut = new ULesson();
         $result = $sut->readLine("");
         $this->assertFalse($result);
     }
 
     public function test_readLine_error(): void
     {
-        $sut = new \Untisimport\Untis\ULesson();
+        $sut = new ULesson();
         $result = $sut->readLine("no tabs");
         $this->assertFalse($result);
     }
