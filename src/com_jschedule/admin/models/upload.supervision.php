@@ -39,12 +39,12 @@ class SupervisionHandler
     public function import(string $folder, string $encoding): int
     {
         // importing the supervisions
-        $reader = \Lenne\Untisimport\Factory::getSupervisionReader($folder, $encoding);
+        $reader = Untisimport\Factory::getSupervisionReader($folder, $encoding);
         $visions = $reader->readSupervisions();
         return $this->saveSupervisions($visions);
     }
 
-    private function insertSupervision(\Lenne\Untisimport\Schedule\Supervision &$item, string $hKey): bool
+    private function insertSupervision(Untisimport\Schedule\Supervision &$item, string $hKey): bool
     {
         $table = self::SUPERVISION_TABLE_NAME;
         // Get a db connection.
@@ -58,7 +58,7 @@ class SupervisionHandler
         return $result;
     }
 
-    private function updateSupervision(\Lenne\Untisimport\Schedule\Supervision &$item, int $id, string $hKey): bool
+    private function updateSupervision(Untisimport\Schedule\Supervision &$item, int $id, string $hKey): bool
     {
         $table = self::SUPERVISION_TABLE_NAME;
         // Get a db connection.        
@@ -77,7 +77,7 @@ class SupervisionHandler
         return $result;
     }
 
-    private function mapSupervisionToDbObject(\Lenne\Untisimport\Schedule\Supervision &$vision, string $hKey = null)
+    private function mapSupervisionToDbObject(Untisimport\Schedule\Supervision &$vision, string $hKey = null)
     {
         $result = new stdClass();
         if (isset($hKey)) {
@@ -174,7 +174,7 @@ class SupervisionHandler
         return $result;
     }
 
-    private function hashSupervision(\Lenne\Untisimport\Schedule\Supervision &$item): string
+    private function hashSupervision(Untisimport\Schedule\Supervision &$item): string
     {
         $date = $item->date->format('Y-m-d');
         $hour = $item->hour;

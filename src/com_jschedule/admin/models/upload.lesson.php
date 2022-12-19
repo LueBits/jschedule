@@ -39,7 +39,7 @@ class LessonHandler
         if ($folder == '') {
             return 0;
         }
-        $reader = \Lenne\Untisimport\Factory::getLessonReader($folder, $encoding, $this->readerParams);
+        $reader = Untisimport\Factory::getLessonReader($folder, $encoding, $this->readerParams);
         $lessons = $reader->readLessons();
         $reader = null;
         $this->filterLessons($lessons);
@@ -58,7 +58,7 @@ class LessonHandler
         return $result;
     }
 
-    private function insertTempLesson(\Lenne\Untisimport\Schedule\Lesson &$lesson): bool
+    private function insertTempLesson(Untisimport\Schedule\Lesson &$lesson): bool
     {
         $table = self::TMP_TABLE_NAME;
         // Get a db connection.
@@ -123,9 +123,9 @@ class LessonHandler
         return is_null($result) ? array() : $result;
     }
 
-    private function assignLesson(object &$row): \Lenne\Untisimport\Schedule\Lesson
+    private function assignLesson(object &$row): Untisimport\Schedule\Lesson
     {
-        $result = new \Lenne\Untisimport\Schedule\Lesson();
+        $result = new Untisimport\Schedule\Lesson();
         $result->date = date_create($row->date);
         $result->weekDay = date("w", strtotime($row->date));
         $result->hour = (int)$row->hour;
@@ -193,7 +193,7 @@ class LessonHandler
         return $result;
     }
 
-    private function compactTeacher(\Lenne\Untisimport\Schedule\Lesson &$a, \Lenne\Untisimport\Schedule\Lesson &$b): void
+    private function compactTeacher(Untisimport\Schedule\Lesson &$a, Untisimport\Schedule\Lesson &$b): void
     {
         assert($a);
         assert($b);
@@ -230,7 +230,7 @@ class LessonHandler
         return $result;
     }
 
-    private function equalsTeacher(\Lenne\Untisimport\Schedule\Lesson &$a, \Lenne\Untisimport\Schedule\Lesson &$b): bool
+    private function equalsTeacher(Untisimport\Schedule\Lesson &$a, Untisimport\Schedule\Lesson &$b): bool
     {
         assert($a);
         assert($b);
@@ -239,7 +239,7 @@ class LessonHandler
             $a->teacher->token == $b->teacher->token);
     }
 
-    private function updateLesson(\Lenne\Untisimport\Schedule\Lesson &$lesson, int $id, string $hKey, string $date, bool $important): bool
+    private function updateLesson(Untisimport\Schedule\Lesson &$lesson, int $id, string $hKey, string $date, bool $important): bool
     {
         $table = self::TABLE_NAME;
         // Get a db connection.
@@ -262,7 +262,7 @@ class LessonHandler
         return $result;
     }
 
-    private function insertLesson(\Lenne\Untisimport\Schedule\Lesson &$lesson, string $hKey): bool
+    private function insertLesson(Untisimport\Schedule\Lesson &$lesson, string $hKey): bool
     {
         $table = self::TABLE_NAME;
         // Get a db connection.
@@ -276,7 +276,7 @@ class LessonHandler
         return $result;
     }
 
-    private function mapLessonToDbObject(\Lenne\Untisimport\Schedule\Lesson &$lesson, string $hKey = null)
+    private function mapLessonToDbObject(Untisimport\Schedule\Lesson &$lesson, string $hKey = null)
     {
         $result = new stdClass();
         if (isset($hKey)) {
@@ -396,7 +396,7 @@ class LessonHandler
         return $result;
     }
 
-    private function hashLesson(\Lenne\Untisimport\Schedule\Lesson &$lesson): string
+    private function hashLesson(Untisimport\Schedule\Lesson &$lesson): string
     {
         $date = $lesson->date->format('Y-m-d');
         $hour = $lesson->hour;
