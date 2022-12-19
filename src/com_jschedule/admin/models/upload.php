@@ -1,6 +1,4 @@
 <?php
-    use Joomla\CMS\MVC\Model\ItemModel;
-    use Joomla\CMS\Component\ComponentHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -12,6 +10,9 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+use Joomla\CMS\MVC\Model\ItemModel;
+use Joomla\CMS\Component\ComponentHelper;
 
 jimport('joomla.html.parameter');
 

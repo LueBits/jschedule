@@ -1,10 +1,5 @@
 <?php
-    use Joomla\CMS\MVC\View\HtmlView;
-    use Joomla\CMS\Factory;
-    use Joomla\CMS\HTML\HTMLHelper;
-    use Joomla\CMS\Log\Log;
-    //use Joomla\CMS\Date\Date;
-
+    
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_JSchedule
@@ -15,6 +10,13 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+use Joomla\CMS\MVC\View\HtmlView;
+use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Log\Log;
+//use Joomla\CMS\Date\Date;
+use Joomla\CMS\Uri\Uri;
 
 require_once('MustacheFactory.php');
 
@@ -88,12 +90,12 @@ class JScheduleViewJSchedule extends HtmlView
         // Adding CSS files
         $document = Factory::getDocument();
         $options = array("version" => "auto");
-        $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/jschedule.css", $options);
-        $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/custom.css", $options);
+        $document->addStyleSheet(Uri::root() . "components/com_jschedule/css/jschedule.css", $options);
+        $document->addStyleSheet(Uri::root() . "components/com_jschedule/css/custom.css", $options);
 
         // Adding JS files
-        $document->AddScript(JURI::root() . "components/com_jschedule/js/scripts.js", $options);
-        $document->AddScript(JURI::root() . "components/com_jschedule/js/mustache/mustache.min.js", $options);
+        $document->AddScript(Uri::root() . "components/com_jschedule/js/scripts.js", $options);
+        $document->AddScript(Uri::root() . "components/com_jschedule/js/mustache/mustache.min.js", $options);
         $template = MustacheFactory::getHintTemplate();
         $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
         $template = MustacheFactory::getScheduleTemplate();

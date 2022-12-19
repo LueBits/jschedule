@@ -8,7 +8,7 @@
   <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
   <copyright>Copyright Info</copyright>
   <license>License Info</license>
-  <version>1.0.1-beta.21</version>
+  <version>1.0.1-beta.22</version>
   <description>COM_JSCHEDULE_XML_DESCRIPTION</description>
   <install>
     <!-- Runs on install -->
@@ -68,6 +68,8 @@
       <filename>controller.php</filename>
       <filename>access.xml</filename>
       <filename>config.xml</filename>
+      <folder>css</folder>
+      <folder>js</folder>
       <folder>language</folder>
       <folder>models</folder>
       <folder>sql</folder>

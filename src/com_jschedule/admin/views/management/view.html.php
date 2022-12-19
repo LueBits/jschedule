@@ -1,10 +1,4 @@
 <?php
-    use Joomla\CMS\HTML\HTMLHelper;
-    use Joomla\CMS\MVC\View\HtmlView;
-    use Joomla\CMS\Factory;
-    use Joomla\CMS\Helper\ContentHelper;
-    use Joomla\CMS\Language\Text;
-    use Joomla\CMS\Toolbar\ToolbarHelper;
     
 /**
  * @package     Joomla.Administrator
@@ -16,6 +10,14 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\MVC\View\HtmlView;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Helper\ContentHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Toolbar\ToolbarHelper;
+use Joomla\CMS\Uri\Uri;
 
 HTMLHelper::_('bootstrap.modal');
 /**
@@ -95,5 +97,9 @@ class JScheduleViewManagement extends HtmlView
     {
         $document = Factory::getDocument();
         $document->setTitle(Text::_('COM_JSCHEDULE_MANAGEMENT'));
+        $options = array("version" => "auto");
+        Text::script('COM_JSCHEDULE_SCHEDULES_UPLOAD_WRONG_FILE_TYPE');
+        $document->addStyleSheet(Uri::root() . "administrator/components/com_jschedule/css/jschedule.css", $options);
+        $document->AddScript(Uri::root() . "administrator/components/com_jschedule/js/scripts.js", $options);
     }
 }

@@ -1,10 +1,5 @@
 <?php
-    use Joomla\CMS\MVC\View\HtmlView;
-    use Joomla\CMS\Helper\ContentHelper;
-    use Joomla\CMS\Factory;
-    use Joomla\CMS\Language\Text;
-    use Joomla\CMS\Toolbar\ToolbarHelper;
-
+    
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_jschedule
@@ -15,6 +10,13 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+use Joomla\CMS\MVC\View\HtmlView;
+use Joomla\CMS\Helper\ContentHelper;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Toolbar\ToolbarHelper;
+use Joomla\CMS\Uri\Uri;
 
 /**
  * HelloWorld View
@@ -85,7 +87,7 @@ class JScheduleViewSchedule extends HtmlView
         }
 
         // $document = Factory::getDocument();
-        // $document->addScript(JURI::root() . "administrator/components/com_jschedule"
+        // $document->addScript(Uri::root() . "administrator/components/com_jschedule"
         //                                   . "/views/schedule/submitbutton.js", 
         //                                   array('version' => 'auto'));
         ToolbarHelper::title($title, 'schedule');

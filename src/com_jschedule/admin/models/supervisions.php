@@ -1,6 +1,4 @@
 <?php
-    use Joomla\CMS\MVC\Model\ListModel;
-    use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Administrator
@@ -11,6 +9,9 @@
  */
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+use Joomla\CMS\MVC\Model\ListModel;
+use Joomla\CMS\Factory;
 
 /**
  * HelloWorldList Model

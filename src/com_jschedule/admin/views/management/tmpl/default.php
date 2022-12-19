@@ -1,9 +1,5 @@
 <?php
 
-use Joomla\CMS\HTML\HTMLHelper;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\Version;
-
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_jschedule
@@ -15,9 +11,30 @@ use Joomla\CMS\Version;
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Version;
+
 HTMLHelper::_('formbehavior.chosen', 'select');
 
-?>
+$user = Factory::getUser();
+
+if (
+  $user->authorise('core.create', 'com_jschedule')
+  && $user->authorise('core.edit', 'com_jschedule')
+) : ?>
+  <?php echo HTMLHelper::_(
+    'bootstrap.renderModal',
+    'collapseModal',
+    [
+      'title' => Text::_('COM_JSCHEDULE_UPLOAD_TITLE'),
+      'footer' => $this->loadTemplate('batch_footer')
+    ],
+    $this->loadTemplate('batch_body')
+  ); ?>
+<?php endif; ?>
+
 <div class="modal hide fade" id="uploadModal">
   <div class="modal-header">
     <button type="button" role="presentation" class="close" data-dismiss="modal">x</button>
@@ -26,13 +43,16 @@ HTMLHelper::_('formbehavior.chosen', 'select');
   <div class="modal-body">
     <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload.process" method="POST">
       <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
-      <input type="file" id="file_upload" name="file_upload" />
-      <input type="submit" id="upload_button" name="upload_button" disabled value="<?= Text::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
-      <script>
+
+      <!-- File input field -->
+      <p><?= Text::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_SELECT_FILE') ?></p>
+      <input type="file" id="file_upload" name="file_upload" /> <!-- oninput="return fileValidation(event)" /> -->
+      <input type="submit" id="upload_button" name="upload_button" value="<?= Text::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
+      <!-- <script>
         file_upload.oninput = function() {
           upload_button.disabled = false;
         };
-      </script>
+      </script> -->
     </form>
   </div>
   <div class="modal-footer">
@@ -71,9 +91,9 @@ HTMLHelper::_('formbehavior.chosen', 'select');
       <?php echo JHtmlSidebar::render(); ?>
     </div>
     <div id="j-main-container" class="col-md-10">
-  <?php else : ?>
-    <div id="j-main-container" class="col-md-12">
-  <?php endif; ?>
+    <?php else : ?>
+      <div id="j-main-container" class="col-md-12">
+      <?php endif; ?>
       <div class="row-fluid">
         <div class="col-md-12">
 

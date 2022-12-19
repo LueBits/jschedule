@@ -1,6 +1,4 @@
 <?php
-    use Joomla\CMS\MVC\Controller\BaseController;
-    use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Administrator
@@ -12,6 +10,9 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
+
+use Joomla\CMS\MVC\Controller\BaseController;
+use Joomla\CMS\Factory;
 
 // Get an instance of the controller prefixed by HelloWorld
 $controller = BaseController::getInstance('JSchedule');
