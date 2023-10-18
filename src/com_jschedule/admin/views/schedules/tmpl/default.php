@@ -14,7 +14,7 @@ defined('_JEXEC') or die('Restricted Access');
 require_once(JPATH_COMPONENT_ADMINISTRATOR . "/helpers/utils.php");
 
 JHtml::_('formbehavior.chosen', 'select');
-
+define("MAX_FILE_SIZE", "5242880");
 $listOrder = $this->escape($this->filter_order);
 $listDirn  = $this->escape($this->filter_order_Dir);
 ?>
@@ -25,7 +25,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
   </div>
   <div class="modal-body">
     <form name="upload" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=upload&task=upload.process" method="POST">
-      <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
+      <input type="hidden" name="MAX_FILE_SIZE" value="<?= MAX_FILE_SIZE ?>" />
       <input type="file" id="file_upload" name="file_upload" />
       <input type="submit" id="upload_button" name="upload_button" disabled value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
       <script>
@@ -48,7 +48,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
   </div>
   <div class="modal-body">
     <form name="clear" enctype="multipart/form-data" action="index.php?option=com_jschedule&view=cleanup&task=cleanup.process" method="POST">
-      <input type="hidden" name="MAX_FILE_SIZE" value="30000" />
+      <input type="hidden" name="MAX_FILE_SIZE" value="<?= MAX_FILE_SIZE ?>" />
       <label for="del_date"><?= JText::_('COM_JSCHEDULE_SCHEDULES_CLEAR_DATE') ?></label>
       <input type="date" name="del_date" max="<?= $this->delDateMax ?>" id="del_date">
       <input type="submit" id="clear_button" name="clear_button" disabled value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_CLEAR') ?>">
