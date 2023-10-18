@@ -16,8 +16,11 @@ use Joomla\CMS\MVC\View\HtmlView;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
+use Joomla\CMS\Version;
 
 HTMLHelper::_('bootstrap.modal');
 /**
@@ -57,7 +60,9 @@ class JScheduleViewManagement extends HtmlView
 
         // Set the toolbar and number of found items
         $this->addToolBar();
-
+        if (Version::MAJOR_VERSION == 3 && !$tpl) {
+            $this->setLayout('default3') ;
+        }
         // Display the template
         parent::display($tpl);
 
@@ -77,11 +82,14 @@ class JScheduleViewManagement extends HtmlView
         $title = Text::_('COM_JSCHEDULE_MANAGEMENT');
 
         ToolbarHelper::title($title);
-
-        ToolbarHelper::modal('uploadModal', 'icon-upload', Text::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
-        if ($this->canDo->get('core.delete')) {
-            ToolbarHelper::modal('cleanupModal', 'icon-trash', Text::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
+        // with version, popup is used 
+        if (Version::MAJOR_VERSION == 3) {
+            ToolbarHelper::modal('uploadModal', 'icon-upload', Text::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_UNTIS'));
+            if ($this->canDo->get('core.delete')) {
+                ToolbarHelper::modal('cleanupModal', 'icon-trash', Text::_('COM_JSCHEDULE_SCHEDULES_DELETE_OLD'));
+            }
         }
+
         // Options button.
         if ($this->canDo->get('core.admin')) {
             ToolbarHelper::preferences('com_jschedule');
@@ -97,9 +105,5 @@ class JScheduleViewManagement extends HtmlView
     {
         $document = Factory::getDocument();
         $document->setTitle(Text::_('COM_JSCHEDULE_MANAGEMENT'));
-        $options = array("version" => "auto");
-        Text::script('COM_JSCHEDULE_SCHEDULES_UPLOAD_WRONG_FILE_TYPE');
-        $document->addStyleSheet(Uri::root() . "administrator/components/com_jschedule/css/jschedule.css", $options);
-        $document->AddScript(Uri::root() . "administrator/components/com_jschedule/js/scripts.js", $options);
     }
 }

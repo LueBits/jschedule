@@ -1,8 +1,8 @@
-param([String]$name, [String]$version = "")
+param([parameter(Mandatory = $true)][String]$name, [parameter(Mandatory = $false)][String]$version = "")
 Add-Type -assembly 'System.IO.Compression.FileSystem'
 [System.AppContext]::SetSwitch('Switch.System.IO.Compression.ZipFile.UseBackslash', $false)
 
-$patchManifest = $false
+$patchManifest = ($version.Length -gt 0)
 if ($version -eq "git") {
     $version = (GitVersion /showvariable SemVer)
     $patchManifest = $true

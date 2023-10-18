@@ -10,7 +10,7 @@
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
-use Joomla\CMS\MVC\Model\ItemModel;
+use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Factory;
 
 /**
@@ -18,7 +18,7 @@ use Joomla\CMS\Factory;
  *
  * @since  0.0.1
  */
-class JScheduleModelAdmin extends ItemModel
+class JScheduleModelAdmin extends BaseDatabaseModel
 {
     private const TABLE_SCHEDULES = '#__js_schedules';
     private const TABLE_HINTS = '#__js_hints';

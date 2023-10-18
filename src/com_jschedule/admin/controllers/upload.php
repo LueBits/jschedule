@@ -3,8 +3,7 @@
 
 /**
  * @package     Joomla.Administrator
- * @subpackage  com_helloworld
- *
+ * @subpackage  com_jschedule
  * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -16,7 +15,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Filesystem\File;
 use Joomla\CMS\Filesystem\Folder;
-    //use Joomla\CMS\Router\Route;
+//use Joomla\CMS\Router\Route;
+use Joomla\Archive\Zip;
     
 jimport('joomla.filesystem.file');
 
@@ -114,7 +114,7 @@ class JScheduleControllerUpload extends BaseController
 
     private function unzip($file, $target): bool
     {
-        $za = new JArchiveZip();
+        $za = new Zip();
         if (!$za->extract($file, $target)) {
             echo Text::_("ARCHIVE_IS_CORRUPT");
             return false;

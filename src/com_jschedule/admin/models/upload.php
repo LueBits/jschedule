@@ -11,8 +11,8 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use Joomla\CMS\MVC\Model\ItemModel;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 
 jimport('joomla.html.parameter');
 
@@ -24,7 +24,7 @@ require_once 'upload.lesson.php';
  *
  * @since  0.0.1
  */
-class JScheduleModelUpload extends ItemModel
+class JScheduleModelUpload extends BaseDatabaseModel
 {
     private string $encoding = "CP1252";
 
@@ -37,6 +37,7 @@ class JScheduleModelUpload extends ItemModel
         $params = ComponentHelper::getParams('com_jschedule');
         $enabled = $params->get('schedule_import_enabled', 0, 'int');
         if ($enabled) {
+            
             // import schedules
             $handler = new LessonHandler($params);
             $result += $handler->import($folder, $this->encoding);

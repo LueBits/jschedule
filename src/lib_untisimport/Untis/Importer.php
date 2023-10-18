@@ -1,4 +1,5 @@
 <?php
+
 namespace Untisimport\Untis;
 
 use Untisimport\Utils\TsvFileIterator;
@@ -6,12 +7,12 @@ use Untisimport\Utils\TsvFileIterator;
 class Importer
 {
     private string $encoding;
-    function __construct(string $encoding = "CP1252")
+    public function __construct(string $encoding = "CP1252")
     {
         $this->encoding = $encoding;
     }
 
-    function readClasses(string $classFile): array
+    public function readClasses(string $classFile): array
     {
         $classIt = new TsvFileIterator($classFile, $this->encoding);
         $classes = array();
@@ -24,7 +25,7 @@ class Importer
         return $classes;
     }
 
-    function readDates(string $dateFile): array
+    public function readDates(string $dateFile): array
     {
         $dateIt = new TsvFileIterator($dateFile, $this->encoding);
         $dates = array();
@@ -37,7 +38,7 @@ class Importer
         return $dates;
     }
 
-    function readSubjects(string $subjectFile): array
+    public function readSubjects(string $subjectFile): array
     {
         $subjectIt = new TsvFileIterator($subjectFile, $this->encoding);
         $subjects = array();
@@ -50,7 +51,7 @@ class Importer
         return $subjects;
     }
 
-    function readCorridors(string $corridorFile): array
+    public function readCorridors(string $corridorFile): array
     {
         $it = new TsvFileIterator($corridorFile, $this->encoding);
         $result = array();
@@ -63,7 +64,7 @@ class Importer
         return $result;
     }
 
-    function readRooms(string $roomFile): array
+    public function readRooms(string $roomFile): array
     {
         $roomIt = new TsvFileIterator($roomFile, $this->encoding);
         $rooms = array();
@@ -76,7 +77,7 @@ class Importer
         return $rooms;
     }
 
-    function readTeachers(string $teacherFile): array
+    public function readTeachers(string $teacherFile): array
     {
         $teacherIt = new TsvFileIterator($teacherFile, $this->encoding);
         $teachers = array();
@@ -89,7 +90,7 @@ class Importer
         return $teachers;
     }
 
-    function readLessons(string $lessonFile): array
+    public function readLessons(string $lessonFile): array
     {
         $lessonIt = new TsvFileIterator($lessonFile, $this->encoding);
         $lessons = array();
@@ -102,7 +103,7 @@ class Importer
         return $lessons;
     }
 
-    function readSupervisions(string $fileName): array
+    public function readSupervisions(string $fileName): array
     {
         $it = new TsvFileIterator($fileName, $this->encoding);
         $result = array();

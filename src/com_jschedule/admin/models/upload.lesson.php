@@ -12,6 +12,9 @@
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\Registry\Registry;
+use Joomla\Database\Exception\ExecutionFailureException;
 
 jimport('joomla.html.parameter');
 
@@ -24,7 +27,7 @@ class LessonHandler
 
     function __construct($params)
     {
-        $params = $params ?? new \Joomla\Registry\Registry();
+        $params = $params ?? new Registry();
         $this->readerParams = array();
         if ($params->get('event_filter_enabled', 0, 'int')) {
             $this->readerParams['filterCancelled'] = '1';
@@ -49,10 +52,10 @@ class LessonHandler
         $result = 0;
         foreach ($this->getTempDates() as $date) {
             $lessons = $this->loadTempLessons($date);
-            $zipped_lessons = $this->compressLessons($lessons);
+            $zippedLessons = $this->compressLessons($lessons);
             $lessons = null;
-            $result += $this->saveLessons($zipped_lessons);
-            $zipped_lessons = null;
+            $result += $this->saveLessons($zippedLessons);
+            $zippedLessons = null;
         }
         $this->clearTempLessons();
         return $result;
@@ -61,14 +64,22 @@ class LessonHandler
     private function insertTempLesson(Untisimport\Schedule\Lesson &$lesson): bool
     {
         $table = self::TMP_TABLE_NAME;
+
         // Get a db connection.
         $db = Factory::getDbo();
-
         // Create a new query object.
         $dbo = $this->mapLessonToDbObject($lesson);
-        $result = $db->insertObject($table, $dbo);
-        $dbo = null;
-        unset($db);
+        try {
+            $result = $db->insertObject($table, $dbo);
+        } catch (ExecutionFailureException $e) {
+            $app = Factory::getApplication();
+            $app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 'error');
+            $app->enqueueMessage(var_export($dbo, true), 'error');
+            return false;
+        } finally {
+            $dbo = null;
+            unset($db);
+        }
 
         return $result;
     }
@@ -158,13 +169,21 @@ class LessonHandler
         $query->delete($db->quoteName(self::TMP_TABLE_NAME));
         $db->setQuery($query);
 
-        return $db->execute();
+        try {
+            $result = $db->execute();
+        } catch (ExecutionFailureException $e) {
+            $app = Factory::getApplication();
+            $app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 'error');
+
+            return -1;
+        }
+        return $result;
     }
 
     /**
      * filters out items with same bock number and same data. So only one line per block is left.
-     * @param   object list of lessons
-     * @return  object list of lessons
+     * @param   Untisimport\Schedule\Lesson[] list of lessons
+     * @return  Untisimport\Schedule\Lesson[] list of lessons
      */
     private function compressLessons(array &$lessons): array
     {
@@ -254,10 +273,17 @@ class LessonHandler
         $dbo->hints = null;
         $dbo->changed_at = $changed;
         $db = Factory::getDbo();
-        $result = $db->updateObject($table, $dbo, 'id', false);
+        try {
+            $result = $db->updateObject($table, $dbo, 'id', false);
+        } catch (ExecutionFailureException $e) {
+            $app = Factory::getApplication();
+            $app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 'error');
 
-        $dbo = null;
-        unset($db);
+            return false;
+        } finally {
+            $dbo = null;
+            unset($db);
+        }
 
         return $result;
     }
@@ -268,11 +294,17 @@ class LessonHandler
         // Get a db connection.
         $db = Factory::getDbo();
         $dbo = $this->mapLessonToDbObject($lesson, $hKey);
-        $result = $db->insertObject($table, $dbo);
+        try {
+            $result = $db->insertObject($table, $dbo);
+        } catch (ExecutionFailureException $e) {
+            $app = Factory::getApplication();
+            $app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 'error');
 
-        $dbo = null;
-        unset($db);
-
+            return false;
+        } finally {
+            $dbo = null;
+            unset($db);
+        }
         return $result;
     }
 
@@ -356,7 +388,7 @@ class LessonHandler
 
         $result = 0;
         $today = (new \DateTime())->setTime(0, 0, 0);
-        for ($i=count($lessons)-1; $i >= 0 ; $i--) { 
+        for ($i = count($lessons) - 1; $i >= 0; $i--) {
             $lesson = &$lessons[$i];
             if ($today > $lesson->date) {
                 $result += 1;
