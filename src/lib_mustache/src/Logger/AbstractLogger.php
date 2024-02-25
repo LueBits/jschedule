@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Logger;
+namespace Mustache\Logger;
 
 /*
  * This file is part of Mustache.php.
@@ -19,7 +19,7 @@ namespace Lenne\Mustache\Logger;
  * reduce boilerplate code that a simple Logger that does the same thing with
  * messages regardless of the error level has to implement.
  */
-abstract class AbstractLogger implements \Lenne\Mustache\Logger
+abstract class AbstractLogger implements \Mustache\Logger
 {
     /**
      * System is unusable.
@@ -29,7 +29,7 @@ abstract class AbstractLogger implements \Lenne\Mustache\Logger
      */
     public function emergency($message, array $context = array())
     {
-        $this->log(\Lenne\Mustache\Logger::EMERGENCY, $message, $context);
+        $this->log(\Mustache\Logger::EMERGENCY, $message, $context);
     }
 
     /**
@@ -43,7 +43,7 @@ abstract class AbstractLogger implements \Lenne\Mustache\Logger
      */
     public function alert($message, array $context = array())
     {
-        $this->log(\Lenne\Mustache\Logger::ALERT, $message, $context);
+        $this->log(\Mustache\Logger::ALERT, $message, $context);
     }
 
     /**
@@ -56,7 +56,7 @@ abstract class AbstractLogger implements \Lenne\Mustache\Logger
      */
     public function critical($message, array $context = array())
     {
-        $this->log(\Lenne\Mustache\Logger::CRITICAL, $message, $context);
+        $this->log(\Mustache\Logger::CRITICAL, $message, $context);
     }
 
     /**
@@ -68,7 +68,7 @@ abstract class AbstractLogger implements \Lenne\Mustache\Logger
      */
     public function error($message, array $context = array())
     {
-        $this->log(\Lenne\Mustache\Logger::ERROR, $message, $context);
+        $this->log(\Mustache\Logger::ERROR, $message, $context);
     }
 
     /**
@@ -82,7 +82,7 @@ abstract class AbstractLogger implements \Lenne\Mustache\Logger
      */
     public function warning($message, array $context = array())
     {
-        $this->log(\Lenne\Mustache\Logger::WARNING, $message, $context);
+        $this->log(\Mustache\Logger::WARNING, $message, $context);
     }
 
     /**
@@ -93,7 +93,7 @@ abstract class AbstractLogger implements \Lenne\Mustache\Logger
      */
     public function notice($message, array $context = array())
     {
-        $this->log(\Lenne\Mustache\Logger::NOTICE, $message, $context);
+        $this->log(\Mustache\Logger::NOTICE, $message, $context);
     }
 
     /**
@@ -106,7 +106,7 @@ abstract class AbstractLogger implements \Lenne\Mustache\Logger
      */
     public function info($message, array $context = array())
     {
-        $this->log(\Lenne\Mustache\Logger::INFO, $message, $context);
+        $this->log(\Mustache\Logger::INFO, $message, $context);
     }
 
     /**
@@ -117,6 +117,6 @@ abstract class AbstractLogger implements \Lenne\Mustache\Logger
      */
     public function debug($message, array $context = array())
     {
-        $this->log(\Lenne\Mustache\Logger::DEBUG, $message, $context);
+        $this->log(\Mustache\Logger::DEBUG, $message, $context);
     }
 }
