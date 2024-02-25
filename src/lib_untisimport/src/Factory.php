@@ -1,11 +1,14 @@
 <?php
-namespace Untisimport;
+namespace Lenne\Untis\Import;
 
-use Untisimport\Untis\UntisReader;
+use Lenne\Untis\Import\Untis\UntisReader;
 
 class Factory
 {
-    public static function getLessonReader(string $untisFolder, string $encoding, array $params = null ) : Schedule\ILessonReader
+    public static function getLessonReader(
+            string $untisFolder,
+            string $encoding,
+            array $params = null ) : Schedule\ILessonReader
     {
         return new UntisReader($untisFolder, $encoding, $params);
     }

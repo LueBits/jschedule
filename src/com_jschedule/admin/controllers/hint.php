@@ -1,6 +1,8 @@
 <?php
 
-    use Joomla\CMS\MVC\Controller\FormController;
+defined('_JEXEC') or die;
+
+use Joomla\CMS\MVC\Controller\FormController;
 
 /**
  * @package     Joomla.Administrator

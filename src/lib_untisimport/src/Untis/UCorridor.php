@@ -1,7 +1,7 @@
 <?php
-namespace Untisimport\Untis;
+namespace Lenne\Untis\Import\Untis;
 
-class URoom
+class UCorridor
 {
   public string $token = '';
   public string $name = '';
@@ -28,7 +28,7 @@ class URoom
     return true;
   }
 
-  public function assign(URoom $other): void
+  public function assign(UCorridor $other): void
   {
     $this->token = $other->token ?? $this->token;
     $this->name = $other->name ?? $this->name;

@@ -1,9 +1,7 @@
 <?php
-    use Joomla\CMS\MVC\View\HtmlView;
-    use Joomla\CMS\Helper\ContentHelper;
-    use Joomla\CMS\Factory;
-    use Joomla\CMS\Language\Text;
-    use Joomla\CMS\Toolbar\ToolbarHelper;
+
+// No direct access to this file
+defined('_JEXEC') or die('Restricted access');
 
 /**
  * @package     Joomla.Administrator
@@ -13,11 +11,15 @@
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-// No direct access to this file
-defined('_JEXEC') or die('Restricted access');
+    use Joomla\CMS\MVC\View\HtmlView;
+    use Joomla\CMS\Helper\ContentHelper;
+    use Joomla\CMS\Factory;
+    use Joomla\CMS\Language\Text;
+    use Joomla\CMS\Toolbar\ToolbarHelper;
+
 
 /**
- * HelloWorld View
+ * JSchedule Hint View
  *
  * @since  0.0.1
  */

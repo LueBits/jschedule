@@ -1,7 +1,6 @@
 <?php
-    use Joomla\CMS\Router\Route;
-    use Joomla\CMS\Language\Text;
-    use Joomla\CMS\HTML\HTMLHelper;
+// No direct access
+defined('_JEXEC') or die('Restricted access');
 
 /**
  * @package     Joomla.Administrator
@@ -11,8 +10,9 @@
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-// No direct access
-defined('_JEXEC') or die('Restricted access');
+    use Joomla\CMS\Router\Route;
+    use Joomla\CMS\Language\Text;
+    use Joomla\CMS\HTML\HTMLHelper;
 
 ?>
 <form action="<?php echo Route::_('index.php?option=com_jschedule&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm">
