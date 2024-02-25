@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Cache;
+namespace Mustache\Cache;
 
 /*
  * This file is part of Mustache.php.
@@ -67,7 +67,7 @@ class FilesystemCache extends AbstractCache
         $fileName = $this->getCacheFilename($key);
 
         $this->log(
-            \Lenne\Mustache\Logger::DEBUG,
+            \Mustache\Logger::DEBUG,
             'Writing to template cache: "{fileName}"',
             array('fileName' => $fileName)
         );
@@ -92,7 +92,7 @@ class FilesystemCache extends AbstractCache
     /**
      * Create cache directory.
      *
-     * @throws \Lenne\Mustache\Exception\RuntimeException If unable to create directory
+     * @throws \Mustache\Exception\RuntimeException If unable to create directory
      *
      * @param string $fileName
      *
@@ -103,7 +103,7 @@ class FilesystemCache extends AbstractCache
         $dirName = dirname($fileName);
         if (!is_dir($dirName)) {
             $this->log(
-                \Lenne\Mustache\Logger::INFO,
+                \Mustache\Logger::INFO,
                 'Creating Mustache template cache directory: "{dirName}"',
                 array('dirName' => $dirName)
             );
@@ -111,7 +111,8 @@ class FilesystemCache extends AbstractCache
             @mkdir($dirName, 0777, true);
             // @codeCoverageIgnoreStart
             if (!is_dir($dirName)) {
-                throw new \Lenne\Mustache\Exception\RuntimeException(sprintf('Failed to create cache directory "%s".', $dirName));
+                throw new \Mustache\Exception\RuntimeException(
+                    sprintf('Failed to create cache directory "%s".', $dirName));
             }
             // @codeCoverageIgnoreEnd
         }
@@ -122,7 +123,7 @@ class FilesystemCache extends AbstractCache
     /**
      * Write cache file.
      *
-     * @throws \Lenne\Mustache\Exception\RuntimeException If unable to write file
+     * @throws \Mustache\Exception\RuntimeException If unable to write file
      *
      * @param string $fileName
      * @param string $value
@@ -132,7 +133,7 @@ class FilesystemCache extends AbstractCache
         $dirName = $this->buildDirectoryForFilename($fileName);
 
         $this->log(
-            \Lenne\Mustache\Logger::DEBUG,
+            \Mustache\Logger::DEBUG,
             'Caching compiled template to "{fileName}"',
             array('fileName' => $fileName)
         );
@@ -148,7 +149,7 @@ class FilesystemCache extends AbstractCache
 
             // @codeCoverageIgnoreStart
             $this->log(
-                \Lenne\Mustache\Logger::ERROR,
+                \Mustache\Logger::ERROR,
                 'Unable to rename Mustache temp cache file: "{tempName}" -> "{fileName}"',
                 array('tempName' => $tempFile, 'fileName' => $fileName)
             );
@@ -156,7 +157,7 @@ class FilesystemCache extends AbstractCache
         }
 
         // @codeCoverageIgnoreStart
-        throw new \Lenne\Mustache\Exception\RuntimeException(sprintf('Failed to write cache file "%s".', $fileName));
+        throw new \Mustache\Exception\RuntimeException(sprintf('Failed to write cache file "%s".', $fileName));
         // @codeCoverageIgnoreEnd
     }
 }

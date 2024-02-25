@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Cache;
+namespace Mustache\Cache;
 
 /*
  * This file is part of Mustache.php.
@@ -17,14 +17,14 @@ namespace Lenne\Mustache\Cache;
  *
  * @abstract
  */
-abstract class AbstractCache implements \Lenne\Mustache\Cache
+abstract class AbstractCache implements \Mustache\Cache
 {
     private $logger = null;
 
     /**
      * Get the current logger instance.
      *
-     * @return Mustache\Logger|Psr\Log\LoggerInterface
+     * @return \Mustache\Logger|Psr\Log\LoggerInterface
      */
     public function getLogger()
     {
@@ -34,12 +34,13 @@ abstract class AbstractCache implements \Lenne\Mustache\Cache
     /**
      * Set a logger instance.
      *
-     * @param Mustache\Logger|Psr\Log\LoggerInterface $logger
+     * @param \Mustache\Logger|Psr\Log\LoggerInterface $logger
      */
     public function setLogger($logger = null)
     {
-        if ($logger !== null && !($logger instanceof \Lenne\Mustache\Logger || is_a($logger, 'Psr\\Log\\LoggerInterface'))) {
-            throw new \Lenne\Mustache\Exception\InvalidArgumentException('Expected an instance of Mustache\Logger or Psr\\Log\\LoggerInterface.');
+        if ($logger !== null && !($logger instanceof \Mustache\Logger || is_a($logger, 'Psr\\Log\\LoggerInterface'))) {
+            throw new \Mustache\Exception\InvalidArgumentException(
+                'Expected an instance of Mustache\Logger or Psr\\Log\\LoggerInterface.');
         }
 
         $this->logger = $logger;
