@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache;
+namespace Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -24,8 +24,8 @@ namespace Lenne\Mustache;
  */
 class Engine
 {
-    const VERSION        = '2.13.0';
-    const SPEC_VERSION   = '1.1.2';
+    const VERSION        = '2.14.2';
+    const SPEC_VERSION   = '1.2.2';
 
     const PRAGMA_FILTERS      = 'FILTERS';
     const PRAGMA_BLOCKS       = 'BLOCKS';
@@ -92,10 +92,10 @@ class Engine
      *         'delimiters' => '<% %>',
      *
      *         // A Mustache template loader instance. Uses a StringLoader if not specified.
-     *         'loader' => new \Lenne\Mustache\Loader\FilesystemLoader(dirname(__FILE__).'/views'),
+     *         'loader' => new \Mustache\Loader_FilesystemLoader(dirname(__FILE__).'/views'),
      *
      *         // A Mustache loader instance for partials.
-     *         'partials_loader' => new \Lenne\Mustache\Loader\FilesystemLoader(dirname(__FILE__).'/views/partials'),
+     *         'partials_loader' => new \Mustache\Loader_FilesystemLoader(dirname(__FILE__).'/views/partials'),
      *
      *         // An array of Mustache partials. Useful for quick-and-dirty string template loading, but not as
      *         // efficient or lazy as a Filesystem (or database) loader.
@@ -122,7 +122,7 @@ class Engine
      *         // A Mustache Logger instance. No logging will occur unless this is set. Using a PSR-3 compatible
      *         // logging library -- such as Monolog -- is highly recommended. A simple stream logger implementation is
      *         // available as well:
-     *         'logger' => new \Lenne\Mustache\Logger\StreamLogger('php://stderr'),
+     *         'logger' => new \Mustache\Logger_StreamLogger('php://stderr'),
      *
      *         // Only treat Closure instances and invokable classes as callable. If true, values like
      *         // `array('ClassName', 'methodName')` and `array($classInstance, 'methodName')`, which are traditionally
@@ -133,10 +133,10 @@ class Engine
      *
      *         // Enable pragmas across all templates, regardless of the presence of pragma tags in the individual
      *         // templates.
-     *         'pragmas' => [Mustache\Engine::PRAGMA_FILTERS],
+     *         'pragmas' => [\Mustache\Engine::PRAGMA_FILTERS],
      *     );
      *
-     * @throws \Lenne\Mustache\Exception\InvalidArgumentException If `escape` option is not callable
+     * @throws \Mustache\Exception\InvalidArgumentException If `escape` option is not callable
      *
      * @param array $options (default: array())
      */
@@ -144,7 +144,8 @@ class Engine
     {
         if (isset($options['template_class_prefix'])) {
             if ((string) $options['template_class_prefix'] === '') {
-                throw new \Lenne\Mustache\Exception\InvalidArgumentException('Mustache Constructor "template_class_prefix" must not be empty');
+                throw new \Mustache\Exception\InvalidArgumentException(
+                    'Mustache Constructor "template_class_prefix" must not be empty');
             }
 
             $this->templateClassPrefix = $options['template_class_prefix'];
@@ -155,7 +156,7 @@ class Engine
 
             if (is_string($cache)) {
                 $mode  = isset($options['cache_file_mode']) ? $options['cache_file_mode'] : null;
-                $cache = new \Lenne\Mustache\Cache\FilesystemCache($cache, $mode);
+                $cache = new \Mustache\Cache\FilesystemCache($cache, $mode);
             }
 
             $this->setCache($cache);
@@ -183,7 +184,8 @@ class Engine
 
         if (isset($options['escape'])) {
             if (!is_callable($options['escape'])) {
-                throw new \Lenne\Mustache\Exception\InvalidArgumentException('Mustache Constructor "escape" option must be callable');
+                throw new \Mustache\Exception\InvalidArgumentException(
+                    'Mustache Constructor "escape" option must be callable');
             }
 
             $this->escape = $options['escape'];
@@ -212,7 +214,8 @@ class Engine
         if (isset($options['pragmas'])) {
             foreach ($options['pragmas'] as $pragma) {
                 if (!isset(self::$knownPragmas[$pragma])) {
-                    throw new \Lenne\Mustache\Exception\InvalidArgumentException(sprintf('Unknown pragma: "%s".', $pragma));
+                    throw new \Mustache\Exception\InvalidArgumentException(
+                        sprintf('Unknown pragma: "%s".', $pragma));
                 }
                 $this->pragmas[$pragma] = true;
             }
@@ -224,8 +227,8 @@ class Engine
      *
      * Equivalent to calling `$mustache->loadTemplate($template)->render($context);`
      *
-     * @see Mustache\Engine::loadTemplate
-     * @see Template::render
+     * @see \Mustache\Engine::loadTemplate
+     * @see \Mustache\Template::render
      *
      * @param string $template
      * @param mixed  $context  (default: array())
@@ -280,9 +283,9 @@ class Engine
     /**
      * Set the Mustache template Loader instance.
      *
-     * @param Loader $loader
+     * @param \Mustache\Loader $loader
      */
-    public function setLoader(Loader $loader)
+    public function setLoader(\Mustache\Loader $loader)
     {
         $this->loader = $loader;
     }
@@ -293,12 +296,12 @@ class Engine
      * If no Loader instance has been explicitly specified, this method will instantiate and return
      * a StringLoader instance.
      *
-     * @return Loader
+     * @return \Mustache\Loader
      */
     public function getLoader()
     {
         if (!isset($this->loader)) {
-            $this->loader = new \Lenne\Mustache\Loader\StringLoader();
+            $this->loader = new \Mustache\Loader\StringLoader();
         }
 
         return $this->loader;
@@ -307,9 +310,9 @@ class Engine
     /**
      * Set the Mustache partials Loader instance.
      *
-     * @param Loader $partialsLoader
+     * @param \Mustache\Loader $partialsLoader
      */
-    public function setPartialsLoader(Loader $partialsLoader)
+    public function setPartialsLoader(\Mustache\Loader $partialsLoader)
     {
         $this->partialsLoader = $partialsLoader;
     }
@@ -320,12 +323,12 @@ class Engine
      * If no Loader instance has been explicitly specified, this method will instantiate and return
      * an ArrayLoader instance.
      *
-     * @return Loader
+     * @return \Mustache\Loader
      */
     public function getPartialsLoader()
     {
         if (!isset($this->partialsLoader)) {
-            $this->partialsLoader = new \Lenne\Mustache\Loader\ArrayLoader();
+            $this->partialsLoader = new \Mustache\Loader\ArrayLoader();
         }
 
         return $this->partialsLoader;
@@ -334,18 +337,19 @@ class Engine
     /**
      * Set partials for the current partials Loader instance.
      *
-     * @throws \Lenne\Mustache\Exception\RuntimeException If the current Loader instance is immutable
+     * @throws \Mustache\Exception\RuntimeException If the current Loader instance is immutable
      *
      * @param array $partials (default: array())
      */
     public function setPartials(array $partials = array())
     {
         if (!isset($this->partialsLoader)) {
-            $this->partialsLoader = new \Lenne\Mustache\Loader\ArrayLoader();
+            $this->partialsLoader = new \Mustache\Loader\ArrayLoader();
         }
 
-        if (!$this->partialsLoader instanceof \Lenne\Mustache\Loader\MutableLoader) {
-            throw new \Lenne\Mustache\Exception\RuntimeException('Unable to set partials on an immutable Mustache Loader instance');
+        if (!$this->partialsLoader instanceof \Mustache\Loader\MutableLoader) {
+            throw new \Mustache\Exception\RuntimeException(
+                'Unable to set partials on an immutable Mustache Loader instance');
         }
 
         $this->partialsLoader->setTemplates($partials);
@@ -358,14 +362,14 @@ class Engine
      * any other valid Mustache context value. They will be prepended to the context stack, so they will be available in
      * any template loaded by this Mustache instance.
      *
-     * @throws \Lenne\Mustache\Exception\InvalidArgumentException if $helpers is not an array or Traversable
+     * @throws \Mustache\Exception\InvalidArgumentException if $helpers is not an array or Traversable
      *
      * @param array|Traversable $helpers
      */
     public function setHelpers($helpers)
     {
-        if (!is_array($helpers) && !$helpers instanceof Traversable) {
-            throw new \Lenne\Mustache\Exception\InvalidArgumentException('setHelpers expects an array of helpers');
+        if (!is_array($helpers) && !$helpers instanceof \Traversable) {
+            throw new \Mustache\Exception\InvalidArgumentException('setHelpers expects an array of helpers');
         }
 
         $this->getHelpers()->clear();
@@ -378,14 +382,14 @@ class Engine
     /**
      * Get the current set of Mustache helpers.
      *
-     * @see Engine::setHelpers
+     * @see \Mustache\Engine::setHelpers
      *
-     * @return \Lenne\Mustache\HelperCollection
+     * @return \Mustache\HelperCollection
      */
     public function getHelpers()
     {
         if (!isset($this->helpers)) {
-            $this->helpers = new \Lenne\Mustache\HelperCollection();
+            $this->helpers = new \Mustache\HelperCollection();
         }
 
         return $this->helpers;
@@ -394,7 +398,7 @@ class Engine
     /**
      * Add a new Mustache helper.
      *
-     * @see Mustache\Engine::setHelpers
+     * @see \Mustache\Engine::setHelpers
      *
      * @param string $name
      * @param mixed  $helper
@@ -407,7 +411,7 @@ class Engine
     /**
      * Get a Mustache helper by name.
      *
-     * @see Mustache\Engine::setHelpers
+     * @see \Mustache\Engine::setHelpers
      *
      * @param string $name
      *
@@ -421,7 +425,7 @@ class Engine
     /**
      * Check whether this Mustache instance has a helper.
      *
-     * @see Mustache\Engine::setHelpers
+     * @see \Mustache\Engine::setHelpers
      *
      * @param string $name
      *
@@ -435,7 +439,7 @@ class Engine
     /**
      * Remove a helper by name.
      *
-     * @see Mustache\Engine::setHelpers
+     * @see \Mustache\Engine::setHelpers
      *
      * @param string $name
      */
@@ -447,14 +451,15 @@ class Engine
     /**
      * Set the Mustache Logger instance.
      *
-     * @throws \Lenne\Mustache\Exception\InvalidArgumentException If logger is not an instance of Logger or Psr\Log\LoggerInterface
+     * @throws \Mustache\Exception\InvalidArgumentException If logger is not an instance of \Mustache\Logger or Psr\Log\LoggerInterface
      *
-     * @param Logger|Psr\Log\LoggerInterface $logger
+     * @param \Mustache\Logger|Psr\Log\LoggerInterface $logger
      */
     public function setLogger($logger = null)
     {
-        if ($logger !== null && !($logger instanceof Logger || is_a($logger, 'Psr\\Log\\LoggerInterface'))) {
-            throw new \Lenne\Mustache\Exception\InvalidArgumentException('Expected an instance of Logger or Psr\\Log\\LoggerInterface.');
+        if ($logger !== null && !($logger instanceof \Mustache\Logger || is_a($logger, 'Psr\\Log\\LoggerInterface'))) {
+            throw new \Mustache\Exception\InvalidArgumentException(
+                'Expected an instance of \Mustache\Logger or Psr\\Log\\LoggerInterface.');
         }
 
         if ($this->getCache()->getLogger() === null) {
@@ -467,7 +472,7 @@ class Engine
     /**
      * Get the current Mustache Logger instance.
      *
-     * @return Logger|Psr\Log\LoggerInterface
+     * @return \Mustache\Logger|Psr\Log\LoggerInterface
      */
     public function getLogger()
     {
@@ -477,9 +482,9 @@ class Engine
     /**
      * Set the Mustache Tokenizer instance.
      *
-     * @param Tokenizer $tokenizer
+     * @param \Mustache\Tokenizer $tokenizer
      */
-    public function setTokenizer(Tokenizer $tokenizer)
+    public function setTokenizer(\Mustache\Tokenizer $tokenizer)
     {
         $this->tokenizer = $tokenizer;
     }
@@ -489,12 +494,12 @@ class Engine
      *
      * If no Tokenizer instance has been explicitly specified, this method will instantiate and return a new one.
      *
-     * @return Tokenizer
+     * @return \Mustache\Tokenizer
      */
     public function getTokenizer()
     {
         if (!isset($this->tokenizer)) {
-            $this->tokenizer = new Tokenizer();
+            $this->tokenizer = new \Mustache\Tokenizer();
         }
 
         return $this->tokenizer;
@@ -503,9 +508,9 @@ class Engine
     /**
      * Set the Mustache Parser instance.
      *
-     * @param Parser $parser
+     * @param \Mustache\Parser $parser
      */
-    public function setParser(Parser $parser)
+    public function setParser(\Mustache\Parser $parser)
     {
         $this->parser = $parser;
     }
@@ -515,12 +520,12 @@ class Engine
      *
      * If no Parser instance has been explicitly specified, this method will instantiate and return a new one.
      *
-     * @return Parser
+     * @return \Mustache\Parser
      */
     public function getParser()
     {
         if (!isset($this->parser)) {
-            $this->parser = new Parser();
+            $this->parser = new \Mustache\Parser();
         }
 
         return $this->parser;
@@ -529,9 +534,9 @@ class Engine
     /**
      * Set the Mustache Compiler instance.
      *
-     * @param Compiler $compiler
+     * @param \Mustache\Compiler $compiler
      */
-    public function setCompiler(Compiler $compiler)
+    public function setCompiler(\Mustache\Compiler $compiler)
     {
         $this->compiler = $compiler;
     }
@@ -541,12 +546,12 @@ class Engine
      *
      * If no Compiler instance has been explicitly specified, this method will instantiate and return a new one.
      *
-     * @return Compiler
+     * @return \Mustache\Compiler
      */
     public function getCompiler()
     {
         if (!isset($this->compiler)) {
-            $this->compiler = new Compiler();
+            $this->compiler = new \Mustache\Compiler();
         }
 
         return $this->compiler;
@@ -555,9 +560,9 @@ class Engine
     /**
      * Set the Mustache Cache instance.
      *
-     * @param Cache $cache
+     * @param \Mustache\Cache $cache
      */
-    public function setCache(Cache $cache)
+    public function setCache(\Mustache\Cache $cache)
     {
         if (isset($this->logger) && $cache->getLogger() === null) {
             $cache->setLogger($this->getLogger());
@@ -571,12 +576,12 @@ class Engine
      *
      * If no Cache instance has been explicitly specified, this method will instantiate and return a new one.
      *
-     * @return Cache
+     * @return \Mustache\Cache
      */
     public function getCache()
     {
         if (!isset($this->cache)) {
-            $this->setCache(new \Lenne\Mustache\Cache\NoopCache());
+            $this->setCache(new \Mustache\Cache\NoopCache());
         }
 
         return $this->cache;
@@ -587,9 +592,9 @@ class Engine
      *
      * If 'cache_lambda_templates' is enabled, this is the default cache instance. Otherwise, it is a NoopCache.
      *
-     * @see Mustache\Engine::getCache
+     * @see \Mustache\Engine::getCache
      *
-     * @return Cache
+     * @return \Mustache\Cache
      */
     protected function getLambdaCache()
     {
@@ -598,7 +603,7 @@ class Engine
         }
 
         if (!isset($this->lambdaCache)) {
-            $this->lambdaCache = new \Lenne\Mustache\Cache\NoopCache();
+            $this->lambdaCache = new \Mustache\Cache\NoopCache();
         }
 
         return $this->lambdaCache;
@@ -610,7 +615,7 @@ class Engine
      * This method must be updated any time options are added which make it so
      * the same template could be parsed and compiled multiple different ways.
      *
-     * @param string|Source $source
+     * @param string|\Mustache\Source $source
      *
      * @return string Mustache Template class name
      */
@@ -629,7 +634,7 @@ class Engine
             'delimiters'      => $this->delimiters ? $this->delimiters : '{{ }}',
             'entityFlags'     => $this->entityFlags,
             'escape'          => isset($this->escape) ? 'custom' : 'default',
-            'key'             => ($source instanceof Source) ? $source->getKey() : 'source',
+            'key'             => ($source instanceof \Mustache\Source) ? $source->getKey() : 'source',
             'pragmas'         => $this->getPragmas(),
             'strictCallables' => $this->strictCallables,
             'version'         => self::VERSION,
@@ -639,7 +644,7 @@ class Engine
 
         // Template Source instances have already provided their own source key. For strings, just include the whole
         // source string in the md5 hash.
-        if (!$source instanceof Source) {
+        if (!$source instanceof \Mustache\Source) {
             $key .= "\n" . $source;
         }
 
@@ -651,7 +656,7 @@ class Engine
      *
      * @param string $name
      *
-     * @return Template
+     * @return \Mustache\Template
      */
     public function loadTemplate($name)
     {
@@ -666,24 +671,24 @@ class Engine
      *
      * @param string $name
      *
-     * @return Template
+     * @return \Mustache\Template
      */
     public function loadPartial($name)
     {
         try {
             if (isset($this->partialsLoader)) {
                 $loader = $this->partialsLoader;
-            } elseif (isset($this->loader) && !$this->loader instanceof \Lenne\Mustache\Loader\StringLoader) {
+            } elseif (isset($this->loader) && !$this->loader instanceof \Mustache\Loader\StringLoader) {
                 $loader = $this->loader;
             } else {
-                throw new \Lenne\Mustache\Exception\UnknownTemplateException($name);
+                throw new \Mustache\Exception\UnknownTemplateException($name);
             }
 
             return $this->loadSource($loader->load($name));
-        } catch (\Lenne\Mustache\Exception\UnknownTemplateException $e) {
+        } catch (\Mustache\Exception\UnknownTemplateException $e) {
             // If the named partial cannot be found, log then return null.
             $this->log(
-                Logger::WARNING,
+                \Mustache\Logger::WARNING,
                 'Partial not found: "{name}"',
                 array('name' => $e->getTemplateName())
             );
@@ -699,7 +704,7 @@ class Engine
      * @param string $source
      * @param string $delims (default: null)
      *
-     * @return Template
+     * @return \Mustache\Template
      */
     public function loadLambda($source, $delims = null)
     {
@@ -713,19 +718,19 @@ class Engine
     /**
      * Instantiate and return a Mustache Template instance by source.
      *
-     * Optionally provide a Cache instance. This is used internally by Mustache\Engine::loadLambda to respect
+     * Optionally provide a \Mustache\Cache instance. This is used internally by \Mustache\Engine::loadLambda to respect
      * the 'cache_lambda_templates' configuration option.
      *
-     * @see Mustache\Engine::loadTemplate
-     * @see Mustache\Engine::loadPartial
-     * @see Mustache\Engine::loadLambda
+     * @see \Mustache\Engine::loadTemplate
+     * @see \Mustache\Engine::loadPartial
+     * @see \Mustache\Engine::loadLambda
      *
-     * @param string|Source $source
-     * @param Cache         $cache  (default: null)
+     * @param string|\Mustache\Source $source
+     * @param \Mustache\Cache         $cache  (default: null)
      *
-     * @return Template
+     * @return \Mustache\Template
      */
-    private function loadSource($source, Cache $cache = null)
+    private function loadSource($source, \Mustache\Cache $cache = null)
     {
         $className = $this->getTemplateClassName($source);
 
@@ -742,7 +747,7 @@ class Engine
             }
 
             $this->log(
-                Logger::DEBUG,
+                \Mustache\Logger::DEBUG,
                 'Instantiating template: "{className}"',
                 array('className' => $className)
             );
@@ -756,7 +761,7 @@ class Engine
     /**
      * Helper method to tokenize a Mustache template.
      *
-     * @see Tokenizer::scan
+     * @see \Mustache\Tokenizer::scan
      *
      * @param string $source
      *
@@ -770,7 +775,7 @@ class Engine
     /**
      * Helper method to parse a Mustache template.
      *
-     * @see Parser::parse
+     * @see \Mustache\Parser::parse
      *
      * @param string $source
      *
@@ -787,9 +792,9 @@ class Engine
     /**
      * Helper method to compile a Mustache template.
      *
-     * @see Compiler::compile
+     * @see \Mustache\Compiler::compile
      *
-     * @param string|Source $source
+     * @param string|\Mustache\Source $source
      *
      * @return string generated Mustache template class code
      */
@@ -798,12 +803,12 @@ class Engine
         $name = $this->getTemplateClassName($source);
 
         $this->log(
-            Logger::INFO,
+            \Mustache\Logger::INFO,
             'Compiling template to "{className}" class',
             array('className' => $name)
         );
 
-        if ($source instanceof Source) {
+        if ($source instanceof \Mustache\Source) {
             $source = $source->getSource();
         }
         $tree = $this->parse($source);
@@ -811,7 +816,8 @@ class Engine
         $compiler = $this->getCompiler();
         $compiler->setPragmas($this->getPragmas());
 
-        return $compiler->compile($source, $tree, $name, isset($this->escape), $this->charset, $this->strictCallables, $this->entityFlags);
+        return $compiler->compile($source, $tree, $name, 
+            isset($this->escape), $this->charset, $this->strictCallables, $this->entityFlags);
     }
 
     /**

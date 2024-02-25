@@ -41,7 +41,11 @@ class Compiler
      *
      * @return string Generated PHP source code
      */
-    public function compile($source, array $tree, $name, $customEscape = false, $charset = 'UTF-8', $strictCallables = false, $entityFlags = ENT_COMPAT)
+    public function compile($source, array $tree, $name,
+                            $customEscape = false,
+                            $charset = 'UTF-8',
+                            $strictCallables = false,
+                            $entityFlags = ENT_COMPAT)
     {
         $this->pragmas         = $this->defaultPragmas;
         $this->sections        = array();
@@ -60,7 +64,7 @@ class Compiler
      * Enable pragmas across all templates, regardless of the presence of pragma
      * tags in the individual templates.
      *
-     * @internal Users should set global pragmas in Engine, not here :)
+     * @internal Users should set global pragmas in \Mustache\Engine, not here :)
      *
      * @param string[] $pragmas
      */
@@ -76,7 +80,7 @@ class Compiler
     /**
      * Helper function for walking the Mustache token parse tree.
      *
-     * @throws Exception_SyntaxException upon encountering unknown token types
+     * @throws \Mustache\Exception\SyntaxException upon encountering unknown token types
      *
      * @param array $tree  Parse tree of Mustache tokens
      * @param int   $level (default: 0)
@@ -88,95 +92,95 @@ class Compiler
         $code = '';
         $level++;
         foreach ($tree as $node) {
-            switch ($node[Tokenizer::TYPE]) {
-                case Tokenizer::T_PRAGMA:
-                    $this->pragmas[$node[Tokenizer::NAME]] = true;
+            switch ($node[\Mustache\Tokenizer::TYPE]) {
+                case \Mustache\Tokenizer::T_PRAGMA:
+                    $this->pragmas[$node[\Mustache\Tokenizer::NAME]] = true;
                     break;
 
-                case Tokenizer::T_SECTION:
+                case \Mustache\Tokenizer::T_SECTION:
                     $code .= $this->section(
-                        $node[Tokenizer::NODES],
-                        $node[Tokenizer::NAME],
-                        isset($node[Tokenizer::FILTERS]) ? $node[Tokenizer::FILTERS] : array(),
-                        $node[Tokenizer::INDEX],
-                        $node[Tokenizer::END],
-                        $node[Tokenizer::OTAG],
-                        $node[Tokenizer::CTAG],
+                        $node[\Mustache\Tokenizer::NODES],
+                        $node[\Mustache\Tokenizer::NAME],
+                        isset($node[\Mustache\Tokenizer::FILTERS]) ? $node[\Mustache\Tokenizer::FILTERS] : array(),
+                        $node[\Mustache\Tokenizer::INDEX],
+                        $node[\Mustache\Tokenizer::END],
+                        $node[\Mustache\Tokenizer::OTAG],
+                        $node[\Mustache\Tokenizer::CTAG],
                         $level
                     );
                     break;
 
-                case Tokenizer::T_INVERTED:
+                case \Mustache\Tokenizer::T_INVERTED:
                     $code .= $this->invertedSection(
-                        $node[Tokenizer::NODES],
-                        $node[Tokenizer::NAME],
-                        isset($node[Tokenizer::FILTERS]) ? $node[Tokenizer::FILTERS] : array(),
+                        $node[\Mustache\Tokenizer::NODES],
+                        $node[\Mustache\Tokenizer::NAME],
+                        isset($node[\Mustache\Tokenizer::FILTERS]) ? $node[\Mustache\Tokenizer::FILTERS] : array(),
                         $level
                     );
                     break;
 
-                case Tokenizer::T_PARTIAL:
+                case \Mustache\Tokenizer::T_PARTIAL:
                     $code .= $this->partial(
-                        $node[Tokenizer::NAME],
-                        isset($node[Tokenizer::INDENT]) ? $node[Tokenizer::INDENT] : '',
+                        $node[\Mustache\Tokenizer::NAME],
+                        isset($node[\Mustache\Tokenizer::INDENT]) ? $node[\Mustache\Tokenizer::INDENT] : '',
                         $level
                     );
                     break;
 
-                case Tokenizer::T_PARENT:
+                case \Mustache\Tokenizer::T_PARENT:
                     $code .= $this->parent(
-                        $node[Tokenizer::NAME],
-                        isset($node[Tokenizer::INDENT]) ? $node[Tokenizer::INDENT] : '',
-                        $node[Tokenizer::NODES],
+                        $node[\Mustache\Tokenizer::NAME],
+                        isset($node[\Mustache\Tokenizer::INDENT]) ? $node[\Mustache\Tokenizer::INDENT] : '',
+                        $node[\Mustache\Tokenizer::NODES],
                         $level
                     );
                     break;
 
-                case Tokenizer::T_BLOCK_ARG:
+                case \Mustache\Tokenizer::T_BLOCK_ARG:
                     $code .= $this->blockArg(
-                        $node[Tokenizer::NODES],
-                        $node[Tokenizer::NAME],
-                        $node[Tokenizer::INDEX],
-                        $node[Tokenizer::END],
-                        $node[Tokenizer::OTAG],
-                        $node[Tokenizer::CTAG],
+                        $node[\Mustache\Tokenizer::NODES],
+                        $node[\Mustache\Tokenizer::NAME],
+                        $node[\Mustache\Tokenizer::INDEX],
+                        $node[\Mustache\Tokenizer::END],
+                        $node[\Mustache\Tokenizer::OTAG],
+                        $node[\Mustache\Tokenizer::CTAG],
                         $level
                     );
                     break;
 
-                case Tokenizer::T_BLOCK_VAR:
+                case \Mustache\Tokenizer::T_BLOCK_VAR:
                     $code .= $this->blockVar(
-                        $node[Tokenizer::NODES],
-                        $node[Tokenizer::NAME],
-                        $node[Tokenizer::INDEX],
-                        $node[Tokenizer::END],
-                        $node[Tokenizer::OTAG],
-                        $node[Tokenizer::CTAG],
+                        $node[\Mustache\Tokenizer::NODES],
+                        $node[\Mustache\Tokenizer::NAME],
+                        $node[\Mustache\Tokenizer::INDEX],
+                        $node[\Mustache\Tokenizer::END],
+                        $node[\Mustache\Tokenizer::OTAG],
+                        $node[\Mustache\Tokenizer::CTAG],
                         $level
                     );
                     break;
 
-                case Tokenizer::T_COMMENT:
+                case \Mustache\Tokenizer::T_COMMENT:
                     break;
 
-                case Tokenizer::T_ESCAPED:
-                case Tokenizer::T_UNESCAPED:
-                case Tokenizer::T_UNESCAPED_2:
+                case \Mustache\Tokenizer::T_ESCAPED:
+                case \Mustache\Tokenizer::T_UNESCAPED:
+                case \Mustache\Tokenizer::T_UNESCAPED_2:
                     $code .= $this->variable(
-                        $node[Tokenizer::NAME],
-                        isset($node[Tokenizer::FILTERS]) ? $node[Tokenizer::FILTERS] : array(),
-                        $node[Tokenizer::TYPE] === Tokenizer::T_ESCAPED,
+                        $node[\Mustache\Tokenizer::NAME],
+                        isset($node[\Mustache\Tokenizer::FILTERS]) ? $node[\Mustache\Tokenizer::FILTERS] : array(),
+                        $node[\Mustache\Tokenizer::TYPE] === \Mustache\Tokenizer::T_ESCAPED,
                         $level
                     );
                     break;
 
-                case Tokenizer::T_TEXT:
-                    $code .= $this->text($node[Tokenizer::VALUE], $level);
+                case \Mustache\Tokenizer::T_TEXT:
+                    $code .= $this->text($node[\Mustache\Tokenizer::VALUE], $level);
                     break;
 
                 default:
-                    throw new Exception\SyntaxException(
-                        sprintf('Unknown token type: %s', $node[Tokenizer::TYPE]), $node);
+                    throw new \Mustache\Exception\SyntaxException(
+                        sprintf('Unknown token type: %s', $node[\Mustache\Tokenizer::TYPE]), $node);
             }
         }
 
@@ -185,13 +189,13 @@ class Compiler
 
     const KLASS = '<?php
 
-        class %s extends Template
+        class %s extends \Mustache\Template
         {
             private $lambdaHelper;%s
 
-            public function renderInternal(Context $context, $indent = \'\')
+            public function renderInternal(\Mustache\Context $context, $indent = \'\')
             {
-                $this->lambdaHelper = new LambdaHelper($this->mustache, $context);
+                $this->lambdaHelper = new \Mustache\LambdaHelper($this->mustache, $context);
                 $buffer = \'\';
         %s
 
@@ -203,9 +207,9 @@ class Compiler
 
     const KLASS_NO_LAMBDAS = '<?php
 
-        class %s extends Template
+        class %s extends \Mustache\Template
         {%s
-            public function renderInternal(Context $context, $indent = \'\')
+            public function renderInternal(\Mustache\Context $context, $indent = \'\')
             {
                 $buffer = \'\';
         %s
@@ -327,7 +331,7 @@ class Compiler
     ';
 
     const SECTION = '
-        private function section%s(Context $context, $indent, $value)
+        private function section%s(\Mustache\Context $context, $indent, $value)
         {
             $buffer = \'\';
 
@@ -385,7 +389,8 @@ class Compiler
         $key = ucfirst(md5($delims . "\n" . $source));
 
         if (!isset($this->sections[$key])) {
-            $this->sections[$key] = sprintf($this->prepare(self::SECTION), $key, $callable, $source, $helper, $delims, $this->walk($nodes, 2));
+            $this->sections[$key] = sprintf(
+                $this->prepare(self::SECTION), $key, $callable, $source, $helper, $delims, $this->walk($nodes, 2));
         }
 
         $method  = $this->getFindMethod($id);
@@ -418,7 +423,8 @@ class Compiler
         $id      = var_export($id, true);
         $filters = $this->getFilters($filters, $level);
 
-        return sprintf($this->prepare(self::INVERTED_SECTION, $level), $method, $id, $filters, $this->walk($nodes, $level));
+        return sprintf($this->prepare(
+            self::INVERTED_SECTION, $level), $method, $id, $filters, $this->walk($nodes, $level));
     }
 
     const PARTIAL_INDENT = ', $indent . %s';
@@ -501,7 +507,7 @@ class Compiler
      */
     private static function onlyBlockArgs(array $node)
     {
-        return $node[Tokenizer::TYPE] === Tokenizer::T_BLOCK_ARG;
+        return $node[\Mustache\Tokenizer::TYPE] === \Mustache\Tokenizer::T_BLOCK_ARG;
     }
 
     const VARIABLE = '
@@ -532,7 +538,7 @@ class Compiler
     const FILTER = '
         $filter = $context->%s(%s);
         if (!(%s)) {
-            throw new Exception_UnknownFilterException(%s);
+            throw new \Mustache\Exception\UnknownFilterException(%s);
         }
         $value = call_user_func($filter, $value);%s
     ';
@@ -557,7 +563,8 @@ class Compiler
         $callable = $this->getCallable('$filter');
         $msg      = var_export($name, true);
 
-        return sprintf($this->prepare(self::FILTER, $level), $method, $filter, $callable, $msg, $this->getFilters($filters, $level));
+        return sprintf($this->prepare(
+            self::FILTER, $level), $method, $filter, $callable, $msg, $this->getFilters($filters, $level));
     }
 
     const LINE = '$buffer .= "\n";';
@@ -619,7 +626,8 @@ class Compiler
             return sprintf(self::CUSTOM_ESCAPE, $value);
         }
 
-        return sprintf(self::DEFAULT_ESCAPE, $value, var_export($this->entityFlags, true), var_export($this->charset, true));
+        return sprintf(self::DEFAULT_ESCAPE, 
+            $value, var_export($this->entityFlags, true), var_export($this->charset, true));
     }
 
     /**
@@ -627,9 +635,9 @@ class Compiler
      *
      * The return value will be one of `find`, `findDot`, `findAnchoredDot` or `last`.
      *
-     * @see Context::find
-     * @see Context::findDot
-     * @see Context::last
+     * @see \Mustache\Context::find
+     * @see \Mustache\Context::findDot
+     * @see \Mustache\Context::last
      *
      * @param string $id Variable name
      *
@@ -641,7 +649,8 @@ class Compiler
             return 'last';
         }
 
-        if (isset($this->pragmas[Engine::PRAGMA_ANCHORED_DOT]) && $this->pragmas[Engine::PRAGMA_ANCHORED_DOT]) {
+        if (isset($this->pragmas[\Mustache\Engine::PRAGMA_ANCHORED_DOT]) 
+            && $this->pragmas[\Mustache\Engine::PRAGMA_ANCHORED_DOT]) {
             if (substr($id, 0, 1) === '.') {
                 return 'findAnchoredDot';
             }

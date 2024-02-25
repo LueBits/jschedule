@@ -1,5 +1,4 @@
 <?php
-
 namespace Mustache;
 
 /*
@@ -86,30 +85,35 @@ class Tokenizer
     /**
      * Scan and tokenize template source.
      *
-     * @throws \Lenne\Mustache\Exception\SyntaxException when mismatched section tags are encountered
-     * @throws \Lenne\Mustache\Exception\InvalidArgumentException when $delimiters string is invalid
+     * @throws \Mustache\Exception\SyntaxException when mismatched section tags are encountered
+     * @throws \Mustache\Exception\InvalidArgumentException when $delimiters string is invalid
      *
      * @param string $text       Mustache template source to tokenize
-     * @param string $delimiters Optionally, pass initial opening and closing delimiters (default: null)
+     * @param string $delimiters Optionally, pass initial opening and closing delimiters (default: empty string)
      *
      * @return array Set of Mustache tokens
      */
-    public function scan($text, $delimiters = null)
+    public function scan($text, $delimiters = '')
     {
         // Setting mbstring.func_overload makes things *really* slow.
         // Let's do everyone a favor and scan this string as ASCII instead.
         //
+        // The INI directive was removed in PHP 8.0 so we don't need to check there (and can drop it
+        // when we remove support for older versions of PHP).
+        //
         // @codeCoverageIgnoreStart
         $encoding = null;
-        if (function_exists('mb_internal_encoding') && ini_get('mbstring.func_overload') & 2) {
-            $encoding = mb_internal_encoding();
-            mb_internal_encoding('ASCII');
+        if (version_compare(PHP_VERSION, '8.0.0', '<')) {
+            if (function_exists('mb_internal_encoding') && ini_get('mbstring.func_overload') & 2) {
+                $encoding = mb_internal_encoding();
+                mb_internal_encoding('ASCII');
+            }
         }
         // @codeCoverageIgnoreEnd
 
         $this->reset();
 
-        if ($delimiters = trim($delimiters)) {
+        if (is_string($delimiters) && $delimiters = trim($delimiters)) {
             $this->setDelimiters($delimiters);
         }
 
@@ -168,7 +172,8 @@ class Tokenizer
                             self::OTAG  => $this->otag,
                             self::CTAG  => $this->ctag,
                             self::LINE  => $this->line,
-                            self::INDEX => ($this->tagType === self::T_END_SECTION) ? $this->seenTag - $this->otagLen : $i + $this->ctagLen,
+                            self::INDEX => ($this->tagType === self::T_END_SECTION)
+                                ? $this->seenTag - $this->otagLen : $i + $this->ctagLen,
                         );
 
                         if ($this->tagType === self::T_UNESCAPED) {
@@ -183,7 +188,7 @@ class Tokenizer
                                         $token[self::LINE]
                                     );
 
-                                    throw new \Lenne\Mustache\Exception\SyntaxException($msg, $token);
+                                    throw new \Mustache\Exception\SyntaxException($msg, $token);
                                 }
                             } else {
                                 $lastName = $token[self::NAME];
@@ -196,7 +201,7 @@ class Tokenizer
                                         $token[self::LINE]
                                     );
 
-                                    throw new \Lenne\Mustache\Exception\SyntaxException($msg, $token);
+                                    throw new \Mustache\Exception\SyntaxException($msg, $token);
                                 }
                             }
                         }
@@ -210,6 +215,10 @@ class Tokenizer
                     }
                     break;
             }
+        }
+
+        if ($this->state !== self::IN_TEXT) {
+            $this->throwUnclosedTagException();
         }
 
         $this->flushBuffer();
@@ -263,7 +272,7 @@ class Tokenizer
     /**
      * Change the current Mustache delimiters. Set new `otag` and `ctag` values.
      *
-     * @throws \Lenne\Mustache\Exception\SyntaxException when delimiter string is invalid
+     * @throws \Mustache\Exception\SyntaxException when delimiter string is invalid
      *
      * @param string $text  Mustache template source
      * @param int    $index Current tokenizer index
@@ -276,6 +285,10 @@ class Tokenizer
         $close      = '=' . $this->ctag;
         $closeIndex = strpos($text, $close, $index);
 
+        if ($closeIndex === false) {
+            $this->throwUnclosedTagException();
+        }
+
         $token = array(
             self::TYPE => self::T_DELIM_CHANGE,
             self::LINE => $this->line,
@@ -283,8 +296,8 @@ class Tokenizer
 
         try {
             $this->setDelimiters(trim(substr($text, $startIndex, $closeIndex - $startIndex)));
-        } catch (\Lenne\Mustache\Exception\InvalidArgumentException $e) {
-            throw new \Lenne\Mustache\Exception\SyntaxException($e->getMessage(), $token);
+        } catch (\Mustache\Exception\InvalidArgumentException $e) {
+            throw new \Mustache\Exception\SyntaxException($e->getMessage(), $token);
         }
 
         $this->tokens[] = $token;
@@ -295,14 +308,14 @@ class Tokenizer
     /**
      * Set the current Mustache `otag` and `ctag` delimiters.
      *
-     * @throws \Lenne\Mustache\Exception\InvalidArgumentException when delimiter string is invalid
+     * @throws \Mustache\Exception\InvalidArgumentException when delimiter string is invalid
      *
      * @param string $delimiters
      */
     private function setDelimiters($delimiters)
     {
         if (!preg_match('/^\s*(\S+)\s+(\S+)\s*$/', $delimiters, $matches)) {
-            throw new \Lenne\Mustache\Exception\InvalidArgumentException(sprintf('Invalid delimiters: %s', $delimiters));
+            throw new \Mustache\Exception\InvalidArgumentException(sprintf('Invalid delimiters: %s', $delimiters));
         }
 
         list($_, $otag, $ctag) = $matches;
@@ -330,6 +343,10 @@ class Tokenizer
     private function addPragma($text, $index)
     {
         $end    = strpos($text, $this->ctag, $index);
+        if ($end === false) {
+            $this->throwUnclosedTagException();
+        }
+
         $pragma = trim(substr($text, $index + 2, $end - $index - 2));
 
         // Pragmas are hoisted to the front of the template.
@@ -340,5 +357,24 @@ class Tokenizer
         ));
 
         return $end + $this->ctagLen - 1;
+    }
+
+    private function throwUnclosedTagException()
+    {
+        $name = trim($this->buffer);
+        if ($name !== '') {
+            $msg = sprintf('Unclosed tag: %s on line %d', $name, $this->line);
+        } else {
+            $msg = sprintf('Unclosed tag on line %d', $this->line);
+        }
+
+        throw new \Mustache\Exception\SyntaxException($msg, array(
+            self::TYPE  => $this->tagType,
+            self::NAME  => $name,
+            self::OTAG  => $this->otag,
+            self::CTAG  => $this->ctag,
+            self::LINE  => $this->line,
+            self::INDEX => $this->seenTag - $this->otagLen,
+        ));
     }
 }

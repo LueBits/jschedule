@@ -1,6 +1,5 @@
 <?php
-
-namespace Lenne\Mustache;
+namespace Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -117,7 +116,7 @@ abstract class Template
     {
         switch (gettype($value)) {
             case 'object':
-                return $value instanceof Traversable;
+                return $value instanceof \Traversable;
 
             case 'array':
                 $i = 0;

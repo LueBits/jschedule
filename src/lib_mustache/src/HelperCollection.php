@@ -1,6 +1,6 @@
 <?php
 
-namespace Lenne\Mustache;
+namespace Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -23,7 +23,7 @@ class HelperCollection
      *
      * Optionally accepts an array (or Traversable) of `$name => $helper` pairs.
      *
-     * @throws \Lenne\Mustache\Exception\InvalidArgumentException if the $helpers argument isn't an array or Traversable
+     * @throws \Mustache\Exception\InvalidArgumentException if the $helpers argument isn't an array or Traversable
      *
      * @param array|Traversable $helpers (default: null)
      */
@@ -33,8 +33,9 @@ class HelperCollection
             return;
         }
 
-        if (!is_array($helpers) && !$helpers instanceof Traversable) {
-            throw new \Lenne\Mustache\Exception\InvalidArgumentException('HelperCollection constructor expects an array of helpers');
+        if (!is_array($helpers) && !$helpers instanceof \Traversable) {
+            throw new \Mustache\Exception\InvalidArgumentException(
+                'HelperCollection constructor expects an array of helpers');
         }
 
         foreach ($helpers as $name => $helper) {
@@ -83,7 +84,7 @@ class HelperCollection
     /**
      * Get a helper by name.
      *
-     * @throws \Lenne\Mustache\Exception\UnknownHelperException If helper does not exist
+     * @throws \Mustache\Exception\UnknownHelperException If helper does not exist
      *
      * @param string $name
      *
@@ -92,7 +93,7 @@ class HelperCollection
     public function get($name)
     {
         if (!$this->has($name)) {
-            throw new \Lenne\Mustache\Exception\UnknownHelperException($name);
+            throw new \Mustache\Exception\UnknownHelperException($name);
         }
 
         return $this->helpers[$name];
@@ -139,14 +140,14 @@ class HelperCollection
     /**
      * Check whether a given helper is present in the collection.
      *
-     * @throws \Lenne\Mustache\Exception\UnknownHelperException if the requested helper is not present
+     * @throws \Mustache\Exception\UnknownHelperException if the requested helper is not present
      *
      * @param string $name
      */
     public function remove($name)
     {
         if (!$this->has($name)) {
-            throw new \Lenne\Mustache\Exception\UnknownHelperException($name);
+            throw new \Mustache\Exception\UnknownHelperException($name);
         }
 
         unset($this->helpers[$name]);

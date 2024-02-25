@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache;
+namespace Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -151,7 +151,7 @@ class Context
      *
      * @see Mustache\Context::findDot
      *
-     * @throws \Lenne\Mustache\Exception\InvalidArgumentException if given an invalid anchored dot $id
+     * @throws \Mustache\Exception\InvalidArgumentException if given an invalid anchored dot $id
      *
      * @param string $id Dotted variable selector
      *
@@ -162,7 +162,8 @@ class Context
         $chunks = explode('.', $id);
         $first  = array_shift($chunks);
         if ($first !== '') {
-            throw new \Lenne\Mustache\Exception\InvalidArgumentException(sprintf('Unexpected id for findAnchoredDot: %s', $id));
+            throw new \Mustache\Exception\InvalidArgumentException(
+                sprintf('Unexpected id for findAnchoredDot: %s', $id));
         }
 
         $value  = $this->last();
@@ -213,7 +214,7 @@ class Context
 
             switch (gettype($frame)) {
                 case 'object':
-                    if (!($frame instanceof Closure)) {
+                    if (!($frame instanceof \Closure)) {
                         // Note that is_callable() *will not work here*
                         // See https://github.com/bobthecow/mustache.php/wiki/Magic-Methods
                         if (method_exists($frame, $id)) {
@@ -224,7 +225,7 @@ class Context
                             return $frame->$id;
                         }
 
-                        if ($frame instanceof ArrayAccess && isset($frame[$id])) {
+                        if ($frame instanceof \ArrayAccess && isset($frame[$id])) {
                             return $frame[$id];
                         }
                     }
