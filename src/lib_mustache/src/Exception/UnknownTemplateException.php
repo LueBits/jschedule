@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Exception;
+namespace Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -13,7 +13,7 @@ namespace Lenne\Mustache\Exception;
 /**
  * Unknown template exception.
  */
-class UnknownTemplateException extends \InvalidArgumentException implements \Lenne\Mustache\Exception
+class UnknownTemplateException extends \InvalidArgumentException implements \Mustache\Exception
 {
     protected $templateName;
 
@@ -21,7 +21,7 @@ class UnknownTemplateException extends \InvalidArgumentException implements \Len
      * @param string    $templateName
      * @param Exception $previous
      */
-    public function __construct($templateName, Exception $previous = null)
+    public function __construct($templateName, \Exception $previous = null)
     {
         $this->templateName = $templateName;
         $message = sprintf('Unknown template: %s', $templateName);

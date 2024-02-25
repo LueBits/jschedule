@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Exception;
+namespace Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -13,7 +13,7 @@ namespace Lenne\Mustache\Exception;
 /**
  * Invalid argument exception.
  */
-class InvalidArgumentException extends \InvalidArgumentException implements \Lenne\Mustache\Exception
+class InvalidArgumentException extends \InvalidArgumentException implements \Mustache\Exception
 {
     // This space intentionally left blank.
 }

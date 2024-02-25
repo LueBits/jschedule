@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Exception;
+namespace Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -13,7 +13,7 @@ namespace Lenne\Mustache\Exception;
 /**
  * Unknown helper exception.
  */
-class UnknownHelperException extends \InvalidArgumentException implements \Lenne\Mustache\Exception
+class UnknownHelperException extends \InvalidArgumentException implements \Mustache\Exception
 {
     protected $helperName;
 
@@ -21,7 +21,7 @@ class UnknownHelperException extends \InvalidArgumentException implements \Lenne
      * @param string    $helperName
      * @param Exception $previous
      */
-    public function __construct($helperName, Exception $previous = null)
+    public function __construct($helperName, \Exception $previous = null)
     {
         $this->helperName = $helperName;
         $message = sprintf('Unknown helper: %s', $helperName);

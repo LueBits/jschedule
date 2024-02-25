@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache;
+namespace Mustache;
 
 /*
  * This file is part of Mustache.php.
@@ -76,7 +76,7 @@ class Compiler
     /**
      * Helper function for walking the Mustache token parse tree.
      *
-     * @throws Mustache\Exception\SyntaxException upon encountering unknown token types
+     * @throws Exception_SyntaxException upon encountering unknown token types
      *
      * @param array $tree  Parse tree of Mustache tokens
      * @param int   $level (default: 0)
@@ -175,7 +175,8 @@ class Compiler
                     break;
 
                 default:
-                    throw new \Lenne\Mustache\Exception\SyntaxException(sprintf('Unknown token type: %s', $node[Tokenizer::TYPE]), $node);
+                    throw new Exception\SyntaxException(
+                        sprintf('Unknown token type: %s', $node[Tokenizer::TYPE]), $node);
             }
         }
 
@@ -184,13 +185,13 @@ class Compiler
 
     const KLASS = '<?php
 
-        class %s extends \Lenne\Mustache\Template
+        class %s extends Template
         {
             private $lambdaHelper;%s
 
-            public function renderInternal(\Lenne\Mustache\Context $context, $indent = \'\')
+            public function renderInternal(Context $context, $indent = \'\')
             {
-                $this->lambdaHelper = new \Lenne\Mustache\LambdaHelper($this->mustache, $context);
+                $this->lambdaHelper = new LambdaHelper($this->mustache, $context);
                 $buffer = \'\';
         %s
 
@@ -202,9 +203,9 @@ class Compiler
 
     const KLASS_NO_LAMBDAS = '<?php
 
-        class %s extends \Lenne\Mustache\Template
+        class %s extends Template
         {%s
-            public function renderInternal(\Lenne\Mustache\Context $context, $indent = \'\')
+            public function renderInternal(Context $context, $indent = \'\')
             {
                 $buffer = \'\';
         %s
@@ -287,7 +288,6 @@ class Compiler
     private function blockArg($nodes, $id, $start, $end, $otag, $ctag, $level)
     {
         $key = $this->block($nodes);
-        $keystr = var_export($key, true);
         $id = var_export($id, true);
 
         return sprintf($this->prepare(self::BLOCK_ARG, $level), $id, $key);
@@ -322,24 +322,23 @@ class Compiler
     }
 
     const SECTION_CALL = '
-        // %s section
         $value = $context->%s(%s);%s
         $buffer .= $this->section%s($context, $indent, $value);
     ';
 
     const SECTION = '
-        private function section%s(\Lenne\Mustache\Context $context, $indent, $value)
+        private function section%s(Context $context, $indent, $value)
         {
             $buffer = \'\';
 
             if (%s) {
                 $source = %s;
-                $result = call_user_func($value, $source, %s);
+                $result = (string) call_user_func($value, $source, %s);
                 if (strpos($result, \'{{\') === false) {
                     $buffer .= $result;
                 } else {
                     $buffer .= $this->mustache
-                        ->loadLambda((string) $result%s)
+                        ->loadLambda($result%s)
                         ->renderInternal($context);
                 }
             } elseif (!empty($value)) {
@@ -393,11 +392,10 @@ class Compiler
         $id      = var_export($id, true);
         $filters = $this->getFilters($filters, $level);
 
-        return sprintf($this->prepare(self::SECTION_CALL, $level), $id, $method, $id, $filters, $key);
+        return sprintf($this->prepare(self::SECTION_CALL, $level), $method, $id, $filters, $key);
     }
 
     const INVERTED_SECTION = '
-        // %s inverted section
         $value = $context->%s(%s);%s
         if (empty($value)) {
             %s
@@ -420,7 +418,7 @@ class Compiler
         $id      = var_export($id, true);
         $filters = $this->getFilters($filters, $level);
 
-        return sprintf($this->prepare(self::INVERTED_SECTION, $level), $id, $method, $id, $filters, $this->walk($nodes, $level));
+        return sprintf($this->prepare(self::INVERTED_SECTION, $level), $method, $id, $filters, $this->walk($nodes, $level));
     }
 
     const PARTIAL_INDENT = ', $indent . %s';
@@ -508,7 +506,7 @@ class Compiler
 
     const VARIABLE = '
         $value = $this->resolveValue($context->%s(%s), $context);%s
-        $buffer .= %s%s;
+        $buffer .= %s($value === null ? \'\' : %s);
     ';
 
     /**
@@ -534,7 +532,7 @@ class Compiler
     const FILTER = '
         $filter = $context->%s(%s);
         if (!(%s)) {
-            throw new \Lenne\Mustache\Exception\UnknownFilterException(%s);
+            throw new Exception_UnknownFilterException(%s);
         }
         $value = call_user_func($filter, $value);%s
     ';
@@ -629,9 +627,9 @@ class Compiler
      *
      * The return value will be one of `find`, `findDot`, `findAnchoredDot` or `last`.
      *
-     * @see Mustache\Context::find
-     * @see Mustache\Context::findDot
-     * @see Mustache\Context::last
+     * @see Context::find
+     * @see Context::findDot
+     * @see Context::last
      *
      * @param string $id Variable name
      *

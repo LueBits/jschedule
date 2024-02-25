@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Exception;
+namespace Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -13,7 +13,7 @@ namespace Lenne\Mustache\Exception;
 /**
  * Logic exception.
  */
-class LogicException extends \LogicException implements \Lenne\Mustache\Exception
+class LogicException extends \LogicException implements \Mustache\Exception
 {
     // This space intentionally left blank.
 }

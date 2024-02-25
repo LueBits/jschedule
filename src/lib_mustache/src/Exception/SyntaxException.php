@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Exception;
+namespace Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -13,14 +13,14 @@ namespace Lenne\Mustache\Exception;
 /**
  * Mustache syntax exception.
  */
-class SyntaxException extends \LogicException implements \Lenne\Mustache\Exception
+class SyntaxException extends \LogicException implements \Mustache\Exception
 {
     protected $token;
 
     /**
      * @param string    $msg
      * @param array     $token
-     * @param \Exception $previous
+     * @param Exception $previous
      */
     public function __construct($msg, array $token, \Exception $previous = null)
     {

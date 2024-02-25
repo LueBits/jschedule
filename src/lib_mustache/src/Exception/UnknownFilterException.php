@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Exception;
+namespace Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -13,7 +13,7 @@ namespace Lenne\Mustache\Exception;
 /**
  * Unknown filter exception.
  */
-class UnknownFilterException extends \UnexpectedValueException implements \Lenne\Mustache\Exception
+class UnknownFilterException extends \UnexpectedValueException implements \Mustache\Exception
 {
     protected $filterName;
 
@@ -21,7 +21,7 @@ class UnknownFilterException extends \UnexpectedValueException implements \Lenne
      * @param string    $filterName
      * @param Exception $previous
      */
-    public function __construct($filterName, Exception $previous = null)
+    public function __construct($filterName, \Exception $previous = null)
     {
         $this->filterName = $filterName;
         $message = sprintf('Unknown filter: %s', $filterName);

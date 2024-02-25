@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Exception;
+namespace Mustache\Exception;
 
 /*
  * This file is part of Mustache.php.
@@ -13,7 +13,7 @@ namespace Lenne\Mustache\Exception;
 /**
  * Runtime exception.
  */
-class RuntimeException extends \RuntimeException implements \Lenne\Mustache\Exception
+class RuntimeException extends \RuntimeException implements \Mustache\Exception
 {
     // This space intentionally left blank.
 }
