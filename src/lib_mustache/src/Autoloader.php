@@ -13,7 +13,7 @@ namespace Lenne\Mustache;
 /**
  * Mustache class autoloader.
  */
-class Autoloader
+class Mustache_Autoloader
 {
     private $baseDir;
 
@@ -50,7 +50,7 @@ class Autoloader
      *
      * @param string $baseDir Mustache library base directory (default: dirname(__FILE__).'/..')
      *
-     * @return \Lenne\Mustache\Autoloader Registered Autoloader instance
+     * @return Mustache_Autoloader Registered Autoloader instance
      */
     public static function register($baseDir = null)
     {
