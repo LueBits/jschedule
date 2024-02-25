@@ -1,6 +1,6 @@
 <?php
+namespace Mustache\Loader;
 
-namespace Lenne\Mustache\Loader;
 /*
  * This file is part of Mustache.php.
  *
@@ -23,7 +23,7 @@ namespace Lenne\Mustache\Loader;
  *     $tpl = $m->loadTemplate('{{ foo }}');
  *     echo $tpl->render(array('foo' => 'bar')); // "bar"
  */
-class StringLoader implements \Lenne\Mustache\Loader
+class StringLoader implements \Mustache\Loader
 {
     /**
      * Load a Template by source.

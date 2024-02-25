@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Loader;
+namespace Mustache\Loader;
 
 /*
  * This file is part of Mustache.php.
@@ -22,10 +22,10 @@ namespace Lenne\Mustache\Loader;
  *
  *     $tpl = $loader->load('foo'); // '{{ bar }}'
  *
- * The ArrayLoader is used internally as a partials loader by Mustache\Engine instance when an array of partials
+ * The ArrayLoader is used internally as a partials loader by Mustache_Engine instance when an array of partials
  * is set. It can also be used as a quick-and-dirty Template loader.
  */
-class ArrayLoader implements \Lenne\Mustache\Loader, MutableLoader
+class ArrayLoader implements \Mustache\Loader, MutableLoader
 {
     private $templates;
 
@@ -42,7 +42,7 @@ class ArrayLoader implements \Lenne\Mustache\Loader, MutableLoader
     /**
      * Load a Template.
      *
-     * @throws Mustache\Exception\UnknownTemplateException If a template file is not found
+     * @throws \Mustache\Exception\UnknownTemplateException If a template file is not found
      *
      * @param string $name
      *
@@ -51,7 +51,7 @@ class ArrayLoader implements \Lenne\Mustache\Loader, MutableLoader
     public function load($name)
     {
         if (!isset($this->templates[$name])) {
-            throw new \Lenne\Mustache\Exception\UnknownTemplateException($name);
+            throw new \Mustache\Exception\UnknownTemplateException($name);
         }
 
         return $this->templates[$name];

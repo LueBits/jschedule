@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Loader;
+namespace Mustache\Loader;
 
 /*
  * This file is part of Mustache.php.
@@ -14,19 +14,19 @@ namespace Lenne\Mustache\Loader;
  * A Mustache Template cascading loader implementation, which delegates to other
  * Loader instances.
  */
-class CascadingLoader implements \Lenne\Mustache\Loader
+class CascadingLoader implements \Mustache\Loader
 {
     private $loaders;
 
     /**
      * Construct a CascadingLoader with an array of loaders.
      *
-     *     $loader = new Mustache\Loader_CascadingLoader(array(
+     *     $loader = new Mustache\Loader\CascadingLoader(array(
      *         new Mustache\Loader\InlineLoader(__FILE__, __COMPILER_HALT_OFFSET__),
      *         new Mustache\Loader\FilesystemLoader(__DIR__.'/templates')
      *     ));
      *
-     * @param \Lenne\Mustache\Loader[] $loaders
+     * @param \Mustache\Loader[] $loaders
      */
     public function __construct(array $loaders = array())
     {
@@ -39,9 +39,9 @@ class CascadingLoader implements \Lenne\Mustache\Loader
     /**
      * Add a Loader instance.
      *
-     * @param \Lenne\Mustache\Loader $loader
+     * @param \Mustache\Loader $loader
      */
-    public function addLoader(\Lenne\Mustache\Loader $loader)
+    public function addLoader(\Mustache\Loader $loader)
     {
         $this->loaders[] = $loader;
     }
@@ -49,7 +49,7 @@ class CascadingLoader implements \Lenne\Mustache\Loader
     /**
      * Load a Template by name.
      *
-     * @throws \Lenne\Mustache\Exception\UnknownTemplateException If a template file is not found
+     * @throws \Mustache\Exception\UnknownTemplateException If a template file is not found
      *
      * @param string $name
      *
@@ -60,11 +60,11 @@ class CascadingLoader implements \Lenne\Mustache\Loader
         foreach ($this->loaders as $loader) {
             try {
                 return $loader->load($name);
-            } catch (\Lenne\Mustache\Exception\UnknownTemplateException $e) {
+            } catch (\Mustache\Exception\UnknownTemplateException $e) {
                 // do nothing, check the next loader.
             }
         }
 
-        throw new \Lenne\Mustache\Exception\UnknownTemplateException($name);
+        throw new \Mustache\Exception\UnknownTemplateException($name);
     }
 }

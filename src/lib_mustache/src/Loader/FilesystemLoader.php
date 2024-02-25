@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Loader;
+namespace Mustache\Loader;
 
 /*
  * This file is part of Mustache.php.
@@ -15,17 +15,17 @@ namespace Lenne\Mustache\Loader;
  *
  * A FilesystemLoader instance loads Mustache Template source from the filesystem by name:
  *
- *     $loader = new Mustache\Loader_FilesystemLoader(dirname(__FILE__).'/views');
+ *     $loader = new Mustache\Loader\FilesystemLoader(dirname(__FILE__).'/views');
  *     $tpl = $loader->load('foo'); // equivalent to `file_get_contents(dirname(__FILE__).'/views/foo.mustache');
  *
  * This is probably the most useful Mustache Loader implementation. It can be used for partials and normal Templates:
  *
  *     $m = new Mustache(array(
- *          'loader'          => new Mustache\Loader_FilesystemLoader(dirname(__FILE__).'/views'),
- *          'partials_loader' => new Mustache\Loader_FilesystemLoader(dirname(__FILE__).'/views/partials'),
+ *          'loader'          => new Mustache\Loader\FilesystemLoader(dirname(__FILE__).'/views'),
+ *          'partials_loader' => new Mustache\Loader\FilesystemLoader(dirname(__FILE__).'/views/partials'),
  *     ));
  */
-class FilesystemLoader implements \Lenne\Mustache\Loader
+class FilesystemLoader implements \Mustache\Loader
 {
     private $baseDir;
     private $extension = '.mustache';
@@ -41,7 +41,7 @@ class FilesystemLoader implements \Lenne\Mustache\Loader
      *         'extension' => '.ms',
      *     );
      *
-     * @throws \Lenne\Mustache\Exception\RuntimeException if $baseDir does not exist
+     * @throws \Mustache\Exception\RuntimeException if $baseDir does not exist
      *
      * @param string $baseDir Base directory containing Mustache template files
      * @param array  $options Array of Loader options (default: array())
@@ -55,7 +55,8 @@ class FilesystemLoader implements \Lenne\Mustache\Loader
         }
 
         if ($this->shouldCheckPath() && !is_dir($this->baseDir)) {
-            throw new \Lenne\Mustache\Exception\RuntimeException(sprintf('FilesystemLoader baseDir must be a directory: %s', $baseDir));
+            throw new \Mustache\Exception\RuntimeException(
+                sprintf('FilesystemLoader baseDir must be a directory: %s', $baseDir));
         }
 
         if (array_key_exists('extension', $options)) {
@@ -70,7 +71,7 @@ class FilesystemLoader implements \Lenne\Mustache\Loader
     /**
      * Load a Template by name.
      *
-     *     $loader = new Mustache\Loader_FilesystemLoader(dirname(__FILE__).'/views');
+     *     $loader = new \Mustache\Loader\FilesystemLoader(dirname(__FILE__).'/views');
      *     $loader->load('admin/dashboard'); // loads "./views/admin/dashboard.mustache";
      *
      * @param string $name
@@ -89,7 +90,7 @@ class FilesystemLoader implements \Lenne\Mustache\Loader
     /**
      * Helper function for loading a Mustache file by name.
      *
-     * @throws \Lenne\Mustache\Exception\UnknownTemplateException If a template file is not found
+     * @throws \Mustache\Exception\UnknownTemplateException If a template file is not found
      *
      * @param string $name
      *
@@ -100,7 +101,7 @@ class FilesystemLoader implements \Lenne\Mustache\Loader
         $fileName = $this->getFileName($name);
 
         if ($this->shouldCheckPath() && !file_exists($fileName)) {
-            throw new \Lenne\Mustache\Exception\UnknownTemplateException($name);
+            throw new \Mustache\Exception\UnknownTemplateException($name);
         }
 
         return file_get_contents($fileName);

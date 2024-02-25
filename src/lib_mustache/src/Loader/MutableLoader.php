@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Loader;
+namespace Mustache\Loader;
 
 /*
  * This file is part of Mustache.php.

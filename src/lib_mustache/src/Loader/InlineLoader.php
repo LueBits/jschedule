@@ -1,5 +1,5 @@
 <?php
-namespace Lenne\Mustache\Loader;
+namespace Mustache\Loader;
 
 /*
  * This file is part of Mustache.php.
@@ -48,7 +48,7 @@ namespace Lenne\Mustache\Loader;
  *     @@ hello
  *     Hello, {{ name }}!
  */
-class InlineLoader implements \Lenne\Mustache\Loader
+class InlineLoader implements \Mustache\Loader
 {
     protected $fileName;
     protected $offset;
@@ -74,11 +74,11 @@ class InlineLoader implements \Lenne\Mustache\Loader
     public function __construct($fileName, $offset)
     {
         if (!is_file($fileName)) {
-            throw new \Lenne\Mustache\Exception\InvalidArgumentException('InlineLoader expects a valid filename.');
+            throw new \Mustache\Exception\InvalidArgumentException('InlineLoader expects a valid filename.');
         }
 
         if (!is_int($offset) || $offset < 0) {
-            throw new \Lenne\Mustache\Exception\InvalidArgumentException('InlineLoader expects a valid file offset.');
+            throw new \Mustache\Exception\InvalidArgumentException('InlineLoader expects a valid file offset.');
         }
 
         $this->fileName = $fileName;
@@ -88,7 +88,7 @@ class InlineLoader implements \Lenne\Mustache\Loader
     /**
      * Load a Template by name.
      *
-     * @throws \Lenne\Mustache\Exception\UnknownTemplateException If a template file is not found
+     * @throws \Mustache\Exception\UnknownTemplateException If a template file is not found
      *
      * @param string $name
      *
@@ -99,7 +99,7 @@ class InlineLoader implements \Lenne\Mustache\Loader
         $this->loadTemplates();
 
         if (!array_key_exists($name, $this->templates)) {
-            throw new \Lenne\Mustache\Exception\UnknownTemplateException($name);
+            throw new \Mustache\Exception\UnknownTemplateException($name);
         }
 
         return $this->templates[$name];
