@@ -11,12 +11,22 @@
         UNTIS schedule component.
     </description>
     <namespace path="src/">Lenne\Component\JSchedule</namespace>
+    
+    <files folder="site/">
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">site/language/en-GB/en-GB.com_jschedule.ini</language>
+    </languages>
     <administration>
         <!-- The link that will appear in the Admin panel's "Components" menu -->
         <menu link="index.php?option=com_jschedule">JSchedule</menu>
         <!-- List of files and folders to copy. Note the 'folder' attribute.
              This is the name of the folder in your component package to copy FROM -->
         <files folder="admin/">
+            <folder>language</folder>
             <folder>services</folder>
             <folder>src</folder>
             <folder>tmpl</folder>

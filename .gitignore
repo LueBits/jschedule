@@ -2,3 +2,4 @@ delete_old_local_brances.sh
 .temp/*
 build/*
 releases/*
+*.zip
