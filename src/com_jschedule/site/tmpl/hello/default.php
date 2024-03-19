@@ -13,4 +13,6 @@ use Joomla\CMS\Language\Text;
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
 ?>
-<h2><?= JText::_('COM_HELLOWORLD_MSG_HELLO_WORLD') ?></h2>
+<h2><?= Text::_('COM_HELLOWORLD_MSG_HELLO_WORLD') ?></h2>
+
+<p><?= $this->getModel()->getItem()->message; ?></p>

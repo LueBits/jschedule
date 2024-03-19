@@ -11,7 +11,7 @@
         UNTIS schedule component.
     </description>
     <namespace path="src/">Lenne\Component\JSchedule</namespace>
-    
+
     <files folder="site/">
         <folder>language</folder>
         <folder>src</folder>
@@ -31,6 +31,10 @@
             <folder>src</folder>
             <folder>tmpl</folder>
         </files>
+        <languages>
+            <language tag="en-GB">admin/language/en-GB/en-GB.com_jschedule.ini</language>
+            <language tag="en-GB">admin/language/en-GB/en-GB.com_jschedule.sys.ini</language>
+        </languages>
     </administration>
 
 </extension>
