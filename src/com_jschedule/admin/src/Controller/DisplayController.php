@@ -1,11 +1,4 @@
 <?php
-
-namespace Lenne\Component\JSchedule\Administrator\Controller;
-
-defined('_JEXEC') or die;
-
-use Joomla\CMS\MVC\Controller\BaseController;
-
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_helloworld
@@ -13,6 +6,13 @@ use Joomla\CMS\MVC\Controller\BaseController;
  * @copyright   Copyright (C) 2020 John Smith. All rights reserved.
  * @license     GNU General Public License version 3; see LICENSE
  */
+
+namespace Lenne\Component\JSchedule\Administrator\Controller;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\MVC\Controller\BaseController;
+
 
 /**
  * Default Controller of HelloWorld component
