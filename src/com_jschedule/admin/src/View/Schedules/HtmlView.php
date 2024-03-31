@@ -94,8 +94,8 @@ class HtmlView extends BaseHtmlView
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
-            echo implode('<br />', $errors);
-            die();
+            // echo implode('<br />', $errors);
+            // die();
             throw new \Exception(implode('<br />', $errors));
             // JError::raiseError(500, implode('<br />', $errors));
 

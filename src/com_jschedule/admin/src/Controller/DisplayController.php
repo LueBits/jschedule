@@ -28,9 +28,4 @@ class DisplayController extends BaseController
      * @var string
      */
     protected $default_view = 'schedules';
-
-    public function display($cachable = false, $urlparams = array())
-    {
-        return parent::display($cachable, $urlparams);
-    }
 }

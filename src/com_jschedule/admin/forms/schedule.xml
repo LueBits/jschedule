@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<form addrulepath="/administrator/components/com_jschedule/models/rules">
+<form addruleprefix="Lenne\Component\JSchedule\Administrator\Rule">
   <fieldset name="details" label="COM_JSCHEDULE_SCHEDULE_DETAILS">
     <field name="id" type="hidden"/>
     <field name="date" type="calendar" class="input-small" required="true" filter="user_utc" translateformat="true" label="COM_JSCHEDULE_SCHEDULE_DATE_LABEL" description="COM_JSCHEDULE_SCHEDULE_DATE_DESC" maxlength="50" size="50" default=""/>
@@ -10,7 +10,7 @@
     <field name="sub_teacher_token" type="text" required="true" label="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_TOKEN_LABEL" description="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_TOKEN_DESC" maxlength="10" size="50" default=""/>
     <field name="sub_teacher_forename" type="text" label="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_FORENAME_LABEL" description="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_FORENAME_DESC" maxlength="100" size="50" default=""/>
     <field name="sub_teacher_surname" type="text" label="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_SURNAME_LABEL" description="COM_JSCHEDULE_SCHEDULE_SUB_TEACHER_SURNAME_DESC" maxlength="100" size="50" default=""/>
-    <field name="hour" type="text" required="true" class="validate-hour" validate="hour" label="COM_JSCHEDULE_SCHEDULE_HOUR_LABEL" description="COM_JSCHEDULE_SCHEDULE_HOUR_DESC" maxlength="5" size="5" default=""/>
+    <field name="hour" type="text" required="true" class="validate-hour" validate="Hour" label="COM_JSCHEDULE_SCHEDULE_HOUR_LABEL" description="COM_JSCHEDULE_SCHEDULE_HOUR_DESC" maxlength="5" size="5" default=""/>
     <field name="block" type="combo" required="true" label="COM_JSCHEDULE_SCHEDULE_BLOCK_LABEL" description="COM_JSCHEDULE_SCHEDULE_BLOCK_DESC" maxlength="2" size="50" default="1">
       <option value="0">0</option>
       <option value="1">1</option>

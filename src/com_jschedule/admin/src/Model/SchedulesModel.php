@@ -82,7 +82,7 @@ class SchedulesModel extends ListModel
     protected function getListQuery()
     {
         // Initialize variables.
-        $db    = Factory::getContainer()->get(DatabaseInterface::class);
+        $db    = $this->getDatabase();
         $query = $db->getQuery(true);
 
         // Create the base select statement.
