@@ -26,6 +26,7 @@ HTMLHelper::_('behavior.formvalidator');
                 <div class="span10">
                     <?php
                     $this->form->renderFieldset('details');
+                    var_dump($this->form);
                     // foreach ($this->form->getFieldset() as $field) {
                     //     echo $field->renderField();
                     // }

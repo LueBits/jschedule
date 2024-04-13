@@ -22,7 +22,12 @@
     </languages>
     <administration>
         <!-- The link that will appear in the Admin panel's "Components" menu -->
-        <menu link="index.php?option=com_jschedule">JSchedule</menu>
+        <menu link="index.php?option=com_jschedule">
+            JSchedule
+            <params>
+                <dashboard title="JSchedule">jschedule</dashboard>
+            </params>
+        </menu>
         <!-- List of files and folders to copy. Note the 'folder' attribute.
              This is the name of the folder in your component package to copy FROM -->
         <files folder="admin">

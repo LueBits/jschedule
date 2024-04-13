@@ -16,6 +16,7 @@ defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
+use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -31,49 +32,12 @@ use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * @var AdministratorApplication $app
-     * @since  4.1.0
-     */
-    protected $app;
-
-    /**
      * The Form object
      *
      * @var Form
      * @since  4.1.0
      */
     protected $form;
-
-    /**
-     * The active item
-     *
-     * @var object
-     * @since  4.1.0
-     */
-    protected $item;
-
-    /**
-     * The model state
-     *
-     * @var CMSObject
-     * @since  4.1.0
-     */
-    protected $state;
-
-    /**
-     * The path to the script
-     *
-     * @var string
-     */
-    protected $script;
-
-    /**
-     * The actions the user is authorised to perform
-     *
-     * @var  CMSObject
-     * @since  4.1.0
-     */
-    protected $canDo;
     
     /**
      * Overloads the parent constructor.
@@ -107,9 +71,20 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        $this->form  = $this->get('Form');
-        $this->item  = $this->get('Item');
-        $this->state = $this->get('State');
+        $app        = Factory::getApplication();
+        $user       = $this->getCurrentUser();
+        $state      = $this->get('State');
+        $item       = $this->get('Item');
+        $this->form = $this->get('Form');
+        $params     = $state->get('params');
+        $schedule   = [];
+
+        // $this->form  = Factory::getContainer()->get(
+        //     FormFactoryInterface::class)->createForm("details", array("control" => "options"));
+        // $this->form->loadFile("schedule", false);
+        // // $this->form  = $this->get('Form');
+        // $this->item  = $this->get('Item');
+        // $this->state = $this->get('State');
         $this->script= $this->get('Script');
         $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule', $this->item->id);
 
