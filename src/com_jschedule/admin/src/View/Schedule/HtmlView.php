@@ -38,7 +38,33 @@ class HtmlView extends BaseHtmlView
      * @since  4.1.0
      */
     protected $form;
-    
+
+    /**
+     * The active item
+     *
+     * @var    object
+     * @since  1.5
+     */
+    protected $item;
+
+    /**
+     * Object containing permissions for the item
+     *
+     * @var    CMSObject
+     * @since  1.5
+     */
+    protected $canDo;
+
+    /**
+     * The model state
+     *
+     * @var    CMSObject
+     * @since  1.5
+     */
+    protected $state;
+
+    protected $script;
+
     /**
      * Overloads the parent constructor.
      * Just needed to fetch the Application object.
@@ -73,10 +99,11 @@ class HtmlView extends BaseHtmlView
     {
         $app        = Factory::getApplication();
         $user       = $this->getCurrentUser();
-        $state      = $this->get('State');
-        $item       = $this->get('Item');
+        $this->state = $this->get('State');
+        $this->item = $this->get('Item');
         $this->form = $this->get('Form');
-        $params     = $state->get('params');
+        // todo state is empty, why?
+        // $params     = $state->get('params');
         $schedule   = [];
 
         // $this->form  = Factory::getContainer()->get(
@@ -85,7 +112,7 @@ class HtmlView extends BaseHtmlView
         // // $this->form  = $this->get('Form');
         // $this->item  = $this->get('Item');
         // $this->state = $this->get('State');
-        $this->script= $this->get('Script');
+        $this->script = $this->get('Script');
         $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule', $this->item->id);
 
         $this->addToolbar();
@@ -130,7 +157,7 @@ class HtmlView extends BaseHtmlView
         // ->useScript('webcomponent.core-loader');
         // $document->addScript(Uri::root() . "administrator/components/com_jschedule"
         //                                    . "/tmpl/schedule/submitbutton.js", array('version' => 'auto'));
-  
+
         Text::script('COM_JSCHEDULE_PATTERN_ERROR_HOUR');
     }
 }
