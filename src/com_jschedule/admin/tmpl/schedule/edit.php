@@ -17,6 +17,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 
 HTMLHelper::_('behavior.formvalidator');
+HTMLHelper::_('jquery.framework');
 ?>
 <form action="<?php echo Route::_('index.php?option=com_jschedule&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm" class="form-validate">
     <div class="form-horizontal">
@@ -35,7 +36,7 @@ HTMLHelper::_('behavior.formvalidator');
         </fieldset>
     </div>
     <input type="hidden" name="task" value="schedule.edit" />
-    <?= HTMLHelper::_('form.token'); ?>
-    <?= HTMLHelper::_('script', Uri::root() . $this->script, array('version' => 'auto')); ?>
-    <?= HTMLHelper::_('script', Uri::root() . 'administrator/components/com_jschedule/tmpl/schedule/submitbutton.js', array('version' => 'auto')); ?>
+    <?php echo HTMLHelper::_('script', Uri::root() . $this->script, array('version' => 'auto')); ?>
+    <?php echo HTMLHelper::_('script', Uri::root() . 'administrator/components/com_jschedule/tmpl/schedule/submitbutton.js', array('version' => 'auto')); ?>
+    <?php echo HtmlHelper::_('form.token'); ?>
 </form>

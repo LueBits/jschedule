@@ -97,21 +97,10 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        $app        = Factory::getApplication();
-        $user       = $this->getCurrentUser();
         $this->state = $this->get('State');
         $this->item = $this->get('Item');
         $this->form = $this->get('Form');
-        // todo state is empty, why?
-        // $params     = $state->get('params');
-        $schedule   = [];
 
-        // $this->form  = Factory::getContainer()->get(
-        //     FormFactoryInterface::class)->createForm("details", array("control" => "options"));
-        // $this->form->loadFile("schedule", false);
-        // // $this->form  = $this->get('Form');
-        // $this->item  = $this->get('Item');
-        // $this->state = $this->get('State');
         $this->script = $this->get('Script');
         $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule', $this->item->id);
 
@@ -147,16 +136,6 @@ class HtmlView extends BaseHtmlView
         $toolbar->cancel('schedule.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
         $toolbar->help('Scheduled_Tasks:_Edit');
 
-
-
-
-
-        // $document = $this->getDocument();
-        // $wa = $document->getWebAssetManager();
-        // $wa->registerAndUseScript('field.category-change', 'layouts/joomla/form/field/category-change.min.js', [], ['defer' => true], ['core'])
-        // ->useScript('webcomponent.core-loader');
-        // $document->addScript(Uri::root() . "administrator/components/com_jschedule"
-        //                                    . "/tmpl/schedule/submitbutton.js", array('version' => 'auto'));
 
         Text::script('COM_JSCHEDULE_PATTERN_ERROR_HOUR');
     }
