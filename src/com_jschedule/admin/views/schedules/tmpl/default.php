@@ -28,7 +28,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
       <input type="hidden" name="MAX_FILE_SIZE" value="<?= MAX_FILE_SIZE ?>" />
       <input type="file" id="file_upload" name="file_upload" />
       <input type="submit" id="upload_button" name="upload_button" disabled value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_UPLOAD_START') ?>">
-      <script>
+      <script type="application/javascript">
         file_upload.oninput = function() {
           upload_button.disabled = false;
         };
@@ -52,7 +52,7 @@ $listDirn  = $this->escape($this->filter_order_Dir);
       <label for="del_date"><?= JText::_('COM_JSCHEDULE_SCHEDULES_CLEAR_DATE') ?></label>
       <input type="date" name="del_date" max="<?= $this->delDateMax ?>" id="del_date">
       <input type="submit" id="clear_button" name="clear_button" disabled value="<?= JText::_('COM_JSCHEDULE_SCHEDULES_CLEAR') ?>">
-      <script>
+      <script type="application/javascript">
         del_date.oninput = function() {
           clear_button.disabled = false;
         };

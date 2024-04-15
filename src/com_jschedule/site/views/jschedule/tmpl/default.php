@@ -13,8 +13,7 @@ defined('_JEXEC') or die('Restricted access');
 
 $app = JFactory::getApplication();
 $verified = $app->getUserState('login.verified', 'false');
-if ($verified == 'false')
-{
+if ($verified == 'false') {
     $user = $_SERVER['PHP_AUTH_USER'];
     $pass = $_SERVER['PHP_AUTH_PW'];
 
@@ -24,8 +23,8 @@ if ($verified == 'false')
         header('WWW-Authenticate: Basic realm="Vertretungsplan"');
         header('HTTP/1.0 401 Unauthorized');
     } else {
-         $app->setUserState('login.verified', 'true');
-         header('Refresh: 0');
+        $app->setUserState('login.verified', 'true');
+        header('Refresh: 0');
     }
     die();
 }
@@ -41,15 +40,19 @@ $supervision_sum_tpl  = MustacheFactory::getSumTemplate('supervision_sum');
 $schedule_tpl = MustacheFactory::getScheduleTemplate();
 $supervision_tpl = MustacheFactory::getSupervisionTemplate();
 ?>
-<script>
+<script type="application/javascript">
     let filter_date = "<?php echo $this->selectedDate; ?>";
     let filter_order = "<?php echo $this->sortColumn; ?>";
     let filter_order_dir = "<?php echo $this->sortDirection; ?>";
 </script>
-<link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css">
-<link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
-<script src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js"></script>
-<script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
+<link rel="stylesheet" type="text/css"
+    href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css" crossorigin="anonymous">
+<link rel="stylesheet" type="text/css"
+    href="https://npmcdn.com/flatpickr/dist/themes/dark.css" crossorigin="anonymous">
+<script type="application/javascript" src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js" crossorigin="anonymous">
+</script>
+<script type="application/javascript" src="https://npmcdn.com/flatpickr/dist/l10n/de.js" crossorigin="anonymous">
+</script>
 <?php if ($tparams->get('show_page_heading')) : ?>
     <h1><?= $this->escape($tparams->get('page_heading') ?? $tparams->get('page_title')) ?></h1>
 <?php endif; ?>
