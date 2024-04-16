@@ -1,4 +1,5 @@
 <?php
+
 namespace Lenne\Untis\Import\Schedule;
 
 use Lenne\Untis\Import\Untis\UClass;
@@ -24,7 +25,7 @@ class Lesson
     public string $comment;
     public string $tag;
 
-    function __construct()
+    public function __construct()
     {
         $this->date      = new \DateTime();
         $this->teacher   = new UTeacher();
@@ -78,5 +79,14 @@ class Lesson
         } else {
             throw new ValueError("Unknown date!");
         }
+    }
+
+    public function hash(): string
+    {
+        $date = $this->date->format('Y-m-d');
+        $hour = $this->hour;
+        $teacher = $this->teacher->token;
+        $course = $this->course->token;
+        return hash('md5', "$date-$hour-$teacher-$course");
     }
 }
