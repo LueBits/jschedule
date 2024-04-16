@@ -15,7 +15,7 @@ defined('_JEXEC') or die('Restricted access');
 
 final class Utils
 {
-    public static function shortenHint($string, $length, $html = true)
+    public static function shortenHint($string, $length, $html = true): string
     {
         $string = strip_tags($string);
         if (strlen($string) > $length) {

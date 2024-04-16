@@ -32,6 +32,7 @@ use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Exception\UndefinedOptionsException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Joomla\CMS\Date\Date;
+use Lenne\Untis\Import\Schedule\Lesson;
 
 /**
  * HelloWorld Model
@@ -254,5 +255,7 @@ class ScheduleModel extends AdminModel
         $date->setTimezone($timezone);
         $table->date = $date->toSQL(true);
         $table->changed_at = null;
+        // TODO set calculated value
+        $table->h_key = 'hello';
     }
 }
