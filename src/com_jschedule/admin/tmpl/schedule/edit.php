@@ -16,10 +16,12 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 
-HTMLHelper::_('behavior.formvalidator');
 HTMLHelper::_('jquery.framework');
+$this->document->getWebAssetManager()->useScript('form.validate');
 ?>
-<form action="<?php echo Route::_('index.php?option=com_jschedule&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="adminForm" class="form-validate">
+<form id="adminForm"
+    action="<?php echo Route::_('index.php?option=com_jschedule&layout=edit&id=' . (int) $this->item->id); ?>"
+    method="post" name="adminForm" class="form-validate">
     <div class="form-horizontal">
         <fieldset class="adminform">
             <legend><?php echo Text::_('COM_JSCHEDULE_SCHEDULE_DETAILS'); ?></legend>
