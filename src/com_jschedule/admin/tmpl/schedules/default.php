@@ -47,7 +47,7 @@ $wa->useScript('keepalive')
                         <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
                     </div>
                 <?php else : ?>
-                    <table class="table" id="bannerList">
+                    <table class="table" id="scheduleList">
                         <caption class="visually-hidden">
                             <?php echo Text::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?>
                             <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,
@@ -55,6 +55,8 @@ $wa->useScript('keepalive')
                         </caption>
                         <thead>
                             <tr>
+                                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
+                                    <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
                                 <td class="w-1 text-center">
                                     <?php echo HTMLHelper::_('grid.checkall') ?>
                                 </td>
