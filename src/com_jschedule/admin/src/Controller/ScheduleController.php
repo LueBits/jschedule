@@ -16,7 +16,7 @@ defined('_JEXEC') or die('Restricted access');
 use Joomla\CMS\MVC\Controller\FormController;
 
 /**
- * JSchedule Controller
+ * Schedule Controller
  *
  * @package     Joomla.Administrator
  * @subpackage  com_jschedule

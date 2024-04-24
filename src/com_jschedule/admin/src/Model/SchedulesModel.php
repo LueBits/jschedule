@@ -10,20 +10,23 @@
 
 namespace Lenne\Component\JSchedule\Administrator\Model;
 
-
+// No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\DatabaseInterface;
+use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 
 /**
- * HelloWorldList Model
+ * SchedulesModel Model
  *
  * @since  0.0.1
  */
 class SchedulesModel extends ListModel
 {
+    private const TABLE_NAME = '#__js_schedules';
+
     /**
      * Constructor.
      *
@@ -56,6 +59,22 @@ class SchedulesModel extends ListModel
         parent::__construct($config);
     }
 
+    /**
+     * Method to auto-populate the model state.
+     *
+     * This method should only be called once per instantiation and is designed
+     * to be called on the first call to the getState() method unless the model
+     * configuration flag to ignore the request is set.
+     *
+     * Note. Calling getState in this method will result in recursion.
+     *
+     * @param   string  $ordering   An optional ordering field.
+     * @param   string  $direction  An optional direction (asc|desc).
+     *
+     * @return  void
+     *
+     * @since   1.6
+     */
     protected function populateState($ordering = null, $direction = null)
     {
         // Initialise variables.
@@ -87,7 +106,7 @@ class SchedulesModel extends ListModel
 
         // Create the base select statement.
         $query->select('*')
-            ->from($db->quoteName('#__js_schedules'));
+              ->from($db->quoteName(SchedulesModel::TABLE_NAME));
 
         // Filter by published state
         $published = $this->getState('filter.published');
@@ -145,22 +164,5 @@ class SchedulesModel extends ListModel
         $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
 
         return $query;
-    }
-
-    /**
-     * Get the filter form
-     *
-     * @param   array    $data      data
-     * @param   boolean  $loadData  load current data
-     *
-     * @return  \Joomla\CMS\Form\Form|bool the Form object or false
-     *
-     * @since   4.0.0
-     */
-    public function getFilterForm($data = [], $loadData = true)
-    {
-        $form = parent::getFilterForm($data, $loadData);
-
-        return $form;
     }
 }

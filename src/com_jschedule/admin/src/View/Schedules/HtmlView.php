@@ -1,15 +1,17 @@
 <?php
+
 /**
  * @package     Joomla.Administrator
- * @subpackage  com_helloworld
- *
+ * @subpackage  com_jschedule
+ * 
  * @copyright   Copyright (C) 2020 John Smith. All rights reserved.
  * @license     GNU General Public License version 3; see LICENSE
  */
 
 namespace Lenne\Component\JSchedule\Administrator\View\Schedules;
 
-defined('_JEXEC') or die;
+// No direct access to this file
+defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
@@ -19,9 +21,10 @@ use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
+use Lenne\Component\JSchedule\Administrator\Model\SchedulesModel;
 
 /**
- * Main "Hello World" Admin View
+ * Main Schedules view
  */
 class HtmlView extends BaseHtmlView
 {
@@ -36,7 +39,7 @@ class HtmlView extends BaseHtmlView
     /**
      * The model state
      *
-     * @var    array
+     * @var    mixed
      * @since  3.9.0
      */
     protected $state;
@@ -94,12 +97,7 @@ class HtmlView extends BaseHtmlView
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
-            // echo implode('<br />', $errors);
-            // die();
             throw new \Exception(implode('<br />', $errors));
-            // JError::raiseError(500, implode('<br />', $errors));
-
-            // return false;
         }
 
         // Set the submenu
@@ -141,13 +139,6 @@ class HtmlView extends BaseHtmlView
             $toolbar->addNew('schedule.add');
         }
 
-
-
-        // if ($this->canDo->get('core.create')) {
-        //     $toolbar->addNew('schedule.add');
-        //     // $toolbar->new('schedule.add');
-        //     // ToolbarHelper::addNew('schedule.add');
-        // }
         if ($canDo->get('core.edit')) {
             $toolbar->edit('schedule.edit');
             // ToolbarHelper::editList('schedule.edit');

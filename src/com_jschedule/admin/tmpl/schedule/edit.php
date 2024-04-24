@@ -38,7 +38,7 @@ $this->document->getWebAssetManager()->useScript('form.validate');
         </fieldset>
     </div>
     <input type="hidden" name="task" value="schedule.edit" />
+    <?php echo HtmlHelper::_('form.token'); ?>
     <?php echo HTMLHelper::_('script', Uri::root() . $this->script, array('version' => 'auto')); ?>
     <?php echo HTMLHelper::_('script', Uri::root() . 'administrator/components/com_jschedule/tmpl/schedule/submitbutton.js', array('version' => 'auto')); ?>
-    <?php echo HtmlHelper::_('form.token'); ?>
 </form>

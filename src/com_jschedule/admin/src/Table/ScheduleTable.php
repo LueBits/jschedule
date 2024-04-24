@@ -9,6 +9,7 @@
  */
 
 namespace Lenne\Component\JSchedule\Administrator\Table;
+
 // No direct access
 defined('_JEXEC') or die('Restricted access');
 

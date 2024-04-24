@@ -34,7 +34,6 @@ class SchedulesController extends AdminController
      *
      * @since   4.1.0
      */
-    // public function getModel($name = 'Schedule', $prefix = 'JSchedule', $config = ['ignore_request' => true]): BaseDatabaseModel
     public function getModel($name = 'Schedule', $prefix = '', $config = ['ignore_request' => true]): BaseDatabaseModel
     {
         return parent::getModel($name, $prefix, $config);

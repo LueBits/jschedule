@@ -14,23 +14,13 @@ namespace Lenne\Component\JSchedule\Administrator\Model;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Application\AdministratorApplication;
-use Joomla\CMS\Component\ComponentHelper;
-use Joomla\CMS\Event\AbstractEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Form\FormFactoryInterface;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Object\CMSObject;
-use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Table\Table;
-use Joomla\Database\ParameterType;
-use Symfony\Component\OptionsResolver\Exception\AccessException;
-use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
-use Symfony\Component\OptionsResolver\Exception\UndefinedOptionsException;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 use Joomla\CMS\Date\Date;
 use Lenne\Component\JSchedule\Administrator\Model\Schedule;
 
@@ -40,7 +30,7 @@ use Lenne\Component\JSchedule\Administrator\Model\Schedule;
  * @since  0.0.1
  */
 class ScheduleModel extends AdminModel
-{
+{   
     /**
      * The Application object, for convenience
      *
@@ -48,59 +38,6 @@ class ScheduleModel extends AdminModel
      * @since  4.1.0
      */
     protected $app;
-
-    /**
-     * The event to trigger before unlocking the data.
-     *
-     * @var    string
-     * @since  4.1.0
-     */
-    protected $event_before_unlock = null;
-
-    /**
-     * The event to trigger after unlocking the data.
-     *
-     * @var    string
-     * @since  4.1.0
-     */
-    protected $event_unlock = null;
-
-    /**
-     * Maps logical states to their values in the DB
-     * ? Do we end up using this?
-     *
-     * @var array
-     * @since  4.1.0
-     */
-    protected const TASK_STATES = [
-        'enabled'  => 1,
-        'disabled' => 0,
-        'trashed'  => -2,
-    ];
-
-    /**
-     * The name of the database table with task records.
-     *
-     * @var  string
-     * @since 4.1.0
-     */
-    public const TASK_TABLE = '#__js_schedules';
-
-    /**
-     * Prefix used with controller messages
-     *
-     * @var string
-     * @since  4.1.0
-     */
-    protected $text_prefix = 'COM_JSCHEDULE';
-
-    /**
-     * Type alias for content type
-     *
-     * @var string
-     * @since  4.1.0
-     */
-    public $typeAlias = 'com_jschedule.task';
 
     /**
      * ScheduleModel constructor. Needed just to set $app
@@ -114,29 +51,6 @@ class ScheduleModel extends AdminModel
      */
     public function __construct($config = [], MVCFactoryInterface $factory = null, FormFactoryInterface $formFactory = null)
     {
-        $config['events_map'] = $config['events_map'] ?? [];
-
-        $config['events_map'] = array_merge(
-            [
-                'save'     => 'task',
-                'validate' => 'task',
-                'unlock'   => 'task',
-            ],
-            $config['events_map']
-        );
-
-        // if (isset($config['event_before_unlock'])) {
-        //     $this->event_before_unlock = $config['event_before_unlock'];
-        // } elseif (empty($this->event_before_unlock)) {
-        //     $this->event_before_unlock = 'onContentBeforeUnlock';
-        // }
-
-        // if (isset($config['event_unlock'])) {
-        //     $this->event_unlock = $config['event_unlock'];
-        // } elseif (empty($this->event_unlock)) {
-        //     $this->event_unlock = 'onContentUnlock';
-        // }
-
         $this->app = Factory::getApplication();
 
         parent::__construct($config, $factory, $formFactory);
@@ -232,6 +146,10 @@ class ScheduleModel extends AdminModel
 
         if (empty($data)) {
             $data = $this->getItem();
+        }
+        if ($data->id == 0) {
+            $data->date = date('Y-m-d');
+            $data->published = "1";
         }
 
         return $data;

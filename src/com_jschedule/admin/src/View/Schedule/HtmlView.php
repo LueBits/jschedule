@@ -13,7 +13,6 @@ namespace Lenne\Component\JSchedule\Administrator\View\Schedule;
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Form\FormFactoryInterface;
@@ -27,7 +26,7 @@ use Joomla\CMS\Uri\Uri;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
 
 /**
- * Main "Hello World" Admin View
+ * Main Schedule view
  */
 class HtmlView extends BaseHtmlView
 {
@@ -134,8 +133,6 @@ class HtmlView extends BaseHtmlView
         // @todo | ? : Do we need save2new, save2copy?
 
         $toolbar->cancel('schedule.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
-        $toolbar->help('Scheduled_Tasks:_Edit');
-
 
         Text::script('COM_JSCHEDULE_PATTERN_ERROR_HOUR');
     }
