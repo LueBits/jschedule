@@ -10,7 +10,8 @@
       required="true" 
       filter="user_utc" 
       translateformat="true" 
-      label="COM_JSCHEDULE_SCHEDULE_DATE_LABEL" description="COM_JSCHEDULE_SCHEDULE_DATE_DESC"/>
+      label="COM_JSCHEDULE_SCHEDULE_DATE_LABEL" description="COM_JSCHEDULE_SCHEDULE_DATE_DESC"
+      />
     <field name="hints" type="editor" filter="safehtml" label="COM_JSCHEDULE_SCHEDULE_HINTS_LABEL" description="COM_JSCHEDULE_SCHEDULE_HINTS_DESC" maxlength="1000" default=""/>
   </fieldset>
 </form>

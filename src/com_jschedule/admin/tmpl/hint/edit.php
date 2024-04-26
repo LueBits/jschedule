@@ -14,7 +14,6 @@ defined('_JEXEC') or die('Restricted access');
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Uri\Uri;
 
 HTMLHelper::_('jquery.framework');
 $this->document->getWebAssetManager()->useScript('form.validate');
@@ -37,5 +36,4 @@ $this->document->getWebAssetManager()->useScript('form.validate');
     </div>
     <?php echo HTMLHelper::_('form.token'); ?>
     <input type="hidden" name="task" value="hint.edit" />
-    <?php echo HTMLHelper::_('script', Uri::root() . $this->script, array('version' => 'auto')); ?>
 </form>

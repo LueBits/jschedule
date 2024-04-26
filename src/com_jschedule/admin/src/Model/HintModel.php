@@ -15,13 +15,14 @@ defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Date\Date;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Form\FormFactoryInterface;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Object\CMSObject;
 use Joomla\CMS\Table\Table;
-use Joomla\CMS\Date\Date;
 use Lenne\Component\JSchedule\Administrator\Model\Hint;
 
 /**
@@ -183,18 +184,24 @@ class HintModel extends AdminModel
      */
     public function validate($form, $data, $group = null)
     {
-        if ($data['id'] == 0) {
+        $isNewRecord = $data['id'] == 0;
+
+        if ($isNewRecord) {
             $date = date_create($data['date']);
-            // check whether the date is already in use
-            $db    = $this->getDatabase();
-            $query = $db->getQuery(true);
-            $query->select(array('id'))
+            $formattedDate = $date->format('Y-m-d');
+
+            // Use prepared statements to prevent SQL injection
+            $db = $this->getDatabase();
+            $query = $db->getQuery(true)
+                ->select('id')
                 ->from($db->quoteName(self::TABLE_NAME))
-                ->where($db->quoteName('date') . " = '" . date_format($date, "Y-m-d") . "'");
+                ->where($db->quoteName('date') . ' = ' . $db->quote($formattedDate));
 
             $db->setQuery($query);
             $result = $db->loadResult();
+
             if (!is_null($result)) {
+                $this->setError(Text::_('COM_JSCHEDULE_ERROR_DATE_ALREADY_EXISTS'));
                 return false;
             }
         }
