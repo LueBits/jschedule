@@ -86,21 +86,28 @@ class HintsModel extends ListModel
         $query->select('*')
               ->from($db->quoteName(self::TABLE_NAME));
 
-        // Filter: like / search
-        $search = $this->getState('filter.search');
-
-        if (!empty($search)) {
-            $like = $db->quote('%' . $search . '%');
-            $query->where('hints LIKE ' . $like);
-        }
-
         // Filter by published state
         $published = $this->getState('filter.published');
-
         if (is_numeric($published)) {
             $query->where('published = ' . (int) $published);
         } elseif ($published === '') {
             $query->where('(published IN (0, 1))');
+        }
+
+        // Filter by date
+        $date = $this->getState('filter.date');
+        if (preg_match('/(\d{1,2})\D(\d{1,2})\D(\d{4})/', $date, $match)) {
+            $date = "{$match[3]}-{$match[2]}-{$match[1]}";
+        }
+        if (strtotime($date)) {
+            $query->extendWhere('AND', array('date = ' . $db->quote($date)));
+        }
+
+        // Filter: like / search
+        $search = $this->getState('filter.search');
+        if (!empty($search)) {
+            $like = $db->quote('%' . $search . '%');
+            $query->where('hints LIKE ' . $like);
         }
 
         // Add the list ordering clause.

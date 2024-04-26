@@ -8,7 +8,7 @@
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
 
- namespace Lenne\Component\JSchedule\Administrator\View\Hints;
+namespace Lenne\Component\JSchedule\Administrator\View\Hints;
 
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
@@ -92,7 +92,6 @@ class HtmlView extends BaseHtmlView
         $this->activeFilters = $model->getActiveFilters();
         $this->sortDirection    = $this->state->get('list.direction');
         $this->sortColumn       = $this->state->get('list.ordering');
-        // $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'teacher_token', 'cmd');
         $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'date', 'cmd');
         $this->filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'asc', 'cmd');
 

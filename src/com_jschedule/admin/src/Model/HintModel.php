@@ -26,7 +26,7 @@ use Joomla\CMS\Table\Table;
 use Lenne\Component\JSchedule\Administrator\Model\Hint;
 
 /**
- * HelloWorld Model
+ * Hint Model
  *
  * @since  0.0.1
  */
@@ -43,7 +43,7 @@ class HintModel extends AdminModel
     private const TABLE_NAME = '#__js_hints';
 
     /**
-     * ScheduleModel constructor. Needed just to set $app
+     * HintModel constructor. Needed just to set $app
      *
      * @param   array                      $config       An array of configuration options
      * @param   MVCFactoryInterface|null   $factory      The factory

@@ -25,7 +25,7 @@ class Schedule
     public ?string $subTeacherToken;
     public ?string $subTeacherSurname;
     public ?string $subTeacherForename;
-    public string $hour;
+    public int $hour;
     public int $block;
     public string $subjectToken;
     public ?string $subjectLong;
