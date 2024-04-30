@@ -168,4 +168,44 @@ class SupervisionModel extends AdminModel
         $table->date = $date->toSQL(true);
         $table->changed_at = null;
     }
+
+    /**
+     * Method to validate the form data.
+     *
+     * @param   Form   $form   The form to validate against.
+     * @param   array   $data   The data to validate.
+     * @param   string  $group  The name of the field group to validate.
+     *
+     * @return  array|boolean  Array of filtered data if valid, false otherwise.
+     *
+     * @see     FormRule
+     * @see     FilterInput
+     * @since   3.9.25
+     */
+    public function validate($form, $data, $group = null)
+    {
+        $isNewRecord = $data['id'] == 0;
+
+        if ($isNewRecord) {
+            $date = date_create($data['date']);
+            $formattedDate = $date->format('Y-m-d');
+
+            // Use prepared statements to prevent SQL injection
+            $db = $this->getDatabase();
+            $query = $db->getQuery(true)
+                ->select('id')
+                ->from($db->quoteName(self::TABLE_NAME))
+                ->where($db->quoteName('date') . ' = ' . $db->quote($formattedDate));
+
+            $db->setQuery($query);
+            $result = $db->loadResult();
+
+            if (!is_null($result)) {
+                $this->setError(Text::_('COM_JSCHEDULE_ERROR_DATE_ALREADY_EXISTS'));
+                return false;
+            }
+        }
+
+        return parent::validate($form, $data, $group);
+    }
 }

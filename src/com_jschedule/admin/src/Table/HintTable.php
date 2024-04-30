@@ -17,7 +17,7 @@ use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 
 /**
- * Hello Table class
+ * Hint Table class
  *
  * @since  0.0.1
  */

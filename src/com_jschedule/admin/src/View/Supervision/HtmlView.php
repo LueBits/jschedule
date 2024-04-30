@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_jschedule
@@ -29,7 +30,7 @@ use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
  *
  * @since  0.0.1
  */
-class JScheduleViewSupervision extends BaseHtmlView
+class HtmlView extends BaseHtmlView
 {
     /**
      * The Form object

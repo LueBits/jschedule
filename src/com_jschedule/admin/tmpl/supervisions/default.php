@@ -109,7 +109,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                     <?php
                     if (!empty($row->date)) {
                       $date = date_create($row->date);
-                      echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y"), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
+                      echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y"), array('title' => Text::_('COM_JSCHEDULE_SUPERVISIONS_EDIT')));
                     } else {
                       echo '&nbsp;';
                     }
@@ -184,7 +184,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                     ?>
                   </td>
                   <td class="text-center d-none d-md-table-cell">
-                    <?php echo HTMLHelper::_('jgrid.published', $row->published, $i, 'hints.', true, 'cb'); ?>
+                    <?php echo HTMLHelper::_('jgrid.published', $row->published, $i, 'supervisions.', true, 'cb'); ?>
                   </td>
                 </tr>
               <?php endforeach ?>

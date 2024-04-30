@@ -84,7 +84,7 @@ class HtmlView extends BaseHtmlView
         $context = "jschedule.list.admin.supervision";
 
         // Get data from the model
-        /** @var HintsModel $model */
+        /** @var SupervisionsModel $model */
         $model               = $this->getModel();
         $this->items         = $model->getItems();
         $this->state         = $model->getState();

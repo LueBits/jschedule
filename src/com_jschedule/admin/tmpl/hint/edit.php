@@ -22,8 +22,8 @@ $this->document->getWebAssetManager()->useScript('form.validate');
     <div class="form-horizontal">
         <fieldset class="adminform">
             <legend><?php echo Text::_('COM_JSCHEDULE_SCHEDULE_DETAILS'); ?></legend>
-            <div class="row-fluid">
-                <div class="span10">
+            <div class="row">
+                <div class="col-md-6">
                     <?php
                     $this->form->renderFieldset('details');
                     foreach ($this->form->getFieldset() as $field) {
