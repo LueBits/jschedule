@@ -31,6 +31,8 @@ $wa->useScript('keepalive')
     ->useScript('table.columns')
     ->useScript('multiselect');
 
+HTMLHelper::_('formbehavior.chosen', 'select');
+
 ?>
 <form action="index.php?option=com_jschedule&view=schedules" method="post" id="adminForm" name="adminForm">
     <div class="row">
@@ -95,7 +97,7 @@ $wa->useScript('keepalive')
                                 <th scope="col" class="w-10 d-none d-md-table-cell">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_HINTS', 'hints', $listDirn, $listOrder); ?>
                                 </th>
-                                <th scope="col" class="w-10 d-none d-md-table-cell">
+                                <th scope="col" class="w-1 d-none d-md-table-cell">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder); ?>
                                 </th>
                             </tr>
@@ -212,12 +214,9 @@ $wa->useScript('keepalive')
                             <?php endforeach ?>
                         </tbody>
                     </table>
-
-                    <?php // Load the pagination.
-                    ?>
+                    <?php // Load the pagination. ?>
                     <?php echo $this->pagination->getListFooter(); ?>
                 <?php endif; ?>
-
                 <input type="hidden" name="task" value="">
                 <input type="hidden" name="boxchecked" value="0">
                 <?php echo HTMLHelper::_('form.token'); ?>

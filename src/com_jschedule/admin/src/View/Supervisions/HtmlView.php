@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     Joomla.Administrator
  * @subpackage  com_JSchedule
@@ -20,6 +21,7 @@ use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
+use Lenne\Component\JSchedule\Administrator\Model\SupervisionsModel;
 
 /**
  * Supervisions View

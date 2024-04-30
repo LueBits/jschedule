@@ -31,8 +31,6 @@ $wa->useScript('keepalive')
   ->useScript('table.columns')
   ->useScript('multiselect');
 
-// require_once(JPATH_COMPONENT_ADMINISTRATOR . "/helpers/utils.php");
-
 HTMLHelper::_('formbehavior.chosen', 'select');
 
 ?>
@@ -63,16 +61,16 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                 <td class="w-1 text-center">
                   <?php echo HTMLHelper::_('grid.checkall') ?>
                 </td>
-                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
+                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
                 </th>
-                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
+                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_HINTS', 'hints', $listDirn, $listOrder); ?>
                 </th>
-                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
+                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_LAST_CHANGE', 'changed_at', $listDirn, $listOrder); ?>
                 </th>
-                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
+                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>
                 </th>
                 <th scope="col" class="w-1 text-center d-none d-md-table-cell">
@@ -85,8 +83,8 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                 $link = Route::_('index.php?option=com_jschedule&task=hint.edit&id=' . $row->id);
               ?>
                 <tr>
-                  <td class="text-center d-none d-md-table-cell"><?= $this->pagination->getRowOffset($i) ?></td>
-                  <td class="text-center d-none d-md-table-cell"><?= HTMLHelper::_('grid.id', $i, $row->id) ?></td>
+                  <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
+                  <td class="text-center d-none d-md-table-cell"><?php HTMLHelper::_('grid.id', $i, $row->id); ?></td>
                   <td class="text-center d-none d-md-table-cell">
                     <?php
                     if (!empty($row->date)) {
@@ -135,8 +133,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
             </tbody>
           </table>
 
-          <?php // Load the pagination.
-          ?>
+          <?php // Load the pagination. ?>
           <?php echo $this->pagination->getListFooter(); ?>
         <?php endif; ?>
 
