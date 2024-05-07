@@ -6,7 +6,7 @@
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
     <copyright>Lenne Schule</copyright>
     <license>GPL v3</license>
-    <version>1.0.1-beta.64</version>
+    <version>1.0.1-beta.65</version>
     <description>
         UNTIS schedule component.
     </description>
@@ -20,7 +20,7 @@
     <languages>
         <language tag="de-DE">site/language/de-DE/de-DE.com_jschedule.ini</language>
     </languages>
-    <scriptfile>script.php</scriptfile>    
+    <!-- <scriptfile>script.php</scriptfile> -->
     <administration>
         <menu img="class:schedule">com_jschedule</menu>
         <submenu>

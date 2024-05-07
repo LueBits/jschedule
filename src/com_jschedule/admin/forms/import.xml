@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+  <fieldset name="details" label="COM_JSCHEDULE_IMPORT_DETAILS">
+    <field name="myfilevalue" 
+           type="file"
+           label="Enter some text"
+           description="Choose an image from your computer with maximum 100KB"
+           size="10"
+           accept=".zip" />
+  </fieldset>
+</form>
