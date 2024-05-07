@@ -6,7 +6,7 @@
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
     <copyright>Lenne Schule</copyright>
     <license>GPL v3</license>
-    <version>1.0.1-beta.63</version>
+    <version>1.0.1-beta.64</version>
     <description>
         UNTIS schedule component.
     </description>
@@ -20,6 +20,7 @@
     <languages>
         <language tag="de-DE">site/language/de-DE/de-DE.com_jschedule.ini</language>
     </languages>
+    <scriptfile>script.php</scriptfile>    
     <administration>
         <menu img="class:schedule">com_jschedule</menu>
         <submenu>
@@ -28,17 +29,17 @@
 				XML and be parsed by the installer
 			-->
             <menu link="option=com_jschedule" view="schedules" img="class:schedule" alt="Schedules/Schedules">
-				COM_JSCHEDULE_SCHEDULES_TITLE
+				COM_JSCHEDULE_SCHEDULES_MENU
             </menu>
             <menu link="option=com_jschedule&amp;view=hints" view="hints" img="class:schedule" alt="Schedules/Hints">
-                COM_JSCHEDULE_HINTS_TITLE
+                COM_JSCHEDULE_HINTS_MENU
             </menu>
             <menu link="option=com_jschedule&amp;view=supervisions" view="supervisions" img="class:schedule" alt="Schedules/Supervisions">
-                COM_JSCHEDULE_SUPERVISIONS_TITLE
+                COM_JSCHEDULE_SUPERVISIONS_MENU
             </menu>
-            <!-- <params>
-                <dashboard title="JSchedule">jschedule</dashboard>
-            </params> -->
+            <params>
+                <dashboard title="COM_JSCHEDULE_MENU" icon="icon-calendar">jschedule</dashboard>
+            </params>
         </submenu>
         
         <!-- List of files and folders to copy. Note the 'folder' attribute.
@@ -48,6 +49,7 @@
             <file>config.xml</file>
             <folder>forms</folder>            
             <folder>language</folder>
+            <folder>presets</folder>
             <folder>services</folder>
             <folder>sql</folder>
             <folder>src</folder>
