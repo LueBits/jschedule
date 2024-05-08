@@ -121,18 +121,15 @@ class HtmlView extends BaseHtmlView
 
         $isNew   = ($this->item->id == 0);
         $canDo   = $this->canDo;
-        $toolbar = Toolbar::getInstance();
 
         ToolbarHelper::title($isNew ? Text::_('COM_JSCHEDULE_SCHEDULE_NEW') : Text::_('COM_JSCHEDULE_SCHEDULE_EDIT'), 'clock');
 
         if (($isNew && $canDo->get('core.create')) || (!$isNew && $canDo->get('core.edit'))) {
-            $toolbar->apply('schedule.apply');
-            $toolbar->save('schedule.save');
+            ToolbarHelper::apply('schedule.apply');
+            ToolbarHelper::save('schedule.save');
         }
 
-        // @todo | ? : Do we need save2new, save2copy?
-
-        $toolbar->cancel('schedule.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
+        ToolbarHelper::cancel('schedule.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
 
         Text::script('COM_JSCHEDULE_PATTERN_ERROR_HOUR');
     }

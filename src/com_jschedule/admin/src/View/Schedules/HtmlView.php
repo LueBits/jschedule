@@ -132,28 +132,23 @@ class HtmlView extends BaseHtmlView
 
         ToolbarHelper::title($title);
 
-        /** @var Toolbar $toolbar */
-        $toolbar = Toolbar::getInstance();
 
         if ($canDo->get('core.create')) {
-            $toolbar->addNew('schedule.add');
+            ToolbarHelper::addNew('schedule.add');
         }
 
         if ($canDo->get('core.edit')) {
-            $toolbar->edit('schedule.edit');
-            // ToolbarHelper::editList('schedule.edit');
+            ToolbarHelper::editList('schedule.edit');
         }
         if ($canDo->get('core.delete')) {
             // $toolbar->confirmButton('delete', 'COM_ACTIONLOGS_TOOLBAR_PURGE', 'schedules.delete')
             //     ->message('COM_ACTIONLOGS_PURGE_CONFIRM')
             //     ->listCheck(false);
-            $toolbar->delete('schedules.delete');
-            // ToolbarHelper::deleteList('', 'schedules.delete');
+            ToolbarHelper::deleteList('', 'schedules.delete');
         }
         // Options button.
-        if ($canDo->get('core.admin')) {
-            $toolbar->preferences('com_jschedule');
-            // ToolbarHelper::preferences('com_jschedule');
+        if ($canDo->get('core.admin')) {            
+            ToolbarHelper::preferences('com_jschedule');
         }
     }
 }

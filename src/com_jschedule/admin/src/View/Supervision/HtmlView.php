@@ -123,7 +123,6 @@ class HtmlView extends BaseHtmlView
 
         $isNew   = ($this->item->id == 0);
         $canDo   = $this->canDo;
-        $toolbar = Toolbar::getInstance();
 
         if ($isNew) {
             $title = Text::_('COM_JSCHEDULE_SUPERVISION_NEW');
@@ -134,12 +133,10 @@ class HtmlView extends BaseHtmlView
         ToolbarHelper::title($title, 'supervision');
 
         if (($isNew && $canDo->get('core.create')) || (!$isNew && $canDo->get('core.edit'))) {
-            $toolbar->apply('supervision.apply');
-            $toolbar->save('supervision.save');
+            ToolbarHelper::apply('supervision.apply');
+            ToolbarHelper::save('supervision.save');
         }
 
-        // @todo | ? : Do we need save2new, save2copy?
-
-        $toolbar->cancel('supervision.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
+        ToolbarHelper::cancel('supervision.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
     }
 }

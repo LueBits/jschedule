@@ -101,7 +101,7 @@ class HtmlView extends BaseHtmlView
         $this->form = $this->get('Form');
 
         // What Access Permissions does this user have? What can (s)he do?
-        $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule', $this->item->id);
+        $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule');
 
         // Set the toolbar
         $this->addToolBar();
@@ -121,19 +121,14 @@ class HtmlView extends BaseHtmlView
     {
         $this->app->getInput()->set('hidemainmenu', true);
 
-        $isNew   = ($this->item->id == 0);
         $canDo   = $this->canDo;
-        $toolbar = Toolbar::getInstance();
 
         ToolbarHelper::title(Text::_('COM_JSCHEDULE_IMPORT'), 'import');
 
-        if (($isNew && $canDo->get('core.create')) || (!$isNew && $canDo->get('core.edit'))) {
-            $toolbar->apply('import.apply');
-            $toolbar->save('import.save');
+        if (($canDo->get('core.create'))) {
+            ToolbarHelper::custom('import.apply', 'loop', '', 'COM_JOOMLAUPDATE_TOOLBAR_CHECK', false);
         }
 
-        // @todo | ? : Do we need save2new, save2copy?
-
-        $toolbar->cancel('import.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
+        ToolbarHelper::cancel('import.cancel', 'JTOOLBAR_CANCEL');
     }
 }

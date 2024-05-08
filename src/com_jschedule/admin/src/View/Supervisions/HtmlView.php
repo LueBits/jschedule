@@ -132,17 +132,15 @@ class HtmlView extends BaseHtmlView
         }
 
         ToolbarHelper::title($title);
-        /** @var Toolbar $toolbar */
-        $toolbar = Toolbar::getInstance();
 
         if ($this->canDo->get('core.create')) {
-            $toolbar->addNew('supervision.add');
+            ToolbarHelper::addNew('supervision.add');
         }
         if ($this->canDo->get('core.edit')) {
-            $toolbar->edit('supervision.edit');
+            ToolbarHelper::editList('supervision.edit');
         }
         if ($this->canDo->get('core.delete')) {
-            $toolbar->delete('supervisions.delete');
+            ToolbarHelper::deleteList('supervisions.delete');
         }
     }
 }
