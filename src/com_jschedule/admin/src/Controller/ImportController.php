@@ -14,6 +14,12 @@ namespace Lenne\Component\JSchedule\Administrator\Controller;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\MVC\Controller\FormController;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Filesystem\File;
+use Joomla\CMS\Filesystem\Folder;
+//use Joomla\CMS\Router\Route;
+use Joomla\Archive\Zip;
 
 /**
  * Import Controller
@@ -22,6 +28,13 @@ use Joomla\CMS\MVC\Controller\FormController;
  * @subpackage  com_jschedule
  * @since       0.0.9
  */
-class ImportController extends FormController
+class ImportController extends FormController   // TODO Maybe BaseController is enough
 {
+    public function upload($key = null, $urlVar = null)
+    {
+        $app = Factory::getApplication();
+        $input = $app->input;
+        var_dump($input->files);
+        die();
+    }
 }

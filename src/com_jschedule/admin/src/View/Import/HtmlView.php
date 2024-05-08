@@ -126,7 +126,7 @@ class HtmlView extends BaseHtmlView
         ToolbarHelper::title(Text::_('COM_JSCHEDULE_IMPORT'), 'import');
 
         if (($canDo->get('core.create'))) {
-            ToolbarHelper::custom('import.apply', 'loop', '', 'COM_JOOMLAUPDATE_TOOLBAR_CHECK', false);
+            ToolbarHelper::custom('import.save', 'download', '', 'COM_JOOMLAUPDATE_TOOLBAR_CHECK', false);
         }
 
         ToolbarHelper::cancel('import.cancel', 'JTOOLBAR_CANCEL');

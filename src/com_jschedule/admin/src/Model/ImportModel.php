@@ -209,4 +209,18 @@ class ImportModel extends FormModel //AdminModel
 
         return parent::validate($form, $data, $group);
     }
+    /**
+     * Method to save the form data.
+     *
+     * @param   array  $data  The form data.
+     *
+     * @return  boolean  True on success, False on error.
+     *
+     * @since   1.6
+     */
+    public function save($data)
+    {
+        var_dump($data);
+        die();
+    }
 }
