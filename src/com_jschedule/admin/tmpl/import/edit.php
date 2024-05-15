@@ -18,7 +18,7 @@ use Joomla\CMS\Router\Route;
 HTMLHelper::_('jquery.framework');
 $this->document->getWebAssetManager()->useScript('form.validate');
 ?>
-<form id="adminForm" action="<?php echo Route::_('index.php?option=com_jschedule&layout=edit'); ?>" method="post" name="adminForm" class="form-validate">
+<form id="adminForm" name="upload" action="<?php echo Route::_('index.php?option=com_jschedule&view=import&task=import.upload'); ?>" method="POST" enctype="multipart/form-data">
     <div class="form-horizontal">
         <fieldset class="adminform">
             <legend><?php echo Text::_('COM_JSCHEDULE_SCHEDULE_DETAILS'); ?></legend>

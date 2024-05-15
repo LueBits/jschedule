@@ -20,6 +20,7 @@ use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Object\CMSObject;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
@@ -103,8 +104,17 @@ class HtmlView extends BaseHtmlView
         // What Access Permissions does this user have? What can (s)he do?
         $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule');
 
+        $model = $this->getModel();
+        $this->count = $model->getState('upload', 0);
+
+        // $error = $this->count <= 0;
+        // if ($error) {
+        //     $this->setLayout("error");
+        // } else {
+        //     $this->setLayout("success");
+        // }
         // Set the toolbar
-        $this->addToolBar();
+        $this->addToolBar(false);//$error);
 
         // Display the template
         parent::display($tpl);
@@ -117,16 +127,22 @@ class HtmlView extends BaseHtmlView
      *
      * @since   1.6
      */
-    protected function addToolBar()
+    protected function addToolBar(bool $error)
     {
         $this->app->getInput()->set('hidemainmenu', true);
 
-        $canDo   = $this->canDo;
+        $canDo = $this->canDo;
+        $title = $error ? Text::_('COM_JSCHEDULE_UPLOAD_ERROR') : Text::_('COM_JSCHEDULE_UPLOAD_SUCCESS');
 
+        $url = Route::_('index.php?option=com_jschedule&view=import', false);
+        //$app->redirect($url);
+
+        ToolbarHelper::title($title, 'upload');
+        ToolbarHelper::back('JTOOLBAR_BACK', $url);
         ToolbarHelper::title(Text::_('COM_JSCHEDULE_IMPORT'), 'import');
 
         if (($canDo->get('core.create'))) {
-            ToolbarHelper::custom('import.save', 'download', '', 'COM_JOOMLAUPDATE_TOOLBAR_CHECK', false);
+            ToolbarHelper::custom('import.upload', 'download', '', 'COM_JSCHEDULE_UPLOAD', false);
         }
 
         ToolbarHelper::cancel('import.cancel', 'JTOOLBAR_CANCEL');

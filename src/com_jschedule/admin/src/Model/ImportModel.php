@@ -18,13 +18,13 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Form\FormFactoryInterface;
+use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\MVC\Model\FormModel;
 use Joomla\CMS\Object\CMSObject;
 use Joomla\CMS\Table\Table;
-use Lenne\Component\JSchedule\Administrator\Model\Hint;
 
 /**
  * Import Model
@@ -209,18 +209,67 @@ class ImportModel extends FormModel //AdminModel
 
         return parent::validate($form, $data, $group);
     }
-    /**
-     * Method to save the form data.
-     *
-     * @param   array  $data  The form data.
-     *
-     * @return  boolean  True on success, False on error.
-     *
-     * @since   1.6
-     */
-    public function save($data)
+
+
+    public function import()
     {
-        var_dump($data);
-        die();
+        $app      = Factory::getApplication();
+        // Get the uploaded file information.
+        $input    = $app->getInput();
+
+        // Do not change the filter type 'raw'. We need this to let files containing PHP code to upload. See \JInputFiles::get.
+        $jform = $input->files->get('jform', null, 'raw');
+        $untisfile = null;
+        if (!empty($jform)) {
+            $untisfile = $jform['untisfile'];
+        }
+
+        // Make sure that file uploads are enabled in php.
+        if (!(bool) ini_get('file_uploads')) {
+            $app->enqueueMessage(Text::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLFILE'), 'error');
+
+            return false;
+        }
+
+        // Make sure that zlib is loaded so that the package can be unpacked.
+        if (!extension_loaded('zlib')) {
+            $app->enqueueMessage(Text::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLZLIB'), 'error');
+
+            return false;
+        }
+
+        // If there is no uploaded file, we have a problem...
+        if (!is_array($untisfile)) {
+            $app->enqueueMessage(Text::_('COM_INSTALLER_MSG_INSTALL_NO_FILE_SELECTED'), 'error');
+
+            return false;
+        }
+
+        $file_tmp = $untisfile['tmp_name'];
+        $file_name = $untisfile['name'];
+        // TODO destination is wrong
+        $destination = JPATH_SITE . '/images/uploads/' . $file_name;
+
+        if (move_uploaded_file($file_tmp, $destination)) {
+            echo "File uploaded successfully.";
+        } else {
+            echo "Error uploading file.";
+        }
+
     }
+
+    // /**
+    //  * Method to save the form data.
+    //  *
+    //  * @param   array  $data  The form data.
+    //  *
+    //  * @return  boolean  True on success, False on error.
+    //  *
+    //  * @since   1.6
+    //  */
+    // public function save($data)
+    // {
+    //     var_dump()
+    //     $this->import();
+    // }
 }
