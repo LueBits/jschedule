@@ -247,8 +247,8 @@ class ImportModel extends FormModel //AdminModel
 
         $file_tmp = $untisfile['tmp_name'];
         $file_name = $untisfile['name'];
-        // TODO destination is wrong
-        $destination = JPATH_SITE . '/images/uploads/' . $file_name;
+        $destination = JPATH_ADMINISTRATOR . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'com_jschedule' . DIRECTORY_SEPARATOR . 'downloads' . DIRECTORY_SEPARATOR;
+        $destination .= $file_name;
 
         if (move_uploaded_file($file_tmp, $destination)) {
             echo "File uploaded successfully.";
