@@ -5,7 +5,7 @@
            type="file"
            label="COM_JSCHEDULE_IMPORT_FILE_LABEL"
            description="COM_JSCHEDULE_IMPORT_FILE_DESCR"
-           size="10" />
-           <!-- accept="application/txt" /> -->
+           size="10"
+           accept="application/zip" />
   </fieldset>
 </form>

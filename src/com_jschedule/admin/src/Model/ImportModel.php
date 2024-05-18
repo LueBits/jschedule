@@ -25,6 +25,9 @@ use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\MVC\Model\FormModel;
 use Joomla\CMS\Object\CMSObject;
 use Joomla\CMS\Table\Table;
+use Joomla\Filesystem\Folder;
+use Joomla\Filesystem\File;
+use Joomla\Archive\Zip;
 
 /**
  * Import Model
@@ -33,6 +36,8 @@ use Joomla\CMS\Table\Table;
  */
 class ImportModel extends FormModel //AdminModel
 {
+    private string $encoding = "CP1252";
+
     /**
      * The Application object, for convenience
      *
@@ -210,8 +215,7 @@ class ImportModel extends FormModel //AdminModel
         return parent::validate($form, $data, $group);
     }
 
-
-    public function import()
+    public function import(): bool
     {
         $app      = Factory::getApplication();
         // Get the uploaded file information.
@@ -226,36 +230,126 @@ class ImportModel extends FormModel //AdminModel
 
         // Make sure that file uploads are enabled in php.
         if (!(bool) ini_get('file_uploads')) {
-            $app->enqueueMessage(Text::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLFILE'), 'error');
-
-            return false;
-        }
-
-        // Make sure that zlib is loaded so that the package can be unpacked.
-        if (!extension_loaded('zlib')) {
-            $app->enqueueMessage(Text::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLZLIB'), 'error');
-
+            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_INSTALL_WARNINSTALLFILE'), 'error');
             return false;
         }
 
         // If there is no uploaded file, we have a problem...
         if (!is_array($untisfile)) {
-            $app->enqueueMessage(Text::_('COM_INSTALLER_MSG_INSTALL_NO_FILE_SELECTED'), 'error');
-
+            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_INSTALL_NO_FILE_SELECTED'), 'error');
             return false;
+        }
+        $fileError = $untisfile['error'];
+        if ($fileError > 0) {
+            switch (true) {
+                case $fileError == 1:
+                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_TOO_LARGE_THAN_PHP_INI_ALLOWS'), 'error');
+                    return false;
+
+                case $fileError == 2:
+                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_TOO_LARGE_THAN_HTML_FORM_ALLOWS'), 'error');
+                    return false;
+
+                case $fileError == 3:
+                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_PARTIAL_UPLOAD'), 'error');
+                    return false;
+
+                case $fileError == 4:
+                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_NO_FILE'), 'error');
+                    return false;
+                default:
+                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR'), 'error');
+                    return false;
+            }
         }
 
         $file_tmp = $untisfile['tmp_name'];
-        $file_name = $untisfile['name'];
+        $file_name = File::makeSafe($untisfile['name']);
         $destination = JPATH_ADMINISTRATOR . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'com_jschedule' . DIRECTORY_SEPARATOR . 'downloads' . DIRECTORY_SEPARATOR;
         $destination .= $file_name;
 
         if (move_uploaded_file($file_tmp, $destination)) {
-            echo "File uploaded successfully.";
+            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_SUCESSFULLY_UPLOADED'));
         } else {
-            echo "Error uploading file.";
+            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_ON_MOVE'), 'error');
+            return false;
         }
+        $target = $this->unzip($destination);
+        File::delete($destination);
+        if (!$target) {
+            return false;
+        }
+        // find first 'lessons.txt'
+        $target = $this->getTargetDir($target);
+        if (!$target) {
+            return false;
+        }
+        // TODO do import
+        return $this->importUntisFiles($target);
+    }
 
+    private function unzip($file): string
+    {
+        $target = $file . '_';
+        $za = new Zip();
+        if (!$za->extract($file, $target)) {
+            Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_CORRUPT'), 'error');
+            return '';
+        }
+        if (count(Folder::files($target, 'txt', true, true, [])) == 0) {
+            Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 'error');
+            return '';
+        }
+        return $target;
+    }
+
+    private function getTargetDir(string $folder): string
+    {
+        foreach (new \DirectoryIterator($folder) as $fileInfo) {
+            if ($fileInfo->isDot()) {
+                continue;
+            }
+            if ($fileInfo->isLink()) {
+                continue;
+            }
+            if ($fileInfo->isFile() && strcmp($fileInfo->getFilename(), 'lesson.txt') == 0) {
+                return  $fileInfo->getPath();
+            }
+            if ($fileInfo->isDir()) {
+                return $this->getTargetDir($fileInfo->getPathname());
+            }
+        }
+        Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 'error');
+        return '';
+    }
+
+
+    public function importUntisFiles(string $folder): int
+    {
+        if ($folder == '') {
+            return 0;
+        }
+        $result = 0;
+        // $params = ComponentHelper::getParams('com_jschedule');
+        // $enabled = $params->get('schedule_import_enabled', 0, 'int');
+        // if ($enabled) {
+
+        //     // import schedules
+        //     $handler = new LessonHandler($params);
+        //     $result += $handler->import($folder, $this->encoding);
+        //     unset($handler);
+        // }
+        // $enabled = $params->get('supervision_import_enabled', 0, 'int');
+        // if ($enabled) {
+        //     // import supervisions
+        //     $handler = new SupervisionHandler();
+        //     $result += $handler->import($folder, $this->encoding);
+        //     unset($handler);
+        // }
+
+        //TODO add error message
+        $this->setState('upload', $result);
+        return $result;
     }
 
     // /**
