@@ -1,4 +1,5 @@
 <?php
+
 namespace Lenne\Untis\Import\Utils;
 
 use Exception;
@@ -8,7 +9,7 @@ class TsvFileIterator implements \Iterator
   private int $position = 0;
   private array $lines;
 
-  function __construct(string $file_path, string $encoding = "CP1252")
+  public function __construct(string $file_path, string $encoding = "CP1252")
   {
     $this->lines = $this->readFile($file_path, $encoding);
   }

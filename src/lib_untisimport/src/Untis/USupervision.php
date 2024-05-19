@@ -10,7 +10,7 @@ class USupervision
   public string $subTeacherToken = '';
   public int $mode = 0; // 0 => regular, 1 => substitution, 2 => cancel
 
-  function __construct(string $corridorToken = '', string $teacherToken = '', int $hour = 0)
+  public function __construct(string $corridorToken = '', string $teacherToken = '', int $hour = 0)
   {
     $this->corridorToken = $corridorToken ?? '';
     $this->teacherToken = $teacherToken ?? '';

@@ -1,14 +1,13 @@
 <?php
 namespace Lenne\Untis\Import\Untis;
 
-class WeekDay {
-    const __default = self::Monday;
-    
-    const Monday = 1;
-    const Tuesday = 2;
-    const Wednesday = 3;
-    const Thursday = 4;
-    const Friday = 5;
-    const Saturday = 6;
-    const Sunday = 7;
+enum WeekDay : int
+{
+    case Monday = 1;
+    case Tuesday = 2;
+    case Wednesday = 3;
+    case Thursday = 4;
+    case Friday = 5;
+    case Saturday = 6;
+    case Sunday = 7;
 }

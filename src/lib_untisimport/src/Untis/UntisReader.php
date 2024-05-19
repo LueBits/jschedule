@@ -16,7 +16,7 @@ class UntisReader implements ILessonReader, ISupervisionReader
 
     public bool $status;
 
-    function __construct(string $untisDirectory, string $encoding = "CP1252", array $params = null)
+    public function __construct(string $untisDirectory, string $encoding = "CP1252", array $params = null)
     {
         $this->untisDirectory = $this->getCleansedPath($untisDirectory);
         $this->importer = new Importer($encoding);

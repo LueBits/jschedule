@@ -15,7 +15,7 @@ class Supervision
     public UCorridor $corridor;
     public int $mode;   // 1 => substitution; 2 => cancel
 
-    function __construct()
+    public function __construct()
     {
         $this->date      = new \DateTime();
         $this->teacher   = new UTeacher();

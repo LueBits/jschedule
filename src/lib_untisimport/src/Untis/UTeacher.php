@@ -7,7 +7,7 @@ class UTeacher
   public string $firstName = '';
   public string $lastName = '';
 
-  function __construct(string $token = '', string $firstName = null, string $lastName = null)
+  public function __construct(string $token = '', string $firstName = null, string $lastName = null)
   {
     $this->token = $token ?? '';
     $this->firstName = $firstName ?? '';
