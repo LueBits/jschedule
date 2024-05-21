@@ -13,21 +13,22 @@ namespace Lenne\Component\JSchedule\Administrator\Model;
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use Joomla\CMS\Application\AdministratorApplication;
+use Joomla\Archive\Zip;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Form\Form;
+use Joomla\CMS\Table\Table;
+use Joomla\Filesystem\File;
+use Joomla\CMS\Language\Text;
+use Joomla\Filesystem\Folder;
+use Joomla\CMS\Object\CMSObject;
+use Joomla\CMS\MVC\Model\FormModel;
+use Joomla\CMS\MVC\Model\AdminModel;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
-use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
-use Joomla\CMS\MVC\Model\AdminModel;
-use Joomla\CMS\MVC\Model\FormModel;
-use Joomla\CMS\Object\CMSObject;
-use Joomla\CMS\Table\Table;
-use Joomla\Filesystem\Folder;
-use Joomla\Filesystem\File;
-use Joomla\Archive\Zip;
+use Joomla\CMS\Application\AdministratorApplication;
 
 /**
  * Import Model
@@ -217,9 +218,27 @@ class ImportModel extends FormModel //AdminModel
 
     public function import(): bool
     {
-        $app      = Factory::getApplication();
+        $destination = JPATH_ADMINISTRATOR . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'com_jschedule' . DIRECTORY_SEPARATOR . 'downloads' . DIRECTORY_SEPARATOR;
+        if (!$this->download($destination)) {
+            return false;
+        }
+        $target = $this->unzip($destination);
+        File::delete($destination);
+        if (!$target) {
+            return false;
+        }
+        $target = $this->getTargetDir($target);
+        if (!$target) {
+            return false;
+        }
+
+        return $this->importUntisFiles($target);
+    }
+
+    private function download(string &$destination): bool {
+        $app  = Factory::getApplication();
         // Get the uploaded file information.
-        $input    = $app->getInput();
+        $input= $app->getInput();
 
         // Do not change the filter type 'raw'. We need this to let files containing PHP code to upload. See \JInputFiles::get.
         $jform = $input->files->get('jform', null, 'raw');
@@ -265,30 +284,17 @@ class ImportModel extends FormModel //AdminModel
 
         $file_tmp = $untisfile['tmp_name'];
         $file_name = File::makeSafe($untisfile['name']);
-        $destination = JPATH_ADMINISTRATOR . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'com_jschedule' . DIRECTORY_SEPARATOR . 'downloads' . DIRECTORY_SEPARATOR;
         $destination .= $file_name;
-
         if (move_uploaded_file($file_tmp, $destination)) {
             $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_SUCESSFULLY_UPLOADED'));
         } else {
             $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_ON_MOVE'), 'error');
             return false;
         }
-        $target = $this->unzip($destination);
-        File::delete($destination);
-        if (!$target) {
-            return false;
-        }
-        // find first 'lessons.txt'
-        $target = $this->getTargetDir($target);
-        if (!$target) {
-            return false;
-        }
-        // TODO do import
-        return $this->importUntisFiles($target);
+        return true;
     }
 
-    private function unzip($file): string
+    private function unzip(string $file): string
     {
         $target = $file . '_';
         $za = new Zip();
@@ -323,22 +329,20 @@ class ImportModel extends FormModel //AdminModel
         return '';
     }
 
-
     public function importUntisFiles(string $folder): int
     {
         if ($folder == '') {
             return 0;
         }
         $result = 0;
-        // $params = ComponentHelper::getParams('com_jschedule');
-        // $enabled = $params->get('schedule_import_enabled', 0, 'int');
-        // if ($enabled) {
-
-        //     // import schedules
-        //     $handler = new LessonHandler($params);
-        //     $result += $handler->import($folder, $this->encoding);
-        //     unset($handler);
-        // }
+        $params = ComponentHelper::getParams('com_jschedule');
+        $enabled = $params->get('schedule_import_enabled', 0, 'int');
+        if ($enabled) {
+            // import schedules
+            $handler = new LessonHandler($params);
+            $result += $handler->import($folder, $this->encoding);
+            unset($handler);
+        }
         // $enabled = $params->get('supervision_import_enabled', 0, 'int');
         // if ($enabled) {
         //     // import supervisions
