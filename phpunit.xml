@@ -2,7 +2,7 @@
 <phpunit bootstrap="vendor/autoload.php" cacheResultFile=".temp/.phpunit.result.cache" colors="true" verbose="true" stopOnFailure="true">
     <testsuites>
         <testsuite name="untisimport">
-            <directory phpVersion="7.4.0" phpVersionOperator=">=">tests/untisimport</directory>
+            <directory phpVersion="8.2.0" phpVersionOperator=">=">tests/untisimport</directory>
         </testsuite>
     </testsuites>
 
