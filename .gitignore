@@ -1,6 +1,7 @@
-delete_old_local_brances.sh
 .temp/*
+.phpunit.cache/*
 build/*
 releases/*
-vendor
+vendor/*
+delete_old_local_brances.sh
 *.zip

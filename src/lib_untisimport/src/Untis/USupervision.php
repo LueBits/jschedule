@@ -1,6 +1,8 @@
 <?php
 namespace Lenne\Untis\Import\Untis;
 
+use Lenne\Untis\Import\Untis\SubstitutionType;
+
 class USupervision
 {
   public string $date = '';
@@ -8,7 +10,7 @@ class USupervision
   public string $corridorToken = '';
   public string $teacherToken = '';
   public string $subTeacherToken = '';
-  public int $mode = 0; // 0 => regular, 1 => substitution, 2 => cancel
+  public SubstitutionType $mode = SubstitutionType::Regular; // 0 => regular, 1 => substitution, 2 => cancel
 
   public function __construct(string $corridorToken = '', string $teacherToken = '', int $hour = 0)
   {
@@ -33,7 +35,7 @@ class USupervision
     $this->corridorToken = $words[2];
     $this->teacherToken = $words[3];
     $this->subTeacherToken = $words[4];
-    $this->mode = $words[5];
+    $this->mode = SubstitutionType::from(intval($words[5]));
     return true;
   }
 
