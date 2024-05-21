@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Lenne\Untis\Import\Untis\WeekDay;
 use Lenne\Untis\Import\Untis\ULesson;
 
@@ -60,13 +61,11 @@ final class ULessonTest extends TestCase
         $this->assertEquals($expected, $sut->getTeacherKey(1));
     }
 
-    /**
-     * @dataProvider readLineProvider
-     */
+    #[DataProvider('readLineProvider')]
     public function test_readLine_normal(
         string $input,
         string $teacherToken,
-        int $weekDay,
+        WeekDay $weekDay,
         int $classHour,
         string $subjectToken,
         string $roomToken,
@@ -101,12 +100,12 @@ final class ULessonTest extends TestCase
         $this->assertFalse($result);
     }
 
-    public function readLineProvider(): array
+    public static function readLineProvider(): array
     {
         return [
-            ["BenNic	1	5	BI	0.13	1142	1	7_3	--x--------------------------------------------------	0", "BenNic", 1, 5, "BI", "0.13", 1142, "7_3", "--x--------------------------------------------------"],
-            ["BecKer	2	4	MU	Mu	547	0	12b	--1--------------------------------------------------	3", "BecKer", 2, 4, "MU", "Mu", 547, "12b", "--1--------------------------------------------------"],
-            ["BerAxe	1	7	EG	1.13	748	0	8/2	--1--------------------------------------------------	0", "BerAxe", 1, 7, "EG", "1.13", 748, "8/2", "--1--------------------------------------------------"]
+            ["BenNic	1	5	BI	0.13	1142	1	7_3	--x--------------------------------------------------	0", "BenNic", WeekDay::Monday, 5, "BI", "0.13", 1142, "7_3", "--x--------------------------------------------------"],
+            ["BecKer	2	4	MU	Mu	547	0	12b	--1--------------------------------------------------	3", "BecKer", WeekDay::Tuesday, 4, "MU", "Mu", 547, "12b", "--1--------------------------------------------------"],
+            ["BerAxe	1	7	EG	1.13	748	0	8/2	--1--------------------------------------------------	0", "BerAxe", WeekDay::Monday, 7, "EG", "1.13", 748, "8/2", "--1--------------------------------------------------"]
         ];
     }
 }

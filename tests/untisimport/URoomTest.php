@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Lenne\Untis\Import\Untis\URoom;
 
 final class URoomTest extends TestCase
@@ -32,9 +33,7 @@ final class URoomTest extends TestCase
         $this->assertEquals("otherName", $other->name);
     }
 
-    /**
-     * @dataProvider readLineProvider
-     */
+    #[DataProvider('readLineProvider')]
     public function test_readLine_normal(string $input, string $token, string $name): void
     {
         $sut = new URoom();
@@ -58,7 +57,7 @@ final class URoomTest extends TestCase
         $this->assertFalse($result);
     }
 
-    public function readLineProvider(): array
+    public static function readLineProvider(): array
     {
         return [
             ["0.14	Erweiterungsbau 0.14 (Schülerarbeitsraum)	0", "0.14", "Erweiterungsbau 0.14 (Schülerarbeitsraum)"],

@@ -1,10 +1,11 @@
 <?php
+
 namespace Lenne\Untis\Import\Untis;
 
 class ULesson
 {
   public string $teacherToken = '';
-  public int $weekDay = WeekDay::Monday; //1=Mo, 2=Di .. 7=So
+  public WeekDay $weekDay = WeekDay::Monday; //1=Mo, 2=Di .. 7=So
   public int $classHour = 0;
   public string $subjectToken = '';
   public string $roomToken = '';
@@ -20,17 +21,17 @@ class ULesson
 
   public function getClassKey(int $week): string
   {
-    return "$week-$this->weekDay-$this->classHour-$this->classToken";
+    return "{$week}-{$this->weekDay->value}-{$this->classHour}-{$this->classToken}";
   }
 
   public function getTeacherKey(int $week): string
   {
-    return "$week-$this->weekDay-$this->classHour-$this->teacherToken";
+    return "{$week}-{$this->weekDay->value}-{$this->classHour}-{$this->teacherToken}";
   }
 
   public function getTeacherClassKey(int $week): string
   {
-    return "$week-$this->weekDay-$this->classHour-$this->teacherToken-$this->classToken";
+    return "{$week}-{$this->weekDay->value}-{$this->classHour}-{$this->teacherToken}-{$this->classToken}";
   }
 
   public function readLine(string $line): bool
@@ -43,7 +44,7 @@ class ULesson
       return false;
     }
     $this->teacherToken = $words[0];
-    $this->weekDay = $words[1];
+    $this->weekDay = WeekDay::from(intval($words[1]));
     $this->classHour = $words[2];
     $this->subjectToken = $words[3];
     $this->roomToken = $words[4];
@@ -55,11 +56,13 @@ class ULesson
     return true;
   }
 
-  public function isValid(): bool {
+  public function isValid(): bool
+  {
     return !(empty($this->teacherToken) && empty($this->subjectToken) && empty($this->roomToken));
   }
 
-  public function getLessonValue(int $week): string {
+  public function getLessonValue(int $week): string
+  {
     return $this->weeks[$week];
   }
 
@@ -75,5 +78,4 @@ class ULesson
     }
     return $result;
   }
-
 }

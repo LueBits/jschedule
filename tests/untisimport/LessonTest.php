@@ -6,6 +6,7 @@ use PHPUnit\Framework\TestCase;
 use Lenne\Untis\Import\Schedule\Lesson;
 use Lenne\Untis\Import\Untis\UDate;
 use Lenne\Untis\Import\Untis\ULesson;
+use Lenne\Untis\Import\Untis\WeekDay;
 
 final class LessonTest extends TestCase
 {
@@ -46,7 +47,7 @@ final class LessonTest extends TestCase
         $this->assertNotNull($sut->comment);
         $this->assertEquals('comment', $sut->comment);
         $this->assertEquals("2022-01-17", $sut->date->format('Y-m-d'));
-        $this->assertEquals(1, $sut->weekDay);
+        $this->assertEquals(WeekDay::Monday, $sut->weekDay);
         $this->assertEquals(5, $sut->hour);
         $this->assertEquals('BI', $sut->subject->token);
         $this->assertEquals('0.13', $sut->room->token);
@@ -77,7 +78,7 @@ final class LessonTest extends TestCase
         $this->assertNotNull($sut->comment);
         $this->assertEquals('comment', $sut->comment);
         $this->assertEquals("2022-01-17", $sut->date->format('Y-m-d'));
-        $this->assertEquals(1, $sut->weekDay);
+        $this->assertEquals(WeekDay::Monday, $sut->weekDay);
         $this->assertEquals(5, $sut->hour);
         $this->assertEquals('BI', $sut->subSubject->token);
         $this->assertEquals('0.13', $sut->subRoom->token);

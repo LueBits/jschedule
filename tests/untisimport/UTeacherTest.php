@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Lenne\Untis\Import\Untis\UTeacher;
 
 final class UTeacherTest extends TestCase
@@ -51,9 +52,7 @@ final class UTeacherTest extends TestCase
         $this->assertEquals("", $sut->lastName);
     }
 
-    /**
-     * @dataProvider readLineProvider
-     */
+    #[DataProvider('readLineProvider')]
     public function test_readLine_normal(string $input, string $token, string $firstName, string $lastName): void
     {
         $sut = new UTeacher();
@@ -78,14 +77,6 @@ final class UTeacherTest extends TestCase
         $this->assertFalse($result);
     }
 
-    public function readLineProvider(): array
-    {
-        return [
-            ["JanTho	Jandt		Thomas", "JanTho", "Thomas", "Jandt"],
-            ["A	Ausfall		", "A", "", "Ausfall"]
-        ];
-    }
-
     public function test_assign(): void
     {
         $sut    = new UTeacher("token", "first", "last");
@@ -94,5 +85,13 @@ final class UTeacherTest extends TestCase
         $this->assertEquals("otherToken", $other->token);
         $this->assertEquals("otherFirst", $other->firstName);
         $this->assertEquals("otherLast", $other->lastName);
+    }
+
+    public static function readLineProvider(): array
+    {
+        return [
+            ["JanTho	Jandt		Thomas", "JanTho", "Thomas", "Jandt"],
+            ["A	Ausfall		", "A", "", "Ausfall"]
+        ];
     }
 }

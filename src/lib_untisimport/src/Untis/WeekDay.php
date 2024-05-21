@@ -1,8 +1,10 @@
 <?php
+
 namespace Lenne\Untis\Import\Untis;
 
-enum WeekDay : int
+enum WeekDay: int
 {
+    case Unknown = 0;
     case Monday = 1;
     case Tuesday = 2;
     case Wednesday = 3;
