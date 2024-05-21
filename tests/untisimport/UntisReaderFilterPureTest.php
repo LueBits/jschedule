@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Untisimport\Untis\UntisReader;
+use Lenne\Untis\Import\Untis\UntisReader;
 
 final class UntisReaderPureTest extends TestCase
 {

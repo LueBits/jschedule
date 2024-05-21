@@ -1,6 +1,7 @@
 <?php
 namespace Lenne\Untis\Import\Schedule;
 
+use Lenne\Untis\Import\Untis\SubstitutionType;
 use Lenne\Untis\Import\Untis\UCorridor;
 use Lenne\Untis\Import\Untis\USupervision;
 use Lenne\Untis\Import\Untis\UTeacher;
@@ -13,25 +14,25 @@ class Supervision
     public UTeacher $teacher;
     public UTeacher $subTeacher;
     public UCorridor $corridor;
-    public int $mode;   // 1 => substitution; 2 => cancel
+    public SubstitutionType $mode;   // 1 => substitution; 2 => cancel
 
     public function __construct()
     {
-        $this->date      = new \DateTime();
-        $this->teacher   = new UTeacher();
+        $this->date       = new \DateTime();
+        $this->teacher    = new UTeacher();
         $this->subTeacher = new UTeacher();
         $this->corridor   = new UCorridor();
-        $this->mode     = 1;
+        $this->mode       = SubstitutionType::Substitution;
     }
 
     public function assignSupervision(USupervision &$value)
     {
         $this->setDate($value->date);
-        $this->hour    = $value->hour;
-        $this->teacher = new UTeacher($value->teacherToken);
-        $this->subTeacher   = new UTeacher($value->subTeacherToken);
-        $this->corridor     = new UCorridor($value->corridorToken);
-        $this->mode         = $value->mode;
+        $this->hour       = $value->hour;
+        $this->teacher    = new UTeacher($value->teacherToken);
+        $this->subTeacher = new UTeacher($value->subTeacherToken);
+        $this->corridor   = new UCorridor($value->corridorToken);
+        $this->mode       = $value->mode;
     }
 
     private function setDate(string $date)

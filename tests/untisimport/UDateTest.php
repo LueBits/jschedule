@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Untisimport\Untis\UDate;
+use Lenne\Untis\Import\Untis\UDate;
 
 final class UDateTest extends TestCase
 {

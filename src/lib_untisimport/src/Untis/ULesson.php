@@ -13,7 +13,7 @@ class ULesson
   public string $weekCode = '';
   public array $weeks;
 
-  function __construct(string $subjectToken = '')
+  public function __construct(string $subjectToken = '')
   {
     $this->subjectToken = $subjectToken ?? '';
   }

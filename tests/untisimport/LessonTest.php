@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Untisimport\Schedule\Lesson;
-use Untisimport\Untis\UDate;
-use Untisimport\Untis\ULesson;
+use Lenne\Untis\Import\Schedule\Lesson;
+use Lenne\Untis\Import\Untis\UDate;
+use Lenne\Untis\Import\Untis\ULesson;
 
 final class LessonTest extends TestCase
 {
@@ -36,7 +36,7 @@ final class LessonTest extends TestCase
 
     public function test_assignCanceledLesson_normal(): void
     {
-        $sut = new Lesson();        
+        $sut = new Lesson();
         $lesson = new ULesson();
         $lesson->readLine("BenNic	1	5	BI	0.13	1142	1	7_3	--x--------------------------------------------------	0");
         $date   = new UDate();

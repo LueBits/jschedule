@@ -1,4 +1,5 @@
 <?php
+
 namespace Lenne\Untis\Import\Untis;
 
 class USubject
@@ -17,13 +18,13 @@ class USubject
     if (empty($line)) {
       return false;
     }
-    
+
     $words = explode("\t", $line);
-    if (count($words)<2) {
+    if (count($words) < 2) {
       return false;
     }
 
-    $this->token= $words[0];
+    $this->token = $words[0];
     $this->name = $words[1];
     return true;
   }

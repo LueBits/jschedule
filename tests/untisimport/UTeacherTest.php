@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
+use Lenne\Untis\Import\Untis\UTeacher;
 
 final class UTeacherTest extends TestCase
 {
     public function test_getFullName_normal_1(): void
     {
-        $sut = new \Untisimport\Untis\UTeacher("token", "first", "last");
+        $sut = new UTeacher("token", "first", "last");
         $expected = "first last";
 
         $this->assertEquals($expected, $sut->getFullName());
@@ -16,7 +17,7 @@ final class UTeacherTest extends TestCase
 
     public function test_getFullName_normal_2(): void
     {
-        $sut = new \Untisimport\Untis\UTeacher("token");
+        $sut = new UTeacher("token");
         $sut->firstName = "first";
         $sut->lastName = "last";
         $expected = "first last";
@@ -26,7 +27,7 @@ final class UTeacherTest extends TestCase
 
     public function test_getFullName_empty(): void
     {
-        $sut = new \Untisimport\Untis\UTeacher();
+        $sut = new UTeacher();
         $expected = "";
 
         $this->assertEquals($expected, $sut->getFullName());
@@ -34,7 +35,7 @@ final class UTeacherTest extends TestCase
 
     public function test_constructor_normal(): void
     {
-        $sut = new \Untisimport\Untis\UTeacher("token", "first", "last");
+        $sut = new UTeacher("token", "first", "last");
 
         $this->assertEquals("token", $sut->token);
         $this->assertEquals("first", $sut->firstName);
@@ -43,7 +44,7 @@ final class UTeacherTest extends TestCase
 
     public function test_constructor_empty(): void
     {
-        $sut = new \Untisimport\Untis\UTeacher();
+        $sut = new UTeacher();
 
         $this->assertEquals("", $sut->token);
         $this->assertEquals("", $sut->firstName);
@@ -55,7 +56,7 @@ final class UTeacherTest extends TestCase
      */
     public function test_readLine_normal(string $input, string $token, string $firstName, string $lastName): void
     {
-        $sut = new \Untisimport\Untis\UTeacher();
+        $sut = new UTeacher();
         $result = $sut->readLine($input);
         $this->assertTrue($result);
         $this->assertEquals($token, $sut->token);
@@ -65,14 +66,14 @@ final class UTeacherTest extends TestCase
 
     public function test_readLine_empty(): void
     {
-        $sut = new \Untisimport\Untis\UTeacher();
+        $sut = new UTeacher();
         $result = $sut->readLine("");
         $this->assertFalse($result);
     }
 
     public function test_readLine_error(): void
     {
-        $sut = new \Untisimport\Untis\UTeacher();
+        $sut = new UTeacher();
         $result = $sut->readLine("no tabs");
         $this->assertFalse($result);
     }
@@ -87,8 +88,8 @@ final class UTeacherTest extends TestCase
 
     public function test_assign(): void
     {
-        $sut    = new \Untisimport\Untis\UTeacher("token", "first", "last");
-        $other  = new \Untisimport\Untis\UTeacher("otherToken", "otherFirst", "otherLast");
+        $sut    = new UTeacher("token", "first", "last");
+        $other  = new UTeacher("otherToken", "otherFirst", "otherLast");
         $sut->assign($other);
         $this->assertEquals("otherToken", $other->token);
         $this->assertEquals("otherFirst", $other->firstName);

@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Untisimport\Untis\WeekDay;
-use Untisimport\Untis\ULesson;
+use Lenne\Untis\Import\Untis\WeekDay;
+use Lenne\Untis\Import\Untis\ULesson;
 
 final class ULessonTest extends TestCase
 {

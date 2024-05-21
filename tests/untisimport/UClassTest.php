@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Untisimport\Untis\UClass;
+use Lenne\Untis\Import\Untis\UClass;
 
 final class UClassTest extends TestCase
 {

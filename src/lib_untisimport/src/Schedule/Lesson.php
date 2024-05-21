@@ -8,12 +8,13 @@ use Lenne\Untis\Import\Untis\ULesson;
 use Lenne\Untis\Import\Untis\URoom;
 use Lenne\Untis\Import\Untis\USubject;
 use Lenne\Untis\Import\Untis\UTeacher;
+use Lenne\Untis\Import\Untis\WeekDay;
 use ValueError;
 
 class Lesson
 {
     public \DateTime $date;
-    public int $weekDay = 0;
+    public WeekDay $weekDay = WeekDay::Unknown;
     public int $hour = 0;
     public UClass $course;
     public UTeacher $teacher;
@@ -41,7 +42,7 @@ class Lesson
 
     public function assignCanceledLesson(ULesson &$lesson, UDate &$date, string $comment = '')
     {
-        $this->setDate($date, $lesson->weekDay - 1);
+        $this->setDate($date, $lesson->weekDay->value - 1);
         $this->weekDay = $lesson->weekDay;
         $this->hour    = $lesson->classHour;
         $this->course  = new UClass($lesson->classToken);
@@ -53,7 +54,7 @@ class Lesson
 
     public function assignReplacementLesson(ULesson &$lesson, UDate &$date, string $comment = '')
     {
-        $this->setDate($date, $lesson->weekDay - 1);
+        $this->setDate($date, $lesson->weekDay->value - 1);
         $this->weekDay      = $lesson->weekDay;
         $this->hour         = $lesson->classHour;
         $this->subTeacher   = new UTeacher($lesson->teacherToken);

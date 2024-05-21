@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Untisimport\Untis\UCorridor;
+use Lenne\Untis\Import\Untis\UCorridor;
 
 final class UCorridorTest extends TestCase
 {
