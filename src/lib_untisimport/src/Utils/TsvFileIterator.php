@@ -37,12 +37,12 @@ class TsvFileIterator implements \Iterator
     }
   }
 
-  public function current()
+  public function current(): mixed
   {
     return $this->lines[$this->position];
   }
 
-  public function key()
+  public function key(): mixed
   {
     return $this->position;
   }

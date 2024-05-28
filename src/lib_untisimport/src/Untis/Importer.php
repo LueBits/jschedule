@@ -2,6 +2,14 @@
 
 namespace Lenne\Untis\Import\Untis;
 
+use Lenne\Untis\Import\Untis\UDate;
+use Lenne\Untis\Import\Untis\URoom;
+use Lenne\Untis\Import\Untis\UClass;
+use Lenne\Untis\Import\Untis\ULesson;
+use Lenne\Untis\Import\Untis\USubject;
+use Lenne\Untis\Import\Untis\UTeacher;
+use Lenne\Untis\Import\Untis\UCorridor;
+use Lenne\Untis\Import\Untis\USupervision;
 use Lenne\Untis\Import\Utils\TsvFileIterator;
 
 class Importer

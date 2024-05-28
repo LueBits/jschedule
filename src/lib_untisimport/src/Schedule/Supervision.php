@@ -32,7 +32,7 @@ class Supervision
         $this->teacher    = new UTeacher($value->teacherToken);
         $this->subTeacher = new UTeacher($value->subTeacherToken);
         $this->corridor   = new UCorridor($value->corridorToken);
-        $this->mode       = $value->mode;
+        // $this->mode       = $value->mode;
     }
 
     private function setDate(string $date)

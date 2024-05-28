@@ -5,6 +5,7 @@ use Lenne\Untis\Import\Schedule\Lesson;
 use Lenne\Untis\Import\Schedule\Supervision;
 use Lenne\Untis\Import\Schedule\ILessonReader;
 use Lenne\Untis\Import\Schedule\ISupervisionReader;
+use Lenne\Untis\Import\Untis\SubstitutionType;
 
 class UntisReader implements ILessonReader, ISupervisionReader
 {
@@ -22,7 +23,6 @@ class UntisReader implements ILessonReader, ISupervisionReader
         $this->importer = new Importer($encoding);
         $this->status = file_exists($this->untisDirectory . DIRECTORY_SEPARATOR . 'class.txt');
         $this->filterCancelled = false;
-        $this->filterOutdated = true;
         $this->defaultSub = '';
         $this->heavyTeachers = array();
         $this->initParameters($params);
@@ -50,6 +50,7 @@ class UntisReader implements ILessonReader, ISupervisionReader
         $superVisions  = $this->importer->readSuperVisions($this->untisDirectory . DIRECTORY_SEPARATOR . 'supervision.txt');
 
         $result = $this->createSupervisions($superVisions);
+        var_dump($result);
         $this->assignTeachers($result, $teachers);
         $this->assignCorridors($result, $corridors);
         return $result;
@@ -144,9 +145,10 @@ class UntisReader implements ILessonReader, ISupervisionReader
     {
         $result = array();
         foreach ($supervisions as &$sv) {
-            if ($sv->mode == 0) {
+            if ($sv->mode == SubstitutionType::Regular) {
                 continue;
             }
+            var_dump($sv);
             $supervision = new Supervision();
             $supervision->assignSupervision($sv);
             $result[] = $supervision;
