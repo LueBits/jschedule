@@ -11,11 +11,15 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseInterface;
+use Joomla\CMS\Component\ComponentHelper;
+use Lenne\Component\JSchedule\Administrator\Helper\DboMixin;
 
 class SupervisionHandler
 {
+    use DboMixin;
+
     private const SUPERVISION_TABLE_NAME = '#__js_supervisions';
     private $hourMaps;
 
@@ -48,7 +52,7 @@ class SupervisionHandler
     {
         $table = self::SUPERVISION_TABLE_NAME;
         // Get a db connection.
-        $db = Factory::getDbo();
+        $db = $this->getDbo();;
         $dbo = $this->mapSupervisionToDbObject($item, $hKey);
         $result = $db->insertObject($table, $dbo);
 
@@ -68,7 +72,7 @@ class SupervisionHandler
         $now = new \DateTime();
         $changed = date_format($now, "Y-m-d H:i:s");
         $dbo->changed_at = $changed;
-        $db = Factory::getDbo();
+        $db = $this->getDbo();;
         $result = $db->updateObject($table, $dbo, 'id', false);
 
         $dbo = null;
@@ -79,7 +83,7 @@ class SupervisionHandler
 
     private function mapSupervisionToDbObject(\Lenne\Untis\Import\Schedule\Supervision &$vision, string $hKey = null)
     {
-        $result = new stdClass();
+        $result = new \stdClass();
         if (isset($hKey)) {
             $result->h_key = $hKey;
         }
@@ -130,7 +134,7 @@ class SupervisionHandler
         $h_keys = rtrim($h_keys, ',');
 
         // Get a db connection.
-        $db = Factory::getDbo();
+        $db = $this->getDbo();;
         $query = $db->getQuery(true);
         $query->select(array('id', 'h_key', 'date', 'sub_teacher_token'))
             ->from($db->quoteName($table))
