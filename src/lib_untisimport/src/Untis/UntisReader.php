@@ -1,4 +1,5 @@
 <?php
+
 namespace Lenne\Untis\Import\Untis;
 
 use Lenne\Untis\Import\Schedule\Lesson;
