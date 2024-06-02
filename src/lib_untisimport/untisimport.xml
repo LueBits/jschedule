@@ -6,7 +6,7 @@
     <copyright>Copyright (C) 2005 - 2013 Open Source Matters. All rights reserved.</copyright>
     <license>The MIT License.</license>
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
-    <version>1.0.1-beta.78</version>
+    <version>1.0.1-beta.80</version>
     <description>A reader for UNTIS-exports.</description>
     <namespace path="src">Lenne\Untis\Import</namespace>
     <libraryname>lenne/untisimport</libraryname>

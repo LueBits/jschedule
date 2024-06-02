@@ -23,7 +23,6 @@ use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Object\CMSObject;
 use Joomla\CMS\Table\Table;
-use Lenne\Component\JSchedule\Administrator\Model\Supervision;
 
 /**
  * Supervision Model
@@ -39,8 +38,6 @@ class SupervisionModel extends AdminModel
      * @since  4.1.0
      */
     protected $app;
-
-    private const TABLE_NAME = '#__js_supervisions';
 
     /**
      * SupervisionModel constructor. Needed just to set $app
@@ -75,10 +72,7 @@ class SupervisionModel extends AdminModel
         $form = $this->loadForm(
             'com_jschedule.supervision',
             'supervision',
-            array(
-                'control' => 'jform',
-                'load_data' => $loadData
-            )
+            ['control' => 'jform', 'load_data' => $loadData]
         );
 
         if (empty($form)) {
@@ -167,6 +161,8 @@ class SupervisionModel extends AdminModel
         $date->setTimezone($timezone);
         $table->date = $date->toSQL(true);
         $table->changed_at = null;
+        $schedule = Supervision::createSupervision($table, false);
+        $table->h_key = $schedule->hash();
     }
 
     /**
@@ -184,27 +180,27 @@ class SupervisionModel extends AdminModel
      */
     public function validate($form, $data, $group = null)
     {
-        $isNewRecord = $data['id'] == 0;
+        // $isNewRecord = $data['id'] == 0;
 
-        if ($isNewRecord) {
-            $date = date_create($data['date']);
-            $formattedDate = $date->format('Y-m-d');
+        // if ($isNewRecord) {
+        //     $date = date_create($data['date']);
+        //     $formattedDate = $date->format('Y-m-d');
 
-            // Use prepared statements to prevent SQL injection
-            $db = $this->getDatabase();
-            $query = $db->getQuery(true)
-                ->select('id')
-                ->from($db->quoteName(self::TABLE_NAME))
-                ->where($db->quoteName('date') . ' = ' . $db->quote($formattedDate));
+        //     // Use prepared statements to prevent SQL injection
+        //     $db = $this->getDatabase();
+        //     $query = $db->getQuery(true)
+        //         ->select('id')
+        //         ->from($db->quoteName(self::TABLE_NAME))
+        //         ->where($db->quoteName('date') . ' = ' . $db->quote($formattedDate));
 
-            $db->setQuery($query);
-            $result = $db->loadResult();
+        //     $db->setQuery($query);
+        //     $result = $db->loadResult();
 
-            if (!is_null($result)) {
-                $this->setError(Text::_('COM_JSCHEDULE_ERROR_DATE_ALREADY_EXISTS'));
-                return false;
-            }
-        }
+        //     if (!is_null($result)) {
+        //         $this->setError(Text::_('COM_JSCHEDULE_ERROR_DATE_ALREADY_EXISTS'));
+        //         return false;
+        //     }
+        // }
 
         return parent::validate($form, $data, $group);
     }

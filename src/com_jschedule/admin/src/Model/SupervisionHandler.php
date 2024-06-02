@@ -8,12 +8,15 @@
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
 
+namespace Lenne\Component\JSchedule\Administrator\Model;
+
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\Registry\Registry;
 use Lenne\Component\JSchedule\Administrator\Helper\DboMixin;
 
 class SupervisionHandler
@@ -21,16 +24,16 @@ class SupervisionHandler
     use DboMixin;
 
     private const SUPERVISION_TABLE_NAME = '#__js_supervisions';
-    private $hourMaps;
+    private array $hourMaps;
 
-    public function __construct()
+    public function __construct(Registry $params)
     {
-        $this->hourMaps = $this->createMapping();
+        $params ??= new Registry();
+        $this->hourMaps = $this->createMapping($params);
     }
 
-    private function createMapping()
+    private function createMapping(Registry $params)
     {
-        $params = ComponentHelper::getParams('com_jschedule');
         $key_pattern = "supervision_hour_";
         $result = array();
         for ($i = 1; $i < 11; $i++) {
@@ -52,7 +55,7 @@ class SupervisionHandler
     {
         $table = self::SUPERVISION_TABLE_NAME;
         // Get a db connection.
-        $db = $this->getDbo();;
+        $db = $this->getDbo();
         $dbo = $this->mapSupervisionToDbObject($item, $hKey);
         $result = $db->insertObject($table, $dbo);
 
@@ -72,7 +75,7 @@ class SupervisionHandler
         $now = new \DateTime();
         $changed = date_format($now, "Y-m-d H:i:s");
         $dbo->changed_at = $changed;
-        $db = $this->getDbo();;
+        $db = $this->getDbo();
         $result = $db->updateObject($table, $dbo, 'id', false);
 
         $dbo = null;
@@ -105,7 +108,7 @@ class SupervisionHandler
         $result->sub_teacher_surname = $vision->subTeacher->lastName;
         $result->corridor_token      = $vision->corridor->token;
         $result->corridor_long       = $vision->corridor->name;
-        $result->mode                = $vision->mode;
+        $result->mode                = $vision->mode->value;
 
         unset($vision);
         return $result;
@@ -168,9 +171,10 @@ class SupervisionHandler
                 } else {
                     //TODO ERROR HANDLING
                 }
-            } catch (\Throwable $e) {
+            } catch (\Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
                 var_dump($item);
-                var_dump($e);
             }
         }
         $hKeys = null;

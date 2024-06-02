@@ -51,7 +51,7 @@ class Schedule
         return hash('md5', "$date-$hour-$teacher-$course");
     }
 
-    public static function createSchedule($table, $setHash = true)
+    public static function createSchedule($table, $setHash = true): Schedule
     {
         $result = new Schedule();
         $result->id = $table->id;

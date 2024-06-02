@@ -41,7 +41,7 @@ class Supervision
         return hash('md5', "$date-$hour-$teacher");
     }
 
-    public static function createSupervision($table, $setHash = true)
+    public static function createSupervision($table, $setHash = true): Supervision
     {
         $result = new Supervision();
         $result->id = $table->id;

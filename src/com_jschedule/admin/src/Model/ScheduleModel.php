@@ -22,7 +22,6 @@ use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Object\CMSObject;
 use Joomla\CMS\Table\Table;
 use Joomla\CMS\Date\Date;
-use Lenne\Component\JSchedule\Administrator\Model\Schedule;
 
 /**
  * HelloWorld Model
@@ -30,7 +29,7 @@ use Lenne\Component\JSchedule\Administrator\Model\Schedule;
  * @since  0.0.1
  */
 class ScheduleModel extends AdminModel
-{   
+{
     /**
      * The Application object, for convenience
      *
@@ -75,7 +74,11 @@ class ScheduleModel extends AdminModel
          *  loadFormData() : $data [implemented here] and binds it to the form by calling
          *  $form->bind($data).
          */
-        $form = $this->loadForm('com_jschedule.schedule', 'schedule', ['control' => 'jform', 'load_data' => $loadData]);
+        $form = $this->loadForm(
+            'com_jschedule.schedule',
+            'schedule',
+            ['control' => 'jform', 'load_data' => $loadData]
+        );
 
         if (empty($form)) {
             return false;

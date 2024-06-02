@@ -1,4 +1,5 @@
 <?php
+
 namespace Lenne\Untis\Import\Schedule;
 
 use Lenne\Untis\Import\Untis\SubstitutionType;
@@ -14,7 +15,7 @@ class Supervision
     public UTeacher $teacher;
     public UTeacher $subTeacher;
     public UCorridor $corridor;
-    public SubstitutionType $mode;   // 1 => substitution; 2 => cancel
+    public SubstitutionType $mode = SubstitutionType::Regular;   // 1 => substitution; 2 => cancel
 
     public function __construct()
     {
@@ -32,7 +33,7 @@ class Supervision
         $this->teacher    = new UTeacher($value->teacherToken);
         $this->subTeacher = new UTeacher($value->subTeacherToken);
         $this->corridor   = new UCorridor($value->corridorToken);
-        // $this->mode       = $value->mode;
+        $this->mode       = $value->mode;
     }
 
     private function setDate(string $date)

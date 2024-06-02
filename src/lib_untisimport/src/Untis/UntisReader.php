@@ -51,7 +51,7 @@ class UntisReader implements ILessonReader, ISupervisionReader
         $superVisions  = $this->importer->readSuperVisions($this->untisDirectory . DIRECTORY_SEPARATOR . 'supervision.txt');
 
         $result = $this->createSupervisions($superVisions);
-        var_dump($result);
+        
         $this->assignTeachers($result, $teachers);
         $this->assignCorridors($result, $corridors);
         return $result;
@@ -149,7 +149,7 @@ class UntisReader implements ILessonReader, ISupervisionReader
             if ($sv->mode == SubstitutionType::Regular) {
                 continue;
             }
-            var_dump($sv);
+            
             $supervision = new Supervision();
             $supervision->assignSupervision($sv);
             $result[] = $supervision;

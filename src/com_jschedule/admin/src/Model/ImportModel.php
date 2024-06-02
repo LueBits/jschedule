@@ -343,13 +343,13 @@ class ImportModel extends FormModel //AdminModel
             $result += $handler->import($folder, $this->encoding);
             unset($handler);
         }
-        // $enabled = $params->get('supervision_import_enabled', 0, 'int');
-        // if ($enabled) {
-        //     // import supervisions
-        //     $handler = new SupervisionHandler();
-        //     $result += $handler->import($folder, $this->encoding);
-        //     unset($handler);
-        // }
+        $enabled = $params->get('supervision_import_enabled', 0, 'int');
+        if ($enabled) {
+            // import supervisions
+            $handler = new SupervisionHandler($params);
+            $result += $handler->import($folder, $this->encoding);
+            unset($handler);
+        }
 
         //TODO add error message
         $this->setState('upload', $result);

@@ -30,7 +30,7 @@ class LessonHandler
     private array $readerParams;
     private bool $overwriteOld = false;
 
-    public function __construct($params)
+    public function __construct(Registry $params)
     {
         $params ??= new Registry();
         $this->readerParams = array();
@@ -423,9 +423,10 @@ class LessonHandler
                 } else {
                     //TODO ERROR HANDLING
                 }
-            } catch (Exeption $e) {
+            } catch (\Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
                 var_dump($lesson);
-                var_dump($e);
             }
         }
         $hKeys = null;
