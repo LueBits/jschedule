@@ -127,3 +127,15 @@ CREATE VIEW `#__js_rooms` AS (
 	ORDER BY 
 		`hour`, class_token, room_token
 );
+
+-- imports overview
+CREATE TABLE `#__js_imports` (
+	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
+	`date`				DATE		NOT NULL,
+	`user`				VARCHAR(500),
+	`published` 	    TINYINT(4) 	NOT NULL DEFAULT '1',
+	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (`id`),
+	INDEX idx_date(`date`, `published`),
+	CONSTRAINT uc_date UNIQUE (`date`)
+) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;

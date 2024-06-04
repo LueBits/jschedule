@@ -6,7 +6,7 @@
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
     <copyright>Lenne Schule</copyright>
     <license>GPL v3</license>
-    <version>1.0.1-beta.80</version>
+    <version>1.0.1-beta.81</version>
     <description>
         UNTIS schedule component.
     </description>
@@ -37,7 +37,7 @@
             <menu link="option=com_jschedule&amp;view=supervisions" view="supervisions" img="class:schedule" alt="Schedules/Supervisions">
                 COM_JSCHEDULE_SUPERVISIONS_MENU
             </menu>
-            <menu link="option=com_jschedule&amp;view=import" view="inport" img="class:import" alt="Schedules/Import">
+            <menu link="option=com_jschedule&amp;view=imports" view="inports" img="class:import" alt="Schedules/Imports">
                 COM_JSCHEDULE_SUPERVISIONS_IMPORT
             </menu>
             <params>

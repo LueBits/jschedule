@@ -17,7 +17,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Lenne\Component\JSchedule\Administrator\Helper\Utils;
-use Lenne\Component\JSchedule\Administrator\View\Schedules\HtmlView;
+use Lenne\Component\JSchedule\Administrator\View\Hints\HtmlView;
 
 /** @var HtmlView $this */
 $user      = Factory::getApplication()->getIdentity();
@@ -48,7 +48,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
             <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
           </div>
         <?php else : ?>
-          <table class="table" id="scheduleList">
+          <table class="table" id="hintList">
             <caption class="visually-hidden">
               <?php echo Text::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?>
               <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,

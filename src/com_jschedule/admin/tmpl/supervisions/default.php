@@ -47,7 +47,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
             <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
           </div>
         <?php else : ?>
-          <table class="table" id="scheduleList">
+          <table class="table" id="supervisionList">
             <caption class="visually-hidden">
               <?php echo Text::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?>
               <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,
