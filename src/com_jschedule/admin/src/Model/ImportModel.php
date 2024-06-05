@@ -29,6 +29,7 @@ use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\Application\AdministratorApplication;
+use Joomla\Component\Finder\Administrator\Indexer\Parser\Html;
 
 /**
  * Import Model
@@ -47,10 +48,10 @@ class ImportModel extends FormModel //AdminModel
      */
     protected $app;
 
-    private const TABLE_NAME = '#__js_hints';
+    private const TABLE_NAME = '#__js_imports';
 
     /**
-     * HintModel constructor. Needed just to set $app
+     * ImportModel constructor. Needed just to set $app
      *
      * @param   array                      $config       An array of configuration options
      * @param   MVCFactoryInterface|null   $factory      The factory
@@ -124,7 +125,7 @@ class ImportModel extends FormModel //AdminModel
      * @since  4.1.0
      * @throws \Exception
      */
-    public function getTable($name = 'Hint', $prefix = 'Table', $options = []): Table
+    public function getTable($name = 'Import', $prefix = 'Table', $options = []): Table
     {
         return parent::getTable($name, $prefix, $options);
     }
@@ -232,7 +233,44 @@ class ImportModel extends FormModel //AdminModel
             return false;
         }
 
-        return $this->importUntisFiles($target);
+        try {
+            $count = $this->importUntisFiles($target);
+            if (!$count) {
+                return false;
+            }
+            $this->addRecord($count);
+
+        } finally {
+            $this->cleanup($target);
+        }
+        return true;
+    }
+
+    private function importUntisFiles(string $folder): int
+    {
+        if ($folder == '') {
+            return 0;
+        }
+        $result = 0;
+        $params = ComponentHelper::getParams('com_jschedule');
+        $enabled = $params->get('schedule_import_enabled', 0, 'int');
+        if ($enabled) {
+            // import schedules
+            $handler = new LessonHandler($params);
+            $result += $handler->import($folder, $this->encoding);
+            unset($handler);
+        }
+        $enabled = $params->get('supervision_import_enabled', 0, 'int');
+        if ($enabled) {
+            // import supervisions
+            $handler = new SupervisionHandler($params);
+            $result += $handler->import($folder, $this->encoding);
+            unset($handler);
+        }
+
+        //TODO add error message
+        $this->setState('upload', $result);
+        return $result;
     }
 
     private function download(string &$destination): bool {
@@ -255,7 +293,7 @@ class ImportModel extends FormModel //AdminModel
 
         // If there is no uploaded file, we have a problem...
         if (!is_array($untisfile)) {
-            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_INSTALL_NO_FILE_SELECTED'), 'error');
+            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_NO_FILE'), 'error');
             return false;
         }
         $fileError = $untisfile['error'];
@@ -309,6 +347,44 @@ class ImportModel extends FormModel //AdminModel
         return $target;
     }
 
+    private function addRecord(int $count): void {
+        // Get a db connection.
+        
+        $db = $this->getDatabase();
+
+        // Create a new query object.
+        $query = $db->getQuery(true);
+
+        // Insert columns.
+        $columns = array('date', 'user', 'message');
+
+        // Prepare the insert query.
+        $query
+            ->insert($db->quoteName(ImportModel::TABLE_NAME))
+            ->columns($db->quoteName($columns))
+            ->values(':date, :user, :message');
+
+        $date = date("Y-m-d H:i:s");
+        $user = Factory::getApplication()->getIdentity();
+        $message = sprintf(Text::_('COM_JSCHEDULE_IMPORTS_IMPORT_MESSAGE'), $count);
+
+        // Bind values
+        $query
+            ->bind(':date', $date)
+            ->bind(':user', $user->username)
+            ->bind(':message', $message);
+
+        // Set the query using our newly populated query object and execute it.
+        $db->setQuery($query);
+
+        $db->execute();
+    }
+
+    private function cleanup(string $target): void {
+        array_map('unlink', glob("$target/*.*"));
+        rmdir($target);
+    }
+
     private function getTargetDir(string $folder): string
     {
         foreach (new \DirectoryIterator($folder) as $fileInfo) {
@@ -328,46 +404,4 @@ class ImportModel extends FormModel //AdminModel
         Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 'error');
         return '';
     }
-
-    public function importUntisFiles(string $folder): int
-    {
-        if ($folder == '') {
-            return 0;
-        }
-        $result = 0;
-        $params = ComponentHelper::getParams('com_jschedule');
-        $enabled = $params->get('schedule_import_enabled', 0, 'int');
-        if ($enabled) {
-            // import schedules
-            $handler = new LessonHandler($params);
-            $result += $handler->import($folder, $this->encoding);
-            unset($handler);
-        }
-        $enabled = $params->get('supervision_import_enabled', 0, 'int');
-        if ($enabled) {
-            // import supervisions
-            $handler = new SupervisionHandler($params);
-            $result += $handler->import($folder, $this->encoding);
-            unset($handler);
-        }
-
-        //TODO add error message
-        $this->setState('upload', $result);
-        return $result;
-    }
-
-    // /**
-    //  * Method to save the form data.
-    //  *
-    //  * @param   array  $data  The form data.
-    //  *
-    //  * @return  boolean  True on success, False on error.
-    //  *
-    //  * @since   1.6
-    //  */
-    // public function save($data)
-    // {
-    //     var_dump()
-    //     $this->import();
-    // }
 }

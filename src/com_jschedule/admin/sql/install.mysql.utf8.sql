@@ -132,10 +132,9 @@ CREATE VIEW `#__js_rooms` AS (
 CREATE TABLE `#__js_imports` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
 	`date`				DATE		NOT NULL,
-	`user`				VARCHAR(500),
-	`published` 	    TINYINT(4) 	NOT NULL DEFAULT '1',
+	`user`				VARCHAR(100),
+	`message`			VARCHAR(500),
 	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	INDEX idx_date(`date`, `published`),
-	CONSTRAINT uc_date UNIQUE (`date`)
+	INDEX idx_date(`date`)
 ) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;

@@ -14,7 +14,6 @@ defined('_JEXEC') or die('Restricted Access');
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Lenne\Component\JSchedule\Administrator\Helper\Utils;
 use Lenne\Component\JSchedule\Administrator\View\Imports\HtmlView;
@@ -57,17 +56,17 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                 <td class="w-1 text-center">
                   <?php echo HTMLHelper::_('grid.checkall') ?>
                 </td>
-                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
+                <th scope="col" class="w-2 d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
                 </th>
-                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
+                <th scope="col" class="w-2 d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_USER', 'user', $listDirn, $listOrder); ?>
                 </th>
-                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>
+                <th scope="col" class="w-4 d-none d-md-table-cell">
+                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_MESSAGE', 'message', $listDirn, $listOrder); ?>
                 </th>
-                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder); ?>
+                <th scope="col" class="w-2 d-none d-md-table-cell">
+                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>
                 </th>
               </tr>
             </thead>
@@ -78,37 +77,43 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                 <tr>
                   <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
                   <td class="text-center d-none d-md-table-cell"><?php HTMLHelper::_('grid.id', $i, $row->id); ?></td>
-                  <td class="text-center d-none d-md-table-cell">
+                  <td class="d-none d-md-table-cell">
                     <?php
                     if (!empty($row->date)) {
                       $date = date_create($row->date);
-                      echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y"), array('title' => Text::_('COM_JSCHEDULE_IMPORTS_EDIT')));
+                      echo date_format($date, "d.m.Y");
                     } else {
                       echo '&nbsp;';
                     }
                     ?>
                   </td>
-                  <td class="text-center d-none d-md-table-cell">
+                  <td class="d-none d-md-table-cell">
                     <?php
                     if (!empty($row->user)) {
-                      echo HTMLHelper::_('link', $link, Utils::shortenHint($row->user, 20), array('title' => Text::_('COM_JSCHEDULE_IMPORTS_EDIT')));
+                      echo Utils::shortenHint($row->user, 20);
                     } else {
                       echo '&nbsp;';
                     }
                     ?>
                   </td>
-                  <td class="text-center d-none d-md-table-cell">
+                  <td class="d-none d-md-table-cell">
+                    <?php
+                    if (!empty($row->message)) {
+                      echo Utils::shortenHint($row->message, 50);
+                    } else {
+                      echo '&nbsp;';
+                    }
+                    ?>
+                  </td>
+                  <td class="d-none d-md-table-cell">
                     <?php
                     if (!empty($row->created_at)) {
                       $date = date_create($row->created_at);
-                      echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => Text::_('COM_JSCHEDULE_IMPORTS_EDIT')));
+                      echo date_format($date, "d.m.Y H:i:s");
                     } else {
                       echo '&nbsp;';
                     }
                     ?>
-                  </td>
-                  <td class="text-center d-none d-md-table-cell">
-                    <?php echo HTMLHelper::_('jgrid.published', $row->published, $i, 'imports.', true, 'cb'); ?>
                   </td>
                 </tr>
               <?php endforeach ?>
@@ -116,7 +121,8 @@ HTMLHelper::_('formbehavior.chosen', 'select');
             </tbody>
           </table>
 
-          <?php // Load the pagination. ?>
+          <?php // Load the pagination.
+          ?>
           <?php echo $this->pagination->getListFooter(); ?>
         <?php endif; ?>
 
@@ -128,7 +134,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
   </div>
 </form>
 
-  <!-- <input type="hidden" name="task" value="" />
+<!-- <input type="hidden" name="task" value="" />
   <input type="hidden" name="boxchecked" value="0" />
   <input type="hidden" name="filter_order" value="<?php echo $this->sortColumn; ?>" />
   <input type="hidden" name="filter_order_Dir" value="<?php echo $this->sortDirection; ?>" />

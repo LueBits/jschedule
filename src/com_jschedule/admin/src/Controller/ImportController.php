@@ -13,10 +13,10 @@ namespace Lenne\Component\JSchedule\Administrator\Controller;
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Access\Exception\NotAllowed;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Filesystem\File;
 use Joomla\CMS\Filesystem\Folder;
@@ -30,7 +30,7 @@ use Joomla\Archive\Zip;
  * @subpackage  com_jschedule
  * @since       0.0.9
  */
-class ImportController extends BaseController// extends FormController
+class ImportController extends FormController
 {
     public function upload($key = null, $urlVar = null)
     {
@@ -43,7 +43,11 @@ class ImportController extends BaseController// extends FormController
 
         /** @var Lenne\Component\JSchedule\Administrator\Model\ImportModel $model */
         $model = $this->getModel('import');
-        $model->import();
+        if ( $model->import()) {
+            // Redirect to the list screen.
+            $url = 'index.php?option=' . $this->option . '&view=' . $this->view_list . $this->getRedirectToListAppend();
+            $this->setRedirect(Route::_($url, false));
+        }
 
 
 
