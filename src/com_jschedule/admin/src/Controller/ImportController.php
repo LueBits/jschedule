@@ -43,11 +43,10 @@ class ImportController extends FormController
 
         /** @var Lenne\Component\JSchedule\Administrator\Model\ImportModel $model */
         $model = $this->getModel('import');
-        if ( $model->import()) {
-            // Redirect to the list screen.
-            $url = 'index.php?option=' . $this->option . '&view=' . $this->view_list . $this->getRedirectToListAppend();
-            $this->setRedirect(Route::_($url, false));
-        }
+        $model->import();
+        // Redirect to the list screen.
+        $url = 'index.php?option=' . $this->option . '&view=' . $this->view_list . $this->getRedirectToListAppend();
+        $this->setRedirect(Route::_($url, false));
 
 
 

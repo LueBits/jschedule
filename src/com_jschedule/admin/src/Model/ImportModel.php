@@ -38,8 +38,7 @@ use Joomla\Component\Finder\Administrator\Indexer\Parser\Html;
  */
 class ImportModel extends FormModel //AdminModel
 {
-    private string $encoding = "CP1252";
-
+    
     /**
      * The Application object, for convenience
      *
@@ -47,8 +46,11 @@ class ImportModel extends FormModel //AdminModel
      * @since  4.1.0
      */
     protected $app;
+    
+    private string $encoding = "CP1252";
 
     private const TABLE_NAME = '#__js_imports';
+    private const MAX_RECORDS_FOR_HISTORY = 50;
 
     /**
      * ImportModel constructor. Needed just to set $app
@@ -236,6 +238,7 @@ class ImportModel extends FormModel //AdminModel
         try {
             $count = $this->importUntisFiles($target);
             if (!$count) {
+                Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_IMPORT_ERROR'), 'error');
                 return false;
             }
             $this->addRecord($count);
@@ -243,6 +246,7 @@ class ImportModel extends FormModel //AdminModel
         } finally {
             $this->cleanup($target);
         }
+        Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_SUCESSFULLY_IMPORTED'));
         return true;
     }
 
@@ -268,7 +272,7 @@ class ImportModel extends FormModel //AdminModel
             unset($handler);
         }
 
-        //TODO add error message
+        // TODO add error message
         $this->setState('upload', $result);
         return $result;
     }
@@ -348,17 +352,11 @@ class ImportModel extends FormModel //AdminModel
     }
 
     private function addRecord(int $count): void {
-        // Get a db connection.
-        
         $db = $this->getDatabase();
-
-        // Create a new query object.
         $query = $db->getQuery(true);
 
-        // Insert columns.
         $columns = array('date', 'user', 'message');
 
-        // Prepare the insert query.
         $query
             ->insert($db->quoteName(ImportModel::TABLE_NAME))
             ->columns($db->quoteName($columns))
@@ -368,21 +366,38 @@ class ImportModel extends FormModel //AdminModel
         $user = Factory::getApplication()->getIdentity();
         $message = sprintf(Text::_('COM_JSCHEDULE_IMPORTS_IMPORT_MESSAGE'), $count);
 
-        // Bind values
         $query
             ->bind(':date', $date)
             ->bind(':user', $user->username)
             ->bind(':message', $message);
 
-        // Set the query using our newly populated query object and execute it.
         $db->setQuery($query);
-
         $db->execute();
     }
 
     private function cleanup(string $target): void {
+        // delete folder
         array_map('unlink', glob("$target/*.*"));
         rmdir($target);
+
+        // delete old im import
+        $db = $this->getDatabase();
+        $query = $db->getQuery(true);
+
+        $query->select('id')
+            ->from($db->quoteName(ImportModel::TABLE_NAME))
+            ->order('created_at DESC')
+            ->setLimit(self::MAX_RECORDS_FOR_HISTORY);
+
+        $db->setQuery($query);
+        $latest_entries = $db->loadColumn();
+
+        $query = $db->getQuery(true);
+        $query->delete($db->quoteName(ImportModel::TABLE_NAME))
+            ->where('id NOT IN (' . implode(',', $latest_entries) . ')');
+
+        $db->setQuery($query);
+        $db->execute();
     }
 
     private function getTargetDir(string $folder): string
