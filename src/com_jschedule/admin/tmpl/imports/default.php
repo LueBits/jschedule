@@ -53,9 +53,6 @@ HTMLHelper::_('formbehavior.chosen', 'select');
               <tr>
                 <th scope="col" class="w-1 text-center d-none d-md-table-cell">
                   <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
-                <td class="w-1 text-center">
-                  <?php echo HTMLHelper::_('grid.checkall') ?>
-                </td>
                 <th scope="col" class="w-2 d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
                 </th>
@@ -76,7 +73,6 @@ HTMLHelper::_('formbehavior.chosen', 'select');
               ?>
                 <tr>
                   <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
-                  <td class="text-center d-none d-md-table-cell"><?php HTMLHelper::_('grid.id', $i, $row->id); ?></td>
                   <td class="d-none d-md-table-cell">
                     <?php
                     if (!empty($row->date)) {
