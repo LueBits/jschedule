@@ -54,13 +54,13 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                 <th scope="col" class="w-1 text-center d-none d-md-table-cell">
                   <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
                 <th scope="col" class="w-2 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
+                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
                 </th>
                 <th scope="col" class="w-2 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_USER', 'user', $listDirn, $listOrder); ?>
+                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_USER', 'user', $listDirn, $listOrder); ?>
                 </th>
                 <th scope="col" class="w-4 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_MESSAGE', 'message', $listDirn, $listOrder); ?>
+                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_MESSAGE', 'message', $listDirn, $listOrder); ?>
                 </th>
                 <th scope="col" class="w-2 d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>

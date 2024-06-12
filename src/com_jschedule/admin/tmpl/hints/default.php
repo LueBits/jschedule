@@ -58,9 +58,9 @@ HTMLHelper::_('formbehavior.chosen', 'select');
               <tr>
                 <th scope="col" class="w-1 text-center d-none d-md-table-cell">
                   <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
-                <td class="w-1 text-center">
+                <th class="w-1 text-center">
                   <?php echo HTMLHelper::_('grid.checkall') ?>
-                </td>
+                </th>
                 <th scope="col" class="w-5 text-center d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
                 </th>
@@ -68,13 +68,13 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                   <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_HINTS', 'hints', $listDirn, $listOrder); ?>
                 </th>
                 <th scope="col" class="w-5 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_LAST_CHANGE', 'changed_at', $listDirn, $listOrder); ?>
+                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_LAST_CHANGE', 'changed_at', $listDirn, $listOrder); ?>
                 </th>
                 <th scope="col" class="w-5 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>
+                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>
                 </th>
                 <th scope="col" class="w-1 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder); ?>
+                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder); ?>
                 </th>
               </tr>
             </thead>
