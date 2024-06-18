@@ -24,6 +24,9 @@ $userId    = $user->get('id');
 $listOrder = $this->escape($this->state->get('list.ordering'));
 $listDirn  = $this->escape($this->state->get('list.direction'));
 
+// $listOrder = $this->escape($this->sortDirection);
+// $listDirn  = $this->escape($this->sortColumn);
+
 /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
 $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('keepalive')
@@ -123,17 +126,11 @@ HTMLHelper::_('formbehavior.chosen', 'select');
         <?php endif; ?>
 
         <input type="hidden" name="task" value="">
-        <input type="hidden" name="boxchecked" value="0">
+        <!-- <input type="hidden" name="boxchecked" value="0"> -->
+        <input type="hidden" name="filter_order" value="<?php echo $listOrder; ?>" />
+        <input type="hidden" name="filter_order_Dir" value="<?php echo $listDirn; ?>" />
         <?php echo HTMLHelper::_('form.token'); ?>
       </div>
     </div>
   </div>
 </form>
-
-<!-- <input type="hidden" name="task" value="" />
-  <input type="hidden" name="boxchecked" value="0" />
-  <input type="hidden" name="filter_order" value="<?php echo $this->sortColumn; ?>" />
-  <input type="hidden" name="filter_order_Dir" value="<?php echo $this->sortDirection; ?>" />
-  <?= HTMLHelper::_('form.token') ?>
-</div>
-</form> -->

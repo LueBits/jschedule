@@ -41,6 +41,7 @@ class ImportsModel extends ListModel
                 'id',
                 'date',
                 'user',
+                'message',
                 'created_at',
                 'published'
             );
