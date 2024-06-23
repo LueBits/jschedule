@@ -9,29 +9,25 @@ use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Site
- * @subpackage  com_helloworld
+ * @subpackage  com_jschedule
  *
  * @copyright   Copyright (C) 2020 John Smith. All rights reserved.
  * @license     GNU General Public License version 3; see LICENSE
  */
 
 /**
- * HelloWorld Component Controller
+ * JSchedule Component Controller
  * @since  0.0.2
  */
 class DisplayController extends BaseController
 {
+    /**
+     * The default view.
+     *
+     * @var    string
+     * @since  1.6
+     */
+    protected $default_view = 'schedule';
 
-    public function display($cachable = false, $urlparams = array())
-    {
-        $document = Factory::getDocument();
-        $viewName = $this->input->getCmd('view', 'login');
-        $viewFormat = $document->getType();
-
-        $view = $this->getView($viewName, $viewFormat);
-        $view->setModel($this->getModel('Message'), true);
-
-        $view->document = $document;
-        $view->display();
-    }
+    protected $app;
 }
