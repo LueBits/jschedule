@@ -6,7 +6,7 @@
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
     <copyright>Lenne Schule</copyright>
     <license>GPL v3</license>
-    <version>1.0.1-beta.87</version>
+    <version>1.0.1-beta.88</version>
     <description>
         UNTIS schedule component.
     </description>
@@ -21,6 +21,13 @@
         <language tag="de-DE">site/language/de-DE/de-DE.com_jschedule.ini</language>
     </languages>
     <!-- <scriptfile>script.php</scriptfile> -->
+    <media destination="com_jschedule" folder="media">
+        <file>joomla.asset.json</file>
+        <folder>css</folder>
+        <folder>images</folder>
+        <folder>js</folder>
+        <folder>scss</folder>
+    </media>    
     <administration>
         <menu img="class:schedule">com_jschedule</menu>
         <submenu>

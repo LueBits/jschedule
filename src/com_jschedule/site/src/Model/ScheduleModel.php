@@ -170,7 +170,7 @@ class ScheduleModel extends ListModel
             $app->enqueueMessage('No date given.');
             return false;
         }
-
+        
         $date = date_create($date_str);
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);

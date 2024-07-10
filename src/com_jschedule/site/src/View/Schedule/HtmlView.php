@@ -5,7 +5,7 @@ namespace Lenne\Component\JSchedule\Site\View\Schedule;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Application\SiteApplication;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\MVC\View\HtmlView as BaseView;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Log\Log;
@@ -25,7 +25,7 @@ use Lenne\Component\JSchedule\Site\Model\ScheduleModel;
 /**
  * View for the user identity validation form
  */
-class HtmlView extends BaseHtmlView
+class HtmlView extends BaseView
 {
     protected $data;
     protected $params;
@@ -63,9 +63,9 @@ class HtmlView extends BaseHtmlView
 
         $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
-        // TODO remove this line
-        $this->selectedDate = '2024-02-24';
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
+        // TODO remove this line
+        $this->selectedDate = '2022-08-22';
         $state->set('list.date', $this->selectedDate);
 
         $hint = $this->get('Hint');
@@ -88,15 +88,18 @@ class HtmlView extends BaseHtmlView
         // adding frameworks
         HTMLHelper::_('jquery.framework');
 
-        // Adding CSS files
         $document = $this->getDocument();
-        $options = array("version" => "auto");
-        $document->addStyleSheet(Uri::root() . "components/com_jschedule/css/jschedule.css", $options);
-        $document->addStyleSheet(Uri::root() . "components/com_jschedule/css/custom.css", $options);
-
+        /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
+        $wa = $document->getWebAssetManager();
+        
+        // Adding assets
+        $wa->usePreset('flatpickr');
+        $wa->usePreset('jschedule');
+        
         // Adding JS files
-        $document->AddScript(Uri::root() . "components/com_jschedule/js/scripts.js", $options);
-        $document->AddScript(Uri::root() . "components/com_jschedule/js/mustache/mustache.min.js", $options);
+        $wa->useScript("mustache");
+
+        // TODO
         $template = TemplateFactory::getHintTemplate();
         $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
         $template = TemplateFactory::getScheduleTemplate();
