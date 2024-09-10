@@ -16,15 +16,17 @@ class TsvFileIterator implements \Iterator
 
   private function readFile(string $file_path, $encoding): array
   {
+    if (!filesize($file_path)) {
+      return [];
+    }
+
     $contents = "";
     try {
-      $file = fopen($file_path, "r") or die("Unable to open file!");
-      if (!$file) {
-        exit;
+      $file = fopen($file_path, "r");
+      if ($file) {
+        $contents = fread($file, filesize($file_path));
+        fclose($file);
       }
-      $contents = fread($file, filesize($file_path));
-
-      fclose($file);
     } catch (Exception $ex) {
       $contents = "";
     }
