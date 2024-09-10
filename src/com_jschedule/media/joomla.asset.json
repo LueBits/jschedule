@@ -60,7 +60,7 @@
       "attributes": {
         "defer": true
       },
-      "version": "1.0.1-beta.88"
+      "version": "1.1.0-82-umstellung-auf-joomla-4.1"
     },
     {
       "name": "jschedule",
@@ -69,13 +69,13 @@
       "dependencies": [
         "jschedule.custom"
       ],
-      "version": "1.0.1-beta.88"
+      "version": "1.1.0-82-umstellung-auf-joomla-4.1"
     },
     {
       "name": "jschedule.custom",
       "type": "style",
       "uri": "com_jschedule/custom.css",
-      "version": "1.0.1-beta.88"
+      "version": "1.1.0-82-umstellung-auf-joomla-4.1"
     },
     {
       "name": "jschedule",

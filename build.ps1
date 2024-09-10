@@ -19,8 +19,10 @@ $destination = ".\build\${name}_${version}.zip"
 if ($patchVersion) {
     Write-Host "patching manifest file: " $manifest
     (Get-Content $manifest) -replace '<version>.+</version>', "<version>$version</version>" | Set-Content $manifest
-    Write-Host "patching asset file: " $assetFile
-    (Get-Content $assetFile) -replace "`"version`": `"auto`"", "`"version`": `"$version`"" | Set-Content $assetFileDestination
+    if (Test-Path $assetFile) {
+        Write-Host "patching asset file: " $assetFile
+        (Get-Content $assetFile) -replace "`"version`": `"auto`"", "`"version`": `"$version`"" | Set-Content $assetFileDestination
+    }
 }
 
 if (-not (Test-Path "build" -PathType Container)) {
