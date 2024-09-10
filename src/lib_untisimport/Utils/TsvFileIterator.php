@@ -9,22 +9,24 @@ class TsvFileIterator implements \Iterator
   private int $position = 0;
   private array $lines;
 
-  function __construct(string $file_path, string $encoding = "CP1252")
+  public function __construct(string $file_path, string $encoding = "CP1252")
   {
     $this->lines = $this->readFile($file_path, $encoding);
   }
 
   private function readFile(string $file_path, $encoding): array
   {
+    if (!filesize($file_path)) {
+      return [];
+    }
+
     $contents = "";
     try {
-      $file = fopen($file_path, "r") or die("Unable to open file!");
-      if (!$file) {
-        exit;
+      $file = fopen($file_path, "r");
+      if ($file) {
+        $contents = fread($file, filesize($file_path));
+        fclose($file);
       }
-      $contents = fread($file, filesize($file_path));
-
-      fclose($file);
     } catch (Exception $ex) {
       $contents = "";
     }
@@ -37,12 +39,12 @@ class TsvFileIterator implements \Iterator
     }
   }
 
-  public function current()
+  public function current(): mixed
   {
     return $this->lines[$this->position];
   }
 
-  public function key()
+  public function key(): mixed
   {
     return $this->position;
   }
