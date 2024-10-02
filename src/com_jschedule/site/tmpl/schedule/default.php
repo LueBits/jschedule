@@ -16,6 +16,7 @@ use Joomla\CMS\Session\Session;
 use Lenne\Component\JSchedule\Site\Helper\TemplateFactory;
 use Mustache\Engine as MustacheEngine;
 
+/** @var Joomla\CMS\Application\CMSWebApplicationInterface $app */
 $app = Factory::getApplication();
 $verified = $app->getUserState('login.verified', 'false');
 if ($verified == 'false')
@@ -34,6 +35,16 @@ if ($verified == 'false')
     }
     die();
 }
+
+$document = $app->getDocument();
+/** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
+$wa = $document->getWebAssetManager();
+// Adding assets
+$wa->usePreset('flatpickr');
+$wa->usePreset('jschedule');
+
+// Adding JS files
+$wa->useScript("mustache");
 
 $tparams = $this->params;
 $mustache = new MustacheEngine(array('entity_flags' => ENT_QUOTES));

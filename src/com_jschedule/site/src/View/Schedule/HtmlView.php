@@ -2,15 +2,16 @@
 
 namespace Lenne\Component\JSchedule\Site\View\Schedule;
 
-defined('_JEXEC') or die;
+defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\MVC\View\HtmlView as BaseView;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Log\Log;
-//use Joomla\CMS\Date\Date;
+use Joomla\CMS\Date\Date;
 use Joomla\CMS\Uri\Uri;
+use Lenne\Component\JSchedule\Site\Helper\AuthHelper;
 use Lenne\Component\JSchedule\Site\Helper\TemplateFactory;
 use Lenne\Component\JSchedule\Site\Model\ScheduleModel;
 
@@ -27,6 +28,8 @@ use Lenne\Component\JSchedule\Site\Model\ScheduleModel;
  */
 class HtmlView extends BaseView
 {
+    use AuthHelper;
+
     protected $data;
     protected $params;
     protected $validUser;
@@ -38,6 +41,7 @@ class HtmlView extends BaseView
      * @since  1.6
      */
     protected $state;
+
     /**
      * Display the Hello World view
      *
@@ -48,15 +52,13 @@ class HtmlView extends BaseView
     public function display($tpl = null)
     {
         $this->configureAthentification();
-        /** @var SiteApplication $app */
-        $app = Factory::getApplication();
-        $verified = $app->getUserState('login.verified', 'false');
-        if ($verified == 'false') {
+        if (!$this->isVerified()) {
             // Display the view
             parent::display($tpl);
             return;
         }
-
+        /** @var \Joomla\CMS\Application\SiteApplication $app */
+        $app = Factory::getApplication();
         // Assign data to the view
         $state = $this->get('State');
         $params = $app->getParams();
@@ -86,30 +88,7 @@ class HtmlView extends BaseView
         );
 
         // adding frameworks
-        HTMLHelper::_('jquery.framework');
-
-        $document = $this->getDocument();
-        /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
-        $wa = $document->getWebAssetManager();
-        
-        // Adding assets
-        $wa->usePreset('flatpickr');
-        $wa->usePreset('jschedule');
-        
-        // Adding JS files
-        $wa->useScript("mustache");
-
-        // TODO
-        $template = TemplateFactory::getHintTemplate();
-        $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
-        $template = TemplateFactory::getScheduleTemplate();
-        $document->AddScriptDeclaration("const schedule_tpl = `{$template}`;");
-        $template = TemplateFactory::getSupervisionTemplate();
-        $document->AddScriptDeclaration("const supervision_tpl = `{$template}`;");
-        $template = TemplateFactory::getSumTemplate('schedule_sum');
-        $document->AddScriptDeclaration("const schedule_sum_tpl = `{$template}`;");
-        $template = TemplateFactory::getSumTemplate('supervision_sum');
-        $document->AddScriptDeclaration("const supervision_sum_tpl = `{$template}`;");
+//        HTMLHelper::_('jquery.framework');
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -153,20 +132,5 @@ class HtmlView extends BaseView
         // go one day back to find the right interval
         $date->sub(new \DateInterval('P1D'));
         return $model->getNextScheduleDate($date);
-    }
-
-    private function configureAthentification()
-    {
-        /** @var SiteApplication $app */
-        $app = Factory::getApplication();
-        $params = $app->getParams();
-
-        $auth_user = $params->get('schedule_user');
-        $auth_pass = $params->get('schedule_password');
-        $this->validUser = array($auth_user => $auth_pass);
-
-        if (strlen($auth_pass) == 0) {
-            $app->setUserState('login.verified', 'true');
-        }
     }
 }

@@ -71,7 +71,7 @@ function updateSchedule(selectedDate, order, dir) {
 	let token = jQuery("#token").attr("name");
 	jQuery.ajax({
 		type: "GET",
-		data: { [token]: "1", task: "updateSchedule", format: "json", date: selectedDate, order: order, dir: dir },
+		data: { [token]: "1", task: "ajax.update", format: "json", date: selectedDate, order: order, dir: dir },
 		success: function (result, _status, _xhr) {
 			displaySchedule(result);
 		},
@@ -93,7 +93,7 @@ function displaySchedule(result) {
 		jQuery("#sum2").html(html);
 	} else {
 		let msg = result.message;
-		if ((result.messages) && (result.messages.error)) {
+		if (result.messages?.error) {
 			for (let value of result.messages.error) {
 				msg += "<br/>" + value;
 			}
