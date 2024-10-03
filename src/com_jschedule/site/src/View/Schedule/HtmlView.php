@@ -7,10 +7,7 @@ defined('_JEXEC') or die('Restricted access');
 use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\MVC\View\HtmlView as BaseView;
 use Joomla\CMS\Factory;
-use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Log\Log;
-use Joomla\CMS\Date\Date;
-use Joomla\CMS\Uri\Uri;
 use Lenne\Component\JSchedule\Site\Helper\AuthHelper;
 use Lenne\Component\JSchedule\Site\Helper\TemplateFactory;
 use Lenne\Component\JSchedule\Site\Model\ScheduleModel;
@@ -33,6 +30,9 @@ class HtmlView extends BaseView
     protected $data;
     protected $params;
     protected $validUser;
+    protected string $sortDirection;
+    protected string $sortColumn;
+    protected string $selectedDate;
 
     /**
      * The item model state
@@ -59,6 +59,8 @@ class HtmlView extends BaseView
         }
         /** @var \Joomla\CMS\Application\SiteApplication $app */
         $app = Factory::getApplication();
+        /** @var \Lenne\Component\JSchedule\Site\Model\ScheduleModel $model */
+        $model = $this->getModel();
         // Assign data to the view
         $state = $this->get('State');
         $params = $app->getParams();
@@ -68,11 +70,10 @@ class HtmlView extends BaseView
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
         // TODO remove this line
         $this->selectedDate = '2022-08-22';
-        $state->set('list.date', $this->selectedDate);
 
-        $hint = $this->get('Hint');
-        $items = $this->get('Items');
-        $supervisions = $this->get('Supervisions');
+        $hint = $model->getHint($this->selectedDate);
+        $items = $model->getItems($this->selectedDate, $this->sortColumn, $this->sortDirection);
+        $supervisions = $model->getSupervisions($this->selectedDate);
         $lastChangeSchedule = $this->formatDateTime($this->get('LastScheduleChangeDate'));
         $lastChangeSupervision = $this->formatDateTime($this->get('LastSupervisionChangeDate'));
 
@@ -86,9 +87,6 @@ class HtmlView extends BaseView
             'schedule_enabled' => !is_null($items) && !empty($items),
             'supervision_enabled' => !is_null($supervisions) && !empty($supervisions)
         );
-
-        // adding frameworks
-//        HTMLHelper::_('jquery.framework');
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {

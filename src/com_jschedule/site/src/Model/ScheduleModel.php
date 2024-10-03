@@ -1,9 +1,11 @@
 <?php
+
 namespace Lenne\Component\JSchedule\Site\Model;
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
@@ -27,9 +29,10 @@ class ScheduleModel extends ListModel
      */
     protected $schedules;
 
-    private static $SCHEDULES_TABLE_NAME = '#__js_schedules';
-    private static $HINTS_TABLE_NAME = '#__js_hints';
-    private static $SUPERVISIONS_TABLE_NAME = '#__js_supervisions';
+    private const SCHEDULES_TABLE_NAME = '#__js_schedules';
+    private const HINTS_TABLE_NAME = '#__js_hints';
+    private const SUPERVISIONS_TABLE_NAME = '#__js_supervisions';
+    private const DEFAULT_ORDER = 'date asc';
 
     public function __construct($config = array())
     {
@@ -56,24 +59,24 @@ class ScheduleModel extends ListModel
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $schedule = $db->getQuery(true);
         $schedule->select($db->quoteName(array('date')));
-        $schedule->from($db->quoteName(self::$SCHEDULES_TABLE_NAME));
+        $schedule->from($db->quoteName(self::SCHEDULES_TABLE_NAME));
         $schedule->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
-        $schedule->order('date ASC');
+        $schedule->order(self::DEFAULT_ORDER);
         $schedule->setLimit(1, 0);
         $hint = $db->getQuery(true);
         $hint->select($db->quoteName(array('date')));
-        $hint->from($db->quoteName(self::$HINTS_TABLE_NAME));
+        $hint->from($db->quoteName(self::HINTS_TABLE_NAME));
         $hint->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
-        $hint->order('date ASC');
+        $hint->order(self::DEFAULT_ORDER);
         $hint->setLimit(1, 0);
         $sv = $db->getQuery(true);
         $sv->select($db->quoteName(array('date')));
-        $sv->from($db->quoteName(self::$SUPERVISIONS_TABLE_NAME));
+        $sv->from($db->quoteName(self::SUPERVISIONS_TABLE_NAME));
         $sv->where($db->quoteName('date') . ' > ' . $db->quote(date_format($dt, "Y-m-d")));
-        $sv->order('date ASC');
+        $sv->order(self::DEFAULT_ORDER);
         $sv->setLimit(1, 0);
         $query = $schedule->unionAll($hint)->unionAll($sv);
-        $query->order('date ASC')->setLimit(1, 0);
+        $query->order(self::DEFAULT_ORDER)->setLimit(1, 0);
         $db->setQuery($query);
         $row = $db->loadRow();
         if (is_null($row)) {
@@ -126,7 +129,8 @@ class ScheduleModel extends ListModel
 
     protected function populateState($ordering = null, $direction = null)
     {
-        parent::populateState('class', 'ASC');
+        parent::populateState('class', 'asc');
+        $this->setState('list.limit', 0);   // prevent for useless pagination logic
     }
 
     /**
@@ -145,7 +149,7 @@ class ScheduleModel extends ListModel
         return parent::getTable($type, $prefix, $config);
     }
 
-    public function getItems()
+    public function getItems(string $date = '', string $orderColumn = '', string $orderDir = '')
     {
         $jinput = Factory::getApplication()->input;
         $enabled = $jinput->get('sc_on', 0, 'int');
@@ -153,12 +157,25 @@ class ScheduleModel extends ListModel
             return array();
         }
 
-        $this->setState('list.limit', 10000);   // prevent for useless pagination logic
+        if (!$date) {
+            $date = $this->getState('list.date');
+        }
+        if (!$orderColumn) {
+            $orderColumn = $this->getState('list.ordering', 'hour');
+        }
+        if (!$orderDir) {
+            $orderColumn = $this->getState('list.direction', 'asc');
+        }
+        
+        // set params for class hirarchy
+        $this->setState('list.date', $date);
+        $this->setState('list.ordering', $orderColumn);
+        $this->setState('list.direction', $orderColumn);
         $items = parent::getItems();
-        $items = $items ? $this->compactSchedule($items) : array();
-        $result = $this->orderSchedule($items);
+        $items = $items ? self::compactSchedule($items) : array();
+        $result = self::orderSchedule($items, $orderColumn, $orderDir);
         $items = null;
-        $this->prettifySchedule($result);
+        self::prettifySchedule($result);
         return $result;
     }
 
@@ -167,15 +184,15 @@ class ScheduleModel extends ListModel
         $app = Factory::getApplication();
         $date_str = $this->getState('list.date', null);
         if (!$date_str) {
-            $app->enqueueMessage('No date given.');
+            $app->enqueueMessage(Text::_('COM_JSCHEDULE_ERROR_NO_DATE'));
             return false;
         }
-        
+
         $date = date_create($date_str);
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
         $query->select($db->quoteName(array('date', 'important', 'teacher_token', 'teacher_forename', 'teacher_surname', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'hour', 'block', 'subject_token', 'subject_long', 'sub_subject_token', 'sub_subject_long', 'class_token', 'class_long', 'hints', 'room_token', 'sub_room_token', 'sub_room_long')))
-            ->from($db->quoteName(self::$SCHEDULES_TABLE_NAME))
+            ->from($db->quoteName(self::SCHEDULES_TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote(date_format($date, "Y-m-d")))
             ->order('teacher_token ASC,hour ASC,class_token ASC,subject_token ASC,sub_teacher_token ASC,room_token ASC');
@@ -185,12 +202,12 @@ class ScheduleModel extends ListModel
 
     public function getLastSupervisionChangeDate($dateStr = null): string
     {
-        return $this->getLastChangeDate(self::$SUPERVISIONS_TABLE_NAME, $dateStr);
+        return $this->getLastChangeDate(self::SUPERVISIONS_TABLE_NAME, $dateStr);
     }
 
     public function getLastScheduleChangeDate($dateStr = null): string
     {
-        return $this->getLastChangeDate(self::$SCHEDULES_TABLE_NAME, $dateStr);
+        return $this->getLastChangeDate(self::SCHEDULES_TABLE_NAME, $dateStr);
     }
 
     private function getLastChangeDate($table, $dateStr = null): string
@@ -201,7 +218,7 @@ class ScheduleModel extends ListModel
         $query = $db->getQuery(true);
 
         $query->select('MAX(' . $db->quoteName('changed_at') . ') AS last_change')
-        ->from($db->quoteName($table))
+            ->from($db->quoteName($table))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
         $db->setQuery($query);
@@ -226,7 +243,7 @@ class ScheduleModel extends ListModel
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hints')))
-            ->from($db->quoteName(self::$HINTS_TABLE_NAME))
+            ->from($db->quoteName(self::HINTS_TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
 
@@ -257,7 +274,7 @@ class ScheduleModel extends ListModel
         $query = $db->getQuery(true);
 
         $query->select($db->quoteName(array('hour', 'hour_label', 'teacher_token', 'teacher_surname', 'teacher_forename', 'sub_teacher_token', 'sub_teacher_surname', 'sub_teacher_forename', 'corridor_token', 'corridor_long', 'mode')))
-            ->from($db->quoteName(self::$SUPERVISIONS_TABLE_NAME))
+            ->from($db->quoteName(self::SUPERVISIONS_TABLE_NAME))
             ->where($db->quoteName('published') . ' = 1')
             ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr))
             ->order('teacher_surname ASC,hour ASC,sub_teacher_token ASC');
@@ -281,16 +298,8 @@ class ScheduleModel extends ListModel
     private function prettifySupervisionItem(object &$item): void
     {
         assert($item);
-        $teacher = $item->teacher_surname;
-        if (isset($item->teacher_forename) && $item->teacher_forename !== '') {
-            $teacher = mb_substr($item->teacher_forename, 0, 1) . ". {$item->teacher_surname}";
-        }
-        $sub_teacher = $item->sub_teacher_surname;
-        if (isset($item->sub_teacher_forename) && $item->sub_teacher_forename !== '') {
-            $sub_teacher = mb_substr($item->sub_teacher_forename, 0, 1) . ". {$item->sub_teacher_surname}";
-        }
-        $item->teacher = $teacher;
-        $item->sub_teacher = $sub_teacher;
+        $item->teacher = self::prettifyTeacher($item->teacher_token, $item->teacher_forename, $item->teacher_surname);
+        $item->sub_teacher = self::prettifyTeacher($item->sub_teacher_token, $item->sub_teacher_forename, $item->sub_teacher_surname);
         $item->del = ($item->mode == 2);
     }
 
@@ -319,7 +328,7 @@ class ScheduleModel extends ListModel
         return is_null($result) ? array() : $result;
     }
 
-    private function mapSortColumn(string $column): string
+    private static function mapSortColumn(string $column): string
     {
         $result = '';
         switch ($column) {
@@ -348,7 +357,7 @@ class ScheduleModel extends ListModel
         return $result;
     }
 
-    private function extendByClassOrder(array &$schedule): void
+    private static function extendByClassOrder(array &$schedule): void
     {
         foreach ($schedule as &$value) {
             if (preg_match('/(\d+)\D*/', $value->class_token ?? '', $match)) {
@@ -359,14 +368,10 @@ class ScheduleModel extends ListModel
         }
     }
 
-    private function orderSchedule(array &$schedule): array
+    private static function orderSchedule(array &$schedule, string $column, string $dir): array
     {
-        // getting the sort criteria
-        $dir = $this->getState('list.direction', 'ASC');
-        $column = $this->getState('list.ordering', 'hour');
-
         // getting sort column as array
-        $sort1 = $this->mapSortColumn($column);
+        $sort1 = self::mapSortColumn($column);
         $flag1 =  SORT_LOCALE_STRING;
         $sort2 = 'block';
         $flag2 =  SORT_NUMERIC;
@@ -377,7 +382,7 @@ class ScheduleModel extends ListModel
             $flag1 = SORT_NUMERIC;
             $flag2 = SORT_LOCALE_STRING;
         } elseif ($sort1 == 'class_token') {
-            $this->extendByClassOrder($schedule);
+            self::extendByClassOrder($schedule);
             $sort1 = 'class_order';
             $flag1 =  SORT_NUMERIC;
             $sort2 = 'class_token';
@@ -398,10 +403,10 @@ class ScheduleModel extends ListModel
         return $schedule;
     }
 
-    private function prettifySchedule(array &$schedule): void
+    private static function prettifySchedule(array &$schedule): void
     {
         array_walk($schedule, function ($value, $key) {
-            $this->prettifyItem($value);
+            self::prettifyItem($value);
         });
     }
 
@@ -410,7 +415,7 @@ class ScheduleModel extends ListModel
      * @param   object list of schedule
      * @return  object list of schedule
      */
-    private function compactSchedule(array &$schedule): array
+    private static function compactSchedule(array &$schedule): array
     {
         assert($schedule);
 
@@ -425,8 +430,8 @@ class ScheduleModel extends ListModel
             $result[] = $a;
             for ($k = $i + 1; $k < $max; $k++) {
                 $b = &$schedule[$k];
-                if ($this->equalsBlock($a, $b)) {
-                    $this->compactBlock($a, $b);
+                if (self::equalsBlock($a, $b)) {
+                    self::compactBlock($a, $b);
                     $i++;
                 } else {
                     break;
@@ -437,7 +442,7 @@ class ScheduleModel extends ListModel
         return $result;
     }
 
-    private function compactBlock(object &$a, object &$b): void
+    private static function compactBlock(object &$a, object &$b): void
     {
         assert($a);
         assert($b);
@@ -453,23 +458,15 @@ class ScheduleModel extends ListModel
         }
     }
 
-    private function prettifyItem(object &$item): void
+    private static function prettifyItem(object &$item): void
     {
         assert($item);
-        $teacher = $item->teacher_surname;
-        if (isset($item->teacher_forename) && $item->teacher_forename !== '') {
-            $teacher = mb_substr($item->teacher_forename, 0, 1) . ". {$item->teacher_surname}";
-        }
-        $sub_teacher = $item->sub_teacher_surname;
-        if (isset($item->sub_teacher_forename) && $item->sub_teacher_forename !== '') {
-            $sub_teacher = mb_substr($item->sub_teacher_forename, 0, 1) . ". {$item->sub_teacher_surname}";
-        }
-        $item->teacher = $teacher;
-        $item->sub_teacher = $sub_teacher;
+        $item->teacher = self::prettifyTeacher($item->teacher_token, $item->teacher_forename, $item->teacher_surname);
+        $item->sub_teacher = self::prettifyTeacher($item->sub_teacher_token, $item->sub_teacher_forename, $item->sub_teacher_surname);
         $item->hl_room = ($item->room_token != $item->sub_room_token);
     }
 
-    private function equalsBlock(object &$a, object &$b): bool
+    private static function equalsBlock(object &$a, object &$b): bool
     {
         assert($a);
         assert($b);
@@ -480,5 +477,15 @@ class ScheduleModel extends ListModel
             $a->subject_token === $b->subject_token &&
             $a->room_token === $b->room_token
         );
+    }
+
+    private static function prettifyTeacher(string &$token, string &$forename, string &$surname): string
+    {
+        $result = $token;
+        if (isset($surname) && $surname !== '' && isset($forename) && $forename !== '') {
+            $result = mb_substr($forename, 0, 1) . ". {$surname}";
+        }
+
+        return $result;
     }
 }

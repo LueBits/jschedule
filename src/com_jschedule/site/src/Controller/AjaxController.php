@@ -20,23 +20,23 @@ class AjaxController extends BaseController
 
     public function update()
     {
+        /** @var \Joomla\CMS\Application\SiteApplication $app */
+        $app = Factory::getApplication();
         $this->configureAthentification();
         if (!$this->isVerified()) {
             // Display the view
-            echo new JsonResponse('restrickted access');
+            $app->enqueueMessage(Text::_('COM_JSCHEDULE_ERROR_NOT_AUTH'), 'warning');
+            echo new JsonResponse($response = null, $message = Text::_('COM_JSCHEDULE_ERROR_NOT_AUTH'), $error = true);
+            return;
         }
         try {
-            /** @var \Joomla\CMS\Application\SiteApplication $app */
-            $app = Factory::getApplication();
-
-            /** @var ScheduleModel $app */
+            /** @var \Lenne\Component\JSchedule\Site\Model\ScheduleModel $model */
             $model = $this->getModel("schedule");
-            $state = $model->getState();
-            $sortDirection = $state->get('list.direction');
-            $sortColumn    = $state->get('list.ordering');
-
+            // $state = $model->getState();
             $input = $app->input;
-            $selectedDate = $input->get('date', null, 'string');
+            $sortDirection = $input->get('dir', null, 'string');
+            $sortColumn    = $input->get('order', null, 'string');
+            $selectedDate  = $input->get('date', null, 'string');
             // //$selectedDate = '2022-01-17';
             if (!$selectedDate) {
                 $app->enqueueMessage(Text::_('COM_JSCHEDULE_ERROR_NO_DATE'), 'warning');
@@ -44,13 +44,9 @@ class AjaxController extends BaseController
                 return;
             }
 
-            $state->set('list.direction', $sortDirection);
-            $state->set('list.ordering', $sortColumn);
-            $state->set('list.date', $selectedDate);
-
-            $hint = $model->getHint();
-            $items = $model->getItems();
-            $supervisions = $model->getSupervisions();
+            $hint = $model->getHint($selectedDate);
+            $items = $model->getItems($selectedDate, $sortColumn, $sortDirection);
+            $supervisions = $model->getSupervisions($selectedDate);
             $lastChangeSchedule = $this->formatDateTime($model->getLastScheduleChangeDate());
             $lastChangeSupervision = $this->formatDateTime($model->getLastSupervisionChangeDate());
 

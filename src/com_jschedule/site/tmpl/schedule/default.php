@@ -14,6 +14,7 @@ defined('_JEXEC') or die('Restricted access');
 use Joomla\CMS\Factory;
 use Joomla\CMS\Session\Session;
 use Lenne\Component\JSchedule\Site\Helper\TemplateFactory;
+use Joomla\CMS\Language\Text;
 use Mustache\Engine as MustacheEngine;
 
 /** @var Joomla\CMS\Application\CMSWebApplicationInterface $app */
@@ -49,10 +50,16 @@ $wa->useScript("mustache");
 $tparams = $this->params;
 $mustache = new MustacheEngine(array('entity_flags' => ENT_QUOTES));
 $hint_tpl = TemplateFactory::getHintTemplate();
-$schedule_sum_tpl  = TemplateFactory::getSumTemplate('schedule_sum');
-$supervision_sum_tpl  = TemplateFactory::getSumTemplate('supervision_sum');
 $schedule_tpl = TemplateFactory::getScheduleTemplate();
 $supervision_tpl = TemplateFactory::getSupervisionTemplate();
+$schedule_sum_tpl  = TemplateFactory::getSumTemplate('schedule_sum');
+$supervision_sum_tpl  = TemplateFactory::getSumTemplate('supervision_sum');
+
+$wa->addInlineScript("const hint_tpl = `{$hint_tpl}`;");
+$wa->addInlineScript("const schedule_tpl = `{$schedule_tpl}`;");
+$wa->addInlineScript("const supervision_tpl = `{$supervision_tpl}`;");
+$wa->addInlineScript("const schedule_sum_tpl = `{$schedule_sum_tpl}`;");
+$wa->addInlineScript("const supervision_sum_tpl = `{$supervision_sum_tpl}`;");
 ?>
 <script>
     let filter_date = "<?php echo $this->selectedDate; ?>";
@@ -69,7 +76,7 @@ $supervision_tpl = TemplateFactory::getSupervisionTemplate();
 <?php endif; ?>
 
 <div class="calendar-container">
-    <input class=flatpickr type=text placeholder="Select Date.." />
+    <input class=flatpickr type=text placeholder="<?= TEXT::_('COM_JSCHEDULE_SCHEDULE_SELECT_DATE_') ?>" />
     <input id="token" type="hidden" name="<?= Session::getFormToken() ?>" value="1" />
 </div>
 <div id="hint" class="hint-container">

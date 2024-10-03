@@ -1,4 +1,4 @@
-jQuery(document).ready(function() {
+jQuery(document).ready(function () {
 
 	// Initialize the datepicker
 	const weekend = [0, 6];
@@ -21,7 +21,7 @@ jQuery(document).ready(function() {
 			}
 		],
 		onChange: function (selectedDates, _dateStr, _instance) {
-			let selectedDate = selectedDates[0];	
+			let selectedDate = selectedDates[0];
 			filter_date = `${selectedDate.getFullYear()}-${selectedDate.getMonth() + 1}-${selectedDate.getDate()}`;
 			updateSchedule(filter_date, filter_order, filter_order_dir);
 		},
@@ -35,8 +35,9 @@ function tableOrdering(order, dir, id) {
 	}
 	filter_order = order;
 	filter_order_dir = toggleOrder(dir);
-	setHeaderDir(id, filter_order_dir);
 	updateSchedule(filter_date, filter_order, filter_order_dir);
+	// TODO setHeaderDir should be done after Ajax call
+	setHeaderDir(id, filter_order_dir);
 }
 function toggleOrder(dir) {
 	if (dir.toLowerCase() === "asc") {
@@ -71,11 +72,15 @@ function updateSchedule(selectedDate, order, dir) {
 	let token = jQuery("#token").attr("name");
 	jQuery.ajax({
 		type: "GET",
-		data: { [token]: "1", task: "ajax.update", format: "json", date: selectedDate, order: order, dir: dir },
-		success: function (result, _status, _xhr) {
+		data: { token: token, task: "ajax.update", format: "json", date: selectedDate, order: order, dir: dir },
+		success: function (result, textStatus, _xhr) {
+			console.log(textStatus);
 			displaySchedule(result);
 		},
-		error: function () { console.log('ajax call failed'); },
+		error: function (_xhr, textStatus, errorThrown) {
+			console.log('ajax call failed: ' + textStatus);
+			console.log(errorThrown);
+		},
 	});
 }
 
