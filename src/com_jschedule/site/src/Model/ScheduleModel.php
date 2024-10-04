@@ -167,7 +167,7 @@ class ScheduleModel extends ListModel
             $orderColumn = $this->getState('list.direction', 'asc');
         }
         
-        // set params for class hirarchy
+        // set params for Joomla classes
         $this->setState('list.date', $date);
         $this->setState('list.ordering', $orderColumn);
         $this->setState('list.direction', $orderColumn);
@@ -484,6 +484,9 @@ class ScheduleModel extends ListModel
         $result = $token;
         if (isset($surname) && $surname !== '' && isset($forename) && $forename !== '') {
             $result = mb_substr($forename, 0, 1) . ". {$surname}";
+        }
+        elseif (isset($surname) && $surname !== '') {
+            $result = $surname;
         }
 
         return $result;
