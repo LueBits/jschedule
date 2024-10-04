@@ -53,7 +53,7 @@
     {
       "name": "jschedule",
       "type": "script",
-      "uri": "com_jschedule/jschedule.js",
+      "uri": "com_jschedule/jschedule.min.js",
       "dependencies": [
         "jquery"
       ],

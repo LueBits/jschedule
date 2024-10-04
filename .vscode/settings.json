@@ -23,5 +23,11 @@
             }
         }
     ],
-    "liveSassCompile.settings.watchOnLaunch": true
+    "liveSassCompile.settings.watchOnLaunch": true,
+    "autominify.onlyMinUnderSubFolder": "",
+    "autominify.enableCSSMinification": false,
+    "autominify.enableHTMLMinification": false,
+    "autominify.jsMinifierOptions": {
+        "mangle": false
+    }
 }
