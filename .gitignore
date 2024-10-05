@@ -1,5 +1,6 @@
-.temp/*
 .phpunit.cache/*
+.temp/*
+.vscode/*
 build/*
 releases/*
 vendor/*
