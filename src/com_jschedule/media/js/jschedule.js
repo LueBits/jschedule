@@ -29,15 +29,13 @@ jQuery(document).ready(function () {
 	jQuery(".flatpickr").flatpickr(config);
 
 });
-function tableOrdering(order, dir, id) {
+function tableOrdering(order, dir, col_id) {
 	if (filter_order === order) {
 		dir = filter_order_dir;
 	}
 	filter_order = order;
 	filter_order_dir = toggleOrder(dir);
-	updateSchedule(filter_date, filter_order, filter_order_dir);
-	// TODO setHeaderDir should be done after Ajax call
-	setHeaderDir(id, filter_order_dir);
+	updateSchedule(filter_date, filter_order, filter_order_dir, col_id);
 }
 function toggleOrder(dir) {
 	if (dir.toLowerCase() === "asc") {
@@ -68,7 +66,7 @@ function setHeaderDirInternal(id, order) {
 	}
 }
 
-function updateSchedule(selectedDate, order, dir) {
+function updateSchedule(selectedDate, order, dir, col_id = '') {
 	let token = jQuery("#token").attr("name");
 	jQuery.ajax({
 		type: "GET",
@@ -76,6 +74,8 @@ function updateSchedule(selectedDate, order, dir) {
 		success: function (result, textStatus, _xhr) {
 			console.log(textStatus);
 			displaySchedule(result);
+			console.log("set " + col_id + " to " + dir);
+			setHeaderDir(col_id, dir);
 		},
 		error: function (_xhr, textStatus, errorThrown) {
 			console.log('ajax call failed: ' + textStatus);
