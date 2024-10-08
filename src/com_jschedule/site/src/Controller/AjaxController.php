@@ -10,7 +10,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Response\JsonResponse;
 use Lenne\Component\JSchedule\Site\Helper\AuthHelper;
 use Lenne\Component\JSchedule\Site\Helper\TemplateFactory;
-use Lenne\Component\JSchedule\Site\Model\ScheduleModel;
 
 class AjaxController extends BaseController
 {

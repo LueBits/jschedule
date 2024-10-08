@@ -5,6 +5,7 @@ namespace Lenne\Component\JSchedule\Site\Model;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\CMS\Table\Table;
@@ -149,6 +150,14 @@ class ScheduleModel extends ListModel
         return parent::getTable($type, $prefix, $config);
     }
 
+    protected function getStoreId($id = '')
+    {
+        // Add the list state to the store id.
+        $id .= ':' . $this->getState('list.date');
+
+        return md5($this->context . ':' . $id);
+    }
+
     public function getItems(string $date = '', string $orderColumn = '', string $orderDir = '')
     {
         $jinput = Factory::getApplication()->input;
@@ -236,9 +245,10 @@ class ScheduleModel extends ListModel
      */
     public function getHint($dateStr = null): string
     {
-        // TODO add caching
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
-        // Create a new query object.
+        /** @var \Joomla\CMS\Application\CMSApplicationInterface $app */
+        $app = Factory::getApplication();
+        /** @var \Joomla\Database\DatabaseInterface $db */
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
 
@@ -248,7 +258,25 @@ class ScheduleModel extends ListModel
             ->where($db->quoteName('date') . ' = ' . $db->quote($dateStr));
 
         $db->setQuery($query);
-        $result = $db->loadResult();
+
+        // Build a cache ID for the resulting data object
+        $cacheId = 'com_vapi.hintId' . $dateStr;
+
+        try {
+            /** @var \Joomla\CMS\Cache\Controller\CallbackController $cache */
+            $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)
+            ->createCacheController('callback', ['defaultgroup' => 'com_jschedule']);
+
+            $result = $cache->get(array($db, 'loadResult'), array(), md5($cacheId), false);
+        } catch (\RuntimeException $e) {
+            $app->getLogger()->warning(
+                Text::sprintf('JLIB_APPLICATION_ERROR_MODULE_LOAD', $e->getMessage()),
+                array('category' => 'jerror')
+            );
+
+            return "";
+        }
+
         $query->clear();
         $query = null;
         unset($db);
@@ -262,14 +290,16 @@ class ScheduleModel extends ListModel
      */
     public function getSupervisions($dateStr = null): array
     {
-        $jinput = Factory::getApplication()->input;
+        /** @var \Joomla\CMS\Application\CMSApplicationInterface $app */
+        $app = Factory::getApplication();
+        $jinput = $app->input;
         $enabled = $jinput->get('sv_on', 0, 'int');
         if (!$enabled) {
             return array();
         }
-        // TODO add caching
+
         $dateStr = $dateStr ?: $this->getState('list.date', date("Y-m-d"));
-        // Create a new query object.
+        /** @var \Joomla\Database\DatabaseInterface $db */
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
 
@@ -280,7 +310,24 @@ class ScheduleModel extends ListModel
             ->order('teacher_surname ASC,hour ASC,sub_teacher_token ASC');
 
         $db->setQuery($query);
-        $result = $db->loadObjectList();
+
+        // Build a cache ID for the resulting data object
+        $cacheId = 'com_vapi.superId' . $dateStr;
+        try {
+            /** @var \Joomla\CMS\Cache\Controller\CallbackController $cache */
+            $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)
+                ->createCacheController('callback', ['defaultgroup' => 'com_jschedule']);
+
+            $result = $cache->get(array($db, 'loadObjectList'), array(), md5($cacheId), false);
+        } catch (\RuntimeException $e) {
+            $app->getLogger()->warning(
+                Text::sprintf('JLIB_APPLICATION_ERROR_MODULE_LOAD', $e->getMessage()),
+                array('category' => 'jerror')
+            );
+
+            return array();
+        }
+
         $query->clear();
         $query = null;
         unset($db);
