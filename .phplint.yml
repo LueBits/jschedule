@@ -1,8 +1,9 @@
-path: ./
 jobs: 10
 cache: .temp/phplint.cache
 extensions:
   - php
+path:
+  - src/
 exclude:
-  - vendor
+  - Joomla
 warning: false

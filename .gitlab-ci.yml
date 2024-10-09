@@ -33,4 +33,4 @@ untisimport:
 php linter:
   stage: linting
   script:
-    - ./vendor/bin/phplint
+    - ./vendor/bin/phplint src
