@@ -68,8 +68,6 @@ class HtmlView extends BaseView
         $this->sortDirection = $state->get('list.direction');
         $this->sortColumn   = $state->get('list.ordering');
         $this->selectedDate = $this->getSelectedDate()->format('Y-m-d');
-        // TODO remove this line
-        $this->selectedDate = '2022-08-22';
 
         $hint = $model->getHint($this->selectedDate);
         $items = $model->getItems($this->selectedDate, $this->sortColumn, $this->sortDirection);
