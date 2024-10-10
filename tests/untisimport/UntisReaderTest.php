@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
-use Untisimport\Untis\UntisReader;
+use Lenne\Untis\Import\Untis\UntisReader;
 
 final class UntisReaderTest extends TestCase
 {
-    private $sut;
+    private UntisReader $sut;
 
     protected function setUp(): void
     {

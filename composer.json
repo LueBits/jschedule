@@ -6,15 +6,14 @@
             "email": "mathias@luehrix.de"
         }
     ],
-    "autoload": {
+    "autoload-dev": {
         "psr-4": {
-            "Untisimport\\":"src/lib_untisimport"
+            "Lenne\\Untis\\Import\\": "src/lib_untisimport/src/"
         }
     },
     "require-dev": {
-        "overtrue/phplint": "3.0"
-    },
-    "require": {
-        "phpunit/phpunit": "^9.5"
+        "phpunit/phpunit": "10.5.x",
+        "phpunit/php-code-coverage": "10.1.x",
+        "overtrue/phplint": "^9.5"
     }
 }

@@ -1,0 +1,1 @@
+{"version":3,"sourceRoot":"","sources":["..\\scss\\custom.scss"],"names":[],"mappings":"AAAA;EACI;EACA;EACA;EACA","sourcesContent":["body {\r\n    background-color: #555;\r\n    color: #ddd;\r\n    font-family: Helvetica, Arial, Verdana, Tahoma, sans-serif;\r\n    font-size: 14px;\r\n}"]}

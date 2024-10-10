@@ -3,12 +3,14 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Lenne\Untis\Import\Untis\URoom;
 
 final class URoomTest extends TestCase
 {
     public function test_constructor_normal(): void
     {
-        $sut = new \Untisimport\Untis\URoom("token", "name");
+        $sut = new URoom("token", "name");
 
         $this->assertEquals("token", $sut->token);
         $this->assertEquals("name", $sut->name);
@@ -16,7 +18,7 @@ final class URoomTest extends TestCase
 
     public function test_constructor_empty(): void
     {
-        $sut = new \Untisimport\Untis\URoom();
+        $sut = new URoom();
 
         $this->assertEquals("", $sut->token);
         $this->assertEquals("", $sut->name);
@@ -24,19 +26,17 @@ final class URoomTest extends TestCase
 
     public function test_assign(): void
     {
-        $sut    = new \Untisimport\Untis\URoom("token", "name");
-        $other  = new \Untisimport\Untis\URoom("otherToken", "otherName");
+        $sut    = new URoom("token", "name");
+        $other  = new URoom("otherToken", "otherName");
         $sut->assign($other);
         $this->assertEquals("otherToken", $other->token);
         $this->assertEquals("otherName", $other->name);
     }
 
-    /**
-     * @dataProvider readLineProvider
-     */
+    #[DataProvider('readLineProvider')]
     public function test_readLine_normal(string $input, string $token, string $name): void
     {
-        $sut = new \Untisimport\Untis\URoom();
+        $sut = new URoom();
         $result = $sut->readLine($input);
         $this->assertTrue($result);
         $this->assertEquals($token, $sut->token);
@@ -45,19 +45,19 @@ final class URoomTest extends TestCase
 
     public function test_readLine_empty(): void
     {
-        $sut = new \Untisimport\Untis\URoom();
+        $sut = new URoom();
         $result = $sut->readLine("");
         $this->assertFalse($result);
     }
 
     public function test_readLine_error(): void
     {
-        $sut = new \Untisimport\Untis\URoom();
+        $sut = new URoom();
         $result = $sut->readLine("no tabs");
         $this->assertFalse($result);
     }
 
-    public function readLineProvider(): array
+    public static function readLineProvider(): array
     {
         return [
             ["0.14	Erweiterungsbau 0.14 (Schülerarbeitsraum)	0", "0.14", "Erweiterungsbau 0.14 (Schülerarbeitsraum)"],

@@ -1,7 +1,8 @@
-.temp/
-.phpunit.cache/
-build/
-releases/
-vendor/
-
+.phpunit.cache/*
+.temp/*
+.vscode/*
+.phpunit.result.cache
+build/*
+releases/*
 delete_old_local_brances.sh
+*.zip

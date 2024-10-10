@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>JSchedule</name>
+    <creationDate>March 2024</creationDate>
+    <author>Mathias Lühr</author>
+    <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
+    <copyright>Lenne Schule</copyright>
+    <license>GPL v3</license>
+    <version>1.1.0-82-umstellung-auf-joomla-4.1</version>
+    <description>
+        UNTIS schedule component.
+    </description>
+    <namespace path="src">Lenne\Component\JSchedule</namespace>
+
+    <files folder="site">
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages>
+        <language tag="de-DE">site/language/de-DE/de-DE.com_jschedule.ini</language>
+    </languages>
+    <!-- <scriptfile>script.php</scriptfile> -->
+    <media destination="com_jschedule" folder="media">
+        <file>joomla.asset.json</file>
+        <folder>css</folder>
+        <folder>images</folder>
+        <folder>js</folder>
+        <folder>scss</folder>
+    </media>    
+    <administration>
+        <menu img="class:schedule">com_jschedule</menu>
+        <submenu>
+            <!--
+				Note that all & must be escaped to &amp; for the file to be valid
+				XML and be parsed by the installer
+			-->
+            <menu link="option=com_jschedule" view="schedules" img="class:schedule" alt="Schedules/Schedules">
+				COM_JSCHEDULE_SCHEDULES_MENU
+            </menu>
+            <menu link="option=com_jschedule&amp;view=hints" view="hints" img="class:schedule" alt="Schedules/Hints">
+                COM_JSCHEDULE_HINTS_MENU
+            </menu>
+            <menu link="option=com_jschedule&amp;view=supervisions" view="supervisions" img="class:schedule" alt="Schedules/Supervisions">
+                COM_JSCHEDULE_SUPERVISIONS_MENU
+            </menu>
+            <menu link="option=com_jschedule&amp;view=imports" view="inports" img="class:import" alt="Schedules/Imports">
+                COM_JSCHEDULE_IMPORTS_MENU
+            </menu>
+            <params>
+                <dashboard title="COM_JSCHEDULE_MENU" icon="icon-calendar">jschedule</dashboard>
+            </params>
+        </submenu>
+        
+        <!-- List of files and folders to copy. Note the 'folder' attribute.
+             This is the name of the folder in your component package to copy FROM -->
+        <files folder="admin">
+            <file>access.xml</file>
+            <file>config.xml</file>
+            <folder>downloads</folder>
+            <folder>forms</folder>            
+            <folder>language</folder>
+            <folder>presets</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages>
+            <language tag="de-DE">admin/language/de-DE/de-DE.com_jschedule.ini</language>
+            <language tag="de-DE">admin/language/de-DE/de-DE.com_jschedule.sys.ini</language>
+        </languages>
+    </administration>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
+</extension>

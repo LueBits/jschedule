@@ -1,4 +1,4 @@
-image: php:7.4
+image: php:8.2
 variables:
   XDEBUG_MODE: coverage
 
@@ -10,6 +10,7 @@ stages:
   - build
   - test
   - linting
+  - changelog
 
 before_script:
   # Install dependencies
@@ -33,4 +34,15 @@ untisimport:
 php linter:
   stage: linting
   script:
-    - ./vendor/bin/phplint
+    - ./vendor/bin/phplint src
+
+generate_changelog:
+  stage: changelog
+  script:
+    - version="2.6.1"
+    - wget "https://github.com/orhun/git-cliff/releases/download/v${version}/git-cliff-${version}-x86_64-unknown-linux-gnu.tar.gz"
+    - tar -xvzf git-cliff-*.tar.gz
+    - ./"git-cliff-${version}"/git-cliff > CHANGELOG.md
+  artifacts:
+    paths:
+      - CHANGELOG.md
