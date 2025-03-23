@@ -45,14 +45,6 @@ $supervision_tpl = MustacheFactory::getSupervisionTemplate();
     let filter_order = "<?php echo $this->sortColumn; ?>";
     let filter_order_dir = "<?php echo $this->sortDirection; ?>";
 </script>
-<link rel="stylesheet" type="text/css"
-    href="https://npmcdn.com/flatpickr/dist/flatpickr.min.css" crossorigin="anonymous">
-<link rel="stylesheet" type="text/css"
-    href="https://npmcdn.com/flatpickr/dist/themes/dark.css" crossorigin="anonymous">
-<script type="application/javascript" src="https://npmcdn.com/flatpickr/dist/flatpickr.min.js" crossorigin="anonymous">
-</script>
-<script type="application/javascript" src="https://npmcdn.com/flatpickr/dist/l10n/de.js" crossorigin="anonymous">
-</script>
 <?php if ($tparams->get('show_page_heading')) : ?>
     <h1><?= $this->escape($tparams->get('page_heading') ?? $tparams->get('page_title')) ?></h1>
 <?php endif; ?>

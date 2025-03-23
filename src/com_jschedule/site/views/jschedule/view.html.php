@@ -85,10 +85,14 @@ class JScheduleViewJSchedule extends JViewLegacy
         $options = array("version" => "auto");
         $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/jschedule.css", $options);
         $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/custom.css", $options);
+        $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/flatpickr/flatpickr.min.css", $options);
+        $document->addStyleSheet(JURI::root() . "components/com_jschedule/css/flatpickr/themes/dark.css", $options);
 
         // Adding JS files
         $document->AddScript(JURI::root() . "components/com_jschedule/js/scripts.js", $options);
         $document->AddScript(JURI::root() . "components/com_jschedule/js/mustache/mustache.min.js", $options);
+        $document->AddScript(JURI::root() . "components/com_jschedule/js/flatpickr/flatpickr.min.js", $options);
+        $document->AddScript(JURI::root() . "components/com_jschedule/js/flatpickr/L10n/de.js", $options);
         $template = MustacheFactory::getHintTemplate();
         $document->AddScriptDeclaration("const hint_tpl = `{$template}`;");
         $template = MustacheFactory::getScheduleTemplate();
