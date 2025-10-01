@@ -5,7 +5,7 @@ namespace Lenne\Component\JSchedule\Site\Controller;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\BaseController;
-use Joomla\CMS\Factory;
+// use Joomla\CMS\Factory;
 
 /**
  * @package     Joomla.Site
@@ -29,5 +29,5 @@ class DisplayController extends BaseController
      */
     protected $default_view = 'schedule';
 
-    protected $app;
+    // protected $app;
 }

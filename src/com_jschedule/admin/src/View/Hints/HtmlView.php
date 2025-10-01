@@ -21,6 +21,7 @@ use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
+use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\HintsModel;
 
 /**
@@ -30,6 +31,8 @@ use Lenne\Component\JSchedule\Administrator\Model\HintsModel;
  */
 class HtmlView extends BaseHtmlView
 {
+    use TitleTrait;
+
     /**
      * An array of items.
      *
@@ -83,6 +86,9 @@ class HtmlView extends BaseHtmlView
         $app = Factory::getApplication();
         $context = "jschedule.list.admin.hint";
 
+        // Set the document title
+        $this->setDefaultTitle('COM_JSCHEDULE_HINTS_TITLE');
+
         // Get data from the model
         /** @var HintsModel $model */
         $model               = $this->getModel();
@@ -93,6 +99,7 @@ class HtmlView extends BaseHtmlView
         $this->activeFilters = $model->getActiveFilters();
         $this->sortDirection    = $this->state->get('list.direction');
         $this->sortColumn       = $this->state->get('list.ordering');
+        // TODO: Check if these are correct
         $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'date', 'cmd');
         $this->filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'asc', 'cmd');
 
@@ -112,9 +119,6 @@ class HtmlView extends BaseHtmlView
 
         // Display the template
         parent::display($tpl);
-
-        // Set the document
-        $this->setDocumentTitle(Text::_('COM_JSCHEDULE_HINTS_TITLE'));
     }
 
     /**

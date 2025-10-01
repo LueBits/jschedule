@@ -18,10 +18,6 @@ use Joomla\CMS\Access\Exception\NotAllowed;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Filesystem\File;
-use Joomla\CMS\Filesystem\Folder;
-//use Joomla\CMS\Router\Route;
-use Joomla\Archive\Zip;
 
 /**
  * Import Controller
@@ -43,7 +39,14 @@ class ImportController extends FormController
 
         /** @var Lenne\Component\JSchedule\Administrator\Model\ImportModel $model */
         $model = $this->getModel('import');
-        $model->import();
+        try {
+            if ($model->import()) {
+                Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_SUCESSFULLY_IMPORTED'));
+            }
+        } catch (\Exception $e) {
+            $this->setMessage($e->getMessage(), 'error');
+        }
+
         // Redirect to the list screen.
         $url = 'index.php?option=' . $this->option . '&view=' . $this->view_list . $this->getRedirectToListAppend();
         $this->setRedirect(Route::_($url, false));

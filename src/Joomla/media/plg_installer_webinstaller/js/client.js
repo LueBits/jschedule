@@ -81,10 +81,10 @@ class WebInstaller {
           }
           const jedContainer = document.getElementById('jed-container');
           jedContainer.innerHTML = Joomla.sanitizeHtml(response.data.html, allowList);
-          document.getElementById('com-apps-searchbox').addEventListener('keypress', ({
-            which
+          document.getElementById('com-apps-searchbox').addEventListener('keydown', ({
+            code
           }) => {
-            if (which === 13) {
+            if (code === 'Enter') {
               this.initiateSearch();
             }
           });
@@ -152,7 +152,7 @@ class WebInstaller {
       this.clickforlinks();
       WebInstaller.clicker();
       if (webInstallerOptions.view !== 'extension') {
-        [].slice.call(document.querySelectorAll('div.load-extension')).forEach(element => {
+        document.querySelectorAll('div.load-extension').forEach(element => {
           element.addEventListener('click', event => {
             event.preventDefault();
             this.processLinkClick(element.getAttribute('data-url'));
@@ -197,7 +197,7 @@ class WebInstaller {
     return true;
   }
   clickforlinks() {
-    [].slice.call(document.querySelectorAll('a.transcode')).forEach(element => {
+    document.querySelectorAll('a.transcode').forEach(element => {
       const ajaxurl = element.getAttribute('href');
       element.addEventListener('click', event => {
         event.preventDefault();
@@ -349,7 +349,7 @@ customElements.whenDefined('joomla-tab').then(() => {
   if (webInstallerOptions.options.installfromon) {
     link.click();
   }
-  if (link.hasAttribute('aria-expanded') && link.getAttribute('aria-expanded') === 'true' && !instance) {
+  if (link.hasAttribute('aria-selected') && link.getAttribute('aria-selected') === 'true' && !instance) {
     instance = new WebInstaller();
     instance.initialise();
   }

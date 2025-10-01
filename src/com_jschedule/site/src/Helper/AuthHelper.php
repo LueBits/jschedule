@@ -15,7 +15,8 @@ use Joomla\CMS\Factory;
  * @license     GNU General Public License version 3; see LICENSE
  */
 
- trait AuthHelper {
+trait AuthHelper
+{
     public function configureAthentification()
     {
         /** @var SiteApplication $app */
@@ -31,7 +32,7 @@ use Joomla\CMS\Factory;
         }
     }
 
-    public function isVerified(): bool 
+    public function isVerified(): bool
     {
         /** @var SiteApplication $app */
         $app = Factory::getApplication();
@@ -41,4 +42,4 @@ use Joomla\CMS\Factory;
         }
         return true;
     }
- }
+}

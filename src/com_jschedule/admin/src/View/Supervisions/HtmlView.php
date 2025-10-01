@@ -21,6 +21,7 @@ use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
+use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\SupervisionsModel;
 
 /**
@@ -30,6 +31,8 @@ use Lenne\Component\JSchedule\Administrator\Model\SupervisionsModel;
  */
 class HtmlView extends BaseHtmlView
 {
+    use TitleTrait;
+
     /**
      * An array of items.
      *
@@ -83,6 +86,9 @@ class HtmlView extends BaseHtmlView
         $app = Factory::getApplication();
         $context = "jschedule.list.admin.supervision";
 
+        // Set the document title
+        $this->setDefaultTitle('COM_JSCHEDULE_HINTS_TITLE');
+
         // Get data from the model
         /** @var SupervisionsModel $model */
         $model               = $this->getModel();
@@ -112,9 +118,6 @@ class HtmlView extends BaseHtmlView
 
         // Display the template
         parent::display($tpl);
-
-        // Set the document
-        $this->setDocumentTitle(Text::_('COM_JSCHEDULE_HINTS_TITLE'));
     }
 
     /**

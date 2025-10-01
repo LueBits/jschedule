@@ -6,6 +6,7 @@ $patchVersion = ($version.Length -gt 0)
 if ($version -eq "git") {
     $version = (GitVersion /showvariable SemVer)
     $patchVersion = $true
+    Write-Host "Version from git: " $version
 }
 
 $source = ".\src\${name}"

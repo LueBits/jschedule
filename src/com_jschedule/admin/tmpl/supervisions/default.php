@@ -20,6 +20,7 @@ use Lenne\Component\JSchedule\Administrator\View\Schedules\HtmlView;
 
 /** @var HtmlView $this */
 $user      = Factory::getApplication()->getIdentity();
+// TODO: Check if these are correct
 $userId    = $user->get('id');
 $listOrder = $this->escape($this->state->get('list.ordering'));
 $listDirn  = $this->escape($this->state->get('list.direction'));

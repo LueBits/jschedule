@@ -1,6 +1,7 @@
 <?php
-    use Joomla\CMS\Language\Text;
-    use Joomla\CMS\HTML\HTMLHelper;
+
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\HTML\HTMLHelper;
 
 /**
  * @package     Joomla.Administrator
@@ -9,7 +10,7 @@
  * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
  * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
-
+// TODO: Can this be removed?
 // No direct access to this file
 defined('_JEXEC') or die('Restricted Access');
 ?>

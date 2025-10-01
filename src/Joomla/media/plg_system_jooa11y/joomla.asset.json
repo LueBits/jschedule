@@ -8,33 +8,26 @@
     {
       "name": "plg_system_jooa11y.jooa11y",
       "type": "style",
-      "uri": "plg_system_jooa11y/jooa11y.min.css",
-      "version": "bb0dccca02f66e978b07ac02e5eaf62587a3a1f8"
-    },
-    {
-      "name": "plg_system_jooa11y.jooa11y-es5",
-      "type": "script",
-      "uri": "plg_system_jooa11y/jooa11y-es5.min.js",
+      "uri": "",
+      "deprecated": true,
+      "deprecatedMsg": "Use 'sa11y' style asset instead",
       "dependencies": [
-        "core"
-      ],
-      "attributes": {
-        "defer": true,
-        "nomodule": true
-      },
-      "version": "4914d61338e377d83663622352c87b9feb7a1f53"
+        "sa11y"
+      ]
     },
     {
       "name": "plg_system_jooa11y.jooa11y",
       "type": "script",
       "uri": "plg_system_jooa11y/jooa11y.min.js",
       "dependencies": [
-        "plg_system_jooa11y.jooa11y-es5"
+        "core",
+        "sa11y",
+        "sa11y-lang"
       ],
       "attributes": {
         "type": "module"
       },
-      "version": "2d5e88f56baa42e80a84273acbcb65ded5973e6a"
+      "version": "b04012"
     }
   ]
 }

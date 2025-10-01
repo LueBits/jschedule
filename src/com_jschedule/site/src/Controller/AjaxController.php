@@ -39,7 +39,7 @@ class AjaxController extends BaseController
             // //$selectedDate = '2022-01-17';
             if (!$selectedDate) {
                 $app->enqueueMessage(Text::_('COM_JSCHEDULE_ERROR_NO_DATE'), 'warning');
-                echo new JsonResponse($response = null, $message = Text::_('COM_JSCHEDULE_ERROR_NO_DATE'), $error = true);
+                echo new JsonResponse($message = Text::_('COM_JSCHEDULE_ERROR_NO_DATE'), $error = true);
                 return;
             }
 

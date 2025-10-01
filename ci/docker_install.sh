@@ -7,8 +7,7 @@ set -xe
 
 # Install git (the php image doesn't have it) which is required by composer
 apt-get update -yqq
-apt-get install git -yqq
-apt-get install wget -yqq
+apt-get install -yqq git wget libicu-dev
 mkdir /tmp/cache
 
 # Install & enable Xdebug for code coverage reports
@@ -33,6 +32,6 @@ chmod +x vendor/overtrue/phplint/bin/phplint
 chmod +x ci/write_semver.sh
 
 # Install GitVersion
-wget --quiet https://github.com/GitTools/GitVersion/releases/download/5.8.1/gitversion-linux-x64-5.8.1.tar.gz
-tar -xvzf ./gitversion-linux-x64-5.8.1.tar.gz
+wget --quiet https://github.com/GitTools/GitVersion/releases/download/6.4.0/gitversion-linux-x64-6.4.0.tar.gz
+tar -xvzf ./gitversion-linux-x64-6.4.0.tar.gz
 chmod +x ./gitversion

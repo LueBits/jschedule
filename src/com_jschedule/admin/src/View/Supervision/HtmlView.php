@@ -51,7 +51,7 @@ class HtmlView extends BaseHtmlView
     /**
      * Object containing permissions for the item
      *
-     * @var    CMSObject
+     * @var    Joomla\CMS\MVC\View\CanDo
      * @since  1.5
      */
     protected $canDo;
@@ -123,12 +123,9 @@ class HtmlView extends BaseHtmlView
 
         $isNew   = ($this->item->id == 0);
         $canDo   = $this->canDo;
-
-        if ($isNew) {
-            $title = Text::_('COM_JSCHEDULE_SUPERVISION_NEW');
-        } else {
-            $title = Text::_('COM_JSCHEDULE_SUPERVISION_EDIT');
-        }
+        $title = $isNew
+            ? Text::_('COM_JSCHEDULE_SUPERVISION_NEW')
+            : Text::_('COM_JSCHEDULE_SUPERVISION_EDIT');
 
         ToolbarHelper::title($title, 'supervision');
 

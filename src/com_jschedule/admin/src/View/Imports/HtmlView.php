@@ -14,13 +14,14 @@ namespace Lenne\Component\JSchedule\Administrator\View\Imports;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Pagination\Pagination;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
+use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\ImportsModel;
 
 /**
@@ -28,6 +29,8 @@ use Lenne\Component\JSchedule\Administrator\Model\ImportsModel;
  */
 class HtmlView extends BaseHtmlView
 {
+    use TitleTrait;
+
     /**
      * An array of items.
      *
@@ -77,9 +80,14 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        // Get application
-        $app = Factory::getApplication();
+        // TODO: Is it the right way to grap at the session?
+        $session = Factory::getApplication()->getSession();
         $context = "jschedule.list.admin.import";
+
+        // Set the document title
+        $this->setDefaultTitle('COM_JSCHEDULE_IMPORTS_TITLE');
+
+        $this->warnForDisabledParameters();
 
         // Get data from the model
         $this->delDateMax    = date_create()->format("Y-m-d");
@@ -92,27 +100,35 @@ class HtmlView extends BaseHtmlView
         $this->activeFilters = $model->getActiveFilters();
         $this->sortDirection    = $this->state->get('list.direction');
         $this->sortColumn       = $this->state->get('list.ordering');
-        $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'teacher_token', 'cmd');
-        $this->filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'asc', 'cmd');
+        $this->filter_order     = $session->get($context . 'filter_order', 'teacher_token');
+        $this->filter_order_Dir = $session->get($context . 'filter_order_Dir', 'asc');
         // What Access Permissions does this user have? What can (s)he do?
         $this->canDo = ContentHelper::getActions('com_jschedule');
-
-        // Check for errors.
-        if (count($errors = $this->get('Errors'))) {
-            throw new \Exception(implode('<br />', $errors));
-        }
 
         // Set the submenu
         JScheduleHelper::addSubmenu('Imports');
 
-        // Set the toolbar and number of found items
+        // Set the toolbar
         $this->addToolBar();
 
         // Display the template
         parent::display($tpl);
+    }
 
-        // Set the document title
-        $this->setDocumentTitle(Text::_('COM_JSCHEDULE_IMPORTS_TITLE'));
+    private function warnForDisabledParameters()
+    {
+        $params = ComponentHelper::getParams('com_jschedule');
+        $scheduleEnabled = $params->get('schedule_import_enabled', 0, 'int');
+        $supervisionEnabled = $params->get('supervision_import_enabled', 0, 'int');
+
+        // Check for parameters
+        if (!$scheduleEnabled && !$supervisionEnabled) {
+            $app = Factory::getApplication();
+            $app->enqueueMessage(
+                Text::_('COM_JSCHEDULE_IMPORTS_NO_IMPORT_ENABLED'),
+                'warning'
+            );
+        }
     }
 
     /**
@@ -125,16 +141,10 @@ class HtmlView extends BaseHtmlView
     protected function addToolBar()
     {
         $title = Text::_('COM_JSCHEDULE_IMPORTS_TITLE');
-        // if ($this->pagination->total) {
-        //     $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
-        // }
-
         ToolbarHelper::title($title);
-        /** @var Toolbar $toolbar */
-        $toolbar = Toolbar::getInstance();
 
         if ($this->canDo->get('core.create')) {
-            $toolbar->addNew('import.add');
+            ToolbarHelper::addNew('import.add');
         }
         // Options button.
         if ($this->canDo->get('core.admin')) {

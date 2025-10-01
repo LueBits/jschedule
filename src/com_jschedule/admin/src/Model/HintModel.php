@@ -21,9 +21,8 @@ use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\AdminModel;
-use Joomla\CMS\Object\CMSObject;
+use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\Table\Table;
-use Lenne\Component\JSchedule\Administrator\Model\Hint;
 
 /**
  * Hint Model
@@ -52,7 +51,7 @@ class HintModel extends AdminModel
      * @since  4.1.0
      * @throws \Exception
      */
-    public function __construct($config = [], MVCFactoryInterface $factory = null, FormFactoryInterface $formFactory = null)
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null, ?FormFactoryInterface $formFactory = null)
     {
         $this->app = Factory::getApplication();
 
@@ -201,8 +200,7 @@ class HintModel extends AdminModel
             $result = $db->loadResult();
 
             if (!is_null($result)) {
-                $this->setError(Text::_('COM_JSCHEDULE_ERROR_DATE_ALREADY_EXISTS'));
-                return false;
+                throw new GenericDataException(Text::_('COM_JSCHEDULE_ERROR_DATE_ALREADY_EXISTS'), 400);
             }
         }
 

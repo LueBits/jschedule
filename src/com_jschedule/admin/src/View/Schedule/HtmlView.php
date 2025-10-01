@@ -15,15 +15,11 @@ defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
-use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Object\CMSObject;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Joomla\CMS\Uri\Uri;
-use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
 
 /**
  * Main Schedule view
@@ -49,7 +45,7 @@ class HtmlView extends BaseHtmlView
     /**
      * Object containing permissions for the item
      *
-     * @var    CMSObject
+     * @var    Joomla\CMS\MVC\View\CanDo
      * @since  1.5
      */
     protected $canDo;
@@ -96,11 +92,12 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        $this->state = $this->get('State');
-        $this->item = $this->get('Item');
-        $this->form = $this->get('Form');
-
-        $this->script = $this->get('Script');
+        /** @var \Lenne\Component\JSchedule\Administrator\Model\ScheduleModel  $model */
+        $model = $this->getModel();
+        $this->state = $model->getState();
+        $this->item = $model->getItem();
+        $this->form = $model->getForm();
+        $this->script = $model->getScript();
         $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule', $this->item->id);
 
         $this->addToolbar();
@@ -121,8 +118,11 @@ class HtmlView extends BaseHtmlView
 
         $isNew   = ($this->item->id == 0);
         $canDo   = $this->canDo;
+        $title = $isNew
+            ? Text::_('COM_JSCHEDULE_SCHEDULE_NEW')
+            : Text::_('COM_JSCHEDULE_SCHEDULE_EDIT');
 
-        ToolbarHelper::title($isNew ? Text::_('COM_JSCHEDULE_SCHEDULE_NEW') : Text::_('COM_JSCHEDULE_SCHEDULE_EDIT'), 'clock');
+        ToolbarHelper::title($title, 'clock');
 
         if (($isNew && $canDo->get('core.create')) || (!$isNew && $canDo->get('core.edit'))) {
             ToolbarHelper::apply('schedule.apply');

@@ -35,7 +35,6 @@ abstract class JScheduleHelper extends ContentHelper
      *
      * @return Bool
      */
-
     public static function addSubmenu($submenu)
     {
         Sidebar::addEntry(

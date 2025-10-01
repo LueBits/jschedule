@@ -15,30 +15,32 @@ defined('_JEXEC') or die('Restricted access');
 
 use Joomla\Archive\Zip;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Date\Date;
-use Joomla\CMS\Form\Form;
-use Joomla\CMS\Table\Table;
-use Joomla\Filesystem\File;
-use Joomla\CMS\Language\Text;
-use Joomla\Filesystem\Folder;
-use Joomla\CMS\Object\CMSObject;
-use Joomla\CMS\MVC\Model\FormModel;
-use Joomla\CMS\MVC\Model\AdminModel;
+use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Form\FormFactoryInterface;
-use Joomla\CMS\MVC\Model\BaseDatabaseModel;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
-use Joomla\CMS\Application\AdministratorApplication;
-use Joomla\Component\Finder\Administrator\Indexer\Parser\Html;
+use Joomla\CMS\MVC\Model\FormModel;
+use Joomla\CMS\MVC\View\GenericDataException;
+use Joomla\CMS\Table\Table;
+use Joomla\Component\Jschedule\Administrator\Model\ConfigurationMismatchException;
+use Joomla\Component\Jschedule\Administrator\Model\InputInvalidException;
+use Joomla\Filesystem\Exception\FilesystemException;
+use Joomla\Filesystem\File;
+use Joomla\Filesystem\Folder;
 
 /**
  * Import Model
  *
  * @since  0.0.1
  */
-class ImportModel extends FormModel //AdminModel
+class ImportModel extends FormModel
 {
-    
+    private string $encoding = "CP1252";
+
+    private const TABLE_NAME = '#__js_imports';
+    private const MAX_RECORDS_FOR_HISTORY = 50;
+
     /**
      * The Application object, for convenience
      *
@@ -46,11 +48,7 @@ class ImportModel extends FormModel //AdminModel
      * @since  4.1.0
      */
     protected $app;
-    
-    private string $encoding = "CP1252";
 
-    private const TABLE_NAME = '#__js_imports';
-    private const MAX_RECORDS_FOR_HISTORY = 50;
 
     /**
      * ImportModel constructor. Needed just to set $app
@@ -62,7 +60,7 @@ class ImportModel extends FormModel //AdminModel
      * @since  4.1.0
      * @throws \Exception
      */
-    public function __construct($config = [], MVCFactoryInterface $factory = null, FormFactoryInterface $formFactory = null)
+    public function __construct($config = [], ?MVCFactoryInterface $factory = null, ?FormFactoryInterface $formFactory = null)
     {
         $this->app = Factory::getApplication();
 
@@ -94,21 +92,6 @@ class ImportModel extends FormModel //AdminModel
         if (empty($form)) {
             return false;
         }
-        // $user = $this->app->getIdentity();
-
-        // // If new entry, set task type from state
-        // if ($this->getState('hint.id', 0) === 0 && $this->getState('hint.type') !== null) {
-        //     $form->setValue('hint', null, $this->getState('hint.type'));
-        // }
-
-        // // @todo : Check if this is working as expected for new items (id == 0)
-        // if (!$user->authorise('core.edit.state', 'com_jschedule.hint.' . $this->getState('hint.id'))) {
-        //     // Disable fields
-        //     $form->setFieldAttribute('state', 'disabled', 'true');
-
-        //     // No "hacking" ._.
-        //     $form->setFieldAttribute('state', 'filter', 'unset');
-        // }
 
         return $form;
     }
@@ -132,99 +115,18 @@ class ImportModel extends FormModel //AdminModel
         return parent::getTable($name, $prefix, $options);
     }
 
-    // /**
-    //  * Method to get the data that should be injected in the form.
-    //  *
-    //  * @return  mixed  The data for the form.
-    //  *
-    //  * @since   1.6
-    //  */
-    // protected function loadFormData()
-    // {
-    //     // Check the session for previously entered form data.
-    //     $data = $this->app->getUserState(
-    //         'com_schedule.edit.hint.data',
-    //         array()
-    //     );
-
-    //     if (empty($data)) {
-    //         $data = $this->getItem();
-    //     }
-
-    //     if ($data->id == 0) {
-    //         $data->date = date('Y-m-d');
-    //         $data->published = "1";
-    //     }
-
-    //     return $data;
-    // }
-
-    // /**
-    //  * Prepare and sanitise the table prior to saving.
-    //  *
-    //  * @param   Table  $table  A Table object.
-    //  *
-    //  * @return  void
-    //  *
-    //  * @since   1.6
-    //  */
-    // protected function prepareTable($table)
-    // {
-    //     // fix UTC-bug
-    //     $user = $this->app->getIdentity();
-    //     $timezone = $user->getTimezone();
-    //     $date = new Date($table->date);
-    //     $date->setTimezone($timezone);
-    //     $table->date = $date->toSQL(true);
-    //     $table->changed_at = null;
-    // }
-
     /**
-     * Method to validate the form data.
+     * Import the uploaded file
      *
-     * @param   Form   $form   The form to validate against.
-     * @param   array   $data   The data to validate.
-     * @param   string  $group  The name of the field group to validate.
-     *
-     * @return  array|boolean  Array of filtered data if valid, false otherwise.
-     *
-     * @see     FormRule
-     * @see     FilterInput
-     * @since   3.9.25
+     * @return bool True on success, false on failure
      */
-    public function validate($form, $data, $group = null)
-    {
-        // $isNewRecord = $data['id'] == 0;
-
-        // if ($isNewRecord) {
-        //     $date = date_create($data['date']);
-        //     $formattedDate = $date->format('Y-m-d');
-
-        //     // Use prepared statements to prevent SQL injection
-        //     $db = $this->getDatabase();
-        //     $query = $db->getQuery(true)
-        //         ->select('id')
-        //         ->from($db->quoteName(self::TABLE_NAME))
-        //         ->where($db->quoteName('date') . ' = ' . $db->quote($formattedDate));
-
-        //     $db->setQuery($query);
-        //     $result = $db->loadResult();
-
-        //     if (!is_null($result)) {
-        //         $this->setError(Text::_('COM_JSCHEDULE_ERROR_DATE_ALREADY_EXISTS'));
-        //         return false;
-        //     }
-        // }
-
-        return parent::validate($form, $data, $group);
-    }
-
     public function import(): bool
     {
         $destination = JPATH_ADMINISTRATOR . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'com_jschedule' . DIRECTORY_SEPARATOR . 'downloads' . DIRECTORY_SEPARATOR;
         if (!$this->download($destination)) {
             return false;
         }
+
         $target = $this->unzip($destination);
         File::delete($destination);
         if (!$target) {
@@ -237,23 +139,18 @@ class ImportModel extends FormModel //AdminModel
 
         try {
             $count = $this->importUntisFiles($target);
-            if (!$count) {
-                Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_IMPORT_ERROR'), 'error');
-                return false;
-            }
             $this->addRecord($count);
-
         } finally {
             $this->cleanup($target);
         }
-        Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_SUCESSFULLY_IMPORTED'));
+
         return true;
     }
 
-    private function importUntisFiles(string $folder): int
+    private function importUntisFiles(string $folder): ?int
     {
         if ($folder == '') {
-            return 0;
+            throw new GenericDataException(Text::_('COM_JSCHEDULE_MSG_IMPORT_EMPTY_FOLDER'), 400);
         }
         $result = 0;
         $params = ComponentHelper::getParams('com_jschedule');
@@ -272,15 +169,15 @@ class ImportModel extends FormModel //AdminModel
             unset($handler);
         }
 
-        // TODO add error message
         $this->setState('upload', $result);
         return $result;
     }
 
-    private function download(string &$destination): bool {
-        $app  = Factory::getApplication();
+    private function download(string &$destination): bool
+    {
+        $app  = $this->app;
         // Get the uploaded file information.
-        $input= $app->getInput();
+        $input = $app->getInput();
 
         // Do not change the filter type 'raw'. We need this to let files containing PHP code to upload. See \JInputFiles::get.
         $jform = $input->files->get('jform', null, 'raw');
@@ -291,47 +188,38 @@ class ImportModel extends FormModel //AdminModel
 
         // Make sure that file uploads are enabled in php.
         if (!(bool) ini_get('file_uploads')) {
-            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_INSTALL_WARNINSTALLFILE'), 'error');
-            return false;
+            throw new ConfigurationMismatchException(Text::_('COM_JSCHEDULE_MSG_IMPORT_ERROR'), 400);
         }
 
         // If there is no uploaded file, we have a problem...
         if (!is_array($untisfile)) {
-            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_NO_FILE'), 'error');
-            return false;
+            throw new GenericDataException(Text::_('COM_JSCHEDULE_MSG_ERROR_NO_FILE'), 400);
         }
         $fileError = $untisfile['error'];
         if ($fileError > 0) {
             switch (true) {
                 case $fileError == 1:
-                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_TOO_LARGE_THAN_PHP_INI_ALLOWS'), 'error');
-                    return false;
+                    throw new ConfigurationMismatchException(Text::_('COM_JSCHEDULE_MSG_FILE_TOO_LARGE_THAN_PHP_INI_ALLOWS'), 400);
 
                 case $fileError == 2:
-                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_TOO_LARGE_THAN_HTML_FORM_ALLOWS'), 'error');
-                    return false;
+                    throw new ConfigurationMismatchException(Text::_('COM_JSCHEDULE_MSG_FILE_TOO_LARGE_THAN_HTML_FORM_ALLOWS'), 400);
 
                 case $fileError == 3:
-                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_PARTIAL_UPLOAD'), 'error');
-                    return false;
+                    throw new InputInvalidException(Text::_('COM_JSCHEDULE_MSG_ERROR_PARTIAL_UPLOAD'), 400);
 
                 case $fileError == 4:
-                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_NO_FILE'), 'error');
-                    return false;
+                    throw new FilesystemException(Text::_('COM_JSCHEDULE_MSG_ERROR_NO_FILE'), 400);
+
                 default:
-                    $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR'), 'error');
-                    return false;
+                    throw new FilesystemException(Text::_('COM_JSCHEDULE_MSG_ERROR'), 400);
             }
         }
 
         $file_tmp = $untisfile['tmp_name'];
         $file_name = File::makeSafe($untisfile['name']);
         $destination .= $file_name;
-        if (move_uploaded_file($file_tmp, $destination)) {
-            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_SUCESSFULLY_UPLOADED'));
-        } else {
-            $app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ERROR_ON_MOVE'), 'error');
-            return false;
+        if (!move_uploaded_file($file_tmp, $destination)) {
+            throw new FilesystemException(Text::_('COM_JSCHEDULE_MSG_ERROR_ON_MOVE'), 400);
         }
         return true;
     }
@@ -341,17 +229,16 @@ class ImportModel extends FormModel //AdminModel
         $target = $file . '_';
         $za = new Zip();
         if (!$za->extract($file, $target)) {
-            Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_CORRUPT'), 'error');
-            return '';
+            throw new InputInvalidException(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_CORRUPT'), 400);
         }
         if (count(Folder::files($target, 'txt', true, true, [])) == 0) {
-            Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 'error');
-            return '';
+            throw new InputInvalidException(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 400);
         }
         return $target;
     }
 
-    private function addRecord(int $count): void {
+    private function addRecord(int $count): void
+    {
         $db = $this->getDatabase();
         $query = $db->getQuery(true);
 
@@ -375,7 +262,8 @@ class ImportModel extends FormModel //AdminModel
         $db->execute();
     }
 
-    private function cleanup(string $target): void {
+    private function cleanup(string $target): void
+    {
         // delete folder
         array_map('unlink', glob("$target/*.*"));
         rmdir($target);
@@ -416,7 +304,7 @@ class ImportModel extends FormModel //AdminModel
                 return $this->getTargetDir($fileInfo->getPathname());
             }
         }
-        Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 'error');
-        return '';
+
+        throw new InputInvalidException(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 400);
     }
 }

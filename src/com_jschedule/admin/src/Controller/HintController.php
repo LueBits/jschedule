@@ -22,6 +22,4 @@ use Joomla\CMS\MVC\Controller\FormController;
  * @subpackage  com_jschedule
  * @since       0.0.9
  */
-class HintController extends FormController
-{
-}
+class HintController extends FormController {}
