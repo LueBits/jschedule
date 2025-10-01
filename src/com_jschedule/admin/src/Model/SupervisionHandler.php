@@ -13,15 +13,15 @@ namespace Lenne\Component\JSchedule\Administrator\Model;
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use Joomla\CMS\Factory;
-use Joomla\Database\DatabaseInterface;
-use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\GenericDataException;
+use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Registry\Registry;
-use Lenne\Component\JSchedule\Administrator\Helper\DboMixin;
+use Lenne\Component\JSchedule\Administrator\Helper\DatabaseTrait;
 
 class SupervisionHandler
 {
-    use DboMixin;
+    use DatabaseTrait;
 
     private const SUPERVISION_TABLE_NAME = '#__js_supervisions';
     private array $hourMaps;
@@ -57,12 +57,14 @@ class SupervisionHandler
         // Get a db connection.
         $db = $this->getDbo();
         $dbo = $this->mapSupervisionToDbObject($item, $hKey);
-        $result = $db->insertObject($table, $dbo);
-
-        $dbo = null;
-        unset($db);
-
-        return $result;
+        try {
+            return $db->insertObject($table, $dbo);
+        } catch (ExecutionFailureException $e) {
+            throw new GenericDataException(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 400, $e);
+        } finally {
+            $dbo = null;
+            unset($db);
+        }
     }
 
     private function updateSupervision(\Lenne\Untis\Import\Schedule\Supervision &$item, int $id, string $hKey): bool
@@ -76,15 +78,17 @@ class SupervisionHandler
         $changed = date_format($now, "Y-m-d H:i:s");
         $dbo->changed_at = $changed;
         $db = $this->getDbo();
-        $result = $db->updateObject($table, $dbo, 'id', false);
-
-        $dbo = null;
-        unset($db);
-
-        return $result;
+        try {
+            return $db->updateObject($table, $dbo, 'id', false);
+        } catch (ExecutionFailureException $e) {
+            throw new GenericDataException(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 400, $e);
+        } finally {
+            $dbo = null;
+            unset($db);
+        }
     }
 
-    private function mapSupervisionToDbObject(\Lenne\Untis\Import\Schedule\Supervision &$vision, string $hKey = null)
+    private function mapSupervisionToDbObject(\Lenne\Untis\Import\Schedule\Supervision &$vision, ?string $hKey = null)
     {
         $result = new \stdClass();
         if (isset($hKey)) {

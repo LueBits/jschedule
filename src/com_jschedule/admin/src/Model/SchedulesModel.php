@@ -14,8 +14,6 @@ namespace Lenne\Component\JSchedule\Administrator\Model;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\MVC\Model\ListModel;
-use Joomla\Database\DatabaseInterface;
-use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 
 /**
@@ -77,20 +75,30 @@ class SchedulesModel extends ListModel
      */
     protected function populateState($ordering = null, $direction = null)
     {
-        // Initialise variables.
+        // Holen der Anwendung
         $app = Factory::getApplication('administrator');
+        $input = $app->input;
 
-        // Other code goes here
-
-        $date = $app->getUserStateFromRequest($this->context . 'filter.date', 'filter_date', '', 'string');
+        // --- Filter: Date ---
+        $defaultDate = ''; // z.B. date('Y-m-d') falls Standardheutiges Datum
+        $date = $input->getString('filter_date', $defaultDate);
         $this->setState('filter.date', $date);
-        $teacher = $app->getUserStateFromRequest($this->context . 'filter.teacher', 'filter_teacher', '', 'string');
-        $this->setState('filter.teacher', $teacher);
-        $teacher = $app->getUserStateFromRequest($this->context . 'filter.sub_teacher', 'filter_sub_teacher', '', 'string');
-        $this->setState('filter.sub_teacher', $teacher);
 
-        // List state information.
-        parent::populateState('hour', 'ASC');
+        // --- Filter: Teacher ---
+        $defaultTeacher = '';
+        $teacher = $input->getString('filter_teacher', $defaultTeacher);
+        $this->setState('filter.teacher', $teacher);
+
+        // --- Filter: Sub Teacher ---
+        $defaultSubTeacher = '';
+        $subTeacher = $input->getString('filter_sub_teacher', $defaultSubTeacher);
+        $this->setState('filter.sub_teacher', $subTeacher);
+
+        // --- List state information ---
+        // Fallback: falls $ordering und $direction übergeben wurden, diese nutzen
+        $ordering  = $ordering  ?? 'hour';
+        $direction = $direction ?? 'ASC';
+        parent::populateState($ordering, $direction);
     }
 
     /**
@@ -106,7 +114,7 @@ class SchedulesModel extends ListModel
 
         // Create the base select statement.
         $query->select('*')
-              ->from($db->quoteName(SchedulesModel::TABLE_NAME));
+            ->from($db->quoteName(SchedulesModel::TABLE_NAME));
 
         // Filter by published state
         $published = $this->getState('filter.published');
@@ -123,19 +131,19 @@ class SchedulesModel extends ListModel
             $date = "{$match[3]}-{$match[2]}-{$match[1]}";
         }
         if (strtotime($date)) {
-            $query->extendWhere('AND', array('date = ' . $query->quote($date)));
+            $query->extendWhere('AND', array('date = ' . $db->quote($date)));
         }
 
         // Filter by teacher token
         $teacher = $this->getState('filter.teacher');
         if (!is_null($teacher) && $teacher !== '') {
-            $query->extendWhere('AND', array('teacher_token = ' . $query->quote($teacher)));
+            $query->extendWhere('AND', array('teacher_token = ' . $db->quote($teacher)));
         }
 
         // Filter by sub teacher token
         $teacher = $this->getState('filter.sub_teacher');
         if (!is_null($teacher) && $teacher !== '') {
-            $query->extendWhere('AND', array('sub_teacher_token = ' . $query->quote($teacher)));
+            $query->extendWhere('AND', array('sub_teacher_token = ' . $db->quote($teacher)));
         }
 
         // Filter: like / search

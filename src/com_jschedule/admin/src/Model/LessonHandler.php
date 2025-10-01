@@ -13,17 +13,16 @@ namespace Lenne\Component\JSchedule\Administrator\Model;
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\Database\DatabaseInterface;
-use Lenne\Component\JSchedule\Administrator\Helper\DboMixin;
-use Joomla\Registry\Registry;
-use Lenne\Untis\Import\Untis\WeekDay;
+use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\Database\Exception\ExecutionFailureException;
+use Joomla\Registry\Registry;
+use Lenne\Component\JSchedule\Administrator\Helper\DatabaseTrait;
+use Lenne\Untis\Import\Untis\WeekDay;
 
 class LessonHandler
 {
-    use DboMixin;
+    use DatabaseTrait;
 
     private const TABLE_NAME = '#__js_schedules';
     private const TMP_TABLE_NAME = '#__js_tmp_schedules';
@@ -77,10 +76,7 @@ class LessonHandler
         try {
             $result = $db->insertObject($table, $dbo);
         } catch (ExecutionFailureException $e) {
-            $app = Factory::getApplication();
-            $app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 'error');
-            $app->enqueueMessage(var_export($dbo, true), 'error');
-            return false;
+            throw new GenericDataException(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 400, $e);
         } finally {
             $dbo = null;
             unset($db);
@@ -177,11 +173,13 @@ class LessonHandler
         try {
             $result = $db->execute();
         } catch (ExecutionFailureException $e) {
-            $app = Factory::getApplication();
-            $app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 'error');
-
-            return -1;
+            throw new GenericDataException(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 400, $e);
+        } finally {
+            $query->clear();
+            $query = null;
+            unset($db);
         }
+
         return $result;
     }
 
@@ -258,9 +256,9 @@ class LessonHandler
     {
         assert($a);
         assert($b);
-        return ($a->date == $b->date &&
-            $a->hour == $b->hour &&
-            $a->teacher->token == $b->teacher->token);
+        return $a->date == $b->date
+            && $a->hour == $b->hour
+            && $a->teacher->token == $b->teacher->token;
     }
 
     private function updateLesson(\Lenne\Untis\Import\Schedule\Lesson &$lesson, int $id, string $hKey, string $date, bool $important): bool
@@ -273,18 +271,15 @@ class LessonHandler
         $now = new \DateTime();
         $changed = date_format($now, "Y-m-d H:i:s");
         $lessonDate = \DateTime::createFromFormat("Y-m-d", $date);
-        $dbo->important = $important || (date_diff($now->setTime(0, 0, 0), $lessonDate)->d == 0);
+        $dbo->important = (int)($important || (date_diff($now->setTime(0, 0, 0), $lessonDate)->d == 0));
         // don't allow to override the hints
         $dbo->hints = null;
         $dbo->changed_at = $changed;
         $db = $this->getDbo();
         try {
-            $result = $db->updateObject($table, $dbo, 'id', false);
+            $result = $this->updateObjectWithDebug($db, $table, $dbo, 'id', false);
         } catch (ExecutionFailureException $e) {
-            $app = Factory::getApplication();
-            $app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 'error');
-
-            return false;
+            throw new GenericDataException(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 400, $e);
         } finally {
             $dbo = null;
             unset($db);
@@ -300,12 +295,9 @@ class LessonHandler
         $db = $this->getDbo();
         $dbo = $this->mapLessonToDbObject($lesson, $hKey);
         try {
-            $result = $db->insertObject($table, $dbo);
+            $result = $this->insertObjectWithDebug($db, $table, $dbo);
         } catch (ExecutionFailureException $e) {
-            $app = Factory::getApplication();
-            $app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 'error');
-
-            return false;
+            throw new GenericDataException(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 400, $e);
         } finally {
             $dbo = null;
             unset($db);
@@ -313,7 +305,7 @@ class LessonHandler
         return $result;
     }
 
-    private function mapLessonToDbObject(\Lenne\Untis\Import\Schedule\Lesson &$lesson, string $hKey = null)
+    private function mapLessonToDbObject(\Lenne\Untis\Import\Schedule\Lesson &$lesson, ?string $hKey = null)
     {
         $result = new \stdClass();
         if (isset($hKey)) {
@@ -371,18 +363,19 @@ class LessonHandler
         // Get a db connection.
         $db = $this->getDbo();
         $query = $db->getQuery(true);
-        $query->select(array('id', 'h_key', 'date', 'sub_teacher_token', 'important'))
-            ->from($db->quoteName($table))
-            ->where($db->quoteName('h_key') . " IN (" . $h_keys . ')');
+        try {
+            $query->select(array('id', 'h_key', 'date', 'sub_teacher_token', 'important'))
+                ->from($db->quoteName($table))
+                ->where($db->quoteName('h_key') . " IN (" . $h_keys . ')');
 
-        $db->setQuery($query);
-        $result = $db->loadAssocList('h_key');
-
-        $query->clear();
-        $query = null;
-        $h_keys = null;
-        unset($db);
-        return $result;
+            $db->setQuery($query);
+            return $db->loadAssocList('h_key');
+        } finally {
+            $query->clear();
+            $query = null;
+            $h_keys = null;
+            unset($db);
+        }
     }
 
     private function filterLessons(array &$lessons): int
@@ -409,25 +402,26 @@ class LessonHandler
         $result = 0;
         $hKeys = $this->getLessionHKeysRows($lessons);
         foreach ($lessons as &$lesson) {
-            try {
-                $res = false;
-                $hKey = $this->hashLesson($lesson);
-                if (array_key_exists($hKey, $hKeys)) {
-                    $important = (bool)$hKeys[$hKey]['important'];
-                    $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey, $hKeys[$hKey]['date'], $important);
-                } else {
-                    $res = $this->insertLesson($lesson, $hKey);
-                }
-                if ($res) {
-                    $result++;
-                } else {
-                    //TODO ERROR HANDLING
-                }
-            } catch (\Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
-                var_dump($lesson);
+            // try {
+            $res = false;
+            $hKey = $this->hashLesson($lesson);
+            if (array_key_exists($hKey, $hKeys)) {
+                $important = (bool)$hKeys[$hKey]['important'];
+                $res = $this->updateLesson($lesson, $hKeys[$hKey]['id'], $hKey, $hKeys[$hKey]['date'], $important);
+            } else {
+                $res = $this->insertLesson($lesson, $hKey);
             }
+            if ($res) {
+                $result++;
+            } else {
+                //TODO ERROR HANDLING
+            }
+            // } catch (\Exception $e) {
+            //     echo $e->getMessage();
+            //     echo $e->getTraceAsString();
+            //     var_dump($lesson);
+            //     throw GenericDataException(Text::sprintf('COM_JSCHEDULE_UPLOAD_WRITE_ERROR_', $e->getMessage()), 400, $e);
+            // }
         }
         $hKeys = null;
 

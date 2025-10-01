@@ -14,7 +14,7 @@ use Joomla\CMS\Table\Table;
 use Joomla\Utilities\ArrayHelper;
 
 // phpcs:disable PSR1.Files.SideEffects
-\defined('JPATH_PLATFORM') or die;
+\defined('_JEXEC') or die;
 // phpcs:enable PSR1.Files.SideEffects
 
 /**
@@ -34,7 +34,7 @@ trait VersionableModelTrait
      *
      * @since   4.0.0
      */
-    public function loadHistory($versionId, Table &$table)
+    public function loadHistory($versionId, Table $table)
     {
         // Only attempt to check the row in if it exists, otherwise do an early exit.
         if (!$versionId) {
@@ -42,7 +42,7 @@ trait VersionableModelTrait
         }
 
         // Get an instance of the row to checkout.
-        $historyTable = Table::getInstance('Contenthistory');
+        $historyTable = Table::getInstance('ContentHistory');
 
         if (!$historyTable->load($versionId)) {
             $this->setError($historyTable->getError());
@@ -77,6 +77,11 @@ trait VersionableModelTrait
 
         if (isset($rowArray[$key])) {
             $table->load($rowArray[$key]);
+        }
+
+        // Fix null ordering when restoring history
+        if (\array_key_exists('ordering', $rowArray) && $rowArray['ordering'] === null) {
+            $rowArray['ordering'] = 0;
         }
 
         return $table->bind($rowArray);

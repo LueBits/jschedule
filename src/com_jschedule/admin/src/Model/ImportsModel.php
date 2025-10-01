@@ -14,8 +14,6 @@ namespace Lenne\Component\JSchedule\Administrator\Model;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\MVC\Model\ListModel;
-use Joomla\Database\DatabaseInterface;
-use Joomla\CMS\Factory;
 
 /**
  * ImportsModel Model
@@ -84,7 +82,7 @@ class ImportsModel extends ListModel
 
         // Create the base select statement.
         $query->select('*')
-              ->from($db->quoteName(self::TABLE_NAME));
+            ->from($db->quoteName(self::TABLE_NAME));
 
         // Add the list ordering clause.
         $orderCol    = $this->getState('list.ordering', 'date');

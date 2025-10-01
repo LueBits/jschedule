@@ -1,9 +1,10 @@
+@charset "UTF-8";
 .minicolors {
   position: relative;
 }
 
 .minicolors-sprite {
-  background-image: url("jquery.minicolors.png");
+  background-image: url("jquery.minicolors.png?v=175507");
 }
 
 .minicolors-swatch {

@@ -21,6 +21,7 @@ use Lenne\Component\JSchedule\Administrator\View\Hints\HtmlView;
 
 /** @var HtmlView $this */
 $user      = Factory::getApplication()->getIdentity();
+// TODO: Check if these are correct
 $userId    = $user->get('id');
 $listOrder = $this->escape($this->state->get('list.ordering'));
 $listDirn  = $this->escape($this->state->get('list.direction'));
@@ -133,7 +134,8 @@ HTMLHelper::_('formbehavior.chosen', 'select');
             </tbody>
           </table>
 
-          <?php // Load the pagination. ?>
+          <?php // Load the pagination. 
+          ?>
           <?php echo $this->pagination->getListFooter(); ?>
         <?php endif; ?>
 
@@ -144,11 +146,3 @@ HTMLHelper::_('formbehavior.chosen', 'select');
     </div>
   </div>
 </form>
-
-  <!-- <input type="hidden" name="task" value="" />
-  <input type="hidden" name="boxchecked" value="0" />
-  <input type="hidden" name="filter_order" value="<?php echo $this->sortColumn; ?>" />
-  <input type="hidden" name="filter_order_Dir" value="<?php echo $this->sortDirection; ?>" />
-  <?= HTMLHelper::_('form.token') ?>
-</div>
-</form> -->

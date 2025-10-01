@@ -62,7 +62,7 @@ class HtmlView extends BaseView
         /** @var \Lenne\Component\JSchedule\Site\Model\ScheduleModel $model */
         $model = $this->getModel();
         // Assign data to the view
-        $state = $this->get('State');
+        $state = $model->getState();
         $params = $app->getParams();
 
         $this->sortDirection = $state->get('list.direction');
@@ -72,8 +72,8 @@ class HtmlView extends BaseView
         $hint = $model->getHint($this->selectedDate);
         $items = $model->getItems($this->selectedDate, $this->sortColumn, $this->sortDirection);
         $supervisions = $model->getSupervisions($this->selectedDate);
-        $lastChangeSchedule = $this->formatDateTime($this->get('LastScheduleChangeDate'));
-        $lastChangeSupervision = $this->formatDateTime($this->get('LastSupervisionChangeDate'));
+        $lastChangeSchedule = $this->formatDateTime($model->getLastScheduleChangeDate());
+        $lastChangeSupervision = $this->formatDateTime($model->getLastSupervisionChangeDate());
 
         TemplateFactory::enableCssClasses($items);
         $data = array(
@@ -86,7 +86,7 @@ class HtmlView extends BaseView
             'supervision_enabled' => !is_null($supervisions) && !empty($supervisions)
         );
 
-        // Check for errors.
+        // TODO: Check error handling
         if (count($errors = $this->get('Errors'))) {
             Log::add(implode('<br />', $errors), Log::WARNING, __CLASS__);
 
@@ -106,7 +106,7 @@ class HtmlView extends BaseView
             return '';
         }
         $date = date_create($dateStr);
-        return date_format($date, 'd.m.Y H:i:s');   //TODO use Date
+        return date_format($date, 'd.m.Y H:i:s');   // TODO: use Date
     }
 
     private function getSelectedDate(): \DateTime

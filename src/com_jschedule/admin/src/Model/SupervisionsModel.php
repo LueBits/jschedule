@@ -14,8 +14,6 @@ namespace Lenne\Component\JSchedule\Administrator\Model;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\MVC\Model\ListModel;
-use Joomla\Database\DatabaseInterface;
-use Joomla\CMS\Factory;
 
 /**
  * Supervisions Model
@@ -91,7 +89,7 @@ class SupervisionsModel extends ListModel
 
         // Create the base select statement.
         $query->select('*')
-              ->from($db->quoteName(self::TABLE_NAME));
+            ->from($db->quoteName(self::TABLE_NAME));
 
         // Filter by published state
         $published = $this->getState('filter.published');

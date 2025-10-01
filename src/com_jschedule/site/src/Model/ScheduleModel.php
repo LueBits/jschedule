@@ -175,7 +175,7 @@ class ScheduleModel extends ListModel
         if (!$orderDir) {
             $orderColumn = $this->getState('list.direction', 'asc');
         }
-        
+
         // set params for Joomla classes
         $this->setState('list.date', $date);
         $this->setState('list.ordering', $orderColumn);
@@ -265,10 +265,11 @@ class ScheduleModel extends ListModel
         try {
             /** @var \Joomla\CMS\Cache\Controller\CallbackController $cache */
             $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)
-            ->createCacheController('callback', ['defaultgroup' => 'com_jschedule']);
+                ->createCacheController('callback', ['defaultgroup' => 'com_jschedule']);
 
             $result = $cache->get(array($db, 'loadResult'), array(), md5($cacheId), false);
         } catch (\RuntimeException $e) {
+            // TODO: fix logging
             $app->getLogger()->warning(
                 Text::sprintf('JLIB_APPLICATION_ERROR_MODULE_LOAD', $e->getMessage()),
                 array('category' => 'jerror')
@@ -276,7 +277,7 @@ class ScheduleModel extends ListModel
 
             return "";
         }
-
+        //TODO: move this into finally block
         $query->clear();
         $query = null;
         unset($db);
@@ -320,6 +321,7 @@ class ScheduleModel extends ListModel
 
             $result = $cache->get(array($db, 'loadObjectList'), array(), md5($cacheId), false);
         } catch (\RuntimeException $e) {
+            // TODO: fix logging
             $app->getLogger()->warning(
                 Text::sprintf('JLIB_APPLICATION_ERROR_MODULE_LOAD', $e->getMessage()),
                 array('category' => 'jerror')
@@ -327,7 +329,7 @@ class ScheduleModel extends ListModel
 
             return array();
         }
-
+        //TODO: move this into finally block
         $query->clear();
         $query = null;
         unset($db);
@@ -369,6 +371,7 @@ class ScheduleModel extends ListModel
 
         $db->setQuery($query);
         $result = $db->loadObjectList();
+        //TODO: move this into finally block
         $query->clear();
         $query = null;
         unset($db);
@@ -531,8 +534,7 @@ class ScheduleModel extends ListModel
         $result = $token;
         if (isset($surname) && $surname !== '' && isset($forename) && $forename !== '') {
             $result = mb_substr($forename, 0, 1) . ". {$surname}";
-        }
-        elseif (isset($surname) && $surname !== '') {
+        } elseif (isset($surname) && $surname !== '') {
             $result = $surname;
         }
 

@@ -40,10 +40,9 @@ class Edit {
     customElements.whenDefined('joomla-tab').then(async () => {
       const tabContainer = document.getElementById('myTab');
       const tabsUlElement = tabContainer.firstElementChild;
-      const links = [].slice.call(tabsUlElement.querySelectorAll('button[aria-controls]'));
 
       // Couple the tabs with the plugin objects
-      links.forEach((link, index) => {
+      tabsUlElement.querySelectorAll('button[aria-controls]').forEach((link, index) => {
         const tab = document.getElementById(link.getAttribute('aria-controls'));
         if (index === 0) {
           tab.insertAdjacentElement('beforeend', this.baseContainer);
@@ -122,7 +121,7 @@ class Edit {
   }
 
   // Reset the image to the initial state
-  Reset( /* current */
+  Reset(/* current */
   ) {
     this.current.contents = `data:image/${this.fileType};base64,${this.options.contents}`;
     this.imagePreview.setAttribute('src', this.current.contents);
@@ -148,7 +147,7 @@ class Edit {
 
   // @TODO Update the progress bar
   // eslint-disable-next-line class-methods-use-this
-  updateProgressBar( /* position */) {}
+  updateProgressBar(/* position */) {}
 
   // @TODO Remove the progress bar
   // eslint-disable-next-line class-methods-use-this
@@ -159,7 +158,7 @@ class Edit {
    * Public
    */
   upload(url, stateChangeCallback) {
-    let format = Joomla.MediaManager.Edit.original.extension === 'jpg' ? 'jpeg' : Joomla.MediaManager.Edit.original.extension;
+    let format = Joomla.MediaManager.Edit.original.extension.toLowerCase() === 'jpg' ? 'jpeg' : Joomla.MediaManager.Edit.original.extension.toLowerCase();
     if (!format) {
       // eslint-disable-next-line prefer-destructuring
       format = /data:image\/(.+);/gm.exec(Joomla.MediaManager.Edit.original.contents)[1];

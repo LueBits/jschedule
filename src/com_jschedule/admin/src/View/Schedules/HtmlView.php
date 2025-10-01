@@ -17,10 +17,10 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Pagination\Pagination;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
+use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\SchedulesModel;
 
 /**
@@ -28,6 +28,8 @@ use Lenne\Component\JSchedule\Administrator\Model\SchedulesModel;
  */
 class HtmlView extends BaseHtmlView
 {
+    use TitleTrait;
+
     /**
      * An array of items.
      *
@@ -81,6 +83,9 @@ class HtmlView extends BaseHtmlView
         $app = Factory::getApplication();
         $context = "jschedule.list.admin.schedule";
 
+        // Set the document title
+        $this->setDefaultTitle('COM_JSCHEDULE_SCHEDULES_TITLE');
+
         // Get data from the model
         $this->delDateMax    = date_create()->format("Y-m-d");
         /** @var SchedulesModel $model */
@@ -92,6 +97,7 @@ class HtmlView extends BaseHtmlView
         $this->activeFilters = $model->getActiveFilters();
         $this->sortDirection    = $this->state->get('list.direction');
         $this->sortColumn       = $this->state->get('list.ordering');
+        // TODO: Check if these are correct
         $this->filter_order     = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'teacher_token', 'cmd');
         $this->filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'asc', 'cmd');
 
@@ -108,16 +114,13 @@ class HtmlView extends BaseHtmlView
 
         // Display the template
         parent::display($tpl);
-
-        // Set the document title
-        $this->setDocumentTitle(Text::_('COM_JSCHEDULE_SCHEDULES_TITLE'));
     }
 
     /**
      * Add the page title and toolbar.
      *
      * @return  void
-     *
+     * FIXME: refactor this to use TitleTrait
      * @since   1.6
      */
     protected function addToolBar()
@@ -147,7 +150,7 @@ class HtmlView extends BaseHtmlView
             ToolbarHelper::deleteList('', 'schedules.delete');
         }
         // Options button.
-        if ($canDo->get('core.admin')) {            
+        if ($canDo->get('core.admin')) {
             ToolbarHelper::preferences('com_jschedule');
         }
     }

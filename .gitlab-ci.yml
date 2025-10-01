@@ -1,10 +1,13 @@
 image: php:8.2
+
 variables:
   XDEBUG_MODE: coverage
+  DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "true"  # ICU-Workaround
+  GIT_DEPTH: "50" # Standard, aber wir unshallow im Job
 
-# cache:
-#   paths:
-#     - vendor/
+cache:
+  paths:
+    - vendor/
 
 stages:
   - build
@@ -13,13 +16,15 @@ stages:
   - changelog
 
 before_script:
-  # Install dependencies
+  # Install dependencies (git, wget, libicu, xdebug, etc.)
   - bash ci/docker_install.sh > /dev/null
 
-# setversion:
-#   stage: build
-#   script:
-#     - ci/write_semver.sh src/lib_untisimport/untisimport.xml
+setversion:
+  stage: build
+  script:
+    # Vollständige History + Tags für GitVersion
+    - git fetch --unshallow --tags || echo "Repo already complete"
+    - ./gitversion
 
 untisimport:
   stage: test
@@ -29,9 +34,10 @@ untisimport:
     when: always
     reports:
       junit: build/report.xml
-#      cobertura: build/cobertura.xml    
+      # Falls du Cobertura für Coverage nutzen willst, hier einkommentieren:
+      # cobertura: build/cobertura.xml    
 
-php linter:
+php_linter:
   stage: linting
   script:
     - ./vendor/bin/phplint src

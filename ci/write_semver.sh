@@ -1,8 +1,33 @@
 #!/bin/bash
 
-set -xe
+# Function to display usage
+usage() {
+    echo "Usage: $0 -n <name> [-v <version>]"
+    exit 1
+}
 
-version=$( ./gitversion $CI_PROJECT_DIR /nonormalize /output buildserver /showvariable SemVer )
-sed -i 's/<version>.\+<\/version>/<version>$version<\/version>/' $1
-git commit -m "version"
-#git push
+# Parse command line arguments
+while getopts ":n:v:" opt; do
+    case $opt in
+        n) name="$OPTARG" ;;
+        v) version="$OPTARG" ;;
+        *) usage ;;
+    esac
+done
+
+# Check for mandatory parameter
+if [ -z "$name" ]; then
+    usage
+fi
+
+# Default version to empty if not provided
+version=${version:-""}
+
+# Determine if patching is needed
+patchVersion=false
+if [ "$version" == "git" ]; then
+    version=$(git describe --tags --abbrev=0) 
+    patchVersion=true
+fi
+
+echo $version

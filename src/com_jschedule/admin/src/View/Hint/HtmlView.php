@@ -15,15 +15,11 @@ defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
-use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Object\CMSObject;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Joomla\CMS\Uri\Uri;
-use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
 
 /**
  * Main Hint view
@@ -51,7 +47,7 @@ class HtmlView extends BaseHtmlView
     /**
      * Object containing permissions for the item
      *
-     * @var    CMSObject
+     * @var    Joomla\CMS\MVC\View\CanDo
      * @since  1.5
      */
     protected $canDo;
@@ -96,9 +92,11 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        $this->state = $this->get('State');
-        $this->item = $this->get('Item');
-        $this->form = $this->get('Form');
+        /** @var \Lenne\Component\JSchedule\Administrator\Model\HintModel  $model */
+        $model = $this->getModel();
+        $this->state = $model->getState();
+        $this->item = $model->getItem();
+        $this->form = $model->getForm();
 
         // What Access Permissions does this user have? What can (s)he do?
         $this->canDo = ContentHelper::getActions('com_jschedule', 'schedule', $this->item->id);
@@ -117,29 +115,30 @@ class HtmlView extends BaseHtmlView
      *
      * @since   1.6
      */
-    protected function addToolBar()
+    protected function addToolbar(): void
     {
         $this->app->getInput()->set('hidemainmenu', true);
 
-        $isNew   = ($this->item->id == 0);
-        $canDo   = $this->canDo;
-        $toolbar = Toolbar::getInstance();
-
-        if ($isNew) {
-            $title = Text::_('COM_JSCHEDULE_HINT_NEW');
-        } else {
-            $title = Text::_('COM_JSCHEDULE_HINT_EDIT');
-        }
+        $isNew = ($this->item->id == 0);
+        $canDo = $this->canDo;
+        $title = $isNew
+            ? Text::_('COM_JSCHEDULE_HINT_NEW')
+            : Text::_('COM_JSCHEDULE_HINT_EDIT');
 
         ToolbarHelper::title($title, 'hint');
 
         if (($isNew && $canDo->get('core.create')) || (!$isNew && $canDo->get('core.edit'))) {
-            $toolbar->apply('hint.apply');
-            $toolbar->save('hint.save');
+            ToolbarHelper::apply('hint.apply');
+            ToolbarHelper::save('hint.save');
+
+            // optional:
+            // ToolbarHelper::save2new('hint.save2new');
+            // ToolbarHelper::save2copy('hint.save2copy');
         }
 
-        // @todo | ? : Do we need save2new, save2copy?
-
-        $toolbar->cancel('hint.cancel', $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
+        ToolbarHelper::cancel(
+            'hint.cancel',
+            $isNew ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE'
+        );
     }
 }

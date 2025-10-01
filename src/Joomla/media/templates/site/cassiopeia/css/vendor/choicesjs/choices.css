@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .choices {
   margin-bottom: 24px;
   font-size: 16px;
@@ -364,7 +365,7 @@
 }
 
 .choices.is-focused {
-  border-color: #8894aa;
+  border-color: #8893aa;
   box-shadow: 0 0 0 .25rem #01015640;
 }
 
@@ -445,12 +446,12 @@
 
 .choices[data-type*="select-one"] .choices__inner, .choices[data-type*="select-multiple"] .choices__inner {
   cursor: pointer;
-  background: #eaedf0 url("../../../images/select-bg.svg") 100% / 116rem no-repeat;
+  background: #eaedf0 url("../../../images/select-bg.svg?v=5ebba0") 100% / 116rem no-repeat;
   padding-inline-end: 3rem;
 }
 
 [dir="rtl"] .choices[data-type*="select-one"] .choices__inner, [dir="rtl"] .choices[data-type*="select-multiple"] .choices__inner {
-  background: #eaedf0 url("../../../images/select-bg-rtl.svg") 0 / 116rem no-repeat;
+  background: #eaedf0 url("../../../images/select-bg-rtl.svg?v=e50af2") 0 / 116rem no-repeat;
 }
 
 .choices[data-type*="select-one"] .choices__item {
