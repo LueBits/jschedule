@@ -21,16 +21,15 @@ use Lenne\Component\JSchedule\Administrator\View\Schedules\HtmlView;
 
 /** @var HtmlView $this */
 $user      = Factory::getApplication()->getIdentity();
-// TODO: Check if these are correct
-$userId    = $user->get('id');
+$userId    = $user->id;
 $listOrder = $this->escape($this->state->get('list.ordering'));
 $listDirn  = $this->escape($this->state->get('list.direction'));
 
 /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
 $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('keepalive')
-    ->useScript('table.columns')
-    ->useScript('multiselect');
+   ->useScript('table.columns')
+   ->useScript('multiselect');
 
 HTMLHelper::_('formbehavior.chosen', 'select');
 
@@ -113,7 +112,9 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                                     <td class="text-center d-none d-md-table-cell">
                                         <?php
                                         if (!empty($row->date)) {
-                                            echo HTMLHelper::_('date', $row->date, "d.m.Y", false);
+                                            //echo HTMLHelper::_('date', $row->date, "d.m.Y", false);
+                                            $date = date_create($row->date);
+                                            echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y"), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
                                         } else {
                                             echo '&nbsp;';
                                         }

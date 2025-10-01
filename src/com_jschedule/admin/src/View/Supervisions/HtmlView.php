@@ -17,12 +17,11 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Pagination\Pagination;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
 use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\SupervisionsModel;
+use Lenne\Component\JSchedule\Administrator\View\BaseHtmlView;
 
 /**
  * Supervisions View
@@ -129,20 +128,16 @@ class HtmlView extends BaseHtmlView
      */
     protected function addToolBar()
     {
-        $title = Text::_('COM_JSCHEDULE_SUPERVISIONS_TITLE');
-        if ($this->pagination->total) {
-            $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
-        }
+        ToolbarHelper::title($this->buildTitle('COM_JSCHEDULE_SUPERVISIONS_TITLE', $this->pagination));
 
-        ToolbarHelper::title($title);
-
-        if ($this->canDo->get('core.create')) {
+        $canDo = ContentHelper::getActions('com_jschedule');
+        if ($canDo->get('core.create')) {
             ToolbarHelper::addNew('supervision.add');
         }
-        if ($this->canDo->get('core.edit')) {
+        if ($canDo->get('core.edit')) {
             ToolbarHelper::editList('supervision.edit');
         }
-        if ($this->canDo->get('core.delete')) {
+        if ($canDo->get('core.delete')) {
             ToolbarHelper::deleteList('supervisions.delete');
         }
     }

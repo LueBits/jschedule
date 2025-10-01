@@ -112,7 +112,7 @@ class SupervisionHandler
         $result->sub_teacher_surname = $vision->subTeacher->lastName;
         $result->corridor_token      = $vision->corridor->token;
         $result->corridor_long       = $vision->corridor->name;
-        $result->mode                = $vision->mode->value;
+        $result->mode                = $vision->mode->value;    // TODO: can be null?
 
         unset($vision);
         return $result;

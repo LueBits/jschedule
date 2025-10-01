@@ -18,10 +18,10 @@ use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Pagination\Pagination;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
 use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\SchedulesModel;
+use Lenne\Component\JSchedule\Administrator\View\BaseHtmlView;
 
 /**
  * Main Schedules view
@@ -120,22 +120,14 @@ class HtmlView extends BaseHtmlView
      * Add the page title and toolbar.
      *
      * @return  void
-     * FIXME: refactor this to use TitleTrait
+     * 
      * @since   1.6
      */
     protected function addToolBar()
     {
-        $user  = Factory::getApplication()->getIdentity();
-        // What Access Permissions does this user have? What can (s)he do?
+        ToolbarHelper::title($this->buildTitle('COM_JSCHEDULE_SCHEDULES_TITLE', $this->pagination));
+
         $canDo = ContentHelper::getActions('com_jschedule');
-        $title = Text::_('COM_JSCHEDULE_SCHEDULES_TITLE');
-        // if ($this->pagination->total) {
-        //     $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
-        // }
-
-        ToolbarHelper::title($title);
-
-
         if ($canDo->get('core.create')) {
             ToolbarHelper::addNew('schedule.add');
         }
@@ -144,9 +136,6 @@ class HtmlView extends BaseHtmlView
             ToolbarHelper::editList('schedule.edit');
         }
         if ($canDo->get('core.delete')) {
-            // $toolbar->confirmButton('delete', 'COM_ACTIONLOGS_TOOLBAR_PURGE', 'schedules.delete')
-            //     ->message('COM_ACTIONLOGS_PURGE_CONFIRM')
-            //     ->listCheck(false);
             ToolbarHelper::deleteList('', 'schedules.delete');
         }
         // Options button.

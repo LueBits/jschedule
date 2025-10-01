@@ -15,14 +15,12 @@ defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
-use Joomla\CMS\Language\Text;
 use Joomla\CMS\Pagination\Pagination;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
 use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\HintsModel;
+use Lenne\Component\JSchedule\Administrator\View\BaseHtmlView;
 
 /**
  * Main Hints View
@@ -130,23 +128,17 @@ class HtmlView extends BaseHtmlView
      */
     protected function addToolBar()
     {
-        $title = Text::_('COM_JSCHEDULE_HINTS_TITLE');
-        if ($this->pagination->total) {
-            $title .= "<span style='font-size: 0.5em; vertical-align: middle;'> (" . $this->pagination->total . ")</span>";
-        }
+        ToolbarHelper::title($this->buildTitle('COM_JSCHEDULE_HINTS_TITLE', $this->pagination));
 
-        ToolbarHelper::title($title);
-        /** @var Toolbar $toolbar */
-        $toolbar = Toolbar::getInstance();
-
-        if ($this->canDo->get('core.create')) {
-            $toolbar->addNew('hint.add');
+        $canDo = ContentHelper::getActions('com_jschedule');
+        if ($canDo->get('core.create')) {
+            ToolbarHelper::addNew('hint.add');
         }
         if ($this->canDo->get('core.edit')) {
-            $toolbar->edit('hint.edit');
+            ToolbarHelper::editList('hint.edit');
         }
         if ($this->canDo->get('core.delete')) {
-            $toolbar->delete('hints.delete');
+            ToolbarHelper::deleteList('hints.delete');
         }
     }
 }

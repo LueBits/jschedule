@@ -13,11 +13,11 @@ namespace Lenne\Component\JSchedule\Administrator\Controller;
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
-use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Access\Exception\NotAllowed;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\Controller\FormController;
+use Joomla\CMS\Router\Route;
 
 /**
  * Import Controller
@@ -50,39 +50,5 @@ class ImportController extends FormController
         // Redirect to the list screen.
         $url = 'index.php?option=' . $this->option . '&view=' . $this->view_list . $this->getRedirectToListAppend();
         $this->setRedirect(Route::_($url, false));
-
-
-
-        //Enable error reporting.
-        //error_reporting(E_ALL);
-        // var_dump($_FILES);
-        // //if (isset($_POST['submit'])) {
-        //     $file_name = $_FILES['untisfile']['name'];
-        //     $file_tmp = $_FILES['untisfile']['tmp_name'];
-        //   //  move_uploaded_file($file_tmp, "uploads/" . $file_name);
-        //     echo "File uploaded successfully.";
-        // //}
-
-
-        // $app = Factory::getApplication();
-        // $input = $app->input;
-        // // var_dump($input);
-        // // print_r($_FILES);
-        // // echo "<br>";
-        // // var_dump($input->files);
-        // // echo "<br>";
-        // print_r($input->files->get('jform'));
-        // // Retrieve file details from uploaded file, sent from upload form
-        // $file = $input->files->get('untisfile');
-        // print_r($file);
-        // if (empty($file)) {
-        //     // Reload or something like that
-        //     echo Text::_('COM_JSCHEDULE_NO_FILE_ADDED');
-        //     return;
-        // }
-
-        // $fileError = $file['error'];
-
-        // die();
     }
 }

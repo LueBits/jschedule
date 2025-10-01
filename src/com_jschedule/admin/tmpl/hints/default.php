@@ -21,16 +21,15 @@ use Lenne\Component\JSchedule\Administrator\View\Hints\HtmlView;
 
 /** @var HtmlView $this */
 $user      = Factory::getApplication()->getIdentity();
-// TODO: Check if these are correct
-$userId    = $user->get('id');
+$userId    = $user->id;
 $listOrder = $this->escape($this->state->get('list.ordering'));
 $listDirn  = $this->escape($this->state->get('list.direction'));
 
 /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
 $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('keepalive')
-  ->useScript('table.columns')
-  ->useScript('multiselect');
+   ->useScript('table.columns')
+   ->useScript('multiselect');
 
 HTMLHelper::_('formbehavior.chosen', 'select');
 
@@ -85,7 +84,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
               ?>
                 <tr>
                   <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
-                  <td class="text-center d-none d-md-table-cell"><?php HTMLHelper::_('grid.id', $i, $row->id); ?></td>
+                  <td class="text-center d-none d-md-table-cell"><?php echo HTMLHelper::_('grid.id', $i, $row->id); ?></td>
                   <td class="text-center d-none d-md-table-cell">
                     <?php
                     if (!empty($row->date)) {
