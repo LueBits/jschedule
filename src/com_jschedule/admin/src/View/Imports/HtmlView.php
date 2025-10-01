@@ -19,10 +19,10 @@ use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Pagination\Pagination;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
 use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\ImportsModel;
+use Lenne\Component\JSchedule\Administrator\View\BaseHtmlView;
 
 /**
  * Main Imports view
@@ -140,14 +140,14 @@ class HtmlView extends BaseHtmlView
      */
     protected function addToolBar()
     {
-        $title = Text::_('COM_JSCHEDULE_IMPORTS_TITLE');
-        ToolbarHelper::title($title);
+        ToolbarHelper::title($this->buildTitle('COM_JSCHEDULE_IMPORTS_TITLE', $this->pagination));
 
-        if ($this->canDo->get('core.create')) {
+        $canDo = ContentHelper::getActions('com_jschedule');
+        if ($canDo->get('core.create')) {
             ToolbarHelper::addNew('import.add');
         }
         // Options button.
-        if ($this->canDo->get('core.admin')) {
+        if ($canDo->get('core.admin')) {
             ToolbarHelper::preferences('com_jschedule');
         }
     }
