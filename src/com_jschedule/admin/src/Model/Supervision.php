@@ -33,6 +33,18 @@ class Supervision
     public ?string $createdAt;
     public ?string $changedAt;
 
+    public function __construct()
+    {
+        $this->id = 0;
+        $this->hKey = '';
+        $this->date = '';
+        $this->teacherToken = '';
+        $this->hour = 1;
+        $this->hourLabel = '';
+        $this->mode = 1;
+        $this->published = false;
+    }
+
     public function hash(): string
     {
         $date = $this->date;

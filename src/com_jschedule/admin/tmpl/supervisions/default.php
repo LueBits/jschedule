@@ -105,7 +105,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
               ?>
                 <tr>
                   <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
-                  <td class="text-center d-none d-md-table-cell"><?php HTMLHelper::_('grid.id', $i, $row->id); ?></td>
+                  <td class="text-center d-none d-md-table-cell"><?php echo HTMLHelper::_('grid.id', $i, $row->id); ?></td>
                   <td class="text-center d-none d-md-table-cell">
                     <?php
                     if (!empty($row->date)) {

@@ -70,10 +70,9 @@ class SupervisionHandler
     private function updateSupervision(\Lenne\Untis\Import\Schedule\Supervision &$item, int $id, string $hKey): bool
     {
         $table = self::SUPERVISION_TABLE_NAME;
-        // Get a db connection.
         $dbo = $this->mapSupervisionToDbObject($item, $hKey);
         $dbo->id = $id;
-        // changed for very date!
+        // changed for the very date!
         $now = new \DateTime();
         $changed = date_format($now, "Y-m-d H:i:s");
         $dbo->changed_at = $changed;
@@ -113,6 +112,7 @@ class SupervisionHandler
         $result->corridor_token      = $vision->corridor->token;
         $result->corridor_long       = $vision->corridor->name;
         $result->mode                = $vision->mode->value;    // TODO: can be null?
+        $result->published           = true;
 
         unset($vision);
         return $result;
