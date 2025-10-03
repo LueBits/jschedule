@@ -80,10 +80,6 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        // TODO: Is it the right way to grap at the session?
-        $session = Factory::getApplication()->getSession();
-        $context = "jschedule.list.admin.import";
-
         // Set the document title
         $this->setDefaultTitle('COM_JSCHEDULE_IMPORTS_TITLE');
 
@@ -100,8 +96,6 @@ class HtmlView extends BaseHtmlView
         $this->activeFilters = $model->getActiveFilters();
         $this->sortDirection    = $this->state->get('list.direction');
         $this->sortColumn       = $this->state->get('list.ordering');
-        $this->filter_order     = $session->get($context . 'filter_order', 'teacher_token');
-        $this->filter_order_Dir = $session->get($context . 'filter_order_Dir', 'asc');
         // What Access Permissions does this user have? What can (s)he do?
         $this->canDo = ContentHelper::getActions('com_jschedule');
 
