@@ -14,7 +14,6 @@ namespace Lenne\Component\JSchedule\Administrator\Controller;
 defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Access\Exception\NotAllowed;
-use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Router\Route;
@@ -41,7 +40,11 @@ class ImportController extends FormController
         $model = $this->getModel('import');
         try {
             if ($model->import()) {
-                Factory::getApplication()->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_FILE_SUCESSFULLY_IMPORTED'));
+                $this->app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_MSG_LESSONS_IMPORTED_', $model->getState('lessons', 0)));
+                $this->app->enqueueMessage(Text::sprintf('COM_JSCHEDULE_MSG_SUPERVISIONS_IMPORTED_', $model->getState('supervisions', 0)));
+            }
+            else {
+                $this->app->enqueueMessage(Text::_('COM_JSCHEDULE_MSG_IMPORT_ERROR'), 'warning');
             }
         } catch (\Exception $e) {
             $this->setMessage($e->getMessage(), 'error');
