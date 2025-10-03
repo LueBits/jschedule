@@ -138,8 +138,9 @@ class ImportModel extends FormModel
         }
 
         try {
+            $date = $this->getUntisDate($target);
             $count = $this->importUntisFiles($target);
-            $this->addRecord($count);
+            $this->addRecord($date, $count);
         } finally {
             $this->cleanup($target);
         }
@@ -156,16 +157,19 @@ class ImportModel extends FormModel
         $params = ComponentHelper::getParams('com_jschedule');
         $enabled = $params->get('schedule_import_enabled', 0, 'int');
         if ($enabled) {
-            // import schedules
+            // import lessons
             $handler = new LessonHandler($params);
-            $result += $handler->import($folder, $this->encoding);
+            $result = $handler->import($folder, $this->encoding);
+            $this->setState('lessons', $result);
             unset($handler);
         }
         $enabled = $params->get('supervision_import_enabled', 0, 'int');
         if ($enabled) {
             // import supervisions
             $handler = new SupervisionHandler($params);
-            $result += $handler->import($folder, $this->encoding);
+            $supervisions = $handler->import($folder, $this->encoding);
+            $this->setState('supervisions', $supervisions);
+            $result += $supervisions;
             unset($handler);
         }
 
@@ -237,7 +241,7 @@ class ImportModel extends FormModel
         return $target;
     }
 
-    private function addRecord(int $count): void
+    private function addRecord(string $date, int $count): void
     {
         $db = $this->getDatabase();
         $query = $db->getQuery(true);
@@ -249,7 +253,6 @@ class ImportModel extends FormModel
             ->columns($db->quoteName($columns))
             ->values(':date, :user, :message');
 
-        $date = date("Y-m-d H:i:s");
         $user = Factory::getApplication()->getIdentity();
         $message = sprintf(Text::_('COM_JSCHEDULE_IMPORTS_IMPORT_MESSAGE'), $count);
 
@@ -306,5 +309,28 @@ class ImportModel extends FormModel
         }
 
         throw new InputInvalidException(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 400);
+    }
+
+    /**
+     * Extracts the date from the untis files in the given folder.
+     *
+     * @param string $folder
+     * @return string|null
+     */
+    private function getUntisDate(string $folder): ?string
+    {
+        $dateFile = $folder . DIRECTORY_SEPARATOR . 'date.txt';
+        if (!file_exists($dateFile)) {
+            throw new InputInvalidException(Text::_('COM_JSCHEDULE_MSG_ARCHIVE_IS_WRONG'), 400);
+        }
+        $lines = file($dateFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        foreach ($lines as $line) {
+            if (preg_match('/\d{8}/', $line, $matches)) {
+                $date = \DateTime::createFromFormat('Ymd', $matches[0]);
+                return $date->format('Y-m-d');
+            }
+        }
+
+        return null;
     }
 }

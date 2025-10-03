@@ -20,13 +20,9 @@ use Lenne\Component\JSchedule\Administrator\View\Imports\HtmlView;
 
 /** @var HtmlView $this */
 $user      = Factory::getApplication()->getIdentity();
-// TODO: Check if these are correct
-$userId    = $user->get('id');
+$userId    = $user->id;
 $listOrder = $this->escape($this->state->get('list.ordering'));
 $listDirn  = $this->escape($this->state->get('list.direction'));
-
-// $listOrder = $this->escape($this->sortDirection);
-// $listDirn  = $this->escape($this->sortColumn);
 
 /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
 $wa = $this->getDocument()->getWebAssetManager();
@@ -58,7 +54,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                 <th scope="col" class="w-1 text-center d-none d-md-table-cell">
                   <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
                 <th scope="col" class="w-2 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
+                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder); ?>
                 </th>
                 <th scope="col" class="w-2 d-none d-md-table-cell">
                   <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_USER', 'user', $listDirn, $listOrder); ?>
@@ -67,7 +63,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                   <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_MESSAGE', 'message', $listDirn, $listOrder); ?>
                 </th>
                 <th scope="col" class="w-2 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>
+                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder, 'desc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
                 </th>
               </tr>
             </thead>
