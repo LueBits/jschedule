@@ -58,7 +58,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                             <tr>
                                 <th scope="col" class="w-1 text-center d-none d-md-table-cell">
                                     <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
-                                <th class="w-1 text-center">
+                                <th class="w-1 text-center d-none d-md-table-cell">
                                     <?php echo HTMLHelper::_('grid.checkall') ?>
                                 </th>
                                 <th scope="col" class="w-1 text-center d-none d-md-table-cell">
@@ -106,9 +106,9 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                             <?php foreach ($this->items as $i => $row) :
                                 $link = Route::_('index.php?option=com_jschedule&task=schedule.edit&id=' . $row->id);
                             ?>
-                                <tr>
-                                    <td class="text-center d-none d-md-table-cell"><?= $this->pagination->getRowOffset($i) ?></td>
-                                    <td class="text-center d-none d-md-table-cell"><?= HTMLHelper::_('grid.id', $i, $row->id) ?></td>
+                                <tr> <?php /* 15 columns */ ?>
+                                    <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
+                                    <td class="text-center d-none d-md-table-cell"><?php echo HTMLHelper::_('grid.id', $i, $row->id); ?></td>
                                     <td class="text-center d-none d-md-table-cell">
                                         <?php
                                         if (!empty($row->date)) {
@@ -210,7 +210,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
                                         ?>
                                     </td>
                                     <td class="text-center d-none d-md-table-cell">
-                                        <?php HTMLHelper::_('jgrid.published', $row->published, $i, 'schedules.', true, 'cb'); ?>
+                                        <?php echo HTMLHelper::_('jgrid.published', $row->published, $i, 'schedules.', true, 'cb'); ?>
                                     </td>
                                 </tr>
                             <?php endforeach ?>

@@ -133,8 +133,7 @@ HTMLHelper::_('formbehavior.chosen', 'select');
             </tbody>
           </table>
 
-          <?php // Load the pagination. 
-          ?>
+          <?php /* Load the pagination. */ ?>
           <?php echo $this->pagination->getListFooter(); ?>
         <?php endif; ?>
 
