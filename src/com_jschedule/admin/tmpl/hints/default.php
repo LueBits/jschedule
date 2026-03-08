@@ -48,90 +48,92 @@ HTMLHelper::_('formbehavior.chosen', 'select');
             <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
           </div>
         <?php else : ?>
-          <table class="table" id="hintList">
-            <caption class="visually-hidden">
-              <?php echo Text::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?>
-              <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,
-              <span id="filteredBy"><?php echo Text::_('JGLOBAL_FILTERED_BY'); ?></span>
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
-                  <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
-                <th class="w-1 text-center">
-                  <?php echo HTMLHelper::_('grid.checkall') ?>
-                </th>
-                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
-                </th>
-                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_HINTS', 'hints', $listDirn, $listOrder); ?>
-                </th>
-                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_LAST_CHANGE', 'changed_at', $listDirn, $listOrder); ?>
-                </th>
-                <th scope="col" class="w-5 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>
-                </th>
-                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder); ?>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php foreach ($this->items as $i => $row) :
-                $link = Route::_('index.php?option=com_jschedule&task=hint.edit&id=' . $row->id);
-              ?>
+          <div class="table-responsive">
+            <table class="table" id="hintList">
+              <caption class="visually-hidden">
+                <?php echo Text::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?>
+                <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,
+                <span id="filteredBy"><?php echo Text::_('JGLOBAL_FILTERED_BY'); ?></span>
+              </caption>
+              <thead>
                 <tr>
-                  <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
-                  <td class="text-center d-none d-md-table-cell"><?php echo HTMLHelper::_('grid.id', $i, $row->id); ?></td>
-                  <td class="text-center d-none d-md-table-cell">
-                    <?php
-                    if (!empty($row->date)) {
-                      $date = date_create($row->date);
-                      echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y"), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
-                    } else {
-                      echo '&nbsp;';
-                    }
-                    ?>
-                  </td>
-                  <td class="text-center d-none d-md-table-cell">
-                    <?php
-                    if (!empty($row->hints)) {
-                      echo HTMLHelper::_('link', $link, Utils::shortenHint($row->hints, 20), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
-                    } else {
-                      echo '&nbsp;';
-                    }
-                    ?>
-                  </td>
-                  <td class="text-center d-none d-md-table-cell">
-                    <?php
-                    if (!empty($row->changed_at)) {
-                      $date = date_create($row->changed_at);
-                      echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
-                    } else {
-                      echo '&nbsp;';
-                    }
-                    ?>
-                  </td>
-                  <td class="text-center d-none d-md-table-cell">
-                    <?php
-                    if (!empty($row->created_at)) {
-                      $date = date_create($row->created_at);
-                      echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
-                    } else {
-                      echo '&nbsp;';
-                    }
-                    ?>
-                  </td>
-                  <td class="text-center d-none d-md-table-cell">
-                    <?php echo HTMLHelper::_('jgrid.published', $row->published, $i, 'hints.', true, 'cb'); ?>
-                  </td>
+                  <th scope="col" class="w-1 text-center d-none d-md-table-cell">
+                    <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
+                  <th class="w-1 text-center">
+                    <?php echo HTMLHelper::_('grid.checkall') ?>
+                  </th>
+                  <th scope="col" class="w-5 text-center d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder, null, 'asc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
+                  </th>
+                  <th scope="col" class="w-5 text-center d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_HINTS', 'hints', $listDirn, $listOrder); ?>
+                  </th>
+                  <th scope="col" class="w-5 text-center d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_LAST_CHANGE', 'changed_at', $listDirn, $listOrder); ?>
+                  </th>
+                  <th scope="col" class="w-5 text-center d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder); ?>
+                  </th>
+                  <th scope="col" class="w-1 text-center d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_JSCHEDULE_PUBLISHED', 'published', $listDirn, $listOrder); ?>
+                  </th>
                 </tr>
-              <?php endforeach ?>
+              </thead>
+              <tbody>
+                <?php foreach ($this->items as $i => $row) :
+                  $link = Route::_('index.php?option=com_jschedule&task=hint.edit&id=' . $row->id);
+                ?>
+                  <tr>
+                    <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
+                    <td class="text-center d-none d-md-table-cell"><?php echo HTMLHelper::_('grid.id', $i, $row->id); ?></td>
+                    <td class="text-center d-none d-md-table-cell">
+                      <?php
+                      if (!empty($row->date)) {
+                        $date = date_create($row->date);
+                        echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y"), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
+                      } else {
+                        echo '&nbsp;';
+                      }
+                      ?>
+                    </td>
+                    <td class="text-center d-none d-md-table-cell">
+                      <?php
+                      if (!empty($row->hints)) {
+                        echo HTMLHelper::_('link', $link, Utils::shortenHint($row->hints, 20), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
+                      } else {
+                        echo '&nbsp;';
+                      }
+                      ?>
+                    </td>
+                    <td class="text-center d-none d-md-table-cell">
+                      <?php
+                      if (!empty($row->changed_at)) {
+                        $date = date_create($row->changed_at);
+                        echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
+                      } else {
+                        echo '&nbsp;';
+                      }
+                      ?>
+                    </td>
+                    <td class="text-center d-none d-md-table-cell">
+                      <?php
+                      if (!empty($row->created_at)) {
+                        $date = date_create($row->created_at);
+                        echo HTMLHelper::_('link', $link, date_format($date, "d.m.Y H:i:s"), array('title' => Text::_('COM_JSCHEDULE_HINTS_EDIT')));
+                      } else {
+                        echo '&nbsp;';
+                      }
+                      ?>
+                    </td>
+                    <td class="text-center d-none d-md-table-cell">
+                      <?php echo HTMLHelper::_('jgrid.published', $row->published, $i, 'hints.', true, 'cb'); ?>
+                    </td>
+                  </tr>
+                <?php endforeach ?>
 
-            </tbody>
-          </table>
+              </tbody>
+            </table>
+          </div>
 
           <?php /* Load the pagination. */ ?>
           <?php echo $this->pagination->getListFooter(); ?>

@@ -43,79 +43,81 @@ HTMLHelper::_('formbehavior.chosen', 'select');
             <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
           </div>
         <?php else : ?>
-          <table class="table" id="importList">
-            <caption class="visually-hidden">
-              <?php echo Text::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?>
-              <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,
-              <span id="filteredBy"><?php echo Text::_('JGLOBAL_FILTERED_BY'); ?></span>
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" class="w-1 text-center d-none d-md-table-cell">
-                  <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
-                <th scope="col" class="w-2 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder); ?>
-                </th>
-                <th scope="col" class="w-2 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_USER', 'user', $listDirn, $listOrder); ?>
-                </th>
-                <th scope="col" class="w-4 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_MESSAGE', 'message', $listDirn, $listOrder); ?>
-                </th>
-                <th scope="col" class="w-2 d-none d-md-table-cell">
-                  <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder, 'desc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php foreach ($this->items as $i => $row) :
-                $link = Route::_('index.php?option=com_jschedule&task=import.edit&id=' . $row->id);
-              ?>
+          <div class="table-responsive">
+            <table class="table" id="importList">
+              <caption class="visually-hidden">
+                <?php echo Text::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?>
+                <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,
+                <span id="filteredBy"><?php echo Text::_('JGLOBAL_FILTERED_BY'); ?></span>
+              </caption>
+              <thead>
                 <tr>
-                  <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
-                  <td class="d-none d-md-table-cell">
-                    <?php
-                    if (!empty($row->date)) {
-                      $date = date_create($row->date);
-                      echo date_format($date, "d.m.Y");
-                    } else {
-                      echo '&nbsp;';
-                    }
-                    ?>
-                  </td>
-                  <td class="d-none d-md-table-cell">
-                    <?php
-                    if (!empty($row->user)) {
-                      echo Utils::shortenHint($row->user, 20);
-                    } else {
-                      echo '&nbsp;';
-                    }
-                    ?>
-                  </td>
-                  <td class="d-none d-md-table-cell">
-                    <?php
-                    if (!empty($row->message)) {
-                      echo Utils::shortenHint($row->message, 50);
-                    } else {
-                      echo '&nbsp;';
-                    }
-                    ?>
-                  </td>
-                  <td class="d-none d-md-table-cell">
-                    <?php
-                    if (!empty($row->created_at)) {
-                      $date = date_create($row->created_at);
-                      echo date_format($date, "d.m.Y H:i:s");
-                    } else {
-                      echo '&nbsp;';
-                    }
-                    ?>
-                  </td>
+                  <th scope="col" class="w-1 text-center d-none d-md-table-cell">
+                    <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
+                  <th scope="col" class="w-2 d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder); ?>
+                  </th>
+                  <th scope="col" class="w-2 d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_USER', 'user', $listDirn, $listOrder); ?>
+                  </th>
+                  <th scope="col" class="w-4 d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_MESSAGE', 'message', $listDirn, $listOrder); ?>
+                  </th>
+                  <th scope="col" class="w-2 d-none d-md-table-cell">
+                    <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder, 'desc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
+                  </th>
                 </tr>
-              <?php endforeach ?>
+              </thead>
+              <tbody>
+                <?php foreach ($this->items as $i => $row) :
+                  $link = Route::_('index.php?option=com_jschedule&task=import.edit&id=' . $row->id);
+                ?>
+                  <tr>
+                    <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
+                    <td class="d-none d-md-table-cell">
+                      <?php
+                      if (!empty($row->date)) {
+                        $date = date_create($row->date);
+                        echo date_format($date, "d.m.Y");
+                      } else {
+                        echo '&nbsp;';
+                      }
+                      ?>
+                    </td>
+                    <td class="d-none d-md-table-cell">
+                      <?php
+                      if (!empty($row->user)) {
+                        echo Utils::shortenHint($row->user, 20);
+                      } else {
+                        echo '&nbsp;';
+                      }
+                      ?>
+                    </td>
+                    <td class="d-none d-md-table-cell">
+                      <?php
+                      if (!empty($row->message)) {
+                        echo Utils::shortenHint($row->message, 50);
+                      } else {
+                        echo '&nbsp;';
+                      }
+                      ?>
+                    </td>
+                    <td class="d-none d-md-table-cell">
+                      <?php
+                      if (!empty($row->created_at)) {
+                        $date = date_create($row->created_at);
+                        echo date_format($date, "d.m.Y H:i:s");
+                      } else {
+                        echo '&nbsp;';
+                      }
+                      ?>
+                    </td>
+                  </tr>
+                <?php endforeach ?>
 
-            </tbody>
-          </table>
+              </tbody>
+            </table>
+          </div>
 
           <?php // Load the pagination.
           ?>
