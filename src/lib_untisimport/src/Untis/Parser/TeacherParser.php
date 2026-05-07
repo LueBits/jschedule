@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\Parser;
+
+use Lenne\UntisImport\Untis\DTO\Teacher;
+
+final class ClassParser
+{
+    public function parseLine(string $line): Teacher
+    {
+        $line = trim($line);
+
+        if ($line === '') {
+            throw new \InvalidArgumentException('Teacher line cannot be empty.');
+        }
+
+        $columns = explode("\t", $line);
+
+        if (count($columns) < 3) {
+            throw new \InvalidArgumentException(
+                'Teacher line must contain at least 3 tab separated columns.'
+            );
+        }
+
+        $short = trim($columns[0]);
+        $first = trim($columns[1]);
+        $last = trim($columns[2]);
+
+        if ($short === '') {
+            throw new \InvalidArgumentException('Short name cannot be empty.');
+        }
+
+        return new Teacher(
+            shortName: $short,
+            firstName: $first,
+            lastName: $last
+        );
+    }
+}

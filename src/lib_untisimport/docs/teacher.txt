@@ -1,0 +1,10 @@
+teacher.txt (Lehrernamen)
+enthält einen Datensatz für jeden Lehrer der Schule
+ 
+Felder:
+1 Char Kurzname des Lehrers, z.B. New
+2 Char Langname des Lehrers, z.B. Newton
+3 Char Vorname des Lehrers, z.B. Isaac
+ 
+Beispiel:
+New                Newton                Isaac

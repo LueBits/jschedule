@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\Parser;
+
+use Lenne\UntisImport\Untis\DTO\Corridor;
+
+final class CorridorParser
+{
+    public function __construct(
+        private readonly TwoColumnParser $parser
+    ) {}
+
+    public function parseLine(string $line): Corridor
+    {
+        return $this->parser->parseLine(
+            $line,
+            fn(string $short, string $name): Corridor =>
+                new Corridor(
+                    shortName: $short,
+                    longName: $name
+                )
+        );
+    }
+}
