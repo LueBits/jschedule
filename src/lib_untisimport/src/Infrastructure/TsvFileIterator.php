@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Infrastructure;
 
+/**
+ * @implements \Iterator<int, string>
+ */
 final class TsvFileIterator implements \Iterator
 {
+    /** @var resource */
     private $handle;
+
     private ?string $currentLine = null;
+
     private int $key = 0;
 
     public function __construct(
@@ -15,34 +21,52 @@ final class TsvFileIterator implements \Iterator
         private readonly string $encoding = 'CP1252'
     ) {
         $this->handle = fopen($filePath, 'r');
+
+        if ($this->handle === false) {
+            throw new \RuntimeException(
+                sprintf(
+                    'Could not open TSV file "%s".',
+                    $filePath
+                )
+            );
+        }
     }
 
-    public function current(): mixed
+    public function current(): ?string
     {
         return $this->convert($this->currentLine);
     }
 
     public function next(): void
     {
-        $this->currentLine = fgets($this->handle);
+        do {
+            $this->currentLine = fgets($this->handle);
+        } while (
+            $this->currentLine !== false
+            && trim($this->currentLine) === ''
+        );
+
         $this->key++;
     }
 
-    public function key(): mixed
+    public function key(): int
     {
         return $this->key;
     }
 
     public function valid(): bool
     {
-        return $this->currentLine !== false && $this->currentLine !== null;
+        return $this->currentLine !== false
+            && $this->currentLine !== null;
     }
 
     public function rewind(): void
     {
         rewind($this->handle);
-        $this->currentLine = fgets($this->handle);
+
         $this->key = 0;
+
+        $this->next();
     }
 
     public function __destruct()
@@ -58,6 +82,10 @@ final class TsvFileIterator implements \Iterator
             return null;
         }
 
-        return mb_convert_encoding(trim($line), 'UTF-8', $this->encoding);
+        return mb_convert_encoding(
+            trim($line),
+            'UTF-8',
+            $this->encoding
+        );
     }
 }

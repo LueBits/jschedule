@@ -6,7 +6,7 @@ namespace Lenne\UntisImport\Untis\Parser;
 
 use Lenne\UntisImport\Untis\DTO\Teacher;
 
-final class ClassParser
+final class TeacherParser
 {
     public function parseLine(string $line): Teacher
     {

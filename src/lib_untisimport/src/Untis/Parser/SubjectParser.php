@@ -6,7 +6,7 @@ namespace Lenne\UntisImport\Untis\Parser;
 
 use Lenne\UntisImport\Untis\DTO\Subject;
 
-final class CorridorParser
+final class SubjectParser
 {
     public function __construct(
         private readonly TwoColumnParser $parser

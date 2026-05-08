@@ -1,21 +1,28 @@
 <?php
 
-namespace Lenne\Untis\Import;
+declare(strict_types=1);
 
-use Lenne\Untis\Import\Untis\UntisReader;
+namespace Lenne\UntisImport;
 
-class Factory
+use Lenne\UntisImport\Infrastructure\TsvFileIterator;
+use Lenne\UntisImport\Untis\Parser\LessonParser;
+use Lenne\UntisImport\Untis\Parser\RoomParser;
+use Lenne\UntisImport\Untis\Parser\SupervisionParser;
+use Lenne\UntisImport\Untis\Parser\TeacherParser;
+use Lenne\UntisImport\Untis\Reader\UntisReader;
+
+final class Factory
 {
-    public static function getLessonReader(
-        string $untisFolder,
-        string $encoding,
-        array $params = null
-    ): Schedule\ILessonReader {
-        return new UntisReader($untisFolder, $encoding, $params);
-    }
-
-    public static function getSupervisionReader(string $untisFolder, string $encoding): Schedule\ISupervisionReader
-    {
-        return new UntisReader($untisFolder, $encoding);
+    public static function createFromDirectory(
+        string $directory
+    ): UntisReader {
+        return new UntisReader(
+            directory: $directory,
+            iterator: new TsvFileIterator(),
+            lessonParser: new LessonParser(),
+            teacherParser: new TeacherParser(),
+            roomParser: new RoomParser(),
+            supervisionParser: new SupervisionParser(),
+        );
     }
 }

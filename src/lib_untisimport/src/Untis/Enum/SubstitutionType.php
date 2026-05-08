@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Model;
+namespace Lenne\UntisImport\Untis\Enum;
 
-enum SubstitutionType: int
+enum SupervisionType: int
 {
-    case Regular = 0;
+    case BasePlan = 0;
     case Substitution = 1;
-    case Cancel = 2;
+    case Cancellation = 2;
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Lib\UntisImport\Parser;
+namespace Lenne\UntisImport\Untis\Parser;
 
 use Lenne\UntisImport\Untis\Dto\LessonEntry;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
@@ -20,25 +20,25 @@ final class LessonParser
             );
         }
 
-        $words = preg_split('/\t+/', $line);
+        $columns = explode("\t", $line);
 
-        if ($words === false || count($words) < 9) {
+        if ($columns === false || count($columns) < 9) {
             throw new \InvalidArgumentException(
                 'Invalid lesson line: expected at least 9 columns.'
             );
         }
 
         return new LessonEntry(
-            teacherShort: trim($words[0]),
-            weekday: WeekDay::from((int) $words[1]),
-            period: (int) $words[2],
-            subjectShort: trim($words[3]),
-            roomShort: trim($words[4]),
-            untisLessonId: (int) $words[5],
-            classShort: trim($words[7]),
-            weekPattern: new WeekPattern(trim($words[8])),
-            couplingId: isset($words[9])
-                ? (int) trim($words[9])
+            teacherShortName: trim($columns[0]),
+            weekday: WeekDay::from((int) $columns[1]),
+            period: (int) $columns[2],
+            subjectShortName: trim($columns[3]),
+            roomShortName: trim($columns[4]),
+            untisLessonId: (int) $columns[5],
+            classShortName: trim($columns[7]),
+            weekPattern: new WeekPattern(trim($columns[8])),
+            couplingId: isset($columns[9])
+                ? (int) trim($columns[9])
                 : 0,
         );
     }

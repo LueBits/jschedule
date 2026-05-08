@@ -2,53 +2,36 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Model;
+namespace Lenne\UntisImport\Untis\DTO;
 
-use Lenne\UntisImport\Untis\Model\SubstitutionType;
+use DateTimeImmutable;
+use Lenne\UntisImport\Untis\Enum\SupervisionType;
+use Lenne\UntisImport\Untis\Enum\WeekDay;
 
-class USupervision
+final readonly class SupervisionEntry
 {
-  public string $date = '';
-  public int $hour = 0;
-  public string $corridorToken = '';
-  public string $teacherToken = '';
-  public string $subTeacherToken = '';
-  public SubstitutionType $mode = SubstitutionType::Regular; // 0 => regular, 1 => substitution, 2 => cancel
+  public function __construct(
+    public ?WeekDay $weekday,
+    public ?DateTimeImmutable $date,
+    public int $period,
+    public string $areaShortName,
+    public string $teacherShortName,
+    public ?string $substituteTeacherShortName,
+    public SupervisionType $type,
+  ) {}
 
-  public function __construct(string $corridorToken = '', string $teacherToken = '', int $hour = 0)
+  public function isSubstitution(): bool
   {
-    $this->corridorToken = $corridorToken ?? '';
-    $this->teacherToken = $teacherToken ?? '';
-    $this->hour = $hour;
+    return $this->type === SupervisionType::Substitution;
   }
 
-  public function readLine(string $line): bool
+  public function isCancellation(): bool
   {
-    if (empty($line)) {
-      return false;
-    }
-    
-    $words = explode("\t", $line);
-    if (count($words)<6) {
-      return false;
-    }
-
-    $this->date = $words[0];
-    $this->hour = intval($words[1]);
-    $this->corridorToken = $words[2];
-    $this->teacherToken = $words[3];
-    $this->subTeacherToken = $words[4];
-    $this->mode = SubstitutionType::from(intval($words[5]));
-    return true;
+    return $this->type === SupervisionType::Cancellation;
   }
 
-  public function assign(USupervision $other): void
+  public function isBasePlan(): bool
   {
-    $this->hour = $other->hour;
-    $this->date = $other->date ?? $this->date;
-    $this->corridorToken = $other->corridorToken ?? $this->corridorToken;
-    $this->teacherToken = $other->teacherToken ?? $this->teacherToken;
-    $this->subTeacherToken = $other->subTeacherToken ?? $this->subTeacherToken;
-    $this->mode = $other->mode;
+    return $this->type === SupervisionType::BasePlan;
   }
 }
