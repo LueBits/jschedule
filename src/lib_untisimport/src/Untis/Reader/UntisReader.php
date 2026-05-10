@@ -7,23 +7,23 @@ namespace Lenne\UntisImport\Untis\Reader;
 use Generator;
 use Lenne\UntisImport\Infrastructure\TsvFileIterator;
 use Lenne\UntisImport\Untis\DTO\Corridor;
-use Lenne\UntisImport\Untis\DTO\LessonEntry;
+use Lenne\UntisImport\Untis\DTO\Lesson;
 use Lenne\UntisImport\Untis\DTO\Room;
 use Lenne\UntisImport\Untis\DTO\SchoolClass;
 use Lenne\UntisImport\Untis\DTO\Subject;
-use Lenne\UntisImport\Untis\DTO\SupervisionEntry;
+use Lenne\UntisImport\Untis\DTO\Supervision;
 use Lenne\UntisImport\Untis\DTO\Teacher;
-use Lenne\UntisImport\Untis\DTO\UntisDateEntry;
-use Lenne\UntisImport\Untis\DTO\UntisTimeEntry;
-use Lenne\UntisImport\Untis\Parser\ClassParser;
+use Lenne\UntisImport\Untis\DTO\TimeSlot;
+use Lenne\UntisImport\Untis\DTO\WeekDefinition;
+use Lenne\UntisImport\Untis\Parser\SchoolClassParser;
 use Lenne\UntisImport\Untis\Parser\CorridorParser;
 use Lenne\UntisImport\Untis\Parser\LessonParser;
 use Lenne\UntisImport\Untis\Parser\RoomParser;
 use Lenne\UntisImport\Untis\Parser\SubjectParser;
 use Lenne\UntisImport\Untis\Parser\SupervisionParser;
 use Lenne\UntisImport\Untis\Parser\TeacherParser;
-use Lenne\UntisImport\Untis\Parser\UntisDateParser;
-use Lenne\UntisImport\Untis\Parser\UntisTimeParser;
+use Lenne\UntisImport\Untis\Parser\WeekDefinitionParser;
+use Lenne\UntisImport\Untis\Parser\TimeSlotParser;
 
 final readonly class UntisReader
 {
@@ -39,15 +39,15 @@ final readonly class UntisReader
 
     public function __construct(
         private string $directory,
-        private ClassParser $classParser,
+        private SchoolClassParser $classParser,
         private CorridorParser $corridorParser,
-        private UntisDateParser $dateParser,
+        private WeekDefinitionParser $dateParser,
         private LessonParser $lessonParser,
         private RoomParser $roomParser,
         private SubjectParser $subjectParser,
         private SupervisionParser $supervisionParser,
         private TeacherParser $teacherParser,
-        private UntisTimeParser $timeParser,
+        private TimeSlotParser $timeParser,
     ) {}
 
     /**
@@ -73,7 +73,7 @@ final readonly class UntisReader
     }
 
     /**
-     * @return \Generator<int, UntisDateEntry>
+     * @return \Generator<int, WeekDefinition>
      */
     public function readDates(): Generator
     {
@@ -84,7 +84,7 @@ final readonly class UntisReader
     }
 
     /**
-     * @return \Generator<int, LessonEntry>
+     * @return \Generator<int, Lesson>
      */
     public function readLessons(): Generator
     {
@@ -117,7 +117,7 @@ final readonly class UntisReader
     }
 
     /**
-     * @return \Generator<int, SupervisionEntry>
+     * @return \Generator<int, Supervision>
      */
     public function readSupervisions(): Generator
     {
@@ -139,7 +139,7 @@ final readonly class UntisReader
     }
 
     /**
-     * @return \Generator<int, UntisTimeEntry>
+     * @return \Generator<int, TimeSlot>
      */
     public function readTimes(): Generator
     {

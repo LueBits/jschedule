@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\Resolver\Lookup;
+
+use Lenne\UntisImport\Untis\DTO\Teacher;
+use Lenne\UntisImport\Untis\Resolver\Exception\UnknownReferenceException;
+
+final class TeacherLookup
+{
+    /** @var array<string, Teacher> */
+    private array $teachers = [];
+
+    /**
+     * @param iterable<Teacher> $teachers
+     */
+    public function __construct(iterable $teachers)
+    {
+        foreach ($teachers as $teacher) {
+            $this->teachers[$teacher->shortName] = $teacher;
+        }
+    }
+
+    public function get(string $shortName): Teacher
+    {
+        return $this->teachers[$shortName]
+            ?? throw UnknownReferenceException::teacher($shortName);
+    }
+}

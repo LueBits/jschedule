@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Lenne\UntisImport\Untis\Parser;
 
 use DateTimeImmutable;
-use Lenne\UntisImport\Untis\Dto\SupervisionEntry;
+use Lenne\UntisImport\Untis\Dto\Supervision;
 use Lenne\UntisImport\Untis\Enum\SupervisionType;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
 
 final class SupervisionParser
 {
-    public function parseLine(string $line): SupervisionEntry
+    public function parseLine(string $line): Supervision
     {
         $line = trim($line);
 
@@ -52,7 +52,7 @@ final class SupervisionParser
             }
         }
 
-        return new SupervisionEntry(
+        return new Supervision(
             weekday: $weekday,
             date: $date,
             period: (int) trim($columns[1]),

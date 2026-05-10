@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Parser;
 
-use Lenne\UntisImport\Untis\DTO\UntisTimeEntry;
+use Lenne\UntisImport\Untis\DTO\TimeSlot;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
 use Lenne\UntisImport\Untis\ValueObject\UntisTime;
 
-final class UntisTimeParser
+final class TimeSlotParser
 {
-    public function parseLine(string $line): UntisTimeEntry
+    public function parseLine(string $line): TimeSlot
     {
         $line = trim($line);
 
@@ -31,7 +31,7 @@ final class UntisTimeParser
         $start = UntisTime::fromString(trim($columns[3]));
         $end = UntisTime::fromString(trim($columns[4]));
 
-        return new UntisTimeEntry(
+        return new TimeSlot(
             weekDay: WeekDay::from((int) $columns[0]),
             lessonCount: (int) $columns[1],
             periodNumber: (int) $columns[2],

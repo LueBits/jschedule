@@ -7,7 +7,7 @@ namespace Lenne\UntisImport\Untis\DTO;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
 use Lenne\UntisImport\Untis\ValueObject\UntisTime;
 
-final readonly class UntisTimeEntry
+final readonly class TimeSlot
 {
     public function __construct(
         public WeekDay $weekDay,

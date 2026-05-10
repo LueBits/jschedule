@@ -7,7 +7,7 @@ namespace Lenne\UntisImport\Untis\DTO;
 use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
 
-final readonly class LessonEntry
+final readonly class Lesson
 {
   public function __construct(
     public string $teacherShortName,

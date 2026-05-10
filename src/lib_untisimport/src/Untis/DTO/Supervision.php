@@ -8,7 +8,7 @@ use DateTimeImmutable;
 use Lenne\UntisImport\Untis\Enum\SupervisionType;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
 
-final readonly class SupervisionEntry
+final readonly class Supervision
 {
   public function __construct(
     public ?WeekDay $weekday,

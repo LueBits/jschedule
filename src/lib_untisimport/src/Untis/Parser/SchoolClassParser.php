@@ -6,7 +6,7 @@ namespace Lenne\UntisImport\Untis\Parser;
 
 use Lenne\UntisImport\Untis\DTO\SchoolClass;
 
-final class ClassParser
+final class SchoolClassParser
 {
     public function __construct(
         private readonly TwoColumnParser $parser

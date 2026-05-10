@@ -6,7 +6,7 @@ namespace Lenne\UntisImport\Untis\DTO;
 
 use DateTimeImmutable;
 
-final readonly class UntisDateEntry
+final readonly class WeekDefinition
 {
     public function __construct(
         public int $calendarWeek,

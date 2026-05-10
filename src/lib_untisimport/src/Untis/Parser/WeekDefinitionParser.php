@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Lenne\UntisImport\Untis\Parser;
 
 use DateTimeImmutable;
-use Lenne\UntisImport\Untis\DTO\UntisDateEntry;
+use Lenne\UntisImport\Untis\DTO\WeekDefinition;
 
-final class UntisDateParser
+final class WeekDefinitionParser
 {
-    public function parseLine(string $line): UntisDateEntry
+    public function parseLine(string $line): WeekDefinition
     {
         $line = trim($line);
 
@@ -41,7 +41,7 @@ final class UntisDateParser
             );
         }
 
-        return new UntisDateEntry(
+        return new WeekDefinition(
             calendarWeek: (int) trim($columns[0]),
             displayDate: trim($columns[1]),
             weekStartDate: $date,
