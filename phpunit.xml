@@ -14,8 +14,11 @@
   cacheDirectory=".phpunit.cache">
 
   <testsuites>
-    <testsuite name="untisimport">
-      <directory phpVersion="8.2.0" phpVersionOperator="&gt;=">tests/untisimport</directory>
+    <testsuite name="lib_untisimport">
+      <directory phpVersion="8.2.0" phpVersionOperator="&gt;=">src/lib_untisimport/tests</directory>
+    </testsuite>
+    <testsuite name="lib_mustache">
+      <directory phpVersion="8.2.0" phpVersionOperator="&gt;=">src/lib_mustache/tests</directory>
     </testsuite>
   </testsuites>
   <coverage>
@@ -29,6 +32,7 @@
   <source>
     <include>
       <directory suffix=".php">src/lib_untisimport/src</directory>
+      <directory suffix=".php">src/lib_mustache/src</directory>
     </include>
   </source>
 </phpunit>

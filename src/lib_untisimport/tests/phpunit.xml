@@ -1,20 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<phpunit
-    bootstrap="bootstrap.php"
-    colors="true"
-    failOnWarning="true"
-    failOnRisky="true"
->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.0/phpunit.xsd"
+         bootstrap="bootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         failOnWarning="true"
+         failOnRisky="true"
+         beStrictAboutOutputDuringTests="true"
+         displayDetailsOnTestsThatTriggerWarnings="true">
+    
     <testsuites>
         <testsuite name="Unit">
             <directory>Unit</directory>
         </testsuite>
-
-        <testsuite name="Integration">
+        <!-- <testsuite name="Integration">
             <directory>Integration</directory>
-        </testsuite>
+        </testsuite> -->
     </testsuites>
+
+    <source>
+        <include>
+            <directory suffix=".php">../src</directory>
+        </include>
+    </source>
 
     <php>
         <ini name="error_reporting" value="-1"/>

@@ -28,6 +28,6 @@ return array(
     'Psr\\Cache\\' => array($vendorDir . '/psr/cache/src'),
     'PhpParser\\' => array($vendorDir . '/nikic/php-parser/lib/PhpParser'),
     'Overtrue\\PHPLint\\' => array($vendorDir . '/overtrue/phplint/src'),
-    'Lenne\\Untis\\Import\\' => array($baseDir . '/src/lib_untisimport/src'),
+    'Lenne\\UntisImport\\' => array($baseDir . '/src/lib_untisimport/src'),
     'DeepCopy\\' => array($vendorDir . '/myclabs/deep-copy/src/DeepCopy'),
 );

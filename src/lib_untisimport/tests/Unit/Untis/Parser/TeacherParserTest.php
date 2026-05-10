@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+
+use PHPUnit\Framework\TestCase;
+use Lenne\UntisImport\Untis\Parser\TeacherParser;
+use Lenne\UntisImport\Untis\DTO\Teacher;
+use InvalidArgumentException;
+
+class TeacherParserTest extends TestCase
+{
+    private TeacherParser $parser;
+
+    protected function setUp(): void
+    {
+        $this->parser = new TeacherParser();
+    }
+
+    public function testParseValidLine(): void
+    {
+        $line = "MUL\tMaria\tMüller";
+        
+        $result = $this->parser->parseLine($line);
+
+        $this->assertInstanceOf(Teacher::class, $result);
+        $this->assertEquals("MUL", $result->shortName);
+        $this->assertEquals("Maria", $result->firstName);
+        $this->assertEquals("Müller", $result->lastName);
+    }
+
+    public function testParseLineWithExtraColumns(): void
+    {
+        $line = "SMI\tJohn\tSmith\tExtra";
+        
+        $result = $this->parser->parseLine($line);
+
+        $this->assertEquals("SMI", $result->shortName);
+        $this->assertEquals("John", $result->firstName);
+        $this->assertEquals("Smith", $result->lastName);
+    }
+
+    public function testThrowsExceptionOnEmptyLine(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Teacher line cannot be empty.');
+        
+        $this->parser->parseLine("   ");
+    }
+
+    public function testThrowsExceptionOnMissingColumns(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Teacher line must contain at least 3 tab separated columns.');
+        
+        $this->parser->parseLine("MUL\tMaria");
+    }
+
+    public function testParsesWithTrimmedWhitespace(): void
+    {
+        $line = "  BRO  \t  Peter  \t  Brown  ";
+        
+        $result = $this->parser->parseLine($line);
+
+        $this->assertEquals("BRO", $result->shortName);
+        $this->assertEquals("Peter", $result->firstName);
+        $this->assertEquals("Brown", $result->lastName);
+    }
+}
