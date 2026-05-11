@@ -14,8 +14,8 @@ mkdir /tmp/cache
 pecl install xdebug
 docker-php-ext-enable xdebug
 # Install and run Composer
-#curl -sS https://getcomposer.org/installer | php
-#php composer.phar install
+curl -sS https://getcomposer.org/installer | php
+php composer.phar install
 
 chmod +x vendor/bin/phpunit
 chmod +x vendor/bin/phplint
