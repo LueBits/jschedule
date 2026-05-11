@@ -6,7 +6,7 @@
             "email": "mathias@luehrix.de"
         }
     ],
-    "autoload-dev": {
+    "autoload": {
         "psr-4": {
             "Lenne\\UntisImport\\": "src/lib_untisimport/src/"
         }
