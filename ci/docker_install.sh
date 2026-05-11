@@ -7,7 +7,7 @@ set -xe
 
 # Install git (the php image doesn't have it) which is required by composer
 apt-get update -yqq
-apt-get install -yqq git wget libicu-dev
+apt-get install -yqq git wget libicu-dev unzip
 mkdir /tmp/cache
 
 # Install & enable Xdebug for code coverage reports
@@ -15,7 +15,8 @@ pecl install xdebug
 docker-php-ext-enable xdebug
 # Install and run Composer
 curl -sS https://getcomposer.org/installer | php
-php composer.phar install
+mv composer.phar /usr/local/bin/composer  
+composer install --no-interaction
 
 chmod +x vendor/bin/phpunit
 chmod +x vendor/bin/phplint
