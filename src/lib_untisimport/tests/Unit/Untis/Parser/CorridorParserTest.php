@@ -56,8 +56,6 @@ class CorridorParserTest extends TestCase
         $this->parser->parseLine("A");
     }
 
-
-
     public function testParsesWithTrimmedWhitespace(): void
     {
         $line = "  C  \t  Corridor C  ";

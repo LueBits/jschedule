@@ -69,8 +69,6 @@ class WeekDefinitionParserTest extends TestCase
         $this->parser->parseLine("1\tWeek 1\tinvalid\t1");
     }
 
-
-
     public function testParsesWithTrimmedWhitespace(): void
     {
         $line = "  52  \t  Week 52  \t  20261224  \t  52  ";

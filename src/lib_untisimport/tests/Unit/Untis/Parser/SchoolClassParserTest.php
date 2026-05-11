@@ -56,8 +56,6 @@ class SchoolClassParserTest extends TestCase
         $this->parser->parseLine("5A");
     }
 
-
-
     public function testParsesWithTrimmedWhitespace(): void
     {
         $line = "  7C  \t  Class 7C  ";

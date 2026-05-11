@@ -56,8 +56,6 @@ class RoomParserTest extends TestCase
         $this->parser->parseLine("101");
     }
 
-
-
     public function testParsesWithTrimmedWhitespace(): void
     {
         $line = "  201  \t  Room 201  ";

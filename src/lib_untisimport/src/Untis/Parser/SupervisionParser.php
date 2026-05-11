@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Lenne\UntisImport\Untis\Parser;
 
 use DateTimeImmutable;
-use Lenne\UntisImport\Untis\Dto\Supervision;
+use Lenne\UntisImport\Untis\DTO\Supervision;
 use Lenne\UntisImport\Untis\Enum\SupervisionType;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
 

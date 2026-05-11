@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Parser;
 
-use Lenne\UntisImport\Untis\Dto\Lesson;
+use Lenne\UntisImport\Untis\DTO\Lesson;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
 use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
 

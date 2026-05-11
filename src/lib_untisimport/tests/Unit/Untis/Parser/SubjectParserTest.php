@@ -56,8 +56,6 @@ class SubjectParserTest extends TestCase
         $this->parser->parseLine("MA");
     }
 
-
-
     public function testParsesWithTrimmedWhitespace(): void
     {
         $line = "  DE  \t  German  ";
