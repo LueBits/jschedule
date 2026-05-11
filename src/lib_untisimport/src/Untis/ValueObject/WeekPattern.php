@@ -21,6 +21,10 @@ final readonly class WeekPattern
 
     public function isActiveInWeek(int $calendarWeek): bool
     {
+        if ($calendarWeek < 1) {
+            return false;
+        }
+
         $index = $calendarWeek - 1;
 
         if (!isset($this->pattern[$index])) {
@@ -32,6 +36,10 @@ final readonly class WeekPattern
 
     public function isCancelledInWeek(int $calendarWeek): bool
     {
+        if ($calendarWeek < 1) {
+            return false;
+        }
+
         $index = $calendarWeek - 1;
 
         if (!isset($this->pattern[$index])) {
@@ -43,6 +51,10 @@ final readonly class WeekPattern
 
     public function hasDataForWeek(int $calendarWeek): bool
     {
+        if ($calendarWeek < 1) {
+            return false;
+        }
+
         $index = $calendarWeek - 1;
 
         if (!isset($this->pattern[$index])) {
