@@ -18,6 +18,7 @@ stages:
 before_script:
   # Install dependencies (git, wget, libicu, xdebug, etc.)
   - bash ci/docker_install.sh > /dev/null
+  - composer install --no-interaction --prefer-dist
 
 setversion:
   stage: build
