@@ -14,9 +14,6 @@
   cacheDirectory=".phpunit.cache">
 
   <testsuites>
-    <testsuite name="lib_untisimport">
-      <directory phpVersion="8.2.0" phpVersionOperator="&gt;=">src/lib_untisimport/tests</directory>
-    </testsuite>
     <testsuite name="lib_mustache">
       <directory phpVersion="8.2.0" phpVersionOperator="&gt;=">src/lib_mustache/tests</directory>
     </testsuite>
