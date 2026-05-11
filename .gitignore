@@ -1,7 +1,7 @@
 .phpunit.cache/*
+.phpunit.result.cache
 .temp/*
 .vscode/*
-.phpunit.result.cache
 build/*
 releases/*
 delete_old_local_brances.sh
