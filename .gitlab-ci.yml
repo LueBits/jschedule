@@ -29,7 +29,7 @@ setversion:
 untisimport:
   stage: test
   script:
-    - vendor/bin/phpunit --configuration phpunit.xml --coverage-text
+    - php -d memory_limit=256M vendor/bin/phpunit --configuration phpunit.xml --coverage-text
   artifacts:
     when: always
     reports:
