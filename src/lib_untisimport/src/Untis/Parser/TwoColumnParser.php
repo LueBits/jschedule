@@ -13,9 +13,7 @@ final class TwoColumnParser
      */
     public function parseLine(string $line, callable $factory): mixed
     {
-        $line = trim($line);
-
-        if ($line === '') {
+        if (trim($line) === '') {
             throw new \InvalidArgumentException('Line cannot be empty.');
         }
 

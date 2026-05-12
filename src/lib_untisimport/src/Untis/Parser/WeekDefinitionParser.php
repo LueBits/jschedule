@@ -11,9 +11,7 @@ final class WeekDefinitionParser
 {
     public function parseLine(string $line): WeekDefinition
     {
-        $line = trim($line);
-
-        if ($line === '') {
+        if (trim($line) === '') {
             throw new \InvalidArgumentException(
                 'Date line must not be empty.'
             );

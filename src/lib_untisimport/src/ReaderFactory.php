@@ -21,6 +21,10 @@ final class ReaderFactory
     public static function createFromDirectory(
         string $directory
     ): UntisReader {
+        if (!is_dir($directory)) {
+            throw new \InvalidArgumentException("'$directory' is not a valid directory.");
+        }
+
         $twoColumnParser = new TwoColumnParser();
         return new UntisReader(
             directory: $directory,

@@ -10,9 +10,7 @@ final class TeacherParser
 {
     public function parseLine(string $line): Teacher
     {
-        $line = trim($line);
-
-        if ($line === '') {
+        if (trim($line) === '') {
             throw new \InvalidArgumentException('Teacher line cannot be empty.');
         }
 

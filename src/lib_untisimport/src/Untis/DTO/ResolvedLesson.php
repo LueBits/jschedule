@@ -8,10 +8,10 @@ final readonly class ResolvedLesson
 {
     public function __construct(
         public Lesson $rawLesson,
-        public Teacher $teacher,
-        public Room $room,
-        public Subject $subject,
-        public SchoolClass $class,
+        public ?Teacher $teacher,
+        public ?Room $room,
+        public ?Subject $subject,
+        public ?SchoolClass $class,
         public TimeSlot $timeSlot,
     ) {}
 }

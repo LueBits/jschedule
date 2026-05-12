@@ -40,10 +40,10 @@ final class TsvFileIterator implements \Iterator
     public function next(): void
     {
         do {
-            $this->currentLine = fgets($this->handle);
+            $line = fgets($this->handle);
+            $this->currentLine = $line === false ? null : $line;
         } while (
-            $this->currentLine !== false
-            && trim($this->currentLine) === ''
+            $this->currentLine !== null && $this->currentLine === ''
         );
 
         $this->key++;
@@ -56,8 +56,7 @@ final class TsvFileIterator implements \Iterator
 
     public function valid(): bool
     {
-        return $this->currentLine !== false
-            && $this->currentLine !== null;
+        return $this->currentLine !== null;
     }
 
     public function rewind(): void
@@ -78,14 +77,9 @@ final class TsvFileIterator implements \Iterator
 
     private function convert(?string $line): ?string
     {
-        if ($line === null || $line === false) {
+        if ($line === null) {
             return null;
         }
-
-        return mb_convert_encoding(
-            trim($line),
-            'UTF-8',
-            $this->encoding
-        );
+        return mb_convert_encoding($line, 'UTF-8', $this->encoding);
     }
 }

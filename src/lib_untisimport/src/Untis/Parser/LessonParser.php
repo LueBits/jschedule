@@ -12,9 +12,7 @@ final class LessonParser
 {
     public function parseLine(string $line): Lesson
     {
-        $line = trim($line);
-
-        if ($line === '') {
+        if (trim($line) === '') {
             throw new \InvalidArgumentException(
                 'Lesson line must not be empty.'
             );

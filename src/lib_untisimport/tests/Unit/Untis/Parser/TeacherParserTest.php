@@ -18,6 +18,18 @@ class TeacherParserTest extends TestCase
         $this->parser = new TeacherParser();
     }
 
+    public function testParseInfoLine(): void
+    {
+        $line = "!Information			";
+        
+        $result = $this->parser->parseLine($line);
+
+        $this->assertInstanceOf(Teacher::class, $result);
+        $this->assertEquals("!Information", $result->shortName);
+        $this->assertEquals("", $result->firstName);
+        $this->assertEquals("", $result->lastName);
+    }
+
     public function testParseValidLine(): void
     {
         $line = "MUL\tMaria\tMüller";
@@ -46,7 +58,7 @@ class TeacherParserTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Teacher line cannot be empty.');
         
-        $this->parser->parseLine("   ");
+        $this->parser->parseLine("");
     }
 
     public function testThrowsExceptionOnMissingColumns(): void

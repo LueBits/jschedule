@@ -13,9 +13,7 @@ final class SupervisionParser
 {
     public function parseLine(string $line): Supervision
     {
-        $line = trim($line);
-
-        if ($line === '') {
+        if (trim($line) === '') {
             throw new \InvalidArgumentException(
                 'Supervision line must not be empty.'
             );
@@ -23,7 +21,7 @@ final class SupervisionParser
 
         $columns = explode("\t", $line);
 
-        if ($columns === false || count($columns) < 6) {
+        if ($columns === false || count($columns) < 5) {
             throw new \InvalidArgumentException(
                 'Invalid supervision line: expected 6 columns.'
             );
