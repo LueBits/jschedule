@@ -14,4 +14,9 @@ enum WeekDay: int
     case Friday = 5;
     case Saturday = 6;
     case Sunday = 7;
+
+    public static function fromIsoWeekday(int $weekday): self
+    {
+        return self::tryFrom($weekday) ?? self::Unknown;
+    }
 }

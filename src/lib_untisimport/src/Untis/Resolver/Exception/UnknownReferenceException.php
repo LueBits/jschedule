@@ -34,6 +34,11 @@ final class UnknownReferenceException extends \RuntimeException
         return new self('teacher', $shortName);
     }
 
+    public static function corridor(string $shortName): self
+    {
+        return new self('corridor', $shortName);
+    }
+
     public static function room(string $shortName): self
     {
         return new self('room', $shortName);

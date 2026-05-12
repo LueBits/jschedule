@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\ValueObject;
 
+use Lenne\UntisImport\Untis\Enum\WeekState;
+
 final readonly class WeekPattern
 {
     private const MAX_WEEKS = 53;
@@ -19,49 +21,34 @@ final readonly class WeekPattern
         return $this->pattern;
     }
 
-    public function isActiveInWeek(int $calendarWeek): bool
+    public function getStateForWeek(int $calendarWeek): WeekState
     {
         if ($calendarWeek < 1) {
-            return false;
+            return WeekState::NoData;
         }
 
         $index = $calendarWeek - 1;
 
         if (!isset($this->pattern[$index])) {
-            return false;
+            return WeekState::NoData;
         }
 
-        return $this->pattern[$index] === '1';
+        return WeekState::from($this->pattern[$index]);
+    }
+
+    public function isActiveInWeek(int $calendarWeek): bool
+    {
+        return $this->getStateForWeek($calendarWeek) === WeekState::Active;
     }
 
     public function isCancelledInWeek(int $calendarWeek): bool
     {
-        if ($calendarWeek < 1) {
-            return false;
-        }
-
-        $index = $calendarWeek - 1;
-
-        if (!isset($this->pattern[$index])) {
-            return false;
-        }
-
-        return $this->pattern[$index] === 'x';
+        return $this->getStateForWeek($calendarWeek) === WeekState::Cancelled;
     }
 
     public function hasDataForWeek(int $calendarWeek): bool
     {
-        if ($calendarWeek < 1) {
-            return false;
-        }
-
-        $index = $calendarWeek - 1;
-
-        if (!isset($this->pattern[$index])) {
-            return false;
-        }
-
-        return $this->pattern[$index] !== '-';
+        return $this->getStateForWeek($calendarWeek) !== WeekState::NoData;
     }
 
     /**
@@ -72,7 +59,7 @@ final readonly class WeekPattern
         $weeks = [];
 
         for ($i = 0; $i < strlen($this->pattern); $i++) {
-            if ($this->pattern[$i] === '1') {
+            if (WeekState::from($this->pattern[$i]) === WeekState::Active) {
                 $weeks[] = $i + 1;
             }
         }

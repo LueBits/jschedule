@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Tests\Unit\Untis\ValueObject;
 
+use Lenne\UntisImport\Untis\Enum\WeekState;
 use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
 use PHPUnit\Framework\TestCase;
 
@@ -47,6 +48,18 @@ class WeekPatternTest extends TestCase
         $pattern = new WeekPattern('101010');
 
         $this->assertSame('101010', $pattern->toString());
+    }
+
+    public function testgetStateForWeek(): void
+    {
+        $pattern = new WeekPattern('101x0-');
+
+        $this->assertSame(WeekState::Active, $pattern->getStateForWeek(1)); // '1'
+        $this->assertSame(WeekState::Inactive, $pattern->getStateForWeek(2)); // '0'
+        $this->assertSame(WeekState::Active, $pattern->getStateForWeek(3)); // '1'
+        $this->assertSame(WeekState::Cancelled, $pattern->getStateForWeek(4)); // 'x'
+        $this->assertSame(WeekState::Inactive, $pattern->getStateForWeek(5)); // '0'
+        $this->assertSame(WeekState::NoData, $pattern->getStateForWeek(6)); // '-'
     }
 
     public function testIsActiveInWeek(): void

@@ -6,7 +6,7 @@ namespace Lenne\UntisImport\Untis\Parser;
 
 use DateTimeImmutable;
 use Lenne\UntisImport\Untis\DTO\Supervision;
-use Lenne\UntisImport\Untis\Enum\SupervisionType;
+use Lenne\UntisImport\Untis\Enum\SubstitutionType;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
 
 final class SupervisionParser
@@ -29,12 +29,12 @@ final class SupervisionParser
             );
         }
 
-        $type = SupervisionType::from((int) trim($columns[5]));
+        $type = SubstitutionType::from((int) trim($columns[5]));
 
         $weekday = null;
         $date = null;
 
-        if ($type === SupervisionType::BasePlan) {
+        if ($type === SubstitutionType::BasePlan) {
             $weekday = WeekDay::from((int) trim($columns[0]));
         } else {
             $date = DateTimeImmutable::createFromFormat(
@@ -56,7 +56,7 @@ final class SupervisionParser
             weekday: $weekday,
             date: $date,
             period: (int) trim($columns[1]),
-            areaShortName: trim($columns[2]),
+            corridorShortName: trim($columns[2]),
             teacherShortName: trim($columns[3]),
             substituteTeacherShortName: trim($columns[4]) !== ''
                 ? trim($columns[4])

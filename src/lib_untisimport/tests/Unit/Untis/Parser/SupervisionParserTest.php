@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Lenne\UntisImport\Untis\Parser\SupervisionParser;
 use Lenne\UntisImport\Untis\DTO\Supervision;
 use Lenne\UntisImport\Untis\Enum\WeekDay;
-use Lenne\UntisImport\Untis\Enum\SupervisionType;
+use Lenne\UntisImport\Untis\Enum\SubstitutionType;
 use InvalidArgumentException;
 
 class SupervisionParserTest extends TestCase
@@ -32,10 +32,10 @@ class SupervisionParserTest extends TestCase
         $this->assertEquals(WeekDay::from(1), $result->weekday);
         $this->assertNull($result->date);
         $this->assertEquals(1, $result->period);
-        $this->assertEquals("A", $result->areaShortName);
+        $this->assertEquals("A", $result->corridorShortName);
         $this->assertEquals("MUL", $result->teacherShortName);
         $this->assertNull($result->substituteTeacherShortName);
-        $this->assertEquals(SupervisionType::BasePlan, $result->type);
+        $this->assertEquals(SubstitutionType::BasePlan, $result->type);
         $this->assertTrue($result->isBasePlan());
     }
 
@@ -47,12 +47,12 @@ class SupervisionParserTest extends TestCase
         $result = $this->parser->parseLine($line);
 
         $this->assertEquals(2, $result->period);
-        $this->assertEquals("B", $result->areaShortName);
+        $this->assertEquals("B", $result->corridorShortName);
         $this->assertEquals("SMI", $result->teacherShortName);
         $this->assertEquals("BRO", $result->substituteTeacherShortName);
         $this->assertNotNull($result->date);
         $this->assertNull($result->weekday);
-        $this->assertEquals(SupervisionType::Substitution, $result->type);
+        $this->assertEquals(SubstitutionType::Substitution, $result->type);
         $this->assertTrue($result->isSubstitution());
     }
 
@@ -63,7 +63,7 @@ class SupervisionParserTest extends TestCase
         
         $result = $this->parser->parseLine($line);
 
-        $this->assertEquals(SupervisionType::Cancellation, $result->type);
+        $this->assertEquals(SubstitutionType::Cancellation, $result->type);
         $this->assertTrue($result->isCancellation());
     }
 
