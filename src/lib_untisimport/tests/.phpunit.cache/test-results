@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"Lenne\\UntisImport\\Tests\\Unit\\Untis\\Resolver\\WeekLessonProjectorTest::testProjectsActiveWeek":0.006,"Lenne\\UntisImport\\Tests\\Unit\\Untis\\Resolver\\WeekLessonProjectorTest::testReturnsNullForInactiveOrNoDataWeek":0,"Lenne\\UntisImport\\Tests\\Unit\\Untis\\Resolver\\WeekLessonProjectorTest::testProjectsCancelledWeek":0}}
