@@ -25,7 +25,7 @@ final readonly class SubstitutionProjectionResolver
         $date = $this->dateResolver->resolve(
             year: $year,
             calendarWeek: $calendarWeek,
-            weekday: $lesson->timeSlot->weekDay,
+            weekday: $lesson->timeSlot->weekday,
         );
 
         return new ResolvedSubstitution(

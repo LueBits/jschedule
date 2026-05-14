@@ -6,10 +6,11 @@ namespace Lenne\UntisImport\Untis\Resolver;
 
 use Lenne\UntisImport\Untis\DTO\Supervision;
 use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\Resolver\Lookup\CorridorLookup;
 use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
 use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use Lenne\UntisImport\Untis\ValueObject\SupervisionIdentity;
 
 final readonly class SupervisionResolver
 {
@@ -19,13 +20,13 @@ final readonly class SupervisionResolver
         private TimeSlotLookup $timeSlotLookup,
     ) {}
 
-     public function resolve(
+    public function resolve(
         Supervision $supervision
     ): ResolvedSupervision {
         $weekday = $supervision->weekday;
 
         if ($weekday === null && $supervision->date !== null) {
-            $weekday = WeekDay::fromIsoWeekday(
+            $weekday = Weekday::fromIsoWeekday(
                 (int) $supervision->date->format('N')
             );
         }
@@ -33,16 +34,21 @@ final readonly class SupervisionResolver
         return new ResolvedSupervision(
             rawSupervision: $supervision,
 
+            identity: new SupervisionIdentity(
+                $supervision->weekday,
+                $supervision->period,
+                $supervision->corridorShortName
+            ),
+
             teacher: $this->teacherLookup->get(
                 $supervision->teacherShortName
             ),
 
-            substituteTeacher:
-                $supervision->substituteTeacherShortName !== null
-                    ? $this->teacherLookup->get(
-                        $supervision->substituteTeacherShortName
-                    )
-                    : null,
+            substituteTeacher: $supervision->substituteTeacherShortName !== null
+                ? $this->teacherLookup->get(
+                    $supervision->substituteTeacherShortName
+                )
+                : null,
 
             corridor: $this->corridorLookup->get(
                 $supervision->corridorShortName

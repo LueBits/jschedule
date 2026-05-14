@@ -57,7 +57,7 @@ final readonly class WeekProjectionResolver
         $grouped = [];
 
           foreach ($lessons as $lesson) {
-            $weekday = $lesson->lesson->timeSlot->weekDay;
+            $weekday = $lesson->lesson->timeSlot->weekday;
 
             $key = $weekday->value;
 
@@ -80,7 +80,7 @@ final readonly class WeekProjectionResolver
             );
 
                $days[] = new ProjectedDay(
-                weekday: $dayLessons[0]->lesson->timeSlot->weekDay,
+                weekday: $dayLessons[0]->lesson->timeSlot->weekday,
                 lessons: $dayLessons,
             );
         }

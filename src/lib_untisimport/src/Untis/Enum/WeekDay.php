@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Enum;
 
-enum WeekDay: int
+enum Weekday: int
 {
     case Unknown = 0;
     case Monday = 1;

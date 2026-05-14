@@ -8,7 +8,7 @@ use Lenne\UntisImport\Untis\DTO\Lesson;
 use Lenne\UntisImport\Untis\DTO\ProjectedWeek;
 use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
 use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\Resolver\WeekProjectionResolver;
 use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
 use Lenne\UntisImport\Untis\ValueObject\UntisTime;
@@ -29,25 +29,25 @@ class WeekProjectionResolverTest extends TestCase
         $lessons = [
             $this->createResolvedLesson(
                 weekPattern: '1',
-                weekday: WeekDay::Monday,
+                weekday: Weekday::Monday,
                 period: 2,
                 untisLessonId: 101,
             ),
             $this->createResolvedLesson(
                 weekPattern: '1',
-                weekday: WeekDay::Monday,
+                weekday: Weekday::Monday,
                 period: 1,
                 untisLessonId: 102,
             ),
             $this->createResolvedLesson(
                 weekPattern: '1',
-                weekday: WeekDay::Friday,
+                weekday: Weekday::Friday,
                 period: 3,
                 untisLessonId: 103,
             ),
             $this->createResolvedLesson(
                 weekPattern: '0',
-                weekday: WeekDay::Tuesday,
+                weekday: Weekday::Tuesday,
                 period: 1,
                 untisLessonId: 104,
             ),
@@ -62,12 +62,12 @@ class WeekProjectionResolverTest extends TestCase
         $monday = $projectedWeek->days[0];
         $friday = $projectedWeek->days[1];
 
-        $this->assertSame(WeekDay::Monday, $monday->weekday);
+        $this->assertSame(Weekday::Monday, $monday->weekday);
         $this->assertCount(2, $monday->lessons);
         $this->assertSame(1, $monday->lessons[0]->lesson->timeSlot->periodNumber);
         $this->assertSame(2, $monday->lessons[1]->lesson->timeSlot->periodNumber);
 
-        $this->assertSame(WeekDay::Friday, $friday->weekday);
+        $this->assertSame(Weekday::Friday, $friday->weekday);
         $this->assertCount(1, $friday->lessons);
         $this->assertSame(3, $friday->lessons[0]->lesson->timeSlot->periodNumber);
     }
@@ -77,19 +77,19 @@ class WeekProjectionResolverTest extends TestCase
         $lessons = [
             $this->createResolvedLesson(
                 weekPattern: '0',
-                weekday: WeekDay::Monday,
+                weekday: Weekday::Monday,
                 period: 1,
                 untisLessonId: 201,
             ),
             $this->createResolvedLesson(
                 weekPattern: '-',
-                weekday: WeekDay::Tuesday,
+                weekday: Weekday::Tuesday,
                 period: 2,
                 untisLessonId: 202,
             ),
             $this->createResolvedLesson(
                 weekPattern: '1',
-                weekday: WeekDay::Wednesday,
+                weekday: Weekday::Wednesday,
                 period: 3,
                 untisLessonId: 203,
             ),
@@ -98,12 +98,12 @@ class WeekProjectionResolverTest extends TestCase
         $projectedWeek = $this->resolver->project($lessons, 1);
 
         $this->assertCount(1, $projectedWeek->days);
-        $this->assertSame(WeekDay::Wednesday, $projectedWeek->days[0]->weekday);
+        $this->assertSame(Weekday::Wednesday, $projectedWeek->days[0]->weekday);
         $this->assertCount(1, $projectedWeek->days[0]->lessons);
         $this->assertSame(203, $projectedWeek->days[0]->lessons[0]->lesson->rawLesson->untisLessonId);
     }
 
-    private function createResolvedLesson(string $weekPattern, WeekDay $weekday, int $period, int $untisLessonId): ResolvedLesson
+    private function createResolvedLesson(string $weekPattern, Weekday $weekday, int $period, int $untisLessonId): ResolvedLesson
     {
         $lesson = new Lesson(
             teacherShortName: 'TCH',
@@ -130,7 +130,7 @@ class WeekProjectionResolverTest extends TestCase
             subject: null,
             class: null,
             timeSlot: new TimeSlot(
-                weekDay: $weekday,
+                weekday: $weekday,
                 lessonCount: 45,
                 periodNumber: $period,
                 startTime: UntisTime::fromString('0800'),

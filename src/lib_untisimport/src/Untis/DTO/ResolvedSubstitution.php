@@ -14,8 +14,7 @@ final readonly class ResolvedSubstitution
         public DateTimeImmutable $date,
 
         public LessonChanges $changes,
-
-        public LessonIdentity $identity,
+        public LessonIdentity $identity, // TODO $identity entfernen?
 
         public ?Teacher $teacher,
         public ?Teacher $substituteTeacher,

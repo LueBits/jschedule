@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Lenne\UntisImport\Untis\Parser;
 
 use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
 
 final class LessonParser
@@ -28,7 +28,7 @@ final class LessonParser
 
         return new Lesson(
             teacherShortName: trim($columns[0]),
-            weekday: WeekDay::from((int) $columns[1]),
+            weekday: Weekday::from((int) $columns[1]),
             period: (int) $columns[2],
             subjectShortName: trim($columns[3]),
             roomShortName: trim($columns[4]),

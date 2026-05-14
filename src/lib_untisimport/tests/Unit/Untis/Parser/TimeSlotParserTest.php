@@ -7,7 +7,7 @@ namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
 use PHPUnit\Framework\TestCase;
 use Lenne\UntisImport\Untis\Parser\TimeSlotParser;
 use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use InvalidArgumentException;
 
 class TimeSlotParserTest extends TestCase
@@ -27,7 +27,7 @@ class TimeSlotParserTest extends TestCase
         $result = $this->parser->parseLine($line);
 
         $this->assertInstanceOf(TimeSlot::class, $result);
-        $this->assertEquals(WeekDay::from(1), $result->weekDay);
+        $this->assertEquals(Weekday::from(1), $result->weekday);
         $this->assertEquals(1, $result->lessonCount);
         $this->assertEquals("08:00", (string)$result->startTime);
         $this->assertEquals("08:45", (string)$result->endTime);

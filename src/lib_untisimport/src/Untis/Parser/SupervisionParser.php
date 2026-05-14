@@ -7,7 +7,7 @@ namespace Lenne\UntisImport\Untis\Parser;
 use DateTimeImmutable;
 use Lenne\UntisImport\Untis\DTO\Supervision;
 use Lenne\UntisImport\Untis\Enum\SubstitutionType;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 
 final class SupervisionParser
 {
@@ -33,7 +33,7 @@ final class SupervisionParser
         $date = null;
 
         if ($type === SubstitutionType::BasePlan) {
-            $weekday = WeekDay::from((int) trim($columns[0]));
+            $weekday = Weekday::from((int) trim($columns[0]));
         } else {
             $date = DateTimeImmutable::createFromFormat(
                 'Ymd',

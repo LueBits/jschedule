@@ -7,7 +7,7 @@ namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
 use PHPUnit\Framework\TestCase;
 use Lenne\UntisImport\Untis\Parser\LessonParser;
 use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use InvalidArgumentException;
 
 class LessonParserTest extends TestCase
@@ -28,7 +28,7 @@ class LessonParserTest extends TestCase
 
         $this->assertInstanceOf(Lesson::class, $result);
         $this->assertEquals("MUL", $result->teacherShortName);
-        $this->assertEquals(WeekDay::from(1), $result->weekday);
+        $this->assertEquals(Weekday::from(1), $result->weekday);
         $this->assertEquals(1, $result->period);
         $this->assertEquals("MA", $result->subjectShortName);
         $this->assertEquals("101", $result->roomShortName);
@@ -46,7 +46,7 @@ class LessonParserTest extends TestCase
         $result = $this->parser->parseLine($line);
 
         $this->assertEquals("MUL", $result->teacherShortName);
-        $this->assertEquals(WeekDay::from(2), $result->weekday);
+        $this->assertEquals(Weekday::from(2), $result->weekday);
         $this->assertEquals(2, $result->period);
         $this->assertEquals(99, $result->couplingId);
     }

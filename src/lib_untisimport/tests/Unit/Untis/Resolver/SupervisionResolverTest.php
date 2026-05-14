@@ -14,8 +14,9 @@ use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
 use Lenne\UntisImport\Untis\DTO\Teacher;
 use Lenne\UntisImport\Untis\DTO\Corridor;
 use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\Enum\SubstitutionType;
+use Lenne\UntisImport\Untis\ValueObject\SupervisionIdentity;
 use Lenne\UntisImport\Untis\ValueObject\UntisTime;
 use DateTimeImmutable;
 
@@ -43,28 +44,28 @@ class SupervisionResolverTest extends TestCase
 
         $timeSlots = [
             new TimeSlot(
-                weekDay: WeekDay::Monday,
+                weekday: Weekday::Monday,
                 lessonCount: 45,
                 periodNumber: 1,
                 startTime: UntisTime::fromString('0845'),
                 endTime: UntisTime::fromString('0930'),
             ),
             new TimeSlot(
-                weekDay: WeekDay::Tuesday,
+                weekday: Weekday::Tuesday,
                 lessonCount: 45,
                 periodNumber: 2,
                 startTime: UntisTime::fromString('0930'),
                 endTime: UntisTime::fromString('1015'),
             ),
             new TimeSlot(
-                weekDay: WeekDay::Wednesday,
+                weekday: Weekday::Wednesday,
                 lessonCount: 45,
                 periodNumber: 3,
                 startTime: UntisTime::fromString('1015'),
                 endTime: UntisTime::fromString('1100'),
             ),
             new TimeSlot(
-                weekDay: WeekDay::Friday,
+                weekday: Weekday::Friday,
                 lessonCount: 45,
                 periodNumber: 5,
                 startTime: UntisTime::fromString('1300'),
@@ -86,7 +87,7 @@ class SupervisionResolverTest extends TestCase
     public function testResolvesSupervisionWithAllFields(): void
     {
         $supervision = new Supervision(
-            weekday: WeekDay::Monday,
+            weekday: Weekday::Monday,
             date: null,
             period: 1,
             corridorShortName: 'A',
@@ -105,14 +106,14 @@ class SupervisionResolverTest extends TestCase
         $this->assertNull($resolvedSupervision->substituteTeacher);
         $this->assertEquals('A', $resolvedSupervision->corridor->shortName);
         $this->assertEquals('Corridor A', $resolvedSupervision->corridor->longName);
-        $this->assertEquals(WeekDay::Monday, $resolvedSupervision->timeSlot->weekDay);
+        $this->assertEquals(Weekday::Monday, $resolvedSupervision->timeSlot->weekday);
         $this->assertEquals(1, $resolvedSupervision->timeSlot->periodNumber);
     }
 
     public function testResolvesSupervisionWithSubstituteTeacher(): void
     {
         $supervision = new Supervision(
-            weekday: WeekDay::Tuesday,
+            weekday: Weekday::Tuesday,
             date: null,
             period: 2,
             corridorShortName: 'B',
@@ -130,7 +131,7 @@ class SupervisionResolverTest extends TestCase
         $this->assertEquals('Bob', $resolvedSupervision->substituteTeacher->firstName);
         $this->assertEquals('Brown', $resolvedSupervision->substituteTeacher->lastName);
         $this->assertEquals('B', $resolvedSupervision->corridor->shortName);
-        $this->assertEquals(WeekDay::Tuesday, $resolvedSupervision->timeSlot->weekDay);
+        $this->assertEquals(Weekday::Tuesday, $resolvedSupervision->timeSlot->weekday);
         $this->assertEquals(2, $resolvedSupervision->timeSlot->periodNumber);
     }
 
@@ -151,7 +152,7 @@ class SupervisionResolverTest extends TestCase
 
         $resolvedSupervision = $this->resolver->resolve($supervision);
 
-        $this->assertEquals(WeekDay::Wednesday, $resolvedSupervision->timeSlot->weekDay);
+        $this->assertEquals(Weekday::Wednesday, $resolvedSupervision->timeSlot->weekday);
         $this->assertEquals(3, $resolvedSupervision->timeSlot->periodNumber);
         $this->assertEquals('C', $resolvedSupervision->corridor->shortName);
         $this->assertEquals('MUL', $resolvedSupervision->teacher->shortName);
@@ -161,7 +162,7 @@ class SupervisionResolverTest extends TestCase
     public function testResolveCallsTeacherLookupWithCorrectShortName(): void
     {
         $supervision = new Supervision(
-            weekday: WeekDay::Friday,
+            weekday: Weekday::Friday,
             date: null,
             period: 5,
             corridorShortName: 'A',
@@ -180,7 +181,7 @@ class SupervisionResolverTest extends TestCase
     public function testResolveCallsCorridorLookupWithCorrectShortName(): void
     {
         $supervision = new Supervision(
-            weekday: WeekDay::Monday,
+            weekday: Weekday::Monday,
             date: null,
             period: 1,
             corridorShortName: 'B',
@@ -198,7 +199,7 @@ class SupervisionResolverTest extends TestCase
     public function testResolveCallsTimeSlotLookupWithWeekdayAndPeriod(): void
     {
         $supervision = new Supervision(
-            weekday: WeekDay::Wednesday,
+            weekday: Weekday::Wednesday,
             date: null,
             period: 3,
             corridorShortName: 'A',
@@ -209,7 +210,7 @@ class SupervisionResolverTest extends TestCase
 
         $resolvedSupervision = $this->resolver->resolve($supervision);
 
-        $this->assertEquals(WeekDay::Wednesday, $resolvedSupervision->timeSlot->weekDay);
+        $this->assertEquals(Weekday::Wednesday, $resolvedSupervision->timeSlot->weekday);
         $this->assertEquals(3, $resolvedSupervision->timeSlot->periodNumber);
     }
 }

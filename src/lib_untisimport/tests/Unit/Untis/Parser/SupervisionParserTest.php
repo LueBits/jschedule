@@ -7,7 +7,7 @@ namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
 use PHPUnit\Framework\TestCase;
 use Lenne\UntisImport\Untis\Parser\SupervisionParser;
 use Lenne\UntisImport\Untis\DTO\Supervision;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\Enum\SubstitutionType;
 use InvalidArgumentException;
 
@@ -29,7 +29,7 @@ class SupervisionParserTest extends TestCase
         $result = $this->parser->parseLine($line);
 
         $this->assertInstanceOf(Supervision::class, $result);
-        $this->assertEquals(WeekDay::from(1), $result->weekday);
+        $this->assertEquals(Weekday::from(1), $result->weekday);
         $this->assertNull($result->date);
         $this->assertEquals(1, $result->period);
         $this->assertEquals("A", $result->corridorShortName);

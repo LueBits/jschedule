@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Lenne\UntisImport\Untis\Resolver\Lookup;
 
 use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\Resolver\Exception\UnknownReferenceException;
 
 final class TimeSlotLookup
@@ -22,7 +22,7 @@ final class TimeSlotLookup
     {
         foreach ($timeSlots as $slot) {
             $key = $this->buildKey(
-                $slot->weekDay,
+                $slot->weekday,
                 $slot->periodNumber,
             );
 
@@ -31,11 +31,11 @@ final class TimeSlotLookup
     }
 
     public function get(
-        WeekDay $weekDay,
+        Weekday $weekday,
         int $periodNumber,
     ): TimeSlot {
         $key = $this->buildKey(
-            $weekDay,
+            $weekday,
             $periodNumber,
         );
 
@@ -44,12 +44,12 @@ final class TimeSlotLookup
     }
 
     private function buildKey(
-        WeekDay $weekDay,
+        Weekday $weekday,
         int $periodNumber,
     ): string {
         return sprintf(
             '%d-%d',
-            $weekDay->value,
+            $weekday->value,
             $periodNumber,
         );
     }

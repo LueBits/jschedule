@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Lenne\UntisImport\Untis\DTO;
 
 use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 
 final readonly class Lesson
 {
   public function __construct(
     public string $teacherShortName,
-    public WeekDay $weekday,
+    public Weekday $weekday,
     public int $period,
     public string $subjectShortName,
     public string $roomShortName,

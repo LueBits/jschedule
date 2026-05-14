@@ -17,7 +17,7 @@ use Lenne\UntisImport\Untis\DTO\Room;
 use Lenne\UntisImport\Untis\DTO\Subject;
 use Lenne\UntisImport\Untis\DTO\SchoolClass;
 use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
 use Lenne\UntisImport\Untis\ValueObject\UntisTime;
 
@@ -61,28 +61,28 @@ class LessonResolverTest extends TestCase
 
         $timeSlots = [
             new TimeSlot(
-                weekDay: WeekDay::Monday,
+                weekday: Weekday::Monday,
                 lessonCount: 45,
                 periodNumber: 1,
                 startTime: UntisTime::fromString('0845'),
                 endTime: UntisTime::fromString('0930'),
             ),
             new TimeSlot(
-                weekDay: WeekDay::Tuesday,
+                weekday: Weekday::Tuesday,
                 lessonCount: 45,
                 periodNumber: 2,
                 startTime: UntisTime::fromString('0930'),
                 endTime: UntisTime::fromString('1015'),
             ),
             new TimeSlot(
-                weekDay: WeekDay::Wednesday,
+                weekday: Weekday::Wednesday,
                 lessonCount: 45,
                 periodNumber: 3,
                 startTime: UntisTime::fromString('1015'),
                 endTime: UntisTime::fromString('1100'),
             ),
             new TimeSlot(
-                weekDay: WeekDay::Friday,
+                weekday: Weekday::Friday,
                 lessonCount: 45,
                 periodNumber: 5,
                 startTime: UntisTime::fromString('1300'),
@@ -113,7 +113,7 @@ class LessonResolverTest extends TestCase
         $subject = new Subject('MA', 'Mathematics');
         $class = new SchoolClass('5A', 'Class 5A');
         $timeSlot = new TimeSlot(
-            weekDay: WeekDay::Monday,
+            weekday: Weekday::Monday,
             lessonCount: 45,
             periodNumber: 1,
             startTime: UntisTime::fromString('0845'),
@@ -122,7 +122,7 @@ class LessonResolverTest extends TestCase
 
         $lesson = new Lesson(
             teacherShortName: 'MUL',
-            weekday: WeekDay::Monday,
+            weekday: Weekday::Monday,
             period: 1,
             subjectShortName: 'MA',
             roomShortName: '101',
@@ -143,7 +143,7 @@ class LessonResolverTest extends TestCase
         $this->assertEquals($room->shortName, $resolvedLesson->room->shortName);
         $this->assertEquals($subject->shortName, $resolvedLesson->subject->shortName);
         $this->assertEquals($class->shortName, $resolvedLesson->class->shortName);
-        $this->assertEquals($timeSlot->weekDay, $resolvedLesson->timeSlot->weekDay);
+        $this->assertEquals($timeSlot->weekday, $resolvedLesson->timeSlot->weekday);
         $this->assertEquals($timeSlot->periodNumber, $resolvedLesson->timeSlot->periodNumber);
     }
 
@@ -151,7 +151,7 @@ class LessonResolverTest extends TestCase
     {
         $lesson = new Lesson(
             teacherShortName: 'SMI',
-            weekday: WeekDay::Tuesday,
+            weekday: Weekday::Tuesday,
             period: 2,
             subjectShortName: 'EN',
             roomShortName: '102',
@@ -172,7 +172,7 @@ class LessonResolverTest extends TestCase
     {
         $lesson = new Lesson(
             teacherShortName: 'MUL',
-            weekday: WeekDay::Friday,
+            weekday: Weekday::Friday,
             period: 5,
             subjectShortName: 'DE',
             roomShortName: '103',
@@ -184,7 +184,7 @@ class LessonResolverTest extends TestCase
 
         $resolvedLesson = $this->resolver->resolve($lesson);
 
-        $this->assertEquals(WeekDay::Friday, $resolvedLesson->timeSlot->weekDay);
+        $this->assertEquals(Weekday::Friday, $resolvedLesson->timeSlot->weekday);
         $this->assertEquals(5, $resolvedLesson->timeSlot->periodNumber);
     }
 
@@ -192,7 +192,7 @@ class LessonResolverTest extends TestCase
     {
         $lesson = new Lesson(
             teacherShortName: 'MUL',
-            weekday: WeekDay::Wednesday,
+            weekday: Weekday::Wednesday,
             period: 3,
             subjectShortName: 'SP',
             roomShortName: '205',

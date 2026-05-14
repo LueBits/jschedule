@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace Lenne\UntisImport\Untis\Resolver;
 
 use DateTimeImmutable;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 
 final readonly class WeekDateResolver
 {
     public function resolve(
         int $year,
         int $calendarWeek,
-        WeekDay $weekday,
+        Weekday $weekday,
     ): DateTimeImmutable {
         return (new DateTimeImmutable())
             ->setISODate(

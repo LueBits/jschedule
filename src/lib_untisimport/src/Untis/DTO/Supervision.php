@@ -6,12 +6,12 @@ namespace Lenne\UntisImport\Untis\DTO;
 
 use DateTimeImmutable;
 use Lenne\UntisImport\Untis\Enum\SubstitutionType;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 
 final readonly class Supervision
 {
   public function __construct(
-    public ?WeekDay $weekday,
+    public ?Weekday $weekday,
     public ?DateTimeImmutable $date,
     public int $period,
     public string $corridorShortName,

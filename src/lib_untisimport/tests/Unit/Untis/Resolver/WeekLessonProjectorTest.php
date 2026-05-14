@@ -8,7 +8,7 @@ use Lenne\UntisImport\Untis\DTO\Lesson;
 use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
 use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
 use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\Enum\WeekState;
 use Lenne\UntisImport\Untis\Resolver\WeekLessonProjector;
 use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
@@ -61,7 +61,7 @@ class WeekLessonProjectorTest extends TestCase
     {
         $lesson = new Lesson(
             teacherShortName: 'TCH',
-            weekday: WeekDay::Monday,
+            weekday: Weekday::Monday,
             period: 1,
             subjectShortName: 'SUB',
             roomShortName: 'R1',
@@ -75,7 +75,7 @@ class WeekLessonProjectorTest extends TestCase
             rawLesson: $lesson,
             identity: new LessonIdentity(
                 untisLessonId: 123,
-                weekday: WeekDay::Monday,
+                weekday: Weekday::Monday,
                 period: 1,
                 classShortName: 'CLS',
             ),
@@ -84,7 +84,7 @@ class WeekLessonProjectorTest extends TestCase
             subject: null,
             class: null,
             timeSlot: new TimeSlot(
-                weekDay: WeekDay::Monday,
+                weekday: Weekday::Monday,
                 lessonCount: 45,
                 periodNumber: 1,
                 startTime: UntisTime::fromString('0800'),

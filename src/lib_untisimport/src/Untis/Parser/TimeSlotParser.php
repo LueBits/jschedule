@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Lenne\UntisImport\Untis\Parser;
 
 use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\ValueObject\UntisTime;
 
 final class TimeSlotParser
@@ -30,7 +30,7 @@ final class TimeSlotParser
         $end = UntisTime::fromString(trim($columns[4]));
 
         return new TimeSlot(
-            weekDay: WeekDay::from((int) $columns[0]),
+            weekday: Weekday::from((int) $columns[0]),
             periodNumber: (int) $columns[1],
             lessonCount: (int) $columns[2],
             startTime: $start,

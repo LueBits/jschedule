@@ -4,17 +4,16 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\ValueObject;
 
-use Lenne\UntisImport\Untis\Enum\WeekDay;
+use Lenne\UntisImport\Untis\Enum\Weekday;
 
 final readonly class LessonIdentity
 {
     public function __construct(
         public int $untisLessonId,
-        public WeekDay $weekday,
+        public Weekday $weekday,
         public int $period,
         public ?string $classShortName,
-    ) {
-    }
+    ) {}
 
     public function equals(self $other): bool
     {
