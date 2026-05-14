@@ -4,26 +4,27 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport;
 
-use Lenne\UntisImport\Untis\Resolver\LessonResolver;
-use Lenne\UntisImport\Untis\Resolver\Lenne\UntisImport\Untis\Resolver\WeekProjectionResolver;
-use Lenne\UntisImport\Untis\Resolver\UntisResolver;
+use Lenne\UntisImport\Untis\Resolver\LessonComparisonService;
+use Lenne\UntisImport\Untis\Resolver\SubstitutionProjectionResolver;
+use Lenne\UntisImport\Untis\Resolver\SubstitutionResolver;
+use Lenne\UntisImport\Untis\Resolver\WeekDateResolver;
+use Lenne\UntisImport\Untis\Resolver\WeekProjectionResolver;
 
 final class ProjectionFactory
 {
-    public static function create(): ProjectionResolver
-    {
-        $weekProjector = new WeekProjectionResolver(
-            new WeekLessonProjector(),
-        );
+    public static function create(
+    ): SubstitutionResolver {
+        return new SubstitutionResolver(
+            weekProjectionResolver:
+                new WeekProjectionResolver(),
 
-        $comparison = new LessonComparisonService();
+            comparisonService:
+                new LessonComparisonService(),
 
-        $substitutions = new SubstitutionPlanResolver();
-
-        return new ProjectionResolver(
-            weekProjector: $weekProjector,
-            comparison: $comparison,
-            substitutions: $substitutions,
+            projectionResolver:
+                new SubstitutionProjectionResolver(
+                    new WeekDateResolver(),
+                ),
         );
     }
 }
