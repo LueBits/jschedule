@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Enum;
 
-enum LessonChangeType: string
+enum LessonChangeType: int
 {
-    case Cancelled = 'cancelled';
+    case None = 0;
 
-    case TeacherChanged = 'teacher_changed';
+    case Cancelled = 1;
+    case Added = 2;
 
-    case RoomChanged = 'room_changed';
-
-    case SubjectChanged = 'subject_changed';
-
-    case Added = 'added';
+    case TeacherChanged = 4;
+    case RoomChanged = 8;
+    case SubjectChanged = 16;
 }

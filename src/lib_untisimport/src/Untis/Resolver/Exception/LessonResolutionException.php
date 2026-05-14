@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\Resolver\Exception;
+use RuntimeException;
+use Throwable;
+
+final class LessonResolutionException extends RuntimeException
+{
+    /**
+     * @param array<string, mixed> $context Zusätzliche Diagnosedaten
+     */
+    public function __construct(
+        string $message = "",
+        int $code = 0,
+        ?Throwable $previous = null,
+        public readonly array $context = [],
+    ) {
+        parent::__construct($message, $code, $previous);
+    }
+}

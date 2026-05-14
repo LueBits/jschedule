@@ -6,12 +6,13 @@ namespace Lenne\UntisImport\Untis\Resolver;
 
 use Lenne\UntisImport\Untis\DTO\Lesson;
 use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
-use Lenne\UntisImport\Untis\DTO\SchoolClass;
+use Lenne\UntisImport\Untis\Resolver\Exception\LessonResolutionException;
 use Lenne\UntisImport\Untis\Resolver\Lookup\SchoolClassLookup;
 use Lenne\UntisImport\Untis\Resolver\Lookup\RoomLookup;
 use Lenne\UntisImport\Untis\Resolver\Lookup\SubjectLookup;
 use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
 use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
 
 final readonly class LessonResolver
 {
@@ -43,20 +44,32 @@ final readonly class LessonResolver
                 $teacher = $this->teacherLookup->get($lesson->teacherShortName);
             }
             return new ResolvedLesson(
+                rawLesson: $lesson,
+
+                identity: new LessonIdentity(
+                    untisLessonId: $lesson->untisLessonId,
+                    weekday: $lesson->weekday,
+                    period: $lesson->period,
+                    classShortName: $lesson->classShortName,
+                ),
+
                 teacher: $teacher,
                 room: $room,
                 subject: $subject,
                 class: $class,
+
                 timeSlot: $this->timeSlotLookup->get(
                     $lesson->weekday,
                     $lesson->period,
                 ),
-                rawLesson: $lesson,
             );
         } catch (\Exception $e) {
-            var_dump($lesson);
-            var_dump($e);
-            throw $e;
+            throw new LessonResolutionException(
+                message: $e->getMessage(),
+                code: $e->getCode(),
+                previous: $e,
+                context: [$lesson]
+            );
         }
     }
 }
