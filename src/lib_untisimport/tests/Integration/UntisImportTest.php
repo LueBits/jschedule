@@ -33,5 +33,7 @@ final class UntisImportTest extends TestCase
         $this->assertSame('AppAnd', $firstLesson->teacher->shortName);
         $this->assertSame('MA', $firstLesson->subject->shortName);
         $this->assertSame('0.13', $firstLesson->room->shortName);
+
+        print_r($lessons);
     }
 }
