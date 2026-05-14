@@ -57,7 +57,7 @@ final readonly class WeekProjectionResolver
         $grouped = [];
 
           foreach ($lessons as $lesson) {
-            $weekday = $lesson->lesson->timeSlot->weekday;
+            $weekday = $lesson->lesson->timeSlot->weekDay;
 
             $key = $weekday->value;
 
@@ -74,13 +74,13 @@ final readonly class WeekProjectionResolver
             usort(
                 $dayLessons,
                 static fn ($a, $b): int =>
-                    $a->lesson->timeSlot->period
+                    $a->lesson->timeSlot->periodNumber
                     <=>
-                    $b->lesson->timeSlot->period,
+                    $b->lesson->timeSlot->periodNumber,
             );
 
                $days[] = new ProjectedDay(
-                weekday: $dayLessons[0]->lesson->timeSlot->weekday,
+                weekday: $dayLessons[0]->lesson->timeSlot->weekDay,
                 lessons: $dayLessons,
             );
         }
