@@ -8,15 +8,15 @@ use Lenne\UntisImport\Untis\Resolver\LessonComparisonService;
 use Lenne\UntisImport\Untis\Resolver\SubstitutionProjectionResolver;
 use Lenne\UntisImport\Untis\Resolver\SubstitutionResolver;
 use Lenne\UntisImport\Untis\Resolver\WeekDateResolver;
-use Lenne\UntisImport\Untis\Resolver\WeekProjectionResolver;
+use Lenne\UntisImport\Untis\Resolver\WeekLessonProjector;
 
 final class ProjectionFactory
 {
     public static function create(
     ): SubstitutionResolver {
         return new SubstitutionResolver(
-            weekProjectionResolver:
-                new WeekProjectionResolver(),
+            weekLessonProjector:
+                new WeekLessonProjector(),
 
             comparisonService:
                 new LessonComparisonService(),

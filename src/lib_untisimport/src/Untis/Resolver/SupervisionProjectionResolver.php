@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Resolver;
 
-use Lenne\Untis\Import\Untis\SubstitutionType;
 use Lenne\UntisImport\Untis\DTO\ProjectedSupervision;
 use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
+use Lenne\UntisImport\Untis\Enum\SubstitutionType;
 
 final readonly class SupervisionProjectionResolver
 {
@@ -20,7 +20,7 @@ final readonly class SupervisionProjectionResolver
         int $year,
     ): ProjectedSupervision {
         $date = match ($supervision->rawSupervision->type) {
-            SubstitutionType::Regular => $this->dateResolver->resolve(
+            SubstitutionType::BasePlan => $this->dateResolver->resolve(
                 year: $year,
                 calendarWeek: $calendarWeek,
                 weekday: $supervision->rawSupervision->weekday,

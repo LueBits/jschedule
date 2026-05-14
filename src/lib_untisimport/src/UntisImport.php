@@ -19,7 +19,6 @@ final readonly class UntisImport
     private function __construct(
         private iterable $lessons,
         private iterable $supervisions,
-        private UntisReader $reader,
         private UntisResolver $resolver,
         private SubstitutionResolver $substitutionResolver,
         private SupervisionProjectionResolver $supervisionResolver,
@@ -36,7 +35,6 @@ final readonly class UntisImport
         return new self(
             lessons: $lessons,
             supervisions: $supervisions,
-            reader: $reader,
             resolver: ResolverFactory::create($reader),
             substitutionResolver: ProjectionFactory::create(),
             supervisionResolver: new SupervisionProjectionResolver($dateResolver)

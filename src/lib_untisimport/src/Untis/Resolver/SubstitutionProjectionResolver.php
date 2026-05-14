@@ -33,8 +33,6 @@ final readonly class SubstitutionProjectionResolver
 
             changes: $changes->changes,
 
-            identity: $lesson->identity,
-
             timeSlot: $lesson->timeSlot,
 
             class: $lesson->class,

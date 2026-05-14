@@ -33,9 +33,11 @@ final readonly class SupervisionResolver
         return new ResolvedSupervision(
             rawSupervision: $supervision,
 
-            teacher: $this->teacherLookup->get(
-                $supervision->teacherShortName
-            ),
+            teacher: $supervision->teacherShortName !== ''
+                ? $this->teacherLookup->get(
+                    $supervision->teacherShortName
+                )
+                : null,
 
             substituteTeacher: $supervision->substituteTeacherShortName !== null
                 ? $this->teacherLookup->get(

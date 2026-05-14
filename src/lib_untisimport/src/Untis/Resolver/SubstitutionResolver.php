@@ -9,7 +9,7 @@ use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
 final readonly class SubstitutionResolver
 {
     public function __construct(
-        private WeekProjectionResolver $weekProjectionResolver,
+        private WeekLessonProjector $weekLessonProjector,
         private LessonComparisonService $comparisonService,
         private SubstitutionProjectionResolver $projectionResolver,
     ) {}
@@ -22,11 +22,15 @@ final readonly class SubstitutionResolver
         int $calendarWeek,
         int $year,
     ): array {
-        $projectedLessons = $this
-            ->weekProjectionResolver
-            ->project(
-                $resolvedLessons,
-                $calendarWeek,
+        // array_map benötigt ein Array
+        $lessons = is_array($resolvedLessons)
+            ? $resolvedLessons
+            : iterator_to_array($resolvedLessons);
+
+        $projectedLessons =
+            array_map(
+                fn($lesson) => $this->weekLessonProjector->project($lesson, $calendarWeek),
+                $lessons,
             );
 
         $regularIndex = (
