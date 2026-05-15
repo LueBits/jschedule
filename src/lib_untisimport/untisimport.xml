@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="library" method="upgrade">
-    <name>Untis Import</name>
+    <name>lib_untisimport</name>
     <author>Mathias Lühr</author>
-    <creationDate>December 2021</creationDate>
-    <copyright>Copyright (C) 2005 - 2013 Open Source Matters. All rights reserved.</copyright>
-    <license>The MIT License.</license>
+    <creationDate>2026-05</creationDate>
+    <license>MIT</license>
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
-    <version>2.0.0</version>
-    <description>A reader for UNTIS-exports.</description>
-    <namespace path="src">Lenne\Untis\Import</namespace>
-    <libraryname>lenne/untisimport</libraryname>
-    <files folder="lenne">
+    <version>1.0.0</version>
+    <description>UNTIS import library</description>
+
+    <namespace path="src">Lenne\UntisImport</namespace>
+
+    <libraryname>untisimport</libraryname>
+
+    <files>
         <folder>src</folder>
         <file>LICENSE</file>
     </files>

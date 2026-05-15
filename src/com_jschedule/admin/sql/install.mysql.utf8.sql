@@ -23,6 +23,8 @@ CREATE TABLE `#__js_schedules` (
 	`room_long`			VARCHAR(100),
 	`sub_room_token`	VARCHAR(10),
 	`sub_room_long`		VARCHAR(100),
+	`source` ENUM('import','manual') NOT NULL DEFAULT 'import',
+	`school_year` VARCHAR(9) NOT NULL,
 	`published` 	    TINYINT(4) 	NOT NULL DEFAULT '1',
 	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	`changed_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -31,8 +33,10 @@ CREATE TABLE `#__js_schedules` (
 	INDEX idx_teacher_token(`teacher_token`),
 	INDEX idx_sub_teacher_token(`sub_teacher_token`),
 	INDEX idx_room(`room_token`, `sub_room_token`),
+	INDEX idx_school_year(`school_year`),
+	UNIQUE KEY uc_hkey (`h_key`),
 	CONSTRAINT uc_date_hour_teacher_class UNIQUE (`date`, `hour`, `teacher_token`, `class_token`)
-) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=0;
 
 CREATE TABLE `#__js_tmp_schedules` (
 	`id`        		INT(11)     NOT NULL AUTO_INCREMENT,
@@ -57,8 +61,11 @@ CREATE TABLE `#__js_tmp_schedules` (
 	`room_long`			VARCHAR(100),
 	`sub_room_token`	VARCHAR(10),
 	`sub_room_long`		VARCHAR(100),
+	`h_key` CHAR(32) NOT NULL,
+	`school_year` VARCHAR(9) NOT NULL,
+	INDEX idx_tmp_hkey (`h_key`),
 	PRIMARY KEY (`id`)
-) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=0;
 
 -- daily infos
 CREATE TABLE `#__js_hints` (
@@ -71,7 +78,7 @@ CREATE TABLE `#__js_hints` (
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`),
 	CONSTRAINT uc_date UNIQUE (`date`)
-) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=0;
 
 -- daily infos
 CREATE TABLE `#__js_supervisions` (
@@ -94,7 +101,7 @@ CREATE TABLE `#__js_supervisions` (
 	`changed_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`, `published`)
-) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=0;
 
 CREATE VIEW `#__js_teachers` AS ( 
 	SELECT DISTINCT 
@@ -137,4 +144,4 @@ CREATE TABLE `#__js_imports` (
 	`created_at` 	    TIMESTAMP	NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
 	INDEX idx_date(`date`)
-) ENGINE=INNODB DEFAULT CHARSET=latin2 AUTO_INCREMENT=0;
+) ENGINE=INNODB DEFAULT DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=0;

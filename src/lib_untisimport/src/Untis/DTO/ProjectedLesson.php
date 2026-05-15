@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\DTO;
+
+use Lenne\UntisImport\Untis\Enum\WeekState;
+
+final readonly class ProjectedLesson
+{
+    public function __construct(
+        public ResolvedLesson $lesson,
+        public int $calendarWeek,
+        public WeekState $state,
+    ) {}
+
+    public function isActive(): bool
+    {
+        return $this->state === WeekState::Active;
+    }
+
+    public function isCancelled(): bool
+    {
+        return $this->state === WeekState::Cancelled;
+    }
+
+    public function isAdditionalLesson(): bool
+    {
+        return $this->lesson->rawLesson->untisLessonId === 0
+            && $this->state === WeekState::Active;
+    }
+
+    public function isRegularLesson(): bool
+    {
+        return $this->lesson->rawLesson->untisLessonId > 0;
+    }
+}

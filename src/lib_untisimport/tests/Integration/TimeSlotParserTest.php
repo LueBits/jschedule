@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Tests\Unit;
+
+use PHPUnit\Framework\TestCase;
+use Lenne\UntisImport\Infrastructure\TsvFileIterator;
+use Lenne\UntisImport\Untis\Parser\TimeSlotParser;
+use Lenne\UntisImport\Untis\DTO\TimeSlot;
+
+final class TimeSlotParserTest extends TestCase
+{
+    private TimeSlotParser $parser;
+
+    protected function setUp(): void
+    {
+        $this->parser = new TimeSlotParser();
+    }
+
+    public function testCanReadTeachersFromFixtureDirectory(): void
+    {
+        $fixtureDir = realpath(__DIR__ . '/../fixtures/basic');
+        $this->assertIsString($fixtureDir);
+
+        $iterator = new TsvFileIterator($fixtureDir . DIRECTORY_SEPARATOR . 'time.txt');
+
+        foreach ($iterator as $lineNumber => $line) {
+            $timeSlot = $this->parser->parseLine($line);
+        }
+    }
+}

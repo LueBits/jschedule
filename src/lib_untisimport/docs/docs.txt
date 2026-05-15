@@ -1,0 +1,112 @@
+## date.txt (Datumsbereich)
+enthält einen Datensatz für jede Woche, für die Stundenplandaten verfügbar sind.
+Felder:
+1 Char Kalenderwoche, z.B. 36
+2 Char Tag und Monat des Montags dieser Woche, z.B. 2.9.
+3 Date Vollständiges Datum des Montags in der Form JJJJMMTT, z.B. 20240902
+4 Char Schulwoche, z.B. 1
+
+Beispiel:
+36        2.9.        20240902        1
+
+## time.txt (Zeiten)
+enthält einen Datensatz für jede Unterrichtsstunde im Untis Zeitraster
+
+Felder:
+1 byte Nummer des Wochentags (Montag = 1, Sonntag = 7)
+2 byte Nummer der Stunde, z.B. 8
+3 byte Anzahl Unterrichtsstunden, z.B. 1
+4 Char Beginnzeit der Stunde (HHMM), z.B. 0755
+5 Char Endezeit der Stunde (HHMM), z.B. 0845
+
+Beispiel:
+1        1        8        0755        0845
+
+## class.txt (Klassennamen)
+enthält einen Datensatz für jede Klasse der Schule
+ 
+Felder:
+1 Char Kurzname der Klasse, z.B. 1a
+2 Char Langname der Klasse, z.B. „Klasse 1a“
+ 
+Beispiel:
+1a                        Klasse 1a
+
+## room.txt (Raumnamen)
+enthält einen Datensatz für jeden Raum der Schule
+ 
+Felder:
+1 Char Kurzname des Raums, z.B. R1a
+2 Char Langname des Raums, z.B. „Klassenraum 1a“
+ 
+Beispiel:
+R1a                Klassenraum 1a
+
+## teacher.txt (Lehrernamen)
+enthält einen Datensatz für jeden Lehrer der Schule
+ 
+Felder:
+1 Char Kurzname des Lehrers, z.B. New
+2 Char Langname des Lehrers, z.B. Newton
+3 Char Vorname des Lehrers, z.B. Isaac
+ 
+Beispiel:
+New                Newton                Isaac
+
+## lesson.txt (Stundenplandaten)
+enthält einen oder mehrere Datensätze für jede Stunde eines Unterrichts im ausgegebenen Zeitraum. Die Datensätze werden nach Lehrer, Wochentag und Stunde sortiert ausgegeben. Die Reihenfolge der Lehrer entspricht der Reihenfolge der Lehrer in den Untis Lehrerstammdaten.
+ 
+Felder:
+1 Char Kurzname des Lehrers, z.B. New
+2 byte Nummer des Wochentags (Montag = 1, Sonntag = 7)
+3 byte Nummer der Stunde, z.B. 3
+4 Char Kurzname des Fachs, z.B. Mat
+5 Char Kurzname des Raums, z.B. R2a
+6 int interne Untis Unterrichtsnummer (= 0, wenn diesem Unterricht kein regulärer Unterricht entspricht), z.B. 90
+7 byte Kennzeichen: derzeit nicht verwendet
+8 Char Kurzname der Klasse, z.B. 2a
+9 Char(53) Wochenkennzeichen: ein Zeichen für jede Kalenderwoche (das erste Zeichen steht für die erste Kalenderwoche, usw.)
+ -        für diese Woche wurden keine Daten ausgegeben
+ 0        in dieser Woche findet der Unterricht nicht statt
+ 1        in dieser Woche findet der Unterricht statt
+ x        in dieser Woche entfällt der Unterricht
+10 int - interne Untis Kopplungs(zeile)nummer
+ 
+Beispiel 1:
+New        1        3        Mat        R2a        90        0        2a
+—————————————————1101x1111111———
+ 
+Erklärung zum Beispiel 1: Der Lehrer New unterrichtet am Montag (= 1) in der dritten Stunde in der Klasse 2a das Fach Mat im Raum R2a. Es wurden die Unterrichtsdaten für 12 Wochen ausgegeben (1101x1111111). Die erste Woche ist die 36. Kalenderwoche. In der 38.Woche findet dieser Unterricht nicht statt. In der 40.Woche entfällt der Unterricht.
+ 
+Beispiel 2:
+Arist        1        4        SportM        Th2        73        0        1a
+—————————————————1111———————
+ 
+Arist        1        4        SportM        Th2        73        0        1b
+—————————————————1111———————
+ 
+Rub        1        4        SportK        Th1        73        0        1a
+—————————————————1111———————
+ 
+Rub        1        4        SportK        Th1        73        0        1b
+—————————————————1111———————
+ 
+Erklärung zum Beispiel 2: Am Montag in der vierten Stunde unterrichten die beiden Lehrer Arist und Rub in der Klasse 1a und 1b Sport. Die beiden Lehrer unterrichten unterschiedliche Fächer, die darauf hinweisen, dass Arist den Sportunterricht für die Mädchen und Rub den Sportunterricht für die Knaben unterrichtet.
+Der Unterricht wurde für 4 Wochen beginnend mit der 36.Woche ausgegeben.
+
+supervision.txt (Pausenaufsichten)
+enthält einen Datensatz für jede Pausenaufsicht im ausgegebenen Zeitraum. Es werden Sätze für den Basis-Pausenaufsichtsplan und für Pausenaufsichtsvertretungen ausgegeben.
+ 
+Felder:
+1        int        wenn Feld 6 = 0, dann Nummer des Wochentags (Montag = 1, Sonntag = 7), z.B. 1
+         wenn Feld 6 <> 0, dann das Datum (JJJJMMTT)
+2        byte        Nummer der Stunde, z.B. 3
+3        Char        Kurzname des Gangs, z.B. Gang1
+4        Char        Kurzname des Lehrers, z.B. New
+5        Char        wenn Feld 6 = 0, dann leer
+         wenn Feld 6 = 1, dann Kurzname des Vertretungslehrers, z.B. Gauss
+6        byte        0 für den Basis-Pausenaufsichtsplan
+         1 für eine Pausenaufsichtsvertretung
+         2 für einen Entfall der Pausenaufsicht
+		 
+		 

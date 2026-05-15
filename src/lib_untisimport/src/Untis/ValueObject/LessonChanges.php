@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\ValueObject;
+
+use Lenne\UntisImport\Untis\Enum\LessonChangeType;
+
+final readonly class LessonChanges
+{
+    public function __construct(
+        private int $flags = 0,
+    ) {}
+
+    public function has(
+        LessonChangeType $type,
+    ): bool {
+        return ($this->flags & $type->value) !== 0;
+    }
+
+    public function add(
+        LessonChangeType $type,
+    ): self {
+        return new self(
+            $this->flags | $type->value,
+        );
+    }
+
+    public function isEmpty(): bool
+    {
+        return $this->flags === 0;
+    }
+
+    public function toInt(): int
+    {
+        return $this->flags;
+    }
+}

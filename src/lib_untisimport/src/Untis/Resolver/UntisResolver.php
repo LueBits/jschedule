@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\Resolver;
+
+use Lenne\UntisImport\Untis\DTO\Lesson;
+use Lenne\UntisImport\Untis\DTO\Supervision;
+use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
+use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
+
+final readonly class UntisResolver
+{
+    public function __construct(
+        private LessonResolver $lessonResolver,
+        private SupervisionResolver $supervisionResolver,
+    ) {}
+
+    /**
+     * @return ResolvedLesson[]
+     */
+    public function resolveLessons(array $lessons): array
+    {
+        return array_map(
+            fn(Lesson $lesson) => $this->lessonResolver->resolve($lesson),
+            $lessons,
+        );
+    }
+
+    /**
+     * @return ResolvedSupervision[]
+     */
+    public function resolveSupervisions(array $lessons): array
+    {
+        return array_map(
+            fn(Supervision $supervision) => $this->supervisionResolver->resolve($supervision),
+            $lessons,
+        );
+    }
+}

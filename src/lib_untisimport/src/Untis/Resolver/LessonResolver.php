@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\Resolver;
+
+use Lenne\UntisImport\Untis\DTO\Lesson;
+use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
+use Lenne\UntisImport\Untis\Resolver\Exception\LessonResolutionException;
+use Lenne\UntisImport\Untis\Resolver\Lookup\SchoolClassLookup;
+use Lenne\UntisImport\Untis\Resolver\Lookup\RoomLookup;
+use Lenne\UntisImport\Untis\Resolver\Lookup\SubjectLookup;
+use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
+use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
+
+final readonly class LessonResolver
+{
+    public function __construct(
+        private TeacherLookup $teacherLookup,
+        private RoomLookup $roomLookup,
+        private SubjectLookup $subjectLookup,
+        private SchoolClassLookup $classLookup,
+        private TimeSlotLookup $timeSlotLookup,
+    ) {}
+
+    public function resolve(Lesson $lesson): ResolvedLesson
+    {
+        try {
+            $class = null;
+            $room = null;
+            $subject = null;
+            $teacher = null;
+            if ($lesson->classShortName) {
+                $class = $this->classLookup->get($lesson->classShortName);
+            }
+            if ($lesson->roomShortName) {
+                $room = $this->roomLookup->get($lesson->roomShortName);
+            }
+            if ($lesson->subjectShortName) {
+                $subject = $this->subjectLookup->get($lesson->subjectShortName);
+            }
+            if ($lesson->teacherShortName) {
+                $teacher = $this->teacherLookup->get($lesson->teacherShortName);
+            }
+            return new ResolvedLesson(
+                rawLesson: $lesson,
+
+                identity: new LessonIdentity(
+                    untisLessonId: $lesson->untisLessonId,
+                    weekday: $lesson->weekday,
+                    period: $lesson->period,
+                    classShortName: $lesson->classShortName,
+                ),
+
+                teacher: $teacher,
+                room: $room,
+                subject: $subject,
+                class: $class,
+
+                timeSlot: $this->timeSlotLookup->get(
+                    $lesson->weekday,
+                    $lesson->period,
+                ),
+            );
+        } catch (\Exception $e) {
+            throw new LessonResolutionException(
+                message: $e->getMessage(),
+                code: $e->getCode(),
+                previous: $e,
+                context: [$lesson]
+            );
+        }
+    }
+}

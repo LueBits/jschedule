@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\Resolver\Lookup;
+
+use Lenne\UntisImport\Untis\DTO\Subject;
+use Lenne\UntisImport\Untis\Resolver\Exception\UnknownReferenceException;
+
+final class SubjectLookup
+{
+    /** @var array<string, Subject> */
+    private array $subjects = [];
+
+    /**
+     * @param iterable<Subject> $subjects
+     */
+    public function __construct(iterable $subjects)
+    {
+        foreach ($subjects as $subject) {
+            $this->subjects[$subject->shortName] = $subject;
+        }
+    }
+
+    public function get(string $shortName): Subject
+    {
+        return $this->subjects[$shortName]
+            ?? throw UnknownReferenceException::subject($shortName);
+    }
+}

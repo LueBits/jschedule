@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\Resolver\Lookup;
+
+use Lenne\UntisImport\Untis\DTO\Room;
+use Lenne\UntisImport\Untis\Resolver\Exception\UnknownReferenceException;
+
+final class RoomLookup
+{
+    /** @var array<string, Room> */
+    private array $rooms = [];
+
+    /**
+     * @param iterable<Room> $rooms
+     */
+    public function __construct(iterable $rooms)
+    {
+        foreach ($rooms as $room) {
+            $this->rooms[$room->shortName] = $room;
+        }
+    }
+
+    public function get(string $shortName): Room
+    {
+        return $this->rooms[$shortName]
+            ?? throw UnknownReferenceException::room($shortName);
+    }
+}

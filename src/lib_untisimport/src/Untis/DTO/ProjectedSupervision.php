@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Untis\DTO;
+
+use DateTimeImmutable;
+use Lenne\UntisImport\Untis\Enum\SubstitutionType;
+
+final readonly class ProjectedSupervision
+{
+    public function __construct(
+        public DateTimeImmutable $date,
+        public SubstitutionType $type,
+        public ResolvedSupervision $supervision,
+    ) {}
+}

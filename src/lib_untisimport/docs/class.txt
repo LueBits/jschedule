@@ -1,0 +1,9 @@
+class.txt (Klassennamen)
+enthält einen Datensatz für jede Klasse der Schule
+ 
+Felder:
+1 Char Kurzname der Klasse, z.B. 1a
+2 Char Langname der Klasse, z.B. „Klasse 1a“
+ 
+Beispiel:
+1a                        Klasse 1a

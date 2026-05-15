@@ -1,0 +1,15 @@
+supervision.txt (Pausenaufsichten)
+enthält einen Datensatz für jede Pausenaufsicht im ausgegebenen Zeitraum. Es werden Sätze für den Basis-Pausenaufsichtsplan und für Pausenaufsichtsvertretungen ausgegeben.
+ 
+Felder:
+1        int        wenn Feld 6 = 0, dann Nummer des Wochentags (Montag = 1, Sonntag = 7), z.B. 1
+         wenn Feld 6 <> 0, dann das Datum (JJJJMMTT)
+2        byte        Nummer der Stunde, z.B. 3
+3        Char        Kurzname des Gangs, z.B. Gang1
+4        Char        Kurzname des Lehrers, z.B. New
+5        Char        wenn Feld 6 = 0, dann leer
+         wenn Feld 6 = 1, dann Kurzname des Vertretungslehrers, z.B. Gauss
+6        byte        0 für den Basis-Pausenaufsichtsplan
+         1 für eine Pausenaufsichtsvertretung
+         2 für einen Entfall der Pausenaufsicht
+		 

@@ -1,0 +1,9 @@
+room.txt (Raumnamen)
+enthält einen Datensatz für jeden Raum der Schule
+ 
+Felder:
+1 Char Kurzname des Raums, z.B. R1a
+2 Char Langname des Raums, z.B. „Klassenraum 1a“
+ 
+Beispiel:
+R1a                Klassenraum 1a

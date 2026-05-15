@@ -1,0 +1,11 @@
+date.txt (Datumsbereich)
+enthält einen Datensatz für jede Woche, für die Stundenplandaten verfügbar sind.
+ 
+Felder:
+1 Char Kalenderwoche, z.B. 36
+2 Char Tag und Monat des Montags dieser Woche, z.B. 2.9.
+3 Date Vollständiges Datum des Montags in der Form JJJJMMTT, z.B. 20240902
+4 Char Schulwoche, z.B. 1
+ 
+Beispiel:
+36        2.9.        20240902        1

@@ -118,7 +118,6 @@ class SchedulesModel extends ListModel
 
         // Filter by published state
         $published = $this->getState('filter.published');
-
         if (is_numeric($published)) {
             $query->where('published = ' . (int) $published);
         } elseif ($published === '') {
