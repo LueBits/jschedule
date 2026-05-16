@@ -6,9 +6,9 @@ namespace Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts;
 
 defined('_JEXEC') or die;
 
+use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportLog;
+
 interface ImportLogRepositoryInterface
 {
-    public function create(array $data): int;
-
-    public function existsByHash(string $hash): bool;
+    public function save(ImportLog $importLog): int;
 }
