@@ -11,16 +11,18 @@ use DateTimeImmutable;
 class ImportLog
 {
     public function __construct(
-        public readonly ?int               $id,
-        public readonly DateTimeImmutable  $startedAt,
-        public readonly ?DateTimeImmutable $endedAt,
-        public readonly string             $sourceFile,
-        public readonly ImportStatus       $status,
-        public readonly int                $entriesCount,
-        public readonly ?string            $createdBy,
-        public readonly string             $importHash = '',
+        public readonly ?int              $id,
+        public readonly DateTimeImmutable $startedAt,
+        public ?DateTimeImmutable         $endedAt,
+        public readonly string            $sourceFile,
+        public ImportStatus               $status,
+        public int                        $entriesCount,
+        public readonly ?string           $createdBy,
+        public readonly string            $importHash = ''
     ) {
-        $this->importHash = $this->computeHash();
+        if (!empty($importHash)) {
+            $this->importHash = $this->computeHash();
+        }
     }
 
     private function computeHash(): string
@@ -34,17 +36,17 @@ class ImportLog
         return substr(md5($raw), 0, 32); // md5 = 32 Zeichen, substr eigentlich unnötig
     }
 
-    public function withId(int $id): self
+    public  function withId(int $id): self
     {
         return new self(
             id: $id,
-            importHash: $this->importHash,
             startedAt: $this->startedAt,
             endedAt: $this->endedAt,
             sourceFile: $this->sourceFile,
             status: $this->status,
             entriesCount: $this->entriesCount,
             createdBy: $this->createdBy,
+            importHash: $this->importHash
         );
     }
 

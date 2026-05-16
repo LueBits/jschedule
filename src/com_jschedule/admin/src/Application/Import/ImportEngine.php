@@ -9,9 +9,11 @@ defined('_JEXEC') or die;
 use Lenne\UntisImport\UntisImport;
 use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportLog;
 use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportStatus;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\ImportMergeService;
+use Lenne\Component\JSchedule\Administrator\Domain\Import\MergeResult;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
 use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
 use Lenne\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
 use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
@@ -24,56 +26,88 @@ final class ImportEngine
         private MasterDataSynchronizer $masterDataSynchronizer,
         private LessonStageImporter $lessonStageImporter,
         private SupervisionStageImporter $supervisionStageImporter,
+        private LessonMergeService $lessonMergeService,
+        private SupervisionMergeService $supervisionMergeService,
         private ImportLogRepositoryInterface $logRepo,
     ) {}
 
     public function import(string $zipPath, int $year, int $calendarWeek): ImportResult
     {
-        // TODO: get active backend user from session
+        // TODO: user from current backend session
         $creator = '';
         $importLog = $this->createImportMetaData($zipPath, $creator);
-        $importId = $this->logRepo->save($importLog);
+        $id  = $this->logRepo->save($importLog);
+        $importLog = $importLog->withId($id);
 
-        $directory = $this->extractor->extract($zipPath);
+        // --- Extraktion & Parsing ---
+        try {
+            $directory = $this->extractor->extract($zipPath);
+            $untis     = UntisImport::fromDirectory($directory);
+            $lessonSubs = $untis->getLessonSubstitutions($calendarWeek, $year);
+            $superSubs  = $untis->getSupervisionSubstitutions($calendarWeek, $year);
+        } catch (\Throwable $e) {
+            $importLog->status = ImportStatus::FAILED;
+            $importLog->endedAt = new DateTimeImmutable();
+            $this->logRepo->save($importLog);
 
-        $untis = UntisImport::fromDirectory($directory);
+            return ImportResult::failure(
+                year: $year,
+                calendarWeek: $calendarWeek,
+                messages: ['ZIP konnte nicht verarbeitet werden: ' . $e->getMessage()],
+                logId: $id,
+            );
+        }
 
-        $lessonSubs = $untis->getLessonSubstitutions($calendarWeek, $year);
-        $superSubs  = $untis->getSupervisionSubstitutions($calendarWeek, $year);
+        $lessonSubstitutionsCount = count($lessonSubs);
+        $supervisionCount         = count($superSubs);
 
-        $lessonSubstitutionsCount= count($lessonSubs);
-        $supervisionCount= count($superSubs);
+        // --- Stammdaten & Stage ---
+        try {
+            $this->masterDataSynchronizer->sync($lessonSubs, $superSubs);
 
-        // 1. Stammdaten synchronisieren
-        $this->masterDataSynchronizer->sync(
-            $lessonSubs,
-            $superSubs,
-        );
+            $this->lessonStageImporter->import($lessonSubs, $importLog->importHash, $creator);
+            $this->supervisionStageImporter->import($superSubs, $importLog->importHash, $creator);
+        } catch (\Throwable $e) {
+            $importLog->status = ImportStatus::FAILED;
+            $importLog->endedAt = new DateTimeImmutable();
+            $this->logRepo->save($importLog);
 
-        // 2. Stage persistieren
-        $this->lessonStageImporter->import(
-            $lessonSubs,
-            $importLog->importHash,
-            $creator,
-        );
+            return ImportResult::failure(
+                year: $year,
+                calendarWeek: $calendarWeek,
+                messages: ['Staging fehlgeschlagen: ' . $e->getMessage()],
+                logId: $id,
+            );
+        }
 
-        $this->supervisionStageImporter->import(
-            $superSubs,
-            $importLog->importHash,
-            $creator,
-        );
+        // --- SQL Merge ---
+        try {
+            $lessonResult     = $this->lessonMergeService->merge($importLog->importHash);
+            $supervisionResult = $this->supervisionMergeService->merge($importLog->importHash);
+        } catch (\Throwable $e) {
+            $importLog->status = ImportStatus::FAILED;
+            $importLog->endedAt = new DateTimeImmutable();
+            $this->logRepo->save($importLog);
 
-        // 3. SQL Merge
-        $this->lessonMergeService->merge($importHash);
-        $this->supervisionMergeService->merge($importHash);
+            return ImportResult::failure(
+                year: $year,
+                calendarWeek: $calendarWeek,
+                messages: ['Merge fehlgeschlagen: ' . $e->getMessage()],
+                logId: $id,
+            );
+        }
+
+        $importLog->status = ImportStatus::SUCCESS;
+        $importLog->endedAt = new DateTimeImmutable();
+        $this->logRepo->save($importLog);
 
         return ImportResult::success(
             year: $year,
             calendarWeek: $calendarWeek,
             lessonSubstitutions: $lessonSubstitutionsCount,
             supervisionSubstitutions: $supervisionCount,
-            mergedEntries: count($merged),
-            logId: $logId,
+            mergedEntries: $lessonResult->total() + $supervisionResult->total(),
+            logId: $id,
         );
     }
 
