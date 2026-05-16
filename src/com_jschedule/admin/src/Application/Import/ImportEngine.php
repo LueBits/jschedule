@@ -30,15 +30,27 @@ final class ImportEngine
         $lessonSubs = $untis->getLessonSubstitutions($calendarWeek, $year);
         $superSubs  = $untis->getSupervisionSubstitutions($calendarWeek, $year);
 
-        $merged = $this->mergeService->merge($lessonSubs, $superSubs);
 
-        $this->scheduleRepo->save($merged);
-
-        $logId = $this->logRepo->logSuccess(
-            lessons: count($lessonSubs),
-            supervisions: count($superSubs),
-            merged: count($merged),
+        // 1. Stammdaten synchronisieren
+        $this->masterDataSynchronizer->sync(
+            $lessonSubs,
+            $superSubs,
         );
+
+        // 2. Stage persistieren
+        $this->lessonStageImporter->import(
+            $importHash,
+            $lessonSubs,
+        );
+
+        $this->supervisionStageImporter->import(
+            $importHash,
+            $superSubs,
+        );
+
+        // 3. SQL Merge
+        $this->lessonMergeService->merge($importHash);
+        $this->supervisionMergeService->merge($importHash);
 
         return ImportResult::success(
             year: $year,
