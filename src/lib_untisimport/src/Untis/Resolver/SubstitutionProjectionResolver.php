@@ -19,6 +19,7 @@ final readonly class SubstitutionProjectionResolver
         int $calendarWeek,
     ): ResolvedSubstitution {
         $lesson = $changes->projectedLesson->lesson;
+        $identity = $lesson->identity;
 
         $reference = $changes->referenceLesson;
 
@@ -30,6 +31,7 @@ final readonly class SubstitutionProjectionResolver
 
         return new ResolvedSubstitution(
             date: $date,
+            identity: $identity,
 
             changes: $changes->changes,
 

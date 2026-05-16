@@ -1,8 +1,5 @@
-DROP VIEW IF EXISTS `#__js_teachers`;
-DROP VIEW IF EXISTS `#__js_sub_teachers`;
-DROP VIEW IF EXISTS `#__js_rooms`;
-DROP TABLE IF EXISTS `#__js_schedules`;
-DROP TABLE IF EXISTS `#__js_tmp_schedules`;
-DROP TABLE IF EXISTS `#__js_hints`;
-DROP TABLE IF EXISTS `#__js_supervisions`;
-DROP TABLE IF EXISTS `#__js_imports`;
+DROP TABLE IF EXISTS `#__jschedule_schedule_entries`;
+DROP TABLE IF EXISTS `#__jschedule_supervision_entries`;
+DROP TABLE IF EXISTS `#__jschedule_daily_hints`;
+DROP TABLE IF EXISTS `#__jschedule_import_log`;
+DROP TABLE IF EXISTS `#__jschedule_teachers`;

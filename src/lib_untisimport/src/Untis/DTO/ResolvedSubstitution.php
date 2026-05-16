@@ -12,6 +12,7 @@ final readonly class ResolvedSubstitution
 {
     public function __construct(
         public DateTimeImmutable $date,
+        public LessonIdentity $identity,
 
         public LessonChanges $changes,
 

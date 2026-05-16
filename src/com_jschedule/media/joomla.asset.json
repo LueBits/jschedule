@@ -60,7 +60,7 @@
       "attributes": {
         "defer": true
       },
-      "version": "2.1.0-93-import-spalten-anpassen.1"
+      "version": "2.1.0-58-untis-import-auf-joomla-6-umstellen.1"
     },
     {
       "name": "jschedule",
@@ -69,13 +69,13 @@
       "dependencies": [
         "jschedule.custom"
       ],
-      "version": "2.1.0-93-import-spalten-anpassen.1"
+      "version": "2.1.0-58-untis-import-auf-joomla-6-umstellen.1"
     },
     {
       "name": "jschedule.custom",
       "type": "style",
       "uri": "com_jschedule/custom.css",
-      "version": "2.1.0-93-import-spalten-anpassen.1"
+      "version": "2.1.0-58-untis-import-auf-joomla-6-umstellen.1"
     },
     {
       "name": "jschedule",

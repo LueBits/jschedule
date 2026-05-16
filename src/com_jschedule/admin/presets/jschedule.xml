@@ -1,7 +1,0 @@
-<?xml version="1.0"?>
-<menu xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns="urn:joomla.org" xsi:schemaLocation="urn:joomla.org menu.xsd">
-    <menuitem title="COM_JSCHEDULE_SCHEDULES_MENU" type="heading" icon="calendar" dashboard="example">
-        <menuitem title="COM_JSCHEDULE_SCHEDULES_MENU" type="component" element="jschedule" link="index.php?option=com_jschedule&amp;view=schedules" />
-    </menuitem>
-</menu>

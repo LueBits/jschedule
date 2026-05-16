@@ -10,6 +10,7 @@ use Lenne\UntisImport\Untis\Enum\Weekday;
 use Lenne\UntisImport\Untis\Resolver\Lookup\CorridorLookup;
 use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
 use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use Lenne\UntisImport\Untis\ValueObject\SupervisionIdentity;
 
 final readonly class SupervisionResolver
 {
@@ -30,7 +31,17 @@ final readonly class SupervisionResolver
             );
         }
 
+        $identity = new SupervisionIdentity(
+            $supervision->corridorShortName,
+            $supervision->period,
+            $supervision->teacherShortName,
+            $supervision->type,
+            $supervision->weekday,
+            $supervision->date
+        );
+        
         return new ResolvedSupervision(
+            identity: $identity,
             rawSupervision: $supervision,
 
             teacher: $supervision->teacherShortName !== ''
