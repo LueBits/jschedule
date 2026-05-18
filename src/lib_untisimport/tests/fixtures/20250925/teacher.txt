@@ -1,0 +1,74 @@
+AppAnd	Appelt		Andrea
+AssLis	Asshauer		Lisa-Marie
+Ausfall	Ausfall		
+BahMar	Bahrke		Maria
+BecKer	Becker		Kerstin
+BenNic	Bendzko		Nicola
+BerAxe	Berndt		Axel
+BorSus	Bork		Susanne
+BraUta	Brandner		Uta
+BöhKat	Böhne		Katharina
+DahCat	Dahms		Catharina
+DudTho	Duda		Thomas
+Entfall			
+FS	Fachseminar GEO		
+FecJen	Fechner		Jenny
+FehLau	Fehlau		Laureen
+FinSin	Finck		Sina
+FriEva	Fritzsche		Eva
+FriKat	Friesz		Katrin
+FucMar	Fuchs		Maren
+GliJen	Glinkowski		Jens
+GraDag	Graefe		Dagmar
+HeeAle	Heep		
+HeuJea	Heuschneider		Jeanette
+HilTin	Hillmann		Tina
+JanTho	Jandt		Thomas
+KanDan	Kanski		Dan
+KeiSab	Keilhold		Sabine
+KirFab	Kirchenberger		Fabian
+KleIna	Kleebaum		Ina
+KreAnk	KreuzbergerAnke		Anke
+KreAnn	KreuzbergerAnna		Anna
+KroAri	Krone		Ariane
+KöhUlr	Köhler		Ulrike
+LAKPreibisch	Preibisch		
+LauMai	Lauritsen		Maike
+LauPia	Lauermann		Pia
+LehGab	Lehmann		Gaby
+LütWan	Lütke		Wanda
+MarAnd	Marks		Andrea
+MerMar	Merten		Marie
+MeySah	Meyer		Sarah
+MolEmi	Moltmann		Emily
+MorBen	Morawe		Benita
+MücWie	Müchler		Wiebke
+OhlJan	Ohlert		Jana
+PfeKat	Pfefferkorn		Katharina
+PinCla	Pingel		Claudia
+ProSte	Probst		Stefan
+ReiChr	Reinke		Christian
+RoßAnd	Roßland		Andrea
+RusBjö	Rusch		Björn
+SelFlo	Selbiger		Florian
+SimBia	Simon-Gaffrey		Bianka
+SobAxe	Sobottke		Axel
+SteFlo	Stephan		Florian
+SteJul	Steinhoff		Julia
+StoDar	Storm		Darja
+TamTil	Tamberg		Til
+UlrHei	Ulrich		Heike
+UngDor	Unger		Dorothé
+WebMar	Weber		Martin
+WegPet	Weggässer		Petra
+WelIne	Welder		Ines
+WicCar	Wichmann		Carolin
+WieHen	Wiencek		Hendrik
+WilKat	Wilke		Katrin
+WojReb	Wojciechowski		Rebecca
+WosAst	Woske		Astrid
+offen	noch offen		
+ssa	Aufgaben in der Cloud		
+ssa2	Aufgaben erhalten		
+verl1	Wurde schon unterrichtet		
+verl2	Wird im 2. Block unterrichtet		

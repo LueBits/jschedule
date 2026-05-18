@@ -1,0 +1,435 @@
+AL	WAT	
+AL081	WAT	
+AL082	WAT	
+AL083	WAT	
+AL084	WAT	
+AL085	WAT	
+AL091	WAT	
+AL092	WAT	
+AL093	WAT	
+AL094	WAT	
+AL095	WAT	
+AL101	WAT	
+AL102	WAT	
+AL103	WAT	
+AL104	WAT	
+AL105	WAT	
+Abminderung		
+BI	Biologie	
+BI071	Biologie	
+BI072	Biologie	
+BI073	Biologie	
+BI074	Biologie	
+BI075	Biologie	
+BI081	Biologie	
+BI082	Biologie	
+BI083	Biologie	
+BI084	Biologie	
+BI085	Biologie	
+BI091	Biologie	
+BI092	Biologie	
+BI093	Biologie	
+BI094	Biologie	
+BI095	Biologie	
+BI101	Biologie	
+BI102	Biologie	
+BI103	Biologie	
+BI104	Biologie	
+BI105	Biologie	
+BI11GK	Biologie	
+BI11LK	Biologie	
+BI12GK	Biologie	
+BI12LK	Biologie	
+BI13GK	Biologie	
+BI13LK	Biologie	
+CH	Chemie	
+CH071	Chemie	
+CH072	Chemie	
+CH073	Chemie	
+CH074	Chemie	
+CH075	Chemie	
+CH081	Chemie	
+CH082	Chemie	
+CH083	Chemie	
+CH084	Chemie	
+CH085	Chemie	
+CH091	Chemie	
+CH092	Chemie	
+CH093	Chemie	
+CH094	Chemie	
+CH095	Chemie	
+CH101	Chemie	
+CH102	Chemie	
+CH103	Chemie	
+CH104	Chemie	
+CH105	Chemie	
+CH11GK	Chemie	
+CH12GK	Chemie	
+CH13GK	Chemie	
+DAZ	Deutsch als Zweitsprache	
+DE	Deutsch	
+DE071	Deutsch	
+DE072	Deutsch	
+DE073	Deutsch	
+DE074	Deutsch	
+DE075	Deutsch	
+DE081	Deutsch	
+DE082	Deutsch	
+DE083	Deutsch	
+DE084	Deutsch	
+DE085	Deutsch	
+DE091	Deutsch	
+DE092	Deutsch	
+DE093	Deutsch	
+DE094	Deutsch	
+DE095	Deutsch	
+DE101	Deutsch	
+DE102	Deutsch	
+DE103	Deutsch	
+DE104	Deutsch	
+DE105	Deutsch	
+DE11aLK	Deutsch	
+DE11bGK	Deutsch	
+DE12LK	Deutsch	
+DE12aGK	Deutsch	
+DE12cGK	Deutsch	
+DE13aGK	Deutsch	
+DE13bLK	Deutsch	
+DE13cGK	Deutsch	
+DS	Darstellendes Spiel	
+DS11GK	Darstellendes Spiel	
+DS12GK	Darstellendes Spiel	
+DS13GK	Darstellendes Spiel	
+EG	GeWi	
+EG071	GeWi	
+EG072	GeWi	
+EG073	GeWi	
+EG074	GeWi	
+EG075	GeWi	
+EG081	GeWi	
+EG082	GeWi	
+EG083	GeWi	
+EG084	GeWi	
+EG085	GeWi	
+EK	Geographie	
+EK091	Geografie	
+EK092	Geografie	
+EK093	Geografie	
+EK094	Geografie	
+EK095	Geografie	
+EK101	Geografie	
+EK102	Geografie	
+EK103	Geografie	
+EK104	Geografie	
+EK105	Geografie	
+EK11GK	Geografie	
+EK11LK	Geografie	
+EK12GK	Geografie	
+EK12LK	Geografie	
+EK13LK	Geografie	
+EN	Englisch	
+EN071	Englisch	
+EN072	Englisch	
+EN073	Englisch	
+EN074	Englisch	
+EN075	Englisch	
+EN081	Englisch	
+EN082	Englisch	
+EN083	Englisch	
+EN084	Englisch	
+EN085	Englisch	
+EN091	Englisch	
+EN092	Englisch	
+EN093	Englisch	
+EN094	Englisch	
+EN095	Englisch	
+EN101	Englisch	
+EN102	Englisch	
+EN103	Englisch	
+EN104	Englisch	
+EN105	Englisch	
+EN11aGK	Englisch	
+EN11bLK	Englisch	
+EN12aGK	Englisch	
+EN12bGK	Englisch	
+EN12cLK	Englisch	
+EN13aGK	Englisch	
+EN13bGK	Englisch	
+EN13cLK	Englisch	
+EVA	EVA	
+FK	Fakultativer Kurs	
+FK Musik		
+FK Spiele		
+FR	Französisch	
+FR11GK1	Französisch	
+FR11GK2	Französisch	
+FR12GK1	Französisch	
+FR12GK2	Französisch	
+FR13GK1	Französisch	
+FR13GK2	Französisch	
+FR13GK3	Französisch	
+FS	Fachseminar	
+FÖ	Förderunterricht	
+GE	Geschichte	
+GE091	Geschichte	
+GE092	Geschichte	
+GE093	Geschichte	
+GE094	Geschichte	
+GE095	Geschichte	
+GE101	Geschichte	
+GE102	Geschichte	
+GE103	Geschichte	
+GE104	Geschichte	
+GE105	Geschichte	
+GE11aGK	Geschichte	
+GE11bGK	Geschichte	
+GE12GK1	Geschichte	
+GE12GK2	Geschichte	
+GE12bGK	Geschichte	
+GE13aGK	Geschichte	
+GE13bGK	Geschichte	
+GE13cGK	Geschichte	
+GTF	Ganztagsförderung	
+IF	Informatik	
+IF11GK	Informatik	
+IF12GK	Informatik	
+IF13GK	Informatik	
+IF13LK	Informatik	
+KL	Klassenleitungsstunde	
+KU	Kunst	
+KU071	Kunst	
+KU072	Kunst	
+KU073	Kunst	
+KU074	Kunst	
+KU075	Kunst	
+KU081	Kunst	
+KU082	Kunst	
+KU083	Kunst	
+KU084	Kunst	
+KU085	Kunst	
+KU091	Kunst	
+KU092	Kunst	
+KU093	Kunst	
+KU094	Kunst	
+KU095	Kunst	
+KU101	Kunst	
+KU102	Kunst	
+KU103	Kunst	
+KU104	Kunst	
+KU105	Kunst	
+KU11GK1	Kunst	
+KU11GK2	Kunst	
+KU12GK	Kunst	
+KU12LK	Kunst	
+KU13GK	Kunst	
+KU13LK	Kunst	
+LE	LER	
+LE071	LER	
+LE072	LER	
+LE073	LER	
+LE074	LER	
+LE075	LER	
+LE081	LER	
+LE082	LER	
+LE083	LER	
+LE084	LER	
+LE085	LER	
+LE091	LER	
+LE092	LER	
+LE093	LER	
+LE094	LER	
+LE095	LER	
+LE101	LER	
+LE102	LER	
+LE103	LER	
+LE104	LER	
+LE105	LER	
+LRS	LRS	
+MA	Mathematik	
+MA071	Mathematik	
+MA072	Mathematik	
+MA073	Mathematik	
+MA074	Mathematik	
+MA075	Mathematik	
+MA081	Mathematik	
+MA082	Mathematik	
+MA083	Mathematik	
+MA084	Mathematik	
+MA085	Mathematik	
+MA091	Mathematik	
+MA092	Mathematik	
+MA093	Mathematik	
+MA094	Mathematik	
+MA095	Mathematik	
+MA101	Mathematik	
+MA102	Mathematik	
+MA103	Mathematik	
+MA104	Mathematik	
+MA105	Mathematik	
+MA11aGK	Mathematik	
+MA11bGK	Mathematik	
+MA12aLK	Mathematik	
+MA12bGK	Mathematik	
+MA12cGK	Mathematik	
+MA13aLK	Mathematik	
+MA13bGK	Mathematik	
+MA13cGK	Mathematik	
+MU	Musik	
+MU071	Musik	
+MU072	Musik	
+MU073	Musik	
+MU074	Musik	
+MU075	Musik	
+MU081	Musik	
+MU082	Musik	
+MU083	Musik	
+MU084	Musik	
+MU085	Musik	
+MU091	Musik	
+MU092	Musik	
+MU093	Musik	
+MU094	Musik	
+MU095	Musik	
+MU101	Musik	
+MU102	Musik	
+MU103	Musik	
+MU104	Musik	
+MU105	Musik	
+MU11GK	Musik	
+MU12GK	Musik	
+MU13GK	Musik	
+NW	Naturwissenschaften	
+PB	Politische Bildung	
+PB091	Politische Bildung	
+PB092	Politische Bildung	
+PB093	Politische Bildung	
+PB094	Politische Bildung	
+PB095	Politische Bildung	
+PB101	Politische Bildung	
+PB102	Politische Bildung	
+PB103	Politische Bildung	
+PB104	Politische Bildung	
+PB105	Politische Bildung	
+PB13GK	Politische Bildung	
+PH	Physik	
+PH071	Physik	
+PH072	Physik	
+PH073	Physik	
+PH074	Physik	
+PH075	Physik	
+PH081	Physik	
+PH082	Physik	
+PH083	Physik	
+PH084	Physik	
+PH085	Physik	
+PH091	Physik	
+PH092	Physik	
+PH093	Physik	
+PH094	Physik	
+PH095	Physik	
+PH101	Physik	
+PH102	Physik	
+PH103	Physik	
+PH104	Physik	
+PH105	Physik	
+PH11GK	Physik	
+PH12GK	Physik	
+PH13GK	Physik	
+RL	Recht	
+RL11GK	Recht	
+RL12GK	Recht	
+RL13GK	Recht	
+RU	Russisch	
+RU11GK	Russisch	
+RU12GK	Russisch	
+RU13GK	Russisch	
+SF	Schülerfirma	
+SG	Steuergruppe	
+SK	Seminarkurs	
+SK12BI	Seminarkurs Biologie	
+SK12EK	Seminarkurs Geografie	
+SK12SF	Seminarkurs Schülerfirma	
+SK13BI	Seminarkurs Biologie	
+SK13EK	Seminarkurs Geografie	
+SK13SF	Seminarkurs Schülerfirma	
+SL	Schulleitung	
+SM	SoPä	
+SP	Sport	
+SP071	Sport	
+SP072	Sport	
+SP073	Sport	
+SP074	Sport	
+SP075	Sport	
+SP081	Sport	
+SP082	Sport	
+SP083	Sport	
+SP084	Sport	
+SP085	Sport	
+SP091	Sport	
+SP092	Sport	
+SP093	Sport	
+SP094	Sport	
+SP095	Sport	
+SP101	Sport	
+SP102	Sport	
+SP103	Sport	
+SP104	Sport	
+SP105	Sport	
+SP11GT	Sport	
+SP11LA	Sport	
+SP11SW	Sport	
+SP11TU	Sport	
+SP11VB	Sport	
+SP1213GK1	Sport	
+SP1213GK2	Sport	
+SP1213GK3	Sport	
+SP1213GK4	Sport	
+SP1213GK5	Sport	
+SP1213GK6	Sport	
+SP1213GK7	Sport	
+SP1213GK8	Sport	
+SPTH	Sporttheorie	
+SPTH11	Sporttheorie	
+SPTH12	Sporttheorie	
+SPTH13	Sporttheorie	
+Studienseminar	Studienseminar	
+TR	Trainingsraum	
+Uni	Studium	
+VR	Vertretungsreserve	
+WP1 07AL	W7 AL	
+WP1 07DAZ	W7 DAZ	
+WP1 07FR	W7 FR	
+WP1 07IF	W7 IF	
+WP1 07NW1	W7 NW	
+WP1 07NW2	W7 NW	
+WP1 07RU	W7 RU	
+WP1 08AL	W7 AL	
+WP1 08FR1	W7 FR	
+WP1 08FR2	W7 FR	
+WP1 08IF	W7 IF	
+WP1 08NW	W7 NW	
+WP1 08RU	W7 RU	
+WP1 09AL	W7 AL	
+WP1 09FR1	W7 FR	
+WP1 09FR2	W7 FR	
+WP1 09IF	W7 IF	
+WP1 09NW	W7 NW	
+WP1 09RU	W7 RU	
+WP1 10AL	W7 AL	
+WP1 10FR1	W7 FR	
+WP1 10FR2	W7 FR	
+WP1 10IF	W7 IF	
+WP1 10NW1	W7 NW	
+WP1 10NW2	W7 NW	
+WP1 10RU	W7 RU	
+WP2 09AL	W9 AL	
+WP2 09IF	W9 IF	
+WP2 09KU	W9 KU	
+WP2 09NW	W9 NW	
+WP2 09SP	W9 SP	
+WP2 10AL	W9 AL	
+WP2 10IF1	W9 IF	
+WP2 10IF2	W9 IF	
+WP2 10KU	W9 KU	
+WP2 10NW1	W9 NW	
+WP2 10NW2	W9 NW	

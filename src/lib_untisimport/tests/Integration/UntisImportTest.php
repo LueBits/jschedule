@@ -17,11 +17,10 @@ final class UntisImportTest extends TestCase
         $this->assertIsString($fixtureDir);
 
         $untis = UntisImport::fromDirectory($fixtureDir);
-        $lessons = $untis->getLessonSubstitutions(34, 2024);
-var_dump($untis);
-die;
+        $lessons = $untis->getLessonSubstitutions(year: 2022, calendarWeek: 34);
+
         $this->assertIsArray($lessons);
-        $this->assertCount(1679, $lessons);
+        $this->assertCount(1712, $lessons);
         $this->assertInstanceOf(ResolvedSubstitution::class, $lessons[0]);
 
         $firstLesson = $lessons[0];
@@ -43,5 +42,25 @@ die;
         $this->assertIsArray($supervisions);
         $this->assertNotEmpty($supervisions);
         $this->assertInstanceOf(ProjectedSupervision::class, $supervisions[0]);
+    }
+
+    public function testCanResolveLessonsFrom20250925Directory(): void
+    {
+        $fixtureDir = realpath(__DIR__ . '/../fixtures/20250925');
+        $this->assertIsString($fixtureDir);
+
+        $untis = UntisImport::fromDirectory($fixtureDir);
+        $lessons = $untis->getLessonSubstitutions();
+
+        $this->assertIsArray($lessons);
+        $this->assertCount(1056, $lessons);
+        $this->assertInstanceOf(ResolvedSubstitution::class, $lessons[0]);
+
+        $firstLesson = $lessons[0];
+
+        $this->assertSame('AppAnd', $firstLesson->substituteTeacher->shortName);
+        $this->assertSame('KL', $firstLesson->substituteSubject->shortName);
+        $this->assertSame('1.13', $firstLesson->substituteRoom->shortName);
+        $this->assertSame('08_3', $firstLesson->class->shortName);
     }
 }

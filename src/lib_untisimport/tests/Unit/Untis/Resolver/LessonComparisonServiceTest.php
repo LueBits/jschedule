@@ -131,7 +131,7 @@ final class LessonComparisonServiceTest extends TestCase
         string $teacherShortName = 'T1',
         string $roomShortName = 'R1',
         string $subjectShortName = 'S1',
-        int $untisLessonId = 1,
+        int $untisLessonId = 42,
         string $classShortName = '1A',
     ): ResolvedLesson {
         $rawLesson = new Lesson(
