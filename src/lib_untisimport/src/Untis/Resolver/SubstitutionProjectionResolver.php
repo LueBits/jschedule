@@ -18,15 +18,15 @@ final readonly class SubstitutionProjectionResolver
         int $year,
         int $calendarWeek,
     ): ResolvedSubstitution {
-        $lesson = $changes->projectedLesson->lesson;
-        $identity = $lesson->identity;
+        $lesson = $changes->lesson?->lesson;
 
-        $reference = $changes->referenceLesson;
+        $reference = $changes->referenceLesson->lesson;
+        $identity = $reference->identity;
 
         $date = $this->dateResolver->resolve(
             year: $year,
             calendarWeek: $calendarWeek,
-            weekday: $lesson->timeSlot->weekday,
+            weekday: $reference->timeSlot->weekday,
         );
 
         return new ResolvedSubstitution(
@@ -35,18 +35,18 @@ final readonly class SubstitutionProjectionResolver
 
             changes: $changes->changes,
 
-            timeSlot: $lesson->timeSlot,
+            timeSlot: $reference->timeSlot,
 
-            class: $lesson->class,
+            class: $reference->class,
 
-            teacher: $reference?->teacher,
-            substituteTeacher: $lesson->teacher,
+            teacher: $reference->teacher,
+            substituteTeacher: $lesson?->teacher,
 
-            subject: $reference?->subject,
-            substituteSubject: $lesson->subject,
+            subject: $reference->subject,
+            substituteSubject: $lesson?->subject,
 
-            room: $reference?->room,
-            substituteRoom: $lesson->room,
+            room: $reference->room,
+            substituteRoom: $lesson?->room,
         );
     }
 }

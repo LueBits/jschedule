@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Resolver;
 
+use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
+use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
 use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
 
 final readonly class SubstitutionResolver
@@ -15,6 +17,7 @@ final readonly class SubstitutionResolver
     ) {}
 
     /**
+     * @param ResolvedLesson[] $resolvedLessons
      * @return ResolvedSubstitution[]
      */
     public function resolve(
@@ -27,29 +30,24 @@ final readonly class SubstitutionResolver
             ? $resolvedLessons
             : iterator_to_array($resolvedLessons);
 
-        $projectedLessons =
+        $projectedLessons = array_filter(
             array_map(
                 fn($lesson) => $this->weekLessonProjector->project($lesson, $calendarWeek),
                 $lessons,
-            );
+            )
+        );
 
         $builder = new RegularLessonIndexBuilder();
-        $regularIndex = $builder->build(
-            $resolvedLessons,
-            $calendarWeek,
-        );
+        $regularIndex = $builder->build($projectedLessons);
+        $cancelledLessons = $this->getCancalled($projectedLessons);
 
         $substitutions = [];
 
-        foreach ($projectedLessons as $projectedLesson) {
-            if ($projectedLesson === null) {
-                continue;
-            }
-            
+        foreach ($cancelledLessons as $cancelledLesson) {
             $changes = $this
                 ->comparisonService
                 ->detectChanges(
-                    $projectedLesson,
+                    $cancelledLesson,
                     $regularIndex,
                 );
 
@@ -67,5 +65,25 @@ final readonly class SubstitutionResolver
         }
 
         return $substitutions;
+    }
+
+    /**
+     * @param ProjectedLesson[] &$lessons
+     * @return ProjectedLesson[]
+     */
+    private function getCancalled(array &$lessons): array
+    {
+        $result = [];
+        foreach ($lessons as $lesson) {
+            if ($lesson === null) {
+                continue;
+            }
+
+            if ($lesson->isCancelled()) {
+                $result[] = $lesson;
+            }
+        }
+
+        return $result;
     }
 }

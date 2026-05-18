@@ -25,9 +25,4 @@ final readonly class Lesson
   {
     return $this->untisLessonId > 0;
   }
-
-  public function isSubstitution(): bool
-  {
-    return $this->untisLessonId === 0;
-  }
 }

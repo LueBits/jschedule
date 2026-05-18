@@ -16,15 +16,15 @@ final class TeacherParser
 
         $columns = explode("\t", $line);
 
-        if (count($columns) < 3) {
+        if (count($columns) < 4) {
             throw new \InvalidArgumentException(
                 'Teacher line must contain at least 3 tab separated columns.'
             );
         }
 
         $short = trim($columns[0]);
-        $first = trim($columns[1]);
-        $last = trim($columns[2]);
+        $last = trim($columns[1]);
+        $first = trim($columns[3]);
 
         if ($short === '') {
             throw new \InvalidArgumentException('Short name cannot be empty.');

@@ -43,7 +43,7 @@ final class LessonComparisonServiceTest extends TestCase
 
         $result = $this->service->detectChanges(
             $lesson,
-            $this->createRegularLessonIndex($reference),
+            $this->createRegularLessonIndex($lesson),
         );
 
         $this->assertNull($result);
@@ -60,13 +60,12 @@ final class LessonComparisonServiceTest extends TestCase
 
         $result = $this->service->detectChanges(
             $lesson,
-            $this->createRegularLessonIndex($reference),
+            new RegularLessonIndex([]),
         );
 
         $this->assertInstanceOf(DetectedLessonChanges::class, $result);
-        $this->assertSame($reference, $result->referenceLesson);
+        $this->assertSame($lesson, $result->referenceLesson);
         $this->assertTrue($result->changes->has(LessonChangeType::Cancelled));
-        $this->assertFalse($result->changes->has(LessonChangeType::Added));
     }
 
     public function testDetectChangesDetectsAddedLessonWhenNoReference(): void
@@ -89,8 +88,8 @@ final class LessonComparisonServiceTest extends TestCase
         );
 
         $this->assertInstanceOf(DetectedLessonChanges::class, $result);
-        $this->assertNull($result->referenceLesson);
-        $this->assertTrue($result->changes->has(LessonChangeType::Added));
+        $this->assertNull($result->lesson);
+        $this->assertTrue($result->changes->has(LessonChangeType::Cancelled));
     }
 
     public function testDetectChangesDetectsTeacherRoomAndSubjectChanges(): void
@@ -116,7 +115,13 @@ final class LessonComparisonServiceTest extends TestCase
 
         $result = $this->service->detectChanges(
             $lesson,
-            $this->createRegularLessonIndex($reference),
+            $this->createRegularLessonIndex(
+                new ProjectedLesson(
+                    $reference,
+                    calendarWeek: 1,
+                    state: WeekState::Active,
+                )
+            ),
         );
 
         $this->assertInstanceOf(DetectedLessonChanges::class, $result);
@@ -167,10 +172,10 @@ final class LessonComparisonServiceTest extends TestCase
         );
     }
 
-    private function createRegularLessonIndex(ResolvedLesson $reference): RegularLessonIndex
+    private function createRegularLessonIndex(ProjectedLesson $reference): RegularLessonIndex
     {
         return new RegularLessonIndex([
-            $reference->identity->toHash() => $reference,
+            $reference->lesson->identity->toHash() => $reference,
         ]);
     }
 }

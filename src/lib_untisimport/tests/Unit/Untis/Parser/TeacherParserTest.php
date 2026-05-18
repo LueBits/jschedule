@@ -32,7 +32,7 @@ class TeacherParserTest extends TestCase
 
     public function testParseValidLine(): void
     {
-        $line = "MUL\tMaria\tMüller";
+        $line = "MUL\tMüller\t\tMaria";
         
         $result = $this->parser->parseLine($line);
 
@@ -44,7 +44,7 @@ class TeacherParserTest extends TestCase
 
     public function testParseLineWithExtraColumns(): void
     {
-        $line = "SMI\tJohn\tSmith\tExtra";
+        $line = "SMI\tSmith\tExtra\tJohn";
         
         $result = $this->parser->parseLine($line);
 
@@ -71,7 +71,7 @@ class TeacherParserTest extends TestCase
 
     public function testParsesWithTrimmedWhitespace(): void
     {
-        $line = "  BRO  \t  Peter  \t  Brown  ";
+        $line = "  BRO  \t  Brown\t  \t  Peter  ";
         
         $result = $this->parser->parseLine($line);
 

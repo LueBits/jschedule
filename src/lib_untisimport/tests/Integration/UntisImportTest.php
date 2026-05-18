@@ -20,14 +20,14 @@ final class UntisImportTest extends TestCase
         $lessons = $untis->getLessonSubstitutions(year: 2022, calendarWeek: 34);
 
         $this->assertIsArray($lessons);
-        $this->assertCount(1712, $lessons);
+        $this->assertCount(442, $lessons);
         $this->assertInstanceOf(ResolvedSubstitution::class, $lessons[0]);
 
         $firstLesson = $lessons[0];
 
-        $this->assertSame('AppAnd', $firstLesson->substituteTeacher->shortName);
-        $this->assertSame('MA', $firstLesson->substituteSubject->shortName);
-        $this->assertSame('0.13', $firstLesson->substituteRoom->shortName);
+        $this->assertNull($firstLesson->substituteTeacher);
+        $this->assertNull($firstLesson->substituteSubject);
+        $this->assertNull($firstLesson->substituteRoom);
         $this->assertSame('9/3', $firstLesson->class->shortName);
     }
 
@@ -50,17 +50,23 @@ final class UntisImportTest extends TestCase
         $this->assertIsString($fixtureDir);
 
         $untis = UntisImport::fromDirectory($fixtureDir);
+        /** @var ResolvedSubstitution[] $lessons */
         $lessons = $untis->getLessonSubstitutions();
-
         $this->assertIsArray($lessons);
-        $this->assertCount(1056, $lessons);
+        $this->assertCount(207, $lessons);
         $this->assertInstanceOf(ResolvedSubstitution::class, $lessons[0]);
 
-        $firstLesson = $lessons[0];
+        $filtered = [];
+        foreach ($lessons as $lesson) {
+            if ($lesson->date->format('N') == 4) {
+                $filtered[] = $lesson;
+            }
+        }
 
-        $this->assertSame('AppAnd', $firstLesson->substituteTeacher->shortName);
-        $this->assertSame('KL', $firstLesson->substituteSubject->shortName);
-        $this->assertSame('1.13', $firstLesson->substituteRoom->shortName);
-        $this->assertSame('08_3', $firstLesson->class->shortName);
+        $firstLesson = $filtered[0];
+        $this->assertSame('ssa2', $firstLesson->substituteTeacher->shortName);
+        $this->assertSame('DE073', $firstLesson->substituteSubject->shortName);
+        $this->assertSame('3', $firstLesson->substituteRoom->shortName);
+        $this->assertSame('07_3', $firstLesson->class->shortName);
     }
 }

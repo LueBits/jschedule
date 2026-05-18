@@ -59,14 +59,13 @@ final class SubstitutionResolverTest extends TestCase
             teacherShortName: 'T1',
             roomShortName: 'R1',
             subjectShortName: 'S1',
-            untisLessonId: 1,
+            weekPattern: 'x'
         );
 
         $substitution = $this->createResolvedLesson(
             teacherShortName: 'T2',
             roomShortName: 'R2',
             subjectShortName: 'S2',
-            untisLessonId: 0,
         );
 
         $substitutions = $this->resolver->resolve([
@@ -78,7 +77,8 @@ final class SubstitutionResolverTest extends TestCase
         $resolvedSubstitution = $substitutions[0];
         $this->assertInstanceOf(ResolvedSubstitution::class, $resolvedSubstitution);
         $this->assertEquals($reference->identity, $resolvedSubstitution->identity);
-        $this->assertTrue($resolvedSubstitution->changes->has(LessonChangeType::Added));
+        $this->assertTrue($resolvedSubstitution->changes->has(LessonChangeType::RoomChanged));
+        $this->assertTrue($resolvedSubstitution->changes->has(LessonChangeType::SubjectChanged));
         $this->assertTrue($resolvedSubstitution->changes->has(LessonChangeType::TeacherChanged));
         $this->assertSame('T1', $resolvedSubstitution->teacher->shortName);
         $this->assertSame('T2', $resolvedSubstitution->substituteTeacher->shortName);
@@ -92,7 +92,7 @@ final class SubstitutionResolverTest extends TestCase
         string $teacherShortName = 'T1',
         string $roomShortName = 'R1',
         string $subjectShortName = 'S1',
-        int $untisLessonId = 1,
+        int $untisLessonId = 42,
         string $classShortName = '1A',
         string $weekPattern = '1',
     ): ResolvedLesson {
