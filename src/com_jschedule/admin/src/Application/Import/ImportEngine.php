@@ -18,6 +18,7 @@ use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImpor
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
 use DateTimeImmutable;
+use Throwable;
 
 final class ImportEngine
 {
@@ -31,7 +32,7 @@ final class ImportEngine
         private ImportLogRepositoryInterface $logRepo,
     ) {}
 
-    public function import(string $zipPath, int $year, int $calendarWeek): ImportResult
+    public function import(string $zipPath): ImportResult
     {
         // TODO: user from current backend session
         $creator = '';
@@ -42,17 +43,21 @@ final class ImportEngine
         // --- Extraktion & Parsing ---
         try {
             $directory = $this->extractor->extract($zipPath);
+            $directory = self::findLessonsDir($directory) ?? throw new \RuntimeException('lessons.txt nicht gefunden');
+
             $untis     = UntisImport::fromDirectory($directory);
-            $lessonSubs = $untis->getLessonSubstitutions($calendarWeek, $year);
-            $superSubs  = $untis->getSupervisionSubstitutions($calendarWeek, $year);
+            $lessonSubs = $untis->getLessonSubstitutions(year: null, calendarWeek: null);
+            $superSubs  = $untis->getSupervisionSubstitutions(year: null, calendarWeek: null);
         } catch (\Throwable $e) {
             $importLog->status = ImportStatus::FAILED;
             $importLog->endedAt = new DateTimeImmutable();
             $this->logRepo->save($importLog);
 
+            self::logError($e);
+
             return ImportResult::failure(
-                year: $year,
-                calendarWeek: $calendarWeek,
+                year: 0,
+                calendarWeek: 0,
                 messages: ['ZIP konnte nicht verarbeitet werden: ' . $e->getMessage()],
                 logId: $id,
             );
@@ -72,9 +77,11 @@ final class ImportEngine
             $importLog->endedAt = new DateTimeImmutable();
             $this->logRepo->save($importLog);
 
+            self::logError($e);
+
             return ImportResult::failure(
-                year: $year,
-                calendarWeek: $calendarWeek,
+                year: 0,
+                calendarWeek: 0,
                 messages: ['Staging fehlgeschlagen: ' . $e->getMessage()],
                 logId: $id,
             );
@@ -89,9 +96,11 @@ final class ImportEngine
             $importLog->endedAt = new DateTimeImmutable();
             $this->logRepo->save($importLog);
 
+            self::logError($e);
+
             return ImportResult::failure(
-                year: $year,
-                calendarWeek: $calendarWeek,
+                year: 0,
+                calendarWeek: 0,
                 messages: ['Merge fehlgeschlagen: ' . $e->getMessage()],
                 logId: $id,
             );
@@ -102,13 +111,41 @@ final class ImportEngine
         $this->logRepo->save($importLog);
 
         return ImportResult::success(
-            year: $year,
-            calendarWeek: $calendarWeek,
+            year: 0,
+            calendarWeek: 0,
             lessonSubstitutions: $lessonSubstitutionsCount,
             supervisionSubstitutions: $supervisionCount,
             mergedEntries: $lessonResult->total() + $supervisionResult->total(),
             logId: $id,
         );
+    }
+
+    private static function logError(Throwable $e)
+    {
+        error_log(
+            sprintf(
+                "[%s] %s in %s:%d\nTrace: %s",
+                get_class($e),
+                $e->getMessage(),
+                $e->getFile(),
+                $e->getLine(),
+                $e->getTraceAsString()
+            )
+        );
+    }
+
+    private static function findLessonsDir(string $directory): ?string
+    {
+        if (file_exists($directory . '/lesson.txt')) {
+            return $directory;
+        }
+        foreach (glob($directory . '/*', GLOB_ONLYDIR) as $subdir) {
+            $result = self::findLessonsDir($subdir);
+            if ($result !== null) {
+                return $result;
+            }
+        }
+        return null;
     }
 
     private static function createImportMetaData(string $sourceFile, string $creator): ImportLog

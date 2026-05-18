@@ -18,7 +18,8 @@ final class UntisImportTest extends TestCase
 
         $untis = UntisImport::fromDirectory($fixtureDir);
         $lessons = $untis->getLessonSubstitutions(34, 2024);
-
+var_dump($untis);
+die;
         $this->assertIsArray($lessons);
         $this->assertCount(1679, $lessons);
         $this->assertInstanceOf(ResolvedSubstitution::class, $lessons[0]);

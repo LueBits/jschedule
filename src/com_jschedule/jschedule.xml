@@ -10,6 +10,7 @@
     <description>
         UNTIS schedule component.
     </description>
+
     <namespace path="src">Lenne\Component\JSchedule</namespace>
 
     <files folder="site">
@@ -17,20 +18,35 @@
         <folder>src</folder>
         <folder>tmpl</folder>
     </files>
+
     <languages>
         <language tag="de-DE">site/language/de-DE/de-DE.com_jschedule.ini</language>
     </languages>
-    <scriptfile>script.php</scriptfile>
+
+    <!-- scriptfile>script.php</scriptfile-->
     <media destination="com_jschedule" folder="media">
         <file>joomla.asset.json</file>
         <folder>css</folder>
         <folder>js</folder>
-    </media>    
+    </media>
+
     <administration>
+        <menu img="class:schedule">JSchedule</menu>
+        <submenu>
+            <!--
+				Note that all & must be escaped to &amp; for the file to be valid
+				XML and be parsed by the installer
+			-->
+            <menu link="option=com_jschedule&amp;view=imports" view="imports"
+                img="class:schedule" alt="JSchedule/Imports">
+                COM_JSCHEDULE_IMPORTS_MENU
+            </menu>
+        </submenu>
+
         <files folder="admin">
             <file>access.xml</file>
             <file>config.xml</file>
-            <folder>forms</folder>            
+            <folder>forms</folder>
             <folder>language</folder>
             <folder>services</folder>
             <folder>sql</folder>

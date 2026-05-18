@@ -7,54 +7,30 @@ namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
 defined('_JEXEC') or die;
 
 use Lenne\Component\JSchedule\Administrator\Domain\Import\LessonSubstitution;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
+use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
 use Joomla\Database\DatabaseInterface;
 
-final class LessonStageImporter
+final class LessonStageImporter extends AbstractStageImporter
 {
     public function __construct(
-        private DatabaseInterface $db
-    ) {}
+        DatabaseInterface $db,
+        private LessonImportMapper $mapper,
+    ) {
+        parent::__construct($db);
+    }
+
+    protected function getTableName(): string
+    {
+        return '#__jschedule_stage_lessons';
+    }
 
     /**
-     * @param LessonSubstitution[] $lessons
+     * @param ResolvedSubstitution[] $inputs
+     * @return LessonSubstitution[]
      */
-    public function import(array $lessons, string $importHash, string $creator): void
+    protected function mapEntities(array $inputs): array
     {
-        $query = $this->db->getQuery(true)
-            ->delete($this->db->quoteName('#__jschedule_stage_lessons'))
-            ->where($this->db->quoteName('import_hash') . ' = ' . $this->db->quote($importHash));
-        $this->db->setQuery($query)->execute();
-
-        if ($lessons === []) {
-            return;
-        }
-
-        $insertQuery = $this->db->getQuery(true)
-            ->insert($this->db->quoteName('#__jschedule_stage_lessons'));
-
-        foreach ($lessons as $lesson) {
-            $row = array_merge(
-                ['import_hash' => $importHash],
-                $lesson->toArray(),
-                ['created_by' => $creator !== '' ? $creator : null],
-            );
-
-            if (!isset($columnsSet)) {
-                $insertQuery->columns(array_map([$this->db, 'quoteName'], array_keys($row)));
-                $columnsSet = true;
-            }
-
-            $values = array_map(function (mixed $value): string {
-                return match (true) {
-                    is_null($value)  => 'NULL',
-                    is_int($value)   => (string) $value,
-                    default          => $this->db->quote($value),
-                };
-            }, $row);
-
-            $insertQuery->values(implode(', ', $values));
-        }
-
-        $this->db->setQuery($insertQuery)->execute();
+        return $this->mapper->mapMany($inputs);
     }
 }

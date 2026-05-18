@@ -47,7 +47,6 @@ final readonly class LessonResolver
                 rawLesson: $lesson,
 
                 identity: new LessonIdentity(
-                    untisLessonId: $lesson->untisLessonId,
                     weekday: $lesson->weekday,
                     period: $lesson->period,
                     classShortName: $lesson->classShortName,

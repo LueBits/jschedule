@@ -33,9 +33,8 @@ final readonly class SubstitutionResolver
                 $lessons,
             );
 
-        $regularIndex = (
-            new RegularLessonIndexBuilder()
-        )->build(
+        $builder = new RegularLessonIndexBuilder();
+        $regularIndex = $builder->build(
             $resolvedLessons,
             $calendarWeek,
         );
@@ -43,6 +42,10 @@ final readonly class SubstitutionResolver
         $substitutions = [];
 
         foreach ($projectedLessons as $projectedLesson) {
+            if ($projectedLesson === null) {
+                continue;
+            }
+            
             $changes = $this
                 ->comparisonService
                 ->detectChanges(

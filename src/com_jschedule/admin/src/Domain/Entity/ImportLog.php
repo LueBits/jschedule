@@ -10,6 +10,8 @@ use DateTimeImmutable;
 
 class ImportLog
 {
+    public readonly string $importHash;
+
     public function __construct(
         public readonly ?int              $id,
         public readonly DateTimeImmutable $startedAt,
@@ -18,11 +20,11 @@ class ImportLog
         public ImportStatus               $status,
         public int                        $entriesCount,
         public readonly ?string           $createdBy,
-        public readonly string            $importHash = ''
+        string $importHash = ''
     ) {
-        if (!empty($importHash)) {
-            $this->importHash = $this->computeHash();
-        }
+        $this->importHash = empty($importHash)
+            ? $this->computeHash()
+            : $importHash;
     }
 
     private function computeHash(): string

@@ -14,12 +14,12 @@ final readonly class WeekDateResolver
         int $calendarWeek,
         Weekday $weekday,
     ): DateTimeImmutable {
-        return (new DateTimeImmutable())
-            ->setISODate(
-                $year,
-                $calendarWeek,
-                $weekday->value,
-            )
+        $now = new DateTimeImmutable();
+        return $now->setISODate(
+            $year,
+            $calendarWeek,
+            $weekday->value,
+        )
             ->setTime(0, 0);
     }
 }

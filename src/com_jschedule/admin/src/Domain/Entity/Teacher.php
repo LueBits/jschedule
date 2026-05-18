@@ -6,7 +6,7 @@ namespace Lenne\Component\JSchedule\Administrator\Domain\Entity;
 
 defined('_JEXEC') or die;
 
-class Teacher
+class Teacher implements ArraySerializable
 {
     public function __construct(
         public readonly ?int    $id,
@@ -20,7 +20,7 @@ class Teacher
         return trim(($this->firstName ?? '') . ' ' . ($this->lastName ?? ''));
     }
 
-    public static function fromArray(array $row): self
+    public static function fromArray(array $row): static
     {
         return new self(
             id: (int) $row['id'],
@@ -28,5 +28,14 @@ class Teacher
             firstName: $row['first_name'] ?? null,
             lastName: $row['last_name']  ?? null,
         );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'short_name'  => $this->shortName,
+            'first_name'  => $this->firstName,
+            'last_name'   => $this->lastName,
+        ];
     }
 }

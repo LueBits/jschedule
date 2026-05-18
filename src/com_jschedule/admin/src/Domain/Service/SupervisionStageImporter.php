@@ -6,55 +6,31 @@ namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
 
 defined('_JEXEC') or die;
 
+use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
 use Lenne\Component\JSchedule\Administrator\Domain\Import\Supervision;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SupervisionImportMapper;
 use Joomla\Database\DatabaseInterface;
 
-final class SupervisionStageImporter
+final class SupervisionStageImporter extends AbstractStageImporter
 {
     public function __construct(
-        private DatabaseInterface $db
-    ) {}
+        DatabaseInterface $db,
+        private SupervisionImportMapper $mapper,
+    ) {
+        parent::__construct($db);
+    }
+
+    protected function getTableName(): string
+    {
+        return '#__jschedule_stage_supervisions';
+    }
 
     /**
-     * @param Supervision[] $supervisions
+     * @param ResolvedSupervision[] $inputs
+     * @return Supervision[]
      */
-    public function import(array $supervisions, string $importHash, string $creator): void
+    protected function mapEntities(array $inputs): array
     {
-        $query = $this->db->getQuery(true)
-            ->delete($this->db->quoteName('#__jschedule_stage_supervisions'))
-            ->where($this->db->quoteName('import_hash') . ' = ' . $this->db->quote($importHash));
-        $this->db->setQuery($query)->execute();
-
-        if ($supervisions === []) {
-            return;
-        }
-
-        $insertQuery = $this->db->getQuery(true)
-            ->insert($this->db->quoteName('#__jschedule_stage_supervisions'));
-
-        foreach ($supervisions as $supervision) {
-            $row = array_merge(
-                ['import_hash' => $importHash],
-                $supervision->toArray(),
-                ['created_by' => $creator !== '' ? $creator : null],
-            );
-
-            if (!isset($columnsSet)) {
-                $insertQuery->columns(array_map([$this->db, 'quoteName'], array_keys($row)));
-                $columnsSet = true;
-            }
-
-            $values = array_map(function (mixed $value): string {
-                return match (true) {
-                    is_null($value)  => 'NULL',
-                    is_int($value)   => (string) $value,
-                    default          => $this->db->quote($value),
-                };
-            }, $row);
-
-            $insertQuery->values(implode(', ', $values));
-        }
-
-        $this->db->setQuery($insertQuery)->execute();
+        return $this->mapper->mapMany($inputs);
     }
 }

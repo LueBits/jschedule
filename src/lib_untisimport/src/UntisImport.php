@@ -8,6 +8,7 @@ use Lenne\UntisImport\Untis\DTO\ProjectedSupervision;
 use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
 use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
 use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
+use Lenne\UntisImport\Untis\Reader\DateFileReader;
 use Lenne\UntisImport\Untis\Reader\UntisReader;
 use Lenne\UntisImport\Untis\Resolver\SubstitutionResolver;
 use Lenne\UntisImport\Untis\Resolver\SupervisionProjectionResolver;
@@ -22,6 +23,8 @@ final readonly class UntisImport
         private UntisResolver $resolver,
         private SubstitutionResolver $substitutionResolver,
         private SupervisionProjectionResolver $supervisionResolver,
+        private int $defaultYear,
+        private int $defaultCalendarWeek,
     ) {}
 
     public static function fromDirectory(
@@ -31,13 +34,17 @@ final readonly class UntisImport
         $lessons = iterator_to_array($reader->readLessons());
         $supervisions = iterator_to_array($reader->readSupervisions());
         $dateResolver = new WeekDateResolver();
+        $dateReader = new DateFileReader();
+        $untis = $dateReader->read($directory);
 
         return new self(
             lessons: $lessons,
             supervisions: $supervisions,
             resolver: ResolverFactory::create($reader),
             substitutionResolver: ProjectionFactory::create(),
-            supervisionResolver: new SupervisionProjectionResolver($dateResolver)
+            supervisionResolver: new SupervisionProjectionResolver($dateResolver),
+            defaultYear: $untis['year'],
+            defaultCalendarWeek: $untis['calendarWeek']
         );
     }
 
@@ -45,9 +52,11 @@ final readonly class UntisImport
      * @return ResolvedSubstitution[]
      */
     public function getLessonSubstitutions(
-        int $calendarWeek,
-        int $year,
+        ?int $year = null,
+        ?int $calendarWeek = null,
     ): array {
+        $year ??= $this->defaultYear;
+        $calendarWeek ??= $this->defaultCalendarWeek;
 
         return $this->substitutionResolver->resolve(
             resolvedLessons: $this->getResolvedLessons(),
@@ -60,9 +69,11 @@ final readonly class UntisImport
      * @return ProjectedSupervision[]
      */
     public function getSupervisionSubstitutions(
-        int $calendarWeek,
-        int $year,
+        ?int $year = null,
+        ?int $calendarWeek = null,
     ): array {
+        $year ??= $this->defaultYear;
+        $calendarWeek ??= $this->defaultCalendarWeek;
 
         return $this->supervisionResolver->resolve(
             resolvedSupervisions: $this->getResolvedSupervisions(),

@@ -25,12 +25,12 @@ final readonly class Supervision
     public function toArray(): array
     {
         return [
-            'identity'                        => $this->identity,
-            'date'                            => $this->date->format('Y-m-d'),
-            'period'                          => $this->period,
-            'teacher_shortname'               => $this->teacherShortName,
-            'substitute_teacher_shortname'    => $this->substituteTeacherShortName,
-            'corridor_shortname'              => $this->corridorShortName,
+            'identity'                 => $this->identity,
+            'date'                     => $this->date->format('Y-m-d'),
+            'period'                   => $this->period,
+            'teacher_shortname'        => $this->teacherShortName,
+            'sub_teacher_shortname'    => $this->substituteTeacherShortName,
+            'corridor_shortname'       => $this->corridorShortName,
         ];
     }
 }

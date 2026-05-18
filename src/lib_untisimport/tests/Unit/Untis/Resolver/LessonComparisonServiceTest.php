@@ -1,0 +1,176 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\UntisImport\Tests\Unit\Untis\Resolver;
+
+use Lenne\UntisImport\Untis\DTO\DetectedLessonChanges;
+use Lenne\UntisImport\Untis\DTO\Lesson;
+use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
+use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
+use Lenne\UntisImport\Untis\DTO\Room;
+use Lenne\UntisImport\Untis\DTO\SchoolClass;
+use Lenne\UntisImport\Untis\DTO\Subject;
+use Lenne\UntisImport\Untis\DTO\Teacher;
+use Lenne\UntisImport\Untis\DTO\TimeSlot;
+use Lenne\UntisImport\Untis\Enum\LessonChangeType;
+use Lenne\UntisImport\Untis\Enum\WeekState;
+use Lenne\UntisImport\Untis\Enum\Weekday;
+use Lenne\UntisImport\Untis\Resolver\LessonComparisonService;
+use Lenne\UntisImport\Untis\Resolver\RegularLessonIndex;
+use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
+use Lenne\UntisImport\Untis\ValueObject\UntisTime;
+use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
+use PHPUnit\Framework\TestCase;
+
+final class LessonComparisonServiceTest extends TestCase
+{
+    private LessonComparisonService $service;
+
+    protected function setUp(): void
+    {
+        $this->service = new LessonComparisonService();
+    }
+
+    public function testDetectChangesReturnsNullWhenLessonMatchesReference(): void
+    {
+        $reference = $this->createResolvedLesson();
+        $lesson = new ProjectedLesson(
+            $reference,
+            calendarWeek: 1,
+            state: WeekState::Active,
+        );
+
+        $result = $this->service->detectChanges(
+            $lesson,
+            $this->createRegularLessonIndex($reference),
+        );
+
+        $this->assertNull($result);
+    }
+
+    public function testDetectChangesDetectsCancelledLesson(): void
+    {
+        $reference = $this->createResolvedLesson();
+        $lesson = new ProjectedLesson(
+            $reference,
+            calendarWeek: 1,
+            state: WeekState::Cancelled,
+        );
+
+        $result = $this->service->detectChanges(
+            $lesson,
+            $this->createRegularLessonIndex($reference),
+        );
+
+        $this->assertInstanceOf(DetectedLessonChanges::class, $result);
+        $this->assertSame($reference, $result->referenceLesson);
+        $this->assertTrue($result->changes->has(LessonChangeType::Cancelled));
+        $this->assertFalse($result->changes->has(LessonChangeType::Added));
+    }
+
+    public function testDetectChangesDetectsAddedLessonWhenNoReference(): void
+    {
+        $resolvedLesson = $this->createResolvedLesson(
+            teacherShortName: 'T1',
+            roomShortName: 'R1',
+            subjectShortName: 'S1',
+            untisLessonId: 0,
+        );
+        $lesson = new ProjectedLesson(
+            $resolvedLesson,
+            calendarWeek: 1,
+            state: WeekState::Active,
+        );
+
+        $result = $this->service->detectChanges(
+            $lesson,
+            new RegularLessonIndex([]),
+        );
+
+        $this->assertInstanceOf(DetectedLessonChanges::class, $result);
+        $this->assertNull($result->referenceLesson);
+        $this->assertTrue($result->changes->has(LessonChangeType::Added));
+    }
+
+    public function testDetectChangesDetectsTeacherRoomAndSubjectChanges(): void
+    {
+        $reference = $this->createResolvedLesson(
+            teacherShortName: 'T1',
+            roomShortName: 'R1',
+            subjectShortName: 'S1',
+            untisLessonId: 1,
+        );
+        $actual = $this->createResolvedLesson(
+            teacherShortName: 'T2',
+            roomShortName: 'R2',
+            subjectShortName: 'S2',
+            untisLessonId: 1,
+        );
+
+        $lesson = new ProjectedLesson(
+            $actual,
+            calendarWeek: 1,
+            state: WeekState::Active,
+        );
+
+        $result = $this->service->detectChanges(
+            $lesson,
+            $this->createRegularLessonIndex($reference),
+        );
+
+        $this->assertInstanceOf(DetectedLessonChanges::class, $result);
+        $this->assertTrue($result->changes->has(LessonChangeType::TeacherChanged));
+        $this->assertTrue($result->changes->has(LessonChangeType::RoomChanged));
+        $this->assertTrue($result->changes->has(LessonChangeType::SubjectChanged));
+        $this->assertFalse($result->changes->has(LessonChangeType::Cancelled));
+        $this->assertFalse($result->changes->has(LessonChangeType::Added));
+    }
+
+    private function createResolvedLesson(
+        string $teacherShortName = 'T1',
+        string $roomShortName = 'R1',
+        string $subjectShortName = 'S1',
+        int $untisLessonId = 1,
+        string $classShortName = '1A',
+    ): ResolvedLesson {
+        $rawLesson = new Lesson(
+            teacherShortName: $teacherShortName,
+            weekday: Weekday::Monday,
+            period: 1,
+            subjectShortName: $subjectShortName,
+            roomShortName: $roomShortName,
+            untisLessonId: $untisLessonId,
+            classShortName: $classShortName,
+            weekPattern: new WeekPattern('1'),
+            couplingId: 0,
+        );
+
+        return new ResolvedLesson(
+            rawLesson: $rawLesson,
+            identity: new LessonIdentity(
+                weekday: Weekday::Monday,
+                period: 1,
+                classShortName: $classShortName,
+            ),
+            teacher: new Teacher($teacherShortName, 'First', 'Last'),
+            room: new Room($roomShortName, 'Long ' . $roomShortName),
+            subject: new Subject($subjectShortName, 'Long ' . $subjectShortName),
+            class: new SchoolClass($classShortName, $classShortName),
+            timeSlot: new TimeSlot(
+                weekday: Weekday::Monday,
+                lessonCount: 1,
+                periodNumber: 1,
+                startTime: UntisTime::fromString('0800'),
+                endTime: UntisTime::fromString('0850'),
+            ),
+        );
+    }
+
+    private function createRegularLessonIndex(ResolvedLesson $reference): RegularLessonIndex
+    {
+        return new RegularLessonIndex([
+            $reference->identity->toHash() => $reference,
+        ]);
+    }
+}

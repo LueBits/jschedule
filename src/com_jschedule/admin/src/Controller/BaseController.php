@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Controller;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\Controller\AdminController;
+use Joomla\DI\ContainerAwareTrait;
+use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\AclService;
+
+abstract class BaseController extends AdminController
+{
+    use ContainerAwareTrait;
+
+    private ?AclService $acl = null;
+
+    protected function getAcl(): AclService
+    {
+        if ($this->acl === null) {
+            $this->acl = $this->getContainer()->get(AclService::class);
+        }
+
+        return $this->acl;
+    }
+
+    protected function checkAccess(): void
+    {
+        if (!$this->getAcl()->canManage()) {
+            throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+    }
+}

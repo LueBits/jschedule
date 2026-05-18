@@ -23,6 +23,7 @@ use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\RoomReposi
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\SchoolClassRepository;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\SubjectRepository;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\AclService;
+use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\FileUploadService;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
 use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\CorridorMapper;
 use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
@@ -171,6 +172,13 @@ class JScheduleComponent extends MVCComponent implements ServiceProviderInterfac
         );
 
         $container->set(
+            FileUploadService::class,
+            function (Container $container) {
+                return new FileUploadService();
+            }
+        );
+
+        $container->set(
             MasterDataSynchronizer::class,
             function (Container $container) {
                 return new MasterDataSynchronizer(
@@ -187,7 +195,8 @@ class JScheduleComponent extends MVCComponent implements ServiceProviderInterfac
             LessonStageImporter::class,
             function (Container $container) {
                 return new LessonStageImporter(
-                    $container->get(DatabaseInterface::class)
+                    $container->get(DatabaseInterface::class),
+                    $container->get(LessonImportMapper::class)
                 );
             }
         );
@@ -196,7 +205,8 @@ class JScheduleComponent extends MVCComponent implements ServiceProviderInterfac
             SupervisionStageImporter::class,
             function (Container $container) {
                 return new SupervisionStageImporter(
-                    $container->get(DatabaseInterface::class)
+                    $container->get(DatabaseInterface::class),
+                    $container->get(SupervisionImportMapper::class)
                 );
             }
         );

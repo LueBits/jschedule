@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Lenne\Component\JSchedule\Administrator\Infrastructure\Repository;
 
-use Joomla\Database\DatabaseInterface;
-use DateTimeImmutable;
-
 defined('_JEXEC') or die;
+
+use Joomla\Database\DatabaseInterface;
+use Lenne\Component\JSchedule\Administrator\Domain\Entity\ArraySerializable;
 
 abstract class AbstractMasterDataRepository
 {
@@ -17,23 +17,31 @@ abstract class AbstractMasterDataRepository
 
     abstract protected function getTableName(): string;
 
+    /**
+     * @param ArraySerializable[] $entries
+     */
     public function upsert(array $entries): void
     {
         $db = $this->db;
         $tableName = $this->getTableName();
 
         foreach ($entries as $entry) {
+            $data = $entry->toArray();
             $columns = [];
             $values = [];
             $updates = [];
 
             // Spalten und Werte für INSERT vorbereiten
-            foreach (get_object_vars($entry) as $column => $value) {
+           foreach ($data as $column => $value) {
+                if ($column === 'id') {
+                    continue;
+                }
+
                 $columns[] = $db->quoteName($column);
                 $values[] = $db->quote($value);
 
                 // Für ON DUPLICATE KEY UPDATE: Alle Felder außer dem zusammengesetzten Schlüssel aktualisieren
-                if ($column !== 'shortName') {
+                if ($column !== 'short_name') {
                     $updates[] = $db->quoteName($column) . ' = VALUES(' . $db->quoteName($column) . ')';
                 }
             }
