@@ -13,6 +13,8 @@ final class ImportsModel extends ListModel
 {
     protected $context = 'com_jschedule.imports';
 
+    protected $filterFormName = 'filter_imports';
+
     public function __construct($config = [])
     {
         $config['filter_fields'] = array(

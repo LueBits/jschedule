@@ -8,6 +8,7 @@
     ],
     "autoload": {
         "psr-4": {
+            "Lenne\\Component\\JSchedule\\Administrator\\": "src/com_jschedule/admin/src/",
             "Lenne\\UntisImport\\": "src/lib_untisimport/src/"
         }
     },

@@ -1,117 +1,137 @@
 <?php
 
-declare(strict_types=1);
-
 defined('_JEXEC') or die;
 
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Layout\LayoutHelper;
+use Joomla\CMS\Router\Route;
 
-/** @var array $items */
 
 ?>
 
 <div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
 
-    <table class="table table-striped table-hover align-middle">
+            <form action="index.php?option=com_jschedule&view=imports" method="post" name="adminForm" id="adminForm">
 
-        <thead>
+                <?php echo LayoutHelper::render('joomla.searchtools.default', ['view' => $this, 'options' => ['activeOrder' => $this->listOrder, 'activeDirection' => $this->listDirn]]); ?>
 
-        <tr>
-            <th>
-                <?= Text::_('COM_JSCHEDULE_IMPORT_STARTED_AT'); ?>
-            </th>
+                <div class="table-responsive">
 
-            <th>
-                <?= Text::_('COM_JSCHEDULE_IMPORT_DURATION'); ?>
-            </th>
+                    <table class="table table-striped table-hover align-middle">
 
-            <th>
-                <?= Text::_('COM_JSCHEDULE_IMPORT_CREATED_BY'); ?>
-            </th>
+                        <thead>
 
-            <th>
-                <?= Text::_('COM_JSCHEDULE_IMPORT_STATUS'); ?>
-            </th>
+                            <tr>
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_STARTED_AT'); ?>
+                                </th>
 
-            <th>
-                <?= Text::_('COM_JSCHEDULE_IMPORT_ENTRIES'); ?>
-            </th>
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_DURATION'); ?>
+                                </th>
 
-            <th>
-                <?= Text::_('COM_JSCHEDULE_IMPORT_SOURCE_FILE'); ?>
-            </th>
-        </tr>
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_CREATED_BY'); ?>
+                                </th>
 
-        </thead>
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_STATUS'); ?>
+                                </th>
 
-        <tbody>
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_ENTRIES'); ?>
+                                </th>
 
-        <?php if (empty($items)) : ?>
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_SOURCE_FILE'); ?>
+                                </th>
+                            </tr>
 
-            <tr>
-                <td colspan="6">
-                    <?= Text::_('COM_JSCHEDULE_NO_IMPORTS'); ?>
-                </td>
-            </tr>
+                        </thead>
 
-        <?php else : ?>
+                        <tbody>
 
-            <?php foreach ($items as $item) : ?>
+                            <?php if (empty($this->items)) : ?>
 
-                <tr>
+                                <tr>
+                                    <td colspan="6">
+                                        <?= Text::_('COM_JSCHEDULE_NO_IMPORTS'); ?>
+                                    </td>
+                                </tr>
 
-                    <td>
-                        <?= $this->escape($item->started_at); ?>
-                    </td>
+                            <?php else : ?>
 
-                    <td>
-                        <?= $this->escape($item->duration ?? '-'); ?>
-                    </td>
+                                <?php foreach ((array) $this->items as $i => $item) : ?>
 
-                    <td>
-                        <?= $this->escape($item->created_by ?? '-'); ?>
-                    </td>
+                                    <tr>
 
-                    <td>
+                                        <td>
+                                            <?= $this->escape($item->started_at); ?>
+                                        </td>
 
-                        <?php if ($item->status === 'success') : ?>
+                                        <td>
+                                            <?= $this->escape($item->duration ?? '-'); ?>
+                                        </td>
 
-                            <span class="badge bg-success">
-                                <?= $this->escape($item->status); ?>
-                            </span>
+                                        <td>
+                                            <?= $this->escape($item->created_by ?? '-'); ?>
+                                        </td>
 
-                        <?php elseif ($item->status === 'warning') : ?>
+                                        <td>
 
-                            <span class="badge bg-warning text-dark">
-                                <?= $this->escape($item->status); ?>
-                            </span>
+                                            <?php if ($item->status === 'success') : ?>
 
-                        <?php else : ?>
+                                                <span class="badge bg-success">
+                                                    <?= $this->escape($item->status); ?>
+                                                </span>
 
-                            <span class="badge bg-danger">
-                                <?= $this->escape($item->status); ?>
-                            </span>
+                                            <?php elseif ($item->status === 'warning') : ?>
 
-                        <?php endif; ?>
+                                                <span class="badge bg-warning text-dark">
+                                                    <?= $this->escape($item->status); ?>
+                                                </span>
 
-                    </td>
+                                            <?php else : ?>
 
-                    <td>
-                        <?= (int) $item->entries_count; ?>
-                    </td>
+                                                <span class="badge bg-danger">
+                                                    <?= $this->escape($item->status); ?>
+                                                </span>
 
-                    <td>
-                        <?= $this->escape($item->source_file); ?>
-                    </td>
+                                            <?php endif; ?>
 
-                </tr>
+                                        </td>
 
-            <?php endforeach; ?>
+                                        <td>
+                                            <?= (int) $item->entries_count; ?>
+                                        </td>
 
-        <?php endif; ?>
+                                        <td>
+                                            <?= $this->escape($item->source_file); ?>
+                                        </td>
 
-        </tbody>
+                                    </tr>
 
-    </table>
+                                <?php endforeach; ?>
 
+                            <?php endif; ?>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <?php echo $this->pagination->getListFooter(); ?>
+
+                <input type="hidden" name="task" id="task" value="" />
+                <input type="hidden" name="boxchecked" value="0" />
+
+                <?php echo HTMLHelper::_('form.token'); ?>
+
+            </form>
+        </div>
+    </div>
 </div>

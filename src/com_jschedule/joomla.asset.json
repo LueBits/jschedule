@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "com_jschedule",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "Joomla UNTIS",
   "license": "GPL v3",
   "assets": [
@@ -51,6 +51,12 @@
       ]
     },
     {
+      "name": "com_jschedule.import",
+      "type": "script",
+      "uri": "com_jschedule/import.js",
+      "version": "2.1.0-58-untis-import-auf-joomla-6-umstellen.1"
+    },
+    {
       "name": "jschedule",
       "type": "script",
       "uri": "com_jschedule/jschedule.js",
@@ -60,7 +66,7 @@
       "attributes": {
         "defer": true
       },
-      "version": "auto"
+      "version": "2.1.0-58-untis-import-auf-joomla-6-umstellen.1"
     },
     {
       "name": "jschedule",
@@ -69,13 +75,13 @@
       "dependencies": [
         "jschedule.custom"
       ],
-      "version": "auto"
+      "version": "2.1.0-58-untis-import-auf-joomla-6-umstellen.1"
     },
     {
       "name": "jschedule.custom",
       "type": "style",
       "uri": "com_jschedule/custom.css",
-      "version": "auto"
+      "version": "2.1.0-58-untis-import-auf-joomla-6-umstellen.1"
     },
     {
       "name": "jschedule",

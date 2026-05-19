@@ -15,7 +15,10 @@
 
   <testsuites>
     <testsuite name="lib_untisimport">
-      <directory phpVersion="8.2.0" phpVersionOperator="&gt;=">src/lib_untisimport/tests</directory>
+      <directory phpVersion="8.3.0" phpVersionOperator="&gt;=">src/lib_untisimport/tests</directory>
+    </testsuite>
+    <testsuite name="com_jschedule">
+      <directory phpVersion="8.3.0" phpVersionOperator="&gt;=">src/com_jschedule/tests</directory>
     </testsuite>
   </testsuites>
   <coverage>
@@ -29,6 +32,7 @@
   <source>
     <include>
       <directory suffix=".php">src/lib_untisimport/src</directory>
+      <directory suffix=".php">src/com_jschedule/src/admin/src</directory>
     </include>
   </source>
 </phpunit>
