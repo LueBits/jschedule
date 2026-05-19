@@ -32,10 +32,9 @@ final class ImportEngine
         private ImportLogRepositoryInterface $logRepo,
     ) {}
 
-    public function import(string $zipPath): ImportResult
+    public function import(string $zipPath, bool $updateToday = false, string $creator = ''): ImportResult
     {
-        // TODO: user from current backend session
-        $creator = '';
+        // Use provided $creator (login name) and $updateToday flag
         $importLog = $this->createImportMetaData($zipPath, $creator);
         $id  = $this->logRepo->save($importLog);
         $importLog = $importLog->withId($id);
@@ -56,8 +55,6 @@ final class ImportEngine
             self::logError($e);
 
             return ImportResult::failure(
-                year: 0,
-                calendarWeek: 0,
                 messages: ['ZIP konnte nicht verarbeitet werden: ' . $e->getMessage()],
                 logId: $id,
             );
@@ -66,12 +63,17 @@ final class ImportEngine
         $lessonSubstitutionsCount = count($lessonSubs);
         $supervisionCount         = count($superSubs);
 
+        $lowerBound = new DateTimeImmutable('today');
+        if (!$updateToday) {
+            $lowerBound = $lowerBound->modify('+1 day');
+        }
+
         // --- Stammdaten & Stage ---
         try {
             $this->masterDataSynchronizer->sync($lessonSubs, $superSubs);
 
-            $this->lessonStageImporter->import($lessonSubs, $importLog->importHash, $creator);
-            $this->supervisionStageImporter->import($superSubs, $importLog->importHash, $creator);
+            $this->lessonStageImporter->import($lessonSubs, $importLog->importHash, $creator, $lowerBound);
+            $this->supervisionStageImporter->import($superSubs, $importLog->importHash, $creator, $lowerBound);
         } catch (\Throwable $e) {
             $importLog->status = ImportStatus::FAILED;
             $importLog->endedAt = new DateTimeImmutable();
@@ -80,8 +82,6 @@ final class ImportEngine
             self::logError($e);
 
             return ImportResult::failure(
-                year: 0,
-                calendarWeek: 0,
                 messages: ['Staging fehlgeschlagen: ' . $e->getMessage()],
                 logId: $id,
             );
@@ -99,8 +99,6 @@ final class ImportEngine
             self::logError($e);
 
             return ImportResult::failure(
-                year: 0,
-                calendarWeek: 0,
                 messages: ['Merge fehlgeschlagen: ' . $e->getMessage()],
                 logId: $id,
             );
@@ -111,8 +109,6 @@ final class ImportEngine
         $this->logRepo->save($importLog);
 
         return ImportResult::success(
-            year: 0,
-            calendarWeek: 0,
             lessonSubstitutions: $lessonSubstitutionsCount,
             supervisionSubstitutions: $supervisionCount,
             mergedEntries: $lessonResult->total() + $supervisionResult->total(),

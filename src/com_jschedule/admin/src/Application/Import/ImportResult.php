@@ -11,9 +11,6 @@ final readonly class ImportResult
     private function __construct(
         public bool $success,
 
-        public int $year,
-        public int $calendarWeek,
-
         public int $lessonSubstitutions,
         public int $supervisionSubstitutions,
 
@@ -27,8 +24,6 @@ final readonly class ImportResult
     ) {}
 
     public static function success(
-        int $year,
-        int $calendarWeek,
         int $lessonSubstitutions,
         int $supervisionSubstitutions,
         int $mergedEntries,
@@ -37,33 +32,27 @@ final readonly class ImportResult
     ): self {
         return new self(
             success: true,
-            year: $year,
-            calendarWeek: $calendarWeek,
             lessonSubstitutions: $lessonSubstitutions,
             supervisionSubstitutions: $supervisionSubstitutions,
             mergedEntries: $mergedEntries,
             logId: $logId,
             messages: $messages,
-            executedAt: new \DateTimeImmutable(),
+            executedAt: new DateTimeImmutable(),
         );
     }
 
     public static function failure(
-        int $year,
-        int $calendarWeek,
         array $messages,
         ?int $logId = null,
     ): self {
         return new self(
             success: false,
-            year: $year,
-            calendarWeek: $calendarWeek,
             lessonSubstitutions: 0,
             supervisionSubstitutions: 0,
             mergedEntries: 0,
             logId: $logId,
             messages: $messages,
-            executedAt: new \DateTimeImmutable(),
+            executedAt: new DateTimeImmutable(),
         );
     }
 }

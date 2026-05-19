@@ -43,23 +43,6 @@ final class HtmlView extends BaseHtmlView
                 $this->listDirn = 'DESC';
             }
 
-            // // Populate filter options dynamically (list fields in the filter form)
-            // if ($this->filterForm) {
-            //     $classField = $this->filterForm->getField('class');
-            //     if ($classField) {
-            //         foreach ($model->getFilterOptions('class') as $option) {
-            //             $classField->addOption($option, ['value' => $option]);
-            //         }
-            //     }
-
-            //     $yearField = $this->filterForm->getField('year_level_id');
-            //     if ($yearField) {
-            //         foreach ($model->getFilterOptions('year_level_id') as $value => $text) {
-            //             $yearField->addOption($text, ['value' => $value]);
-            //         }
-            //     }
-            // }
-
             $this->addDefaultToolbar();
         }
 

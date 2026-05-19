@@ -41,22 +41,25 @@ final class ImportsController extends BaseController implements ContainerAwareIn
 
             $zipPath = $uploadService->uploadZip($file);
 
-            $currentYear = (int) date('Y');
-            $currentWeek = (int) date('W');
+            $updateToday = $this->input->getBool('update_today', false);
+
+            $user = Factory::getUser();
+            $creator = (string) $user->get('username');
 
             /** @var ImportResult $result */
-            $result = $importEngine->import(
-                $zipPath,
-                $currentYear,
-                $currentWeek
-            );
+            $result = $importEngine->import($zipPath, $updateToday, $creator);
             if ($result->success) {
                 $this->app->enqueueMessage(
-                    Text::_('COM_JSCHEDULE_IMPORT_SUCCESS')
+                    Text::sprintf('COM_JSCHEDULE_IMPORT_SUCCESS', $result->mergedEntries)
                 );
             } else {
+                $errorMessage = Text::_('COM_JSCHEDULE_IMPORT_FAILED');
+                if (!empty($result->messages)) {
+                    $errorMessage .= ' ' . implode(' ', $result->messages);
+                }
+
                 $this->app->enqueueMessage(
-                    Text::_('COM_JSCHEDULE_IMPORT_FAILED'),
+                    $errorMessage,
                     CMSApplicationInterface::MSG_ERROR
                 );
             }

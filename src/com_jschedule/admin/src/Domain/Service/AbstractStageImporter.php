@@ -24,7 +24,7 @@ abstract class AbstractStageImporter
      */
     abstract protected function mapEntities(array $inputs): array;
 
-    public function import(array $inputs, string $importHash, string $creator): void
+    public function import(array $inputs, string $importHash, string $creator, \DateTimeImmutable $lowerBound): void
     {
         // map entities
         $entities = $this->mapEntities($inputs);
@@ -32,6 +32,12 @@ abstract class AbstractStageImporter
         // clear stage
         $this->clearStage($importHash);
 
+        // filter out entities older than lowerBound
+        $entities = array_filter(
+            $entities,
+            static fn($entity) => $entity->date >= $lowerBound
+        );
+        
         if ($entities === []) {
             return;
         }

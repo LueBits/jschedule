@@ -46,7 +46,7 @@ final class LessonMergeService
     {
         $query = $this->db->getQuery(true)
             ->delete($this->db->quoteName('#__jschedule_lessons'))
-            ->where($this->db->quoteName('type') . ' = ' . $this->db->quote(ImportType::IMPORTED));
+            ->where($this->db->quoteName('type') . ' = ' . $this->db->quote(ImportType::IMPORTED->value));
 
         $this->db->setQuery($query)->execute();
     }
@@ -62,6 +62,7 @@ final class LessonMergeService
                 identity,
                 date,
                 period,
+                coupling,
                 class_id,
                 teacher_id,
                 sub_teacher_id,
@@ -77,6 +78,7 @@ final class LessonMergeService
                 s.identity,
                 s.date,
                 s.period,
+                s.coupling,
                 c.id,
                 t.id,
                 st.id,
@@ -84,7 +86,7 @@ final class LessonMergeService
                 sr.id,
                 sub.id,
                 ssub.id,
-                " . $this->db->quote(ImportType::IMPORTED) . ",
+                " . $this->db->quote(ImportType::IMPORTED->value) . ",
                 1
             FROM #__jschedule_stage_lessons s
             LEFT JOIN #__jschedule_classes c ON c.short_name = s.class_shortname
@@ -126,7 +128,7 @@ final class LessonMergeService
                 l.subject_id = sub.id,
                 l.sub_subject_id = ssub.id,
                 l.import_hash = s.import_hash
-            WHERE l.type = " . $this->db->quote(ImportType::MANUAL) . "
+            WHERE l.type = " . $this->db->quote(ImportType::MANUAL->value) . "
               AND s.import_hash = " . $this->db->quote($importHash);
 
         $this->db->setQuery($query)->execute();
