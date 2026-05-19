@@ -41,6 +41,10 @@
                 img="class:schedule" alt="JSchedule/Imports">
                 COM_JSCHEDULE_IMPORTS_MENU
             </menu>
+            <menu link="option=com_jschedule&amp;view=lessons" view="lessons"
+                img="class:schedule" alt="JSchedule/Lessons">
+                COM_JSCHEDULE_LESSONS_MENU
+            </menu>
         </submenu>
 
         <files folder="admin">

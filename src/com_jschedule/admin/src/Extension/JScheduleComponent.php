@@ -10,13 +10,11 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ScheduleRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\TeacherRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\RoomRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\SchoolClassRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\SubjectRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\ScheduleRepository;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\TeacherRepository;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\CorridorRepository;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\RoomRepository;
@@ -45,15 +43,6 @@ class JScheduleComponent extends MVCComponent implements ServiceProviderInterfac
 {
     public function register(Container $container): void
     {
-        $container->set(
-            ScheduleRepositoryInterface::class,
-            function (Container $container) {
-                return new ScheduleRepository(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
-        );
-
         $container->set(
             TeacherRepositoryInterface::class,
             function (Container $container) {
