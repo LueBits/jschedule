@@ -157,6 +157,7 @@ final class LessonComparisonServiceTest extends TestCase
                 weekday: Weekday::Monday,
                 period: 1,
                 classShortName: $classShortName,
+                couplingId: 42
             ),
             teacher: new Teacher($teacherShortName, 'First', 'Last'),
             room: new Room($roomShortName, 'Long ' . $roomShortName),

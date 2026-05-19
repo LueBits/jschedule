@@ -15,6 +15,7 @@ final readonly class LessonSubstitution
 
         public DateTimeImmutable $date,
         public int $period,
+        public int $coupling,
 
         public ?string $classShortName,
 
@@ -34,6 +35,7 @@ final readonly class LessonSubstitution
             'identity'                => $this->identity,
             'date'                    => $this->date->format('Y-m-d'),
             'period'                  => $this->period,
+            'coupling'                => $this->coupling,
             'class_shortname'         => $this->classShortName,
             'teacher_shortname'       => $this->teacherShortName,
             'sub_teacher_shortname'   => $this->substituteTeacherShortName,

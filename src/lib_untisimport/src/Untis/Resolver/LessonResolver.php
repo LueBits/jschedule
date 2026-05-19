@@ -50,6 +50,7 @@ final readonly class LessonResolver
                     weekday: $lesson->weekday,
                     period: $lesson->period,
                     classShortName: $lesson->classShortName,
+                    couplingId: $lesson->couplingId
                 ),
 
                 teacher: $teacher,

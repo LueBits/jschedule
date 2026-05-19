@@ -16,7 +16,7 @@ final readonly class Supervision
         public DateTimeImmutable $date,
         public int $period,
 
-        public string $teacherShortName,
+        public ?string $teacherShortName,
         public ?string $substituteTeacherShortName,
 
         public ?string $corridorShortName,

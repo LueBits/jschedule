@@ -77,6 +77,7 @@ class WeekLessonProjectorTest extends TestCase
                 weekday: Weekday::Monday,
                 period: 1,
                 classShortName: 'CLS',
+                couplingId: 42
             ),
             teacher: null,
             room: null,

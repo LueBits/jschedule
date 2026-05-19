@@ -6,7 +6,6 @@ namespace Lenne\Component\JSchedule\Administrator\Application\Import\Mapper;
 
 defined('_JEXEC') or die;
 
-use DateTimeImmutable;
 use Lenne\Component\JSchedule\Administrator\Domain\Import\LessonSubstitution;
 use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
 
@@ -19,8 +18,8 @@ final readonly class LessonImportMapper
             identity: $dto->identity->toHash(),
 
             date: $dto->date,
-
             period: $dto->timeSlot->periodNumber,
+            coupling: $dto->identity->couplingId,
 
             classShortName: $dto->class?->shortName,
 
