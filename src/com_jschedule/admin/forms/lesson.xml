@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="lesson" label="COM_JSCHEDULE_LESSON">
+
+        <!-- DATE -->
+        <field
+            name="date"
+            type="calendar"
+            label="COM_JSCHEDULE_LESSON_DATE"
+            description="Lesson date"
+            format="%Y-%m-%d"
+            required="true"
+        />
+
+        <!-- PERIOD -->
+        <field
+            name="period"
+            type="number"
+            label="COM_JSCHEDULE_LESSON_PERIOD"
+            required="true"
+            min="1"
+            step="1"
+        />
+
+        <!-- CLASS -->
+        <field
+            name="class_id"
+            type="sql"
+            label="COM_JSCHEDULE_CLASS"
+            query="SELECT short_name AS value, long_name AS text FROM #__jschedule_classes ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- TEACHER -->
+        <field
+            name="teacher_id"
+            type="sql"
+            label="COM_JSCHEDULE_TEACHER"
+            query="SELECT id AS value, last_name AS text FROM #__jschedule_teachers ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- SUB TEACHER -->
+        <field
+            name="sub_teacher_id"
+            type="sql"
+            label="COM_JSCHEDULE_SUB_TEACHER"
+            query="SELECT id AS value, last_name AS text FROM #__jschedule_teachers ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- ROOM -->
+        <field
+            name="room_id"
+            type="sql"
+            label="COM_JSCHEDULE_ROOM"
+            query="SELECT id AS value, long_name AS text FROM #__jschedule_rooms ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- SUB ROOM -->
+        <field
+            name="sub_room_id"
+            type="sql"
+            label="COM_JSCHEDULE_SUB_ROOM"
+            query="SELECT id AS value, long_name AS text FROM #__jschedule_rooms ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- SUBJECT -->
+        <field
+            name="subject_id"
+            type="sql"
+            label="COM_JSCHEDULE_SUBJECT"
+            query="SELECT id AS value, long_name AS text FROM #__jschedule_subjects ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- SUB SUBJECT -->
+        <field
+            name="sub_subject_id"
+            type="sql"
+            label="COM_JSCHEDULE_SUB_SUBJECT"
+            query="SELECT id AS value, long_name AS text FROM #__jschedule_subjects ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- PUBLISHED -->
+        <field
+            name="published"
+            type="radio"
+            label="JSTATUS"
+            default="1"
+        >
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+
+        <!-- HINT -->
+        <field
+            name="hint"
+            type="textarea"
+            label="COM_JSCHEDULE_HINT"
+            filter="safehtml"
+        />
+
+        <!-- SYSTEM FIELDS (NOT EDITABLE) -->
+
+        <field name="import_hash" type="hidden" />
+        <field name="identity" type="hidden" />
+
+        <field name="created_at" type="hidden" />
+        <field name="updated_at" type="hidden" />
+
+    </fieldset>
+</form>

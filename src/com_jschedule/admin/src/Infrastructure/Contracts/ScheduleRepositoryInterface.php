@@ -8,9 +8,11 @@ defined('_JEXEC') or die;
 
 interface ScheduleRepositoryInterface
 {
-    public function save(array $entries): void;
+    public function findAll(array $filters = []): array;
 
-    public function findByDate(\DateTimeImmutable $date): array;
+    public function findById(int $id): ?object;
 
-    public function existsByHash(string $hash): bool;
+    public function save(array $data): bool;
+
+    public function delete(int $id): bool;
 }

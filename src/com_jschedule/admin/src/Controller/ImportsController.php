@@ -75,11 +75,4 @@ final class ImportsController extends BaseController implements ContainerAwareIn
             'index.php?option=com_jschedule&view=imports'
         );
     }
-
-    public function cancelImport(): void
-    {
-        $this->setRedirect(
-            'index.php?option=com_jschedule&view=imports'
-        );
-    }
 }

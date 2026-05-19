@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="filter">
+
+        <!-- Suchfilter (optional aber Standard in Joomla) -->
+        <field
+            name="search"
+            type="text"
+            label="COM_JSCHEDULE_FILTER_SEARCH"
+            description="COM_JSCHEDULE_FILTER_SEARCH_DESC"
+            hint="Search..."
+            class="js-stools-search-string"
+        />
+
+        <!-- Lehrer Filter -->
+        <field
+            name="teacher_id"
+            type="sql"
+            label="COM_JSCHEDULE_FILTER_TEACHER"
+            description="COM_JSCHEDULE_FILTER_TEACHER_DESC"
+            query="SELECT id AS value, short_name AS text FROM #__jschedule_teachers ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+            class="js-stools-select"
+        >
+            <option value="">COM_JSCHEDULE_FILTER_SELECT_TEACHER</option>
+        </field>
+
+        <!-- Vertretungslehrer Filter -->
+        <field
+            name="sub_teacher_id"
+            type="sql"
+            label="COM_JSCHEDULE_FILTER_SUB_TEACHER"
+            description="COM_JSCHEDULE_FILTER_SUB_TEACHER_DESC"
+            query="SELECT id AS value, short_name AS text FROM #__jschedule_teachers ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+            class="js-stools-select"
+        >
+            <option value="">COM_JSCHEDULE_FILTER_SELECT_SUB_TEACHER</option>
+        </field>
+
+        <!-- Klasse Filter -->
+        <field
+            name="class_id"
+            type="sql"
+            label="COM_JSCHEDULE_FILTER_CLASS"
+            description="COM_JSCHEDULE_FILTER_CLASS_DESC"
+            query="SELECT id AS value, short_name AS text FROM #__jschedule_classes ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+            class="js-stools-select"
+        >
+            <option value="">COM_JSCHEDULE_FILTER_SELECT_CLASS</option>
+        </field>
+
+        <!-- Datum Filter -->
+        <field
+            name="date"
+            type="calendar"
+            label="COM_JSCHEDULE_FILTER_DATE"
+            description="COM_JSCHEDULE_FILTER_DATE_DESC"
+            format="%Y-%m-%d"
+            showtime="false"
+            class="js-stools-date"
+        />
+
+    </fields>
+
+    <!-- Standard Filter States -->
+    <fields name="list">
+
+        <field
+            name="fullordering"
+            type="list"
+            label="JGLOBAL_SORT_BY"
+            default="date ASC"
+            onchange="this.form.submit();"
+        >
+            <option value="">JGLOBAL_SORT_BY</option>
+            <option value="date ASC">Datum aufsteigend</option>
+            <option value="date DESC">Datum absteigend</option>
+            <option value="period ASC">Stunde aufsteigend</option>
+            <option value="period DESC">Stunde absteigend</option>
+        </field>
+
+        <field
+            name="limit"
+            type="limitbox"
+            class="input-mini"
+            default="20"
+            onchange="this.form.submit();"
+        />
+    </fields>
+
+</form>
