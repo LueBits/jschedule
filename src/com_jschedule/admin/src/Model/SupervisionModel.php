@@ -1,0 +1,36 @@
+<?php
+
+namespace Lenne\Component\JSchedule\Administrator\Model;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\MVC\Model\AdminModel;
+
+class SupervisionModel extends AdminModel
+{
+    protected $context = 'com_jschedule.supervision';
+
+    public function getTable($type = 'Supervision', $prefix = 'Table', $config = [])
+    {
+        return parent::getTable($type, $prefix, $config);
+    }
+
+    public function getForm($data = [], $loadData = true)
+    {
+        $form = $this->loadForm(
+            'com_jschedule.supervision',
+            'supervision',
+            [
+                'control' => 'jform',
+                'load_data' => $loadData
+            ]
+        );
+
+        return $form;
+    }
+
+    protected function loadFormData()
+    {
+        return $this->getItem();
+    }
+}

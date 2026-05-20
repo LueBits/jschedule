@@ -139,20 +139,4 @@ final class LessonsModel extends ListModel
 
         return $query;
     }
-
-    /**
-     * Optional: Convenience API for Day Overview Service
-     */
-    public function getLessonsByDate(string $date): array
-    {
-        $db = $this->getDatabase();
-
-        $query = $this->getListQuery();
-        $query->clear('where');
-        $query->where('l.date = ' . $db->quote($date));
-
-        $db->setQuery($query);
-
-        return $db->loadAssocList();
-    }
 }
