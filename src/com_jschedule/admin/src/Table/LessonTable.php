@@ -45,9 +45,11 @@ final class LessonTable extends Table
         $this->published = (int) $this->published === 1 ? 1 : 0;
 
         // import/manual safety
-        $type = ImportType::tryFrom($this->type);
-        if ($type === null) {
+        if ($this->type === null) {
             $this->type = ImportType::MANUAL->value;
+        } else {
+            $type = ImportType::tryFrom($this->type);
+            $this->type = $type === null ? ImportType::MANUAL->value : $type;
         }
 
         // identity fallback (falls manuell erzeugt)

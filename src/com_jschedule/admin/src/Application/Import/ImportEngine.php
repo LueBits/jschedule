@@ -6,6 +6,7 @@ namespace Lenne\Component\JSchedule\Administrator\Application\Import;
 
 defined('_JEXEC') or die;
 
+use DateTimeImmutable;
 use Lenne\UntisImport\UntisImport;
 use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportLog;
 use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportStatus;
@@ -17,7 +18,8 @@ use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeServi
 use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
-use DateTimeImmutable;
+use Lenne\Component\JSchedule\Administrator\Application\Policy\ImportPolicy;
+use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
 use Throwable;
 
 final class ImportEngine
@@ -30,6 +32,7 @@ final class ImportEngine
         private LessonMergeService $lessonMergeService,
         private SupervisionMergeService $supervisionMergeService,
         private ImportLogRepositoryInterface $logRepo,
+        private PolicyFactory $policyFactory,
     ) {}
 
     public function import(string $zipPath, bool $updateToday = false, string $creator = ''): ImportResult
@@ -62,18 +65,20 @@ final class ImportEngine
 
         $lessonSubstitutionsCount = count($lessonSubs);
         $supervisionCount         = count($superSubs);
-
-        $lowerBound = new DateTimeImmutable('today');
-        if (!$updateToday) {
-            $lowerBound = $lowerBound->modify('+1 day');
+        $policy = $this->policyFactory->createImportPolicy();
+        $cutoffDate = new DateTimeImmutable('today');
+        if ($policy->protectPast) {
+            $cutoffDate = $cutoffDate->modify('+1 day');
+        } elseif (!$updateToday) {
+            $cutoffDate = $cutoffDate->modify("-{$policy->offsetDays} day");
         }
 
         // --- Stammdaten & Stage ---
         try {
             $this->masterDataSynchronizer->sync($lessonSubs, $superSubs);
 
-            $this->lessonStageImporter->import($lessonSubs, $importLog->importHash, $creator, $lowerBound);
-            $this->supervisionStageImporter->import($superSubs, $importLog->importHash, $creator, $lowerBound);
+            $this->lessonStageImporter->import($lessonSubs, $importLog->importHash, $creator, $cutoffDate);
+            $this->supervisionStageImporter->import($superSubs, $importLog->importHash, $creator, $cutoffDate);
         } catch (\Throwable $e) {
             $importLog->status = ImportStatus::FAILED;
             $importLog->endedAt = new DateTimeImmutable();

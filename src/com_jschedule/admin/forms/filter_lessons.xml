@@ -12,6 +12,17 @@
             class="js-stools-search-string"
         />
 
+         <!-- Datum Filter -->
+        <field
+            name="date"
+            type="calendar"
+            label="COM_JSCHEDULE_FILTER_DATE"
+            description="COM_JSCHEDULE_FILTER_DATE_DESC"
+            format="%Y-%m-%d"
+            showtime="false"
+            class="js-stools-date"
+        />
+        
         <!-- Lehrer Filter -->
         <field
             name="teacher_id"
@@ -52,18 +63,7 @@
             class="js-stools-select"
         >
             <option value="">COM_JSCHEDULE_FILTER_SELECT_CLASS</option>
-        </field>
-
-        <!-- Datum Filter -->
-        <field
-            name="date"
-            type="calendar"
-            label="COM_JSCHEDULE_FILTER_DATE"
-            description="COM_JSCHEDULE_FILTER_DATE_DESC"
-            format="%Y-%m-%d"
-            showtime="false"
-            class="js-stools-date"
-        />
+        </field>       
 
     </fields>
 

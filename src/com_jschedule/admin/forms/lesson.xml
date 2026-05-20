@@ -27,7 +27,7 @@
             name="class_id"
             type="sql"
             label="COM_JSCHEDULE_CLASS"
-            query="SELECT short_name AS value, long_name AS text FROM #__jschedule_classes ORDER BY short_name"
+            query="SELECT short_name AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_classes ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -37,7 +37,7 @@
             name="teacher_id"
             type="sql"
             label="COM_JSCHEDULE_TEACHER"
-            query="SELECT id AS value, last_name AS text FROM #__jschedule_teachers ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(first_name, ' ', last_name) AS text FROM #__jschedule_teachers ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -47,7 +47,7 @@
             name="sub_teacher_id"
             type="sql"
             label="COM_JSCHEDULE_SUB_TEACHER"
-            query="SELECT id AS value, last_name AS text FROM #__jschedule_teachers ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(first_name, ' ', last_name) AS text FROM #__jschedule_teachers ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -57,7 +57,7 @@
             name="room_id"
             type="sql"
             label="COM_JSCHEDULE_ROOM"
-            query="SELECT id AS value, long_name AS text FROM #__jschedule_rooms ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_rooms ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -67,7 +67,7 @@
             name="sub_room_id"
             type="sql"
             label="COM_JSCHEDULE_SUB_ROOM"
-            query="SELECT id AS value, long_name AS text FROM #__jschedule_rooms ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_rooms ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -77,7 +77,7 @@
             name="subject_id"
             type="sql"
             label="COM_JSCHEDULE_SUBJECT"
-            query="SELECT id AS value, long_name AS text FROM #__jschedule_subjects ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_subjects ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -87,9 +87,17 @@
             name="sub_subject_id"
             type="sql"
             label="COM_JSCHEDULE_SUB_SUBJECT"
-            query="SELECT id AS value, long_name AS text FROM #__jschedule_subjects ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_subjects ORDER BY short_name"
             key_field="value"
             value_field="text"
+        />
+
+        <!-- HINT -->
+        <field
+            name="hint"
+            type="textarea"
+            label="COM_JSCHEDULE_HINT"
+            filter="safehtml"
         />
 
         <!-- PUBLISHED -->
@@ -103,13 +111,6 @@
             <option value="0">JUNPUBLISHED</option>
         </field>
 
-        <!-- HINT -->
-        <field
-            name="hint"
-            type="textarea"
-            label="COM_JSCHEDULE_HINT"
-            filter="safehtml"
-        />
 
         <!-- SYSTEM FIELDS (NOT EDITABLE) -->
 

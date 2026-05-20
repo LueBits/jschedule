@@ -1,7 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <config>
+    <!-- Import -->
+    <fieldset
+        name="import"
+        label="COM_JSCHEDULE_FIELDSET_IMPORT"
+        description="COM_JSCHEDULE_FIELDSET_IMPORT_DESC"
+    >
 
-    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
-        <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" class="inputbox" validate="rules" filter="rules" component="com_jschedule" section="component" />
+        <field
+            name="protect_past"
+            type="radio"
+            label="COM_JSCHEDULE_CONFIG_PROTECT_PAST"
+            description="COM_JSCHEDULE_CONFIG_PROTECT_PAST_DESC"
+            default="1"
+            class="btn-group btn-group-yesno"
+        >
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+
+        <field
+            name="past_protection_offset_days"
+            type="number"
+            label="COM_JSCHEDULE_CONFIG_PAST_OFFSET_DAYS"
+            description="COM_JSCHEDULE_CONFIG_PAST_OFFSET_DAYS_DESC"
+            default="0"
+            min="0"
+            step="1"
+            showon="protect_past:0"
+        />
+
     </fieldset>
+
+    <!-- Berechtigungen -->
+    <fieldset
+        name="permissions"
+        label="JCONFIG_PERMISSIONS_LABEL"
+        description="JCONFIG_PERMISSIONS_DESC"
+    >
+        <field
+            name="rules"
+            type="rules"
+            label="JCONFIG_PERMISSIONS_LABEL"
+            class="inputbox"
+            validate="rules"
+            filter="rules"
+            component="com_jschedule"
+            section="component"
+        />
+    </fieldset>
+
 </config>

@@ -13,9 +13,24 @@ use Joomla\Registry\Registry;
 
 final class LessonsModel extends ListModel
 {
-    public function __construct(
-        array $config = [],
-    ) {
+    public function __construct(        array $config = []    ) {
+         $config['filter_fields'] = array(
+            'id',
+            'identity',
+            'date',
+            'period',
+            'class_name',
+            'teacher_name',
+            'sub_teacher_name',
+            'room_name',
+            'sub_room_name',
+            'subject_name',
+            'sub_subject_name',
+            'published',
+            'class_id',
+            'teacher_id',
+            'sub_teacher_id'
+        );
         parent::__construct($config);
     }
 
@@ -74,13 +89,13 @@ final class LessonsModel extends ListModel
                 'ss.short_name AS sub_subject_name',
             ])
             ->from($db->quoteName('#__jschedule_lessons', 'l'))
-            ->leftJoin('teacher AS t ON t.id = l.teacher_id')
-            ->leftJoin('teacher AS st ON st.id = l.sub_teacher_id')
-            ->leftJoin('rooms AS r ON r.id = l.room_id')
-            ->leftJoin('rooms AS sr ON sr.id = l.sub_room_id')
-            ->leftJoin('classes AS c ON c.id = l.class_id')
-            ->leftJoin('subjects AS s ON s.id = l.subject_id')
-            ->leftJoin('subjects AS ss ON ss.id = l.sub_subject_id');
+            ->leftJoin($db->quoteName('#__jschedule_teachers', 't') . ' ON t.id = l.teacher_id')
+            ->leftJoin($db->quoteName('#__jschedule_teachers', 'st') . ' ON st.id = l.sub_teacher_id')
+            ->leftJoin($db->quoteName('#__jschedule_rooms', 'r') . ' ON r.id = l.room_id')
+            ->leftJoin($db->quoteName('#__jschedule_rooms', 'sr') . ' ON sr.id = l.sub_room_id')
+            ->leftJoin($db->quoteName('#__jschedule_classes', 'c') . ' ON c.id = l.class_id')
+            ->leftJoin($db->quoteName('#__jschedule_subjects', 's') . ' ON s.id = l.subject_id')
+            ->leftJoin($db->quoteName('#__jschedule_subjects', 'ss') . ' ON ss.id = l.sub_subject_id');
 
         // 🔍 Filter: Date
         if ($date = $this->getState('filter.date')) {
@@ -96,7 +111,7 @@ final class LessonsModel extends ListModel
         if ($teacherId = $this->getState('filter.teacher_id')) {
             $query->where(
                 '(l.teacher_id = ' . (int) $teacherId .
-                ' OR l.sub_teacher_id = ' . (int) $teacherId . ')'
+                    ' OR l.sub_teacher_id = ' . (int) $teacherId . ')'
             );
         }
 

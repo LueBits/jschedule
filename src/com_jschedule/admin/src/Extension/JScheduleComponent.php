@@ -38,6 +38,7 @@ use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
 use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\ImportLogRepository;
+use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
 
 class JScheduleComponent extends MVCComponent implements ServiceProviderInterface
 {
@@ -219,6 +220,13 @@ class JScheduleComponent extends MVCComponent implements ServiceProviderInterfac
         );
 
         $container->set(
+            PolicyFactory::class,
+            function (Container $container) {
+                return new PolicyFactory();
+            }
+        );
+
+        $container->set(
             ImportEngine::class,
             function (Container $container) {
                 return new ImportEngine(
@@ -228,7 +236,8 @@ class JScheduleComponent extends MVCComponent implements ServiceProviderInterfac
                     $container->get(SupervisionStageImporter::class),
                     $container->get(LessonMergeService::class),
                     $container->get(SupervisionMergeService::class),
-                    $container->get(ImportLogRepositoryInterface::class)
+                    $container->get(ImportLogRepositoryInterface::class),
+                    $container->get(PolicyFactory::class)
                 );
             }
         );

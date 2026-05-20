@@ -18,9 +18,9 @@ $wa->useScript('keepalive')
 <div class="container-fluid jschedule-lessons">
 
     <form action="<?= Route::_('index.php?option=com_jschedule&view=lessons'); ?>"
-          method="post"
-          name="adminForm"
-          id="adminForm">
+        method="post"
+        name="adminForm"
+        id="adminForm">
 
         <!-- 🔍 Search Tools -->
         <div class="mb-3">
@@ -38,78 +38,78 @@ $wa->useScript('keepalive')
             <table class="table table-striped table-hover align-middle">
 
                 <thead>
-                <tr>
-                    <th class="w-1 text-center"><?= HTMLHelper::_('grid.checkall'); ?></th>
-                    <th><?= Text::_('COM_JSCHEDULE_DATE'); ?></th>
-                    <th><?= Text::_('COM_JSCHEDULE_PERIOD'); ?></th>
-                    <th><?= Text::_('COM_JSCHEDULE_CLASS'); ?></th>
-                    <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_TEACHER'); ?></th>
-                    <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_ROOM'); ?></th>
-                    <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_SUBJECT'); ?></th>
-                    <th class="text-center"><?= Text::_('JSTATUS'); ?></th>
-                    <th class="d-none d-md-table-cell"><?= Text::_('COM_JSCHEDULE_HINT'); ?></th>
-                </tr>
+                    <tr>
+                        <th class="w-1 text-center"><?= HTMLHelper::_('grid.checkall'); ?></th>
+                        <th class="text-center"><?= Text::_('JSTATUS'); ?></th>
+                        <th><?= Text::_('COM_JSCHEDULE_DATE'); ?></th>
+                        <th><?= Text::_('COM_JSCHEDULE_PERIOD'); ?></th>
+                        <th><?= Text::_('COM_JSCHEDULE_CLASS'); ?></th>
+                        <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_TEACHER'); ?></th>
+                        <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_ROOM'); ?></th>
+                        <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_SUBJECT'); ?></th>
+                        <th class="d-none d-md-table-cell"><?= Text::_('COM_JSCHEDULE_HINT'); ?></th>
+                    </tr>
                 </thead>
 
                 <tbody>
-                <?php foreach ($this->items as $i => $item) : ?>
+                    <?php foreach ($this->items as $i => $item) : ?>
 
-                    <?php
-                    $link = Route::_('index.php?option=com_jschedule&task=lesson.edit&id=' . (int) $item->id);
-                    ?>
+                        <?php
+                        $link = Route::_('index.php?option=com_jschedule&task=lesson.edit&id=' . (int) $item->id);
+                        ?>
 
-                    <tr>
+                        <tr>
 
-                        <!-- checkbox -->
-                        <td class="text-center">
-                            <?= HTMLHelper::_('grid.id', $i, $item->id); ?>
-                        </td>
+                            <!-- checkbox -->
+                            <td class="text-center">
+                                <?= HTMLHelper::_('grid.id', $i, $item->id); ?>
+                            </td>
+                            
+                            <!-- status -->
+                            <td class="text-center">
+                                <?= HTMLHelper::_('jgrid.published', $item->published, $i, 'lessons.', true, 'cb'); ?>
+                            </td>
 
-                        <!-- date -->
-                        <td>
-                            <a href="<?= $link; ?>" class="fw-bold">
-                                <?= $this->escape($item->date); ?>
-                            </a>
-                        </td>
+                            <!-- date -->
+                            <td>
+                                <a href="<?= $link; ?>" class="fw-bold">
+                                    <?= $this->escape($item->date); ?>
+                                </a>
+                            </td>
 
-                        <!-- period -->
-                        <td>
-                            <?= $this->escape($item->period); ?>
-                        </td>
+                            <!-- period -->
+                            <td>
+                                <?= $this->escape($item->period); ?>
+                            </td>
 
-                        <!-- class -->
-                        <td>
-                            <?= $this->escape($item->class_name ?? $item->class_id); ?>
-                        </td>
+                            <!-- class -->
+                            <td>
+                                <?= $this->escape($item->class_name ?? $item->class_id); ?>
+                            </td>
 
-                        <!-- teacher -->
-                        <td class="d-none d-lg-table-cell">
-                            <?= $this->escape($item->teacher_name ?? $item->teacher_id); ?>
-                        </td>
+                            <!-- teacher -->
+                            <td class="d-none d-lg-table-cell">
+                                <?= $this->escape($item->teacher_name ?? $item->teacher_id); ?>
+                            </td>
 
-                        <!-- room -->
-                        <td class="d-none d-lg-table-cell">
-                            <?= $this->escape($item->room_name ?? $item->room_id); ?>
-                        </td>
+                            <!-- room -->
+                            <td class="d-none d-lg-table-cell">
+                                <?= $this->escape($item->room_name ?? $item->room_id); ?>
+                            </td>
 
-                        <!-- subject -->
-                        <td class="d-none d-lg-table-cell">
-                            <?= $this->escape($item->subject_name ?? $item->subject_id); ?>
-                        </td>
+                            <!-- subject -->
+                            <td class="d-none d-lg-table-cell">
+                                <?= $this->escape($item->subject_name ?? $item->subject_id); ?>
+                            </td>
 
-                        <!-- status -->
-                        <td class="text-center">
-                            <?= HTMLHelper::_('jgrid.published', $item->published, $i, 'lessons.', true, 'cb'); ?>
-                        </td>
+                            <!-- hint -->
+                            <td class="d-none d-md-table-cell text-muted small">
+                                <?= $this->escape($item->hint); ?>
+                            </td>
 
-                        <!-- hint -->
-                        <td class="d-none d-md-table-cell text-muted small">
-                            <?= $this->escape($item->hint); ?>
-                        </td>
+                        </tr>
 
-                    </tr>
-
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
                 </tbody>
 
             </table>
