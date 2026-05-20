@@ -13,10 +13,14 @@ use Joomla\Registry\Registry;
 
 final class LessonsModel extends ListModel
 {
-    public function __construct(        array $config = []    ) {
-         $config['filter_fields'] = array(
+    protected $context = 'com_jschedule.lessons';
+
+    public function __construct(array $config = [])
+    {
+        $config['filter_fields'] = array(
             'id',
             'identity',
+            'date_period',
             'date',
             'period',
             'class_name',
@@ -81,12 +85,21 @@ final class LessonsModel extends ListModel
             ->select([
                 'l.*',
                 'c.short_name AS class_name',
+                'c.long_name AS class_long',
                 't.short_name AS teacher_name',
+                't.first_name AS teacher_firstname',
+                't.last_name AS teacher_lastname',
                 'st.short_name AS sub_teacher_name',
+                'st.first_name AS sub_teacher_firstname',
+                'st.last_name AS sub_teacher_lastname',
                 'r.short_name AS room_name',
+                'r.long_name AS room_longname',
                 'sr.short_name AS sub_room_name',
+                'sr.long_name AS sub_room_longname',
                 's.short_name AS subject_name',
+                's.long_name AS subject_longname',
                 'ss.short_name AS sub_subject_name',
+                'ss.long_name AS sub_subject_longname',
             ])
             ->from($db->quoteName('#__jschedule_lessons', 'l'))
             ->leftJoin($db->quoteName('#__jschedule_teachers', 't') . ' ON t.id = l.teacher_id')
@@ -118,8 +131,11 @@ final class LessonsModel extends ListModel
         // Ordering
         $orderCol = $this->state->get('list.ordering', 'l.date');
         $orderDir = $this->state->get('list.direction', 'ASC');
-
-        $query->order($db->escape($orderCol . ' ' . $orderDir));
+        if ($orderCol === 'date_period') {
+            $query->order($db->escape('date ' . $orderDir . ', period ASC'));
+        } else {
+            $query->order($db->escape($orderCol . ' ' . $orderDir));
+        }
 
         return $query;
     }

@@ -12,6 +12,7 @@ $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('keepalive')
     ->useScript('table.columns')
     ->useScript('multiselect')
+    ->useScript('core')
     ->useScript('searchtools');
 ?>
 
@@ -39,14 +40,54 @@ $wa->useScript('keepalive')
 
                 <thead>
                     <tr>
+                        <th class="w-1 text-center d-none d-md-table-cell">#</th>
                         <th class="w-1 text-center"><?= HTMLHelper::_('grid.checkall'); ?></th>
-                        <th class="text-center"><?= Text::_('JSTATUS'); ?></th>
-                        <th><?= Text::_('COM_JSCHEDULE_DATE'); ?></th>
-                        <th><?= Text::_('COM_JSCHEDULE_PERIOD'); ?></th>
-                        <th><?= Text::_('COM_JSCHEDULE_CLASS'); ?></th>
-                        <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_TEACHER'); ?></th>
-                        <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_ROOM'); ?></th>
-                        <th class="d-none d-lg-table-cell"><?= Text::_('COM_JSCHEDULE_SUBJECT'); ?></th>
+                        <!-- Status -->
+                        <th class="text-center">
+                            <?= HTMLHelper::_(
+                                'searchtools.sort',
+                                Text::_('JSTATUS'),
+                                'published',
+                                $this->listDirn,
+                                $this->listOrder
+                            ); ?>
+                        </th>
+                        <th>
+                            <?= HTMLHelper::_(
+                                'searchtools.sort',
+                                Text::_('COM_JSCHEDULE_DATE_PERIOD'),
+                                'date_period',
+                                $this->listDirn,
+                                $this->listOrder
+                            ); ?>
+                        </th>
+                        <th>
+                            <?= HTMLHelper::_(
+                                'searchtools.sort',
+                                Text::_('COM_JSCHEDULE_TEACHER'),
+                                'teacher_name',
+                                $this->listDirn,
+                                $this->listOrder
+                            ); ?>
+                        </th>
+                        <th>
+                            <?= HTMLHelper::_(
+                                'searchtools.sort',
+                                Text::_('COM_JSCHEDULE_CLASS_SUBJECT'),
+                                'class_name',
+                                $this->listDirn,
+                                $this->listOrder
+                            ); ?>
+                        </th>
+                        <th>
+                            <?= HTMLHelper::_(
+                                'searchtools.sort',
+                                Text::_('COM_JSCHEDULE_ROOM'),
+                                'room_name',
+                                $this->listDirn,
+                                $this->listOrder
+                            ); ?>
+                        </th>
                         <th class="d-none d-md-table-cell"><?= Text::_('COM_JSCHEDULE_HINT'); ?></th>
                     </tr>
                 </thead>
@@ -56,50 +97,141 @@ $wa->useScript('keepalive')
 
                         <?php
                         $link = Route::_('index.php?option=com_jschedule&task=lesson.edit&id=' . (int) $item->id);
+                        $isTeacherSub = !empty($item->sub_teacher_name) && $item->teacher_name !== $item->sub_teacher_name;
+                        $isRoomSub    = !empty($item->sub_room_name) && $item->room_name !== $item->sub_room_name;
+                        $isSubjectSub = !empty($item->sub_subject_name) && $item->subject_name != $item->sub_subject_name;
+
+                        // effektive Werte (IST-Zustand)
+                        $teacherShort = $isTeacherSub ? $item->sub_teacher_name : $item->teacher_name;
+                        $teacherLong  = $isTeacherSub
+                            ? trim($item->sub_teacher_firstname . ' ' . $item->sub_teacher_lastname)
+                            : trim($item->teacher_firstname . ' ' . $item->teacher_lastname);
+
+                        $teacherOriginal = trim($item->teacher_firstname . ' ' . $item->teacher_lastname);
+
+                        $roomShort = $isRoomSub ? $item->sub_room_name : $item->room_name;
+                        $roomLong  = $isRoomSub ? $item->sub_room_longname : $item->room_longname;
+
+                        $roomOriginal = $item->room_name;
+
+                        $classShort = $item->class_name;
+                        $classLong  = $item->class_long;
+
+                        $subjectShort = $isSubjectSub ? $item->sub_subject_name : $item->subject_name;
+                        $subjectLong  = $isSubjectSub ? $item->sub_subject_longname : $item->subject_longname;
+                        $subjectOriginal = $item->subject_name;
                         ?>
 
                         <tr>
-
+                            <!-- # -->
+                            <td class="text-center d-none d-md-table-cell">
+                                <?= $this->pagination->getRowOffset($i); ?>
+                            </td>
                             <!-- checkbox -->
                             <td class="text-center">
                                 <?= HTMLHelper::_('grid.id', $i, $item->id); ?>
                             </td>
-                            
-                            <!-- status -->
+
+                            <!-- Status -->
                             <td class="text-center">
-                                <?= HTMLHelper::_('jgrid.published', $item->published, $i, 'lessons.', true, 'cb'); ?>
+                                <?= HTMLHelper::_(
+                                    'jgrid.published',
+                                    $item->published,
+                                    $i,
+                                    'lessons.',
+                                    true,
+                                    'cb'
+                                ); ?>
                             </td>
 
-                            <!-- date -->
+                            <!-- date / period -->
                             <td>
                                 <a href="<?= $link; ?>" class="fw-bold">
                                     <?= $this->escape($item->date); ?>
                                 </a>
+                                <div class="small text-muted">
+                                    <?= $this->escape($item->period); ?>
+                                </div>
                             </td>
 
-                            <!-- period -->
+                            <!-- teacher -->
                             <td>
-                                <?= $this->escape($item->period); ?>
+                                <div class="d-flex flex-column">
+
+                                    <!-- IST -->
+                                    <div class="fw-bold">
+                                        <?= $this->escape($teacherShort); ?>
+                                    </div>
+
+                                    <div class="small text-muted">
+                                        <?= $this->escape($teacherLong); ?>
+                                    </div>
+
+                                    <!-- Abweichung -->
+                                    <?php if ($isTeacherSub): ?>
+                                        <div class="small mt-1">
+                                            <span class="badge bg-warning text-dark">
+                                                Vertretung
+                                            </span>
+                                            <span class="text-muted">
+                                                statt <?= $this->escape($teacherOriginal); ?>
+                                            </span>
+                                        </div>
+                                    <?php endif; ?>
+
+                                </div>
                             </td>
 
                             <!-- class -->
                             <td>
-                                <?= $this->escape($item->class_name ?? $item->class_id); ?>
-                            </td>
+                                <div class="d-flex flex-column">
 
-                            <!-- teacher -->
-                            <td class="d-none d-lg-table-cell">
-                                <?= $this->escape($item->teacher_name ?? $item->teacher_id); ?>
+                                    <div class="fw-bold">
+                                        <?= $this->escape($classShort); ?>
+                                        · <?= $this->escape($subjectShort); ?>
+                                    </div>
+
+                                    <div class="small text-muted">
+                                        <?= $this->escape($classLong); ?>
+                                        · <?= $this->escape($subjectLong); ?>
+                                    </div>
+
+                                    <?php if ($isSubjectSub): ?>
+                                        <div class="small mt-1">
+                                            <span class="badge bg-info text-dark">Änderung</span>
+                                            <span class="text-muted">
+                                                statt <?= $this->escape($subjectOriginal); ?>
+                                            </span>
+                                        </div>
+                                    <?php endif; ?>
+
+                                </div>
                             </td>
 
                             <!-- room -->
-                            <td class="d-none d-lg-table-cell">
-                                <?= $this->escape($item->room_name ?? $item->room_id); ?>
-                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
 
-                            <!-- subject -->
-                            <td class="d-none d-lg-table-cell">
-                                <?= $this->escape($item->subject_name ?? $item->subject_id); ?>
+                                    <div class="fw-bold">
+                                        <?= $this->escape($roomShort); ?>
+                                    </div>
+
+                                    <div class="small text-muted">
+                                        <?= $this->escape($roomLong); ?>
+                                    </div>
+
+                                    <?php if ($isRoomSub): ?>
+                                        <div class="small mt-1">
+                                            <span class="badge bg-danger">
+                                                Raumwechsel
+                                            </span>
+                                            <span class="text-muted">
+                                                statt <?= $this->escape($roomOriginal); ?>
+                                            </span>
+                                        </div>
+                                    <?php endif; ?>
+
+                                </div>
                             </td>
 
                             <!-- hint -->

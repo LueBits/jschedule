@@ -57,6 +57,10 @@ final class LessonTable extends Table
             $this->identity = $this->generateIdentity();
         }
 
+        if (empty($this->coupling)) {
+            $this->coupling = 0;
+        }
+
         return true;
     }
 

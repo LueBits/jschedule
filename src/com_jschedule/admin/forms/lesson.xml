@@ -27,7 +27,7 @@
             name="class_id"
             type="sql"
             label="COM_JSCHEDULE_CLASS"
-            query="SELECT short_name AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_classes ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_classes ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -114,8 +114,10 @@
 
         <!-- SYSTEM FIELDS (NOT EDITABLE) -->
 
-        <field name="import_hash" type="hidden" />
+        <field name="id" type="hidden" />
         <field name="identity" type="hidden" />
+        <field name="import_hash" type="hidden" />
+        <field name="coupling" type="hidden" />
 
         <field name="created_at" type="hidden" />
         <field name="updated_at" type="hidden" />
