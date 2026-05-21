@@ -236,8 +236,6 @@ class JScheduleComponent extends MVCComponent implements ServiceProviderInterfac
                     $container->get(SupervisionStageImporter::class),
                     $container->get(LessonMergeService::class),
                     $container->get(SupervisionMergeService::class),
-                    $container->get(ImportLogRepositoryInterface::class),
-                    $container->get(PolicyFactory::class)
                 );
             }
         );

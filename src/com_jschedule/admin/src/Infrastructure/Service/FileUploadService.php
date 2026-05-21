@@ -75,17 +75,13 @@ final class FileUploadService
 
     private function validateMimeType(string $tmpFile): void
     {
-        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mimeType = (new \finfo(FILEINFO_MIME_TYPE))->file($tmpFile);
 
-        if ($finfo === false) {
-            throw new RuntimeException(
+        if ($mimeType === false) {
+            throw new \RuntimeException(
                 Text::_('COM_JSCHEDULE_UPLOAD_MIME_CHECK_FAILED')
             );
         }
-
-        $mimeType = finfo_file($finfo, $tmpFile);
-
-        finfo_close($finfo);
 
         $allowedMimeTypes = [
             'application/zip',
@@ -94,7 +90,7 @@ final class FileUploadService
         ];
 
         if (!in_array($mimeType, $allowedMimeTypes, true)) {
-            throw new RuntimeException(
+            throw new \RuntimeException(
                 Text::_('COM_JSCHEDULE_UPLOAD_INVALID_MIME')
             );
         }
