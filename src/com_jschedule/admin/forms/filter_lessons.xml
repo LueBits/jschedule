@@ -21,6 +21,7 @@
             format="%Y-%m-%d"
             showtime="false"
             class="js-stools-date"
+            onchange="this.form.submit();"
         />
         
         <!-- Lehrer Filter -->
@@ -33,6 +34,7 @@
             key_field="value"
             value_field="text"
             class="js-stools-select"
+            onchange="this.form.submit();"
         >
             <option value="">COM_JSCHEDULE_FILTER_SELECT_TEACHER</option>
         </field>
@@ -47,6 +49,7 @@
             key_field="value"
             value_field="text"
             class="js-stools-select"
+            onchange="this.form.submit();"
         >
             <option value="">COM_JSCHEDULE_FILTER_SELECT_SUB_TEACHER</option>
         </field>
@@ -61,6 +64,7 @@
             key_field="value"
             value_field="text"
             class="js-stools-select"
+            onchange="this.form.submit();"
         >
             <option value="">COM_JSCHEDULE_FILTER_SELECT_CLASS</option>
         </field>       

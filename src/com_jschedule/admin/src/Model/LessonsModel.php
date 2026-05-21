@@ -120,12 +120,17 @@ final class LessonsModel extends ListModel
             $query->where('l.class_id = ' . (int) $classId);
         }
 
-        // 🔍 Filter: Teacher (normal + substitution)
+        // 🔍 Filter: Teacher (normal)
         if ($teacherId = $this->getState('filter.teacher_id')) {
             $query->where(
                 '(l.teacher_id = ' . (int) $teacherId .
                     ' OR l.sub_teacher_id = ' . (int) $teacherId . ')'
             );
+        }
+
+        // 🔍 Filter: Teacher (substitution)
+        if ($teacherId = $this->getState('filter.sub_teacher_id')) {
+            $query->where('l.sub_teacher_id = ' . (int) $teacherId);
         }
 
         // Ordering

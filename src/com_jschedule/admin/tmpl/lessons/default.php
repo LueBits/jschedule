@@ -21,7 +21,8 @@ $wa->useScript('keepalive')
     <form action="<?= Route::_('index.php?option=com_jschedule&view=lessons'); ?>"
         method="post"
         name="adminForm"
-        id="adminForm">
+        id="adminForm"
+        class="js-stools-form">
 
         <!-- 🔍 Search Tools -->
         <div class="mb-3">
