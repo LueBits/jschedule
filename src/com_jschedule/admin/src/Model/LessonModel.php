@@ -8,7 +8,9 @@ use Joomla\CMS\MVC\Model\AdminModel;
 
 class LessonModel extends AdminModel
 {
-    protected $context = 'com_jschedule.lesson';
+    public $typeAlias = 'com_jschedule.lesson';
+
+    protected $text_prefix = 'COM_JSCHEDULE_LESSON';
 
     public function getTable($type = 'Lesson', $prefix = 'Table', $config = [])
     {

@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\View\Dailyhint;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Toolbar\ToolbarHelper;
+use Lenne\Component\JSchedule\Administrator\Model\DailyHintModel;
+
+final class HtmlView extends BaseHtmlView
+{
+    protected mixed $form;
+    protected mixed $item;
+
+    public function display($tpl = null): void
+    {
+        /** @var DailyhintModel $model */
+        $model = $this->getModel();
+
+        $this->form = $model->getForm();
+        $this->item = $model->getItem();
+
+        $this->addToolbar();
+
+        parent::display($tpl);
+    }
+
+    protected function addToolbar(): void
+    {
+        $isNew = empty($this->item->id);
+
+        ToolbarHelper::title(
+            $isNew
+                ? Text::_('COM_JSCHEDULE_DAILY_HINT_ADD')
+                : Text::_('COM_JSCHEDULE_DAILY_HINT_EDIT'),
+            'user'
+        );
+
+        ToolbarHelper::apply('dailyhint.apply');
+        ToolbarHelper::save('dailyhint.save');
+        ToolbarHelper::cancel('dailyhint.cancel', 'JTOOLBAR_CLOSE');
+    }
+}

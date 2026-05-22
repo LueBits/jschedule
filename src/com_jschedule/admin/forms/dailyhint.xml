@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+
+    <fieldset name="basic">
+
+        <field
+            name="date"
+            type="calendar"
+            label="Datum"
+            required="true"
+            format="%Y-%m-%d"
+        />
+
+        <field
+            name="title"
+            type="text"
+            label="Titel"
+            required="true"
+            maxlength="255"
+        />
+
+        <field
+            name="content"
+            type="editor"
+            label="Inhalt"
+            filter="safehtml"
+            buttons="true"
+        />
+
+        <field
+            name="published"
+            type="list"
+            label="Veröffentlicht"
+            default="1"
+        >
+            <option value="1">JA</option>
+            <option value="0">NEIN</option>
+        </field>
+
+    </fieldset>
+
+</form>

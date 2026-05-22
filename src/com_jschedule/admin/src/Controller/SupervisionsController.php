@@ -6,7 +6,6 @@ namespace Lenne\Component\JSchedule\Administrator\Controller;
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\MVC\Controller\AdminController;
 use Joomla\DI\ContainerAwareInterface;
 
 final class SupervisionsController extends BaseController implements ContainerAwareInterface

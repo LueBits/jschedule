@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Controller;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\MVC\Controller\FormController;
+
+final class DailyhintController extends FormController
+{
+    protected $text_prefix = 'COM_JSCHEDULE_DAILY_HINT';
+}

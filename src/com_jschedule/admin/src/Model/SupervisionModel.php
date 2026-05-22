@@ -8,7 +8,9 @@ use Joomla\CMS\MVC\Model\AdminModel;
 
 class SupervisionModel extends AdminModel
 {
-    protected $context = 'com_jschedule.supervision';
+    public $typeAlias = 'com_jschedule.supervision';
+    
+    protected $text_prefix = 'COM_JSCHEDULE_SUPERVISION';
 
     public function getTable($type = 'Supervision', $prefix = 'Table', $config = [])
     {
