@@ -66,8 +66,8 @@ final class ImportEngine
 
         // --- SQL Merge ---
         try {
-            $lessonResult     = $this->lessonMergeService->merge($importHash);
-            $supervisionResult = $this->supervisionMergeService->merge($importHash);
+            $lessonResult     = $this->lessonMergeService->merge($importHash, $cutoffDate);
+            $supervisionResult = $this->supervisionMergeService->merge($importHash, $cutoffDate);
         } catch (\Throwable $e) {
 
             self::logError($e);

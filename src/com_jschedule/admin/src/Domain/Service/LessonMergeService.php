@@ -17,12 +17,13 @@ final class LessonMergeService
         private DatabaseInterface $db
     ) {}
 
-    public function merge(string $importHash): MergeResult
+    public function merge(string $importHash, \DateTimeImmutable $cutoffDate): MergeResult
     {
+        $dateString = $cutoffDate->format($this->db->getDateFormat());
         $this->db->transactionStart();
 
         try {
-            $this->deleteImportedLessons();
+            $this->deleteImportedLessons($dateString);
 
             $this->insertImportedFromStage($importHash);
             $inserted = $this->db->getAffectedRows();
@@ -43,11 +44,12 @@ final class LessonMergeService
      * Löscht alle automatisch importierten Einträge.
      * Wichtig: Manual bleibt unangetastet.
      */
-    private function deleteImportedLessons(): void
+    private function deleteImportedLessons(string $cutoffDate): void
     {
         $query = $this->db->getQuery(true)
             ->delete($this->db->quoteName('#__jschedule_lessons'))
-            ->where($this->db->quoteName('record_status') . ' = ' . $this->db->quote(RecordStatus::IMPORTED->value));
+            ->where($this->db->quoteName('record_status') . ' = ' . $this->db->quote(RecordStatus::IMPORTED->value))
+            ->where($this->db->quoteName('date') . ' >= ' . $this->db->quote($cutoffDate));
 
         $this->db->setQuery($query)->execute();
     }
@@ -100,7 +102,11 @@ final class LessonMergeService
             LEFT JOIN #__jschedule_rooms sr ON sr.short_name = s.sub_room_shortname
             LEFT JOIN #__jschedule_subjects sub ON sub.short_name = s.subject_shortname
             LEFT JOIN #__jschedule_subjects ssub ON ssub.short_name = s.sub_subject_shortname
-            WHERE s.import_hash = " . $this->db->quote($importHash);
+            LEFT JOIN #__jschedule_lessons l
+                ON l.identity = s.identity
+               AND l.date = s.date
+            WHERE s.import_hash = " . $this->db->quote($importHash) . "
+              AND l.id IS NULL";
 
         $this->db->setQuery($query)->execute();
     }

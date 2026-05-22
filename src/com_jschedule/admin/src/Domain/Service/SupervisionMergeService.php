@@ -6,6 +6,7 @@ namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 use Lenne\Component\JSchedule\Administrator\Domain\Import\MergeResult;
@@ -16,12 +17,14 @@ final class SupervisionMergeService
         private DatabaseInterface $db
     ) {}
 
-    public function merge(string $importHash): MergeResult
+    public function merge(string $importHash, \DateTimeImmutable $cutoffDate): MergeResult
     {
+        $dateString = $cutoffDate->format($this->db->getDateFormat());
+
         $this->db->transactionStart();
 
         try {
-            $this->deleteImportedSupervisions();
+            $this->deleteImportedSupervisions($dateString);
             $inserted = $this->db->getAffectedRows();
 
             $this->insertSupervisionsFromStage($importHash);
@@ -36,16 +39,19 @@ final class SupervisionMergeService
         }
     }
 
-    private function deleteImportedSupervisions(): void
+    private function deleteImportedSupervisions(string $cutoffDate): void
     {
         $query = $this->db->getQuery(true)
-            ->delete($this->db->quoteName('#__jschedule_supervisions'));
+            ->delete($this->db->quoteName('#__jschedule_supervisions'))
+            ->where($this->db->quoteName('record_status') . ' = ' . $this->db->quote(RecordStatus::IMPORTED->value))
+            ->where($this->db->quoteName('date') . ' >= ' . $this->db->quote($cutoffDate));
 
         $this->db->setQuery($query)->execute();
     }
 
     private function insertSupervisionsFromStage(string $importHash): void
     {
+        $user = Factory::getApplication()->getIdentity();
         $query = "
             INSERT INTO #__jschedule_supervisions (
                 import_hash,
@@ -56,6 +62,7 @@ final class SupervisionMergeService
                 sub_teacher_id,
                 corridor_id,
                 record_status,
+                updated_by,
                 published
             )
             SELECT
@@ -67,12 +74,17 @@ final class SupervisionMergeService
                 st.id,
                 c.id,
                 " . $this->db->quote(RecordStatus::IMPORTED->value) . ",
+                " . $this->db->quote((string) $user->username) . ",
                 1
             FROM #__jschedule_stage_supervisions s
             LEFT JOIN #__jschedule_teachers t ON t.short_name = s.teacher_shortname
             LEFT JOIN #__jschedule_teachers st ON st.short_name = s.sub_teacher_shortname
             LEFT JOIN #__jschedule_corridors c ON c.short_name = s.corridor_shortname
-            WHERE s.import_hash = " . $this->db->quote($importHash);
+            LEFT JOIN #__jschedule_supervisions sv
+                ON sv.identity = s.identity
+               AND sv.date = s.date
+            WHERE s.import_hash = " . $this->db->quote($importHash) . "
+              AND sv.id IS NULL";
 
         $this->db->setQuery($query)->execute();
     }
