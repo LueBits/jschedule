@@ -46,9 +46,6 @@ final class ImportEngine
             );
         }
 
-        $lessonSubstitutionsCount = count($lessonSubs);
-        $supervisionCount         = count($superSubs);
-
         // --- Stammdaten & Stage ---
         try {
             $this->masterDataSynchronizer->sync($lessonSubs, $superSubs);
@@ -80,8 +77,8 @@ final class ImportEngine
         }
 
         return ImportResult::success(
-            lessonSubstitutions: $lessonSubstitutionsCount,
-            supervisionSubstitutions: $supervisionCount,
+            lessonSubstitutions: count($lessonSubs),
+            supervisionSubstitutions: count($superSubs),
             mergedSubstitutions: $lessonResult->total(),
             mergedSupervisions: $supervisionResult->total()
         );
