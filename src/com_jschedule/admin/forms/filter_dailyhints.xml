@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+
+    <fields name="filter">
+        <field
+            name="search"
+            type="text"
+            label="COM_JSCHEDULE_SEARCH"
+            hint="JSEARCH_FILTER"
+            class="js-stools-search-string"
+        />
+        <!-- Datum Filter -->
+        <field
+            name="date"
+            type="calendar"
+            label="COM_JSCHEDULE_FILTER_DATE"
+            description="COM_JSCHEDULE_FILTER_DATE_DESC"
+            format="%Y-%m-%d"
+            showtime="false"
+            class="js-stools-date"
+            onchange="this.form.submit();"
+        />
+    </fields>
+
+    <!-- Standard Filter States -->
+    <fields name="list">
+
+        <field
+            name="fullordering"
+            type="list"
+            label="JGLOBAL_SORT_BY"
+            default="date ASC"
+            onchange="this.form.submit();"
+        >
+            <option value="">JGLOBAL_SORT_BY</option>
+            <option value="date ASC">Datum aufsteigend</option>
+            <option value="date DESC">Datum absteigend</option>
+        </field>
+
+        <field
+            name="limit"
+            type="limitbox"
+            class="input-mini"
+            default="20"
+            onchange="this.form.submit();"
+        />
+    </fields>
+
+</form>
