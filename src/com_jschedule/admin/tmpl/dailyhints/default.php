@@ -24,17 +24,15 @@ $wa->useScript('keepalive')
         id="adminForm"
         class="js-stools-form">
 
-        <?php if (!empty($this->filterForm)) : ?>
-            <div class="mb-3">
-                <?= LayoutHelper::render('joomla.searchtools.default', [
-                    'view' => $this,
-                    'options' => [
-                        'activeOrder' => $this->listOrder,
-                        'activeDirection' => $this->listDirn,
-                    ],
-                ]); ?>
-            </div>
-        <?php endif; ?>
+        <div class="mb-3">
+            <?= LayoutHelper::render('joomla.searchtools.default', [
+                'view' => $this,
+                'options' => [
+                    'activeOrder' => $this->listOrder,
+                    'activeDirection' => $this->listDirn,
+                ],
+            ]); ?>
+        </div>
 
         <div class="table-responsive">
             <table class="table table-striped table-hover align-middle">
