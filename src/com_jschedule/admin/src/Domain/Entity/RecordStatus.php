@@ -6,9 +6,10 @@ namespace Lenne\Component\JSchedule\Administrator\Domain\Entity;
 
 defined('_JEXEC') or die;
 
-enum ImportType: string
+enum RecordStatus: string
 {
-    case MANUAL = 'manual';
     case IMPORTED = 'imported';
+    case MANUAL = 'manual';
+    case EDITED = 'edited';
     case FROZEN = 'frozen';
 }

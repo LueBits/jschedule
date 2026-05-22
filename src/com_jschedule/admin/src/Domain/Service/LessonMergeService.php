@@ -6,8 +6,9 @@ namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportType;
+use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 use Lenne\Component\JSchedule\Administrator\Domain\Import\MergeResult;
 
 final class LessonMergeService
@@ -46,7 +47,7 @@ final class LessonMergeService
     {
         $query = $this->db->getQuery(true)
             ->delete($this->db->quoteName('#__jschedule_lessons'))
-            ->where($this->db->quoteName('type') . ' = ' . $this->db->quote(ImportType::IMPORTED->value));
+            ->where($this->db->quoteName('record_status') . ' = ' . $this->db->quote(RecordStatus::IMPORTED->value));
 
         $this->db->setQuery($query)->execute();
     }
@@ -56,6 +57,7 @@ final class LessonMergeService
      */
     private function insertImportedFromStage(string $importHash): void
     {
+        $user = Factory::getApplication()->getIdentity();
         $query = "
             INSERT INTO #__jschedule_lessons (
                 import_hash,
@@ -70,7 +72,8 @@ final class LessonMergeService
                 sub_room_id,
                 subject_id,
                 sub_subject_id,
-                type,
+                record_status,
+                updated_by,
                 published
             )
             SELECT
@@ -86,7 +89,8 @@ final class LessonMergeService
                 sr.id,
                 sub.id,
                 ssub.id,
-                " . $this->db->quote(ImportType::IMPORTED->value) . ",
+                " . $this->db->quote(RecordStatus::IMPORTED->value) . ",
+                " . $this->db->quote((string) $user->username) . ",
                 1
             FROM #__jschedule_stage_lessons s
             LEFT JOIN #__jschedule_classes c ON c.short_name = s.class_shortname
@@ -107,6 +111,7 @@ final class LessonMergeService
      */
     private function updateManualLessonsFromStage(string $importHash): void
     {
+        $user = Factory::getApplication()->getIdentity();
         $query = "
             UPDATE #__jschedule_lessons l
             JOIN #__jschedule_stage_lessons s
@@ -127,8 +132,9 @@ final class LessonMergeService
                 l.sub_room_id = sr.id,
                 l.subject_id = sub.id,
                 l.sub_subject_id = ssub.id,
-                l.import_hash = s.import_hash
-            WHERE l.type = " . $this->db->quote(ImportType::MANUAL->value) . "
+                l.import_hash = s.import_hash,
+                l.updated_by = " . $this->db->quote((string) $user->username) . "
+            WHERE l.record_status = " . $this->db->quote(RecordStatus::EDITED->value) . "
               AND s.import_hash = " . $this->db->quote($importHash);
 
         $this->db->setQuery($query)->execute();

@@ -89,7 +89,13 @@ $wa->useScript('keepalive')
                                 $this->listOrder
                             ); ?>
                         </th>
+
                         <th class="d-none d-md-table-cell"><?= Text::_('COM_JSCHEDULE_HINT'); ?></th>
+
+                        <th class="d-none d-md-table-cell">
+                            <?= Text::_('COM_JSCHEDULE_UPDATED'); ?>
+                        </th>
+
                     </tr>
                 </thead>
 
@@ -238,6 +244,21 @@ $wa->useScript('keepalive')
                             <!-- hint -->
                             <td class="d-none d-md-table-cell text-muted small">
                                 <?= $this->escape($item->hint); ?>
+                            </td>
+
+                            <!-- updated -->
+                            <td>
+                                <div class="d-flex flex-column">
+
+                                    <div class="fw-bold">
+                                        <?= $this->escape($item->updated_by); ?>
+                                    </div>
+
+                                    <div class="small text-muted">
+                                        <?= $this->escape($item->updated_at); ?>
+                                    </div>
+
+                                </div>
                             </td>
 
                         </tr>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="supervision" label="COM_JSCHEDULE_SUPERVISION">
+
+        <!-- DATE -->
+        <field
+            name="date"
+            type="calendar"
+            label="COM_JSCHEDULE_DATE"
+            description="Lesson date"
+            format="%Y-%m-%d"
+            required="true"
+        />
+
+        <!-- PERIOD -->
+        <field
+            name="period"
+            type="number"
+            label="COM_JSCHEDULE_PERIOD"
+            required="true"
+            min="1"
+            step="1"
+        />
+
+        <!-- TEACHER -->
+        <field
+            name="teacher_id"
+            type="sql"
+            label="COM_JSCHEDULE_TEACHER"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', TRIM(CONCAT(first_name, ' ', last_name))) AS text FROM #__jschedule_teachers ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- SUB TEACHER -->
+        <field
+            name="sub_teacher_id"
+            type="sql"
+            label="COM_JSCHEDULE_SUB_TEACHER"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', TRIM(CONCAT(first_name, ' ', last_name))) AS text FROM #__jschedule_teachers ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- CORRIDOR -->
+        <field
+            name="corridor_id"
+            type="sql"
+            label="COM_JSCHEDULE_CORRIDOR"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', long_name) AS text FROM #__jschedule_corridors ORDER BY short_name"
+            key_field="value"
+            value_field="text"
+        />
+
+        <!-- PUBLISHED -->
+        <field
+            name="published"
+            type="radio"
+            label="JSTATUS"
+            default="1"
+        >
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+
+
+        <!-- SYSTEM FIELDS (NOT EDITABLE) -->
+
+        <field name="id" type="hidden" />
+        <field name="identity" type="hidden" />
+        <field name="import_hash" type="hidden" />
+    </fieldset>
+</form>

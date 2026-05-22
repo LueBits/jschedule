@@ -7,6 +7,7 @@ namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
 defined('_JEXEC') or die;
 
 use Joomla\Database\DatabaseInterface;
+use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 use Lenne\Component\JSchedule\Administrator\Domain\Import\MergeResult;
 
 final class SupervisionMergeService
@@ -54,6 +55,7 @@ final class SupervisionMergeService
                 teacher_id,
                 sub_teacher_id,
                 corridor_id,
+                record_status,
                 published
             )
             SELECT
@@ -64,6 +66,7 @@ final class SupervisionMergeService
                 t.id,
                 st.id,
                 c.id,
+                " . $this->db->quote(RecordStatus::IMPORTED->value) . ",
                 1
             FROM #__jschedule_stage_supervisions s
             LEFT JOIN #__jschedule_teachers t ON t.short_name = s.teacher_shortname

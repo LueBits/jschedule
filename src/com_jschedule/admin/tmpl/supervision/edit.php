@@ -1,0 +1,24 @@
+<?php
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Router\Route;
+?>
+
+<form
+    action="<?= Route::_('index.php?option=com_jschedule'); ?>"
+    method="post"
+    name="adminForm"
+    id="adminForm">
+
+    <?php foreach ($this->form->getFieldset() as $field) : ?>
+        <?= $field->renderField(); ?>
+    <?php endforeach; ?>
+
+    <input type="hidden" name="task" value="supervision.save" />
+    <input type="hidden" name="id" value="<?= $this->item->id ?>" />
+
+    <?= HTMLHelper::_('form.token'); ?>
+
+</form>

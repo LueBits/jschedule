@@ -6,7 +6,7 @@
         <field
             name="date"
             type="calendar"
-            label="COM_JSCHEDULE_LESSON_DATE"
+            label="COM_JSCHEDULE_DATE"
             description="Lesson date"
             format="%Y-%m-%d"
             required="true"
@@ -16,7 +16,7 @@
         <field
             name="period"
             type="number"
-            label="COM_JSCHEDULE_LESSON_PERIOD"
+            label="COM_JSCHEDULE_PERIOD"
             required="true"
             min="1"
             step="1"
@@ -27,7 +27,7 @@
             name="class_id"
             type="sql"
             label="COM_JSCHEDULE_CLASS"
-            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_classes ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', long_name) AS text FROM #__jschedule_classes ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -37,7 +37,7 @@
             name="teacher_id"
             type="sql"
             label="COM_JSCHEDULE_TEACHER"
-            query="SELECT id AS value, CONCAT(first_name, ' ', last_name) AS text FROM #__jschedule_teachers ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', TRIM(CONCAT(first_name, ' ', last_name))) AS text FROM #__jschedule_teachers ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -47,7 +47,7 @@
             name="sub_teacher_id"
             type="sql"
             label="COM_JSCHEDULE_SUB_TEACHER"
-            query="SELECT id AS value, CONCAT(first_name, ' ', last_name) AS text FROM #__jschedule_teachers ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', TRIM(CONCAT(first_name, ' ', last_name))) AS text FROM #__jschedule_teachers ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -57,7 +57,7 @@
             name="room_id"
             type="sql"
             label="COM_JSCHEDULE_ROOM"
-            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_rooms ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', long_name) AS text FROM #__jschedule_rooms ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -67,7 +67,7 @@
             name="sub_room_id"
             type="sql"
             label="COM_JSCHEDULE_SUB_ROOM"
-            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_rooms ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', long_name) AS text FROM #__jschedule_rooms ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -77,7 +77,7 @@
             name="subject_id"
             type="sql"
             label="COM_JSCHEDULE_SUBJECT"
-            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_subjects ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', long_name) AS text FROM #__jschedule_subjects ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -87,7 +87,7 @@
             name="sub_subject_id"
             type="sql"
             label="COM_JSCHEDULE_SUB_SUBJECT"
-            query="SELECT id AS value, CONCAT(long_name, ' (', short_name, ')') AS text FROM #__jschedule_subjects ORDER BY short_name"
+            query="SELECT id AS value, CONCAT(short_name, ' - ', long_name) AS text FROM #__jschedule_subjects ORDER BY short_name"
             key_field="value"
             value_field="text"
         />
@@ -118,9 +118,5 @@
         <field name="identity" type="hidden" />
         <field name="import_hash" type="hidden" />
         <field name="coupling" type="hidden" />
-
-        <field name="created_at" type="hidden" />
-        <field name="updated_at" type="hidden" />
-
     </fieldset>
 </form>

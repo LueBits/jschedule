@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_stage_lessons` (
 CREATE TABLE IF NOT EXISTS `#__jschedule_lessons` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `import_hash` CHAR(32) NOT NULL, 
-  `identity` CHAR(64) NOT NULL, 
+  `identity` CHAR(64) NULL, 
 
   `date` DATE NOT NULL,
   `period` TINYINT UNSIGNED NOT NULL,
@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_lessons` (
   `subject_id` INT UNSIGNED NULL,
   `sub_subject_id` INT UNSIGNED NULL,
 
-  `type` ENUM('imported', 'manual') NOT NULL DEFAULT 'manual',
+  `record_status` ENUM('imported', 'manual', 'edited', 'frozen') NOT NULL DEFAULT 'manual',
   `published` TINYINT NOT NULL DEFAULT 1,
   `hint` TEXT NULL,
 
@@ -136,7 +136,7 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_stage_supervisions` (
 CREATE TABLE IF NOT EXISTS `#__jschedule_supervisions` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `import_hash` CHAR(32) NOT NULL, 
-  `identity` CHAR(64) NOT NULL, 
+  `identity` CHAR(64) NULL, 
   `date` DATE NOT NULL,
   `period` TINYINT UNSIGNED NOT NULL,
 
@@ -144,6 +144,7 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_supervisions` (
   `sub_teacher_id` INT UNSIGNED NULL,
   `corridor_id` INT UNSIGNED NULL,
 
+  `record_status` ENUM('imported', 'manual', 'edited', 'frozen') NOT NULL DEFAULT 'manual',
   `published` TINYINT NOT NULL DEFAULT 1,
 
   `updated_by` VARCHAR(255) NULL,

@@ -12,7 +12,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Filter\OutputFilter;
 use Joomla\Registry\Registry;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportType;
+use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 
 final class LessonTable extends Table
 {
@@ -26,6 +26,8 @@ final class LessonTable extends Table
      */
     public function check(): bool
     {
+        $isNew = empty($this->id);
+
         // Pflichtfeld: date
         if (empty($this->date)) {
             throw new \RuntimeException(Text::_('COM_JSCHEDULE_ERROR_DATE_REQUIRED'));
@@ -45,16 +47,10 @@ final class LessonTable extends Table
         $this->published = (int) $this->published === 1 ? 1 : 0;
 
         // import/manual safety
-        if ($this->type === null) {
-            $this->type = ImportType::MANUAL->value;
+        if ($isNew) {
+            $this->record_status = RecordStatus::MANUAL->value;
         } else {
-            $type = ImportType::tryFrom($this->type);
-            $this->type = $type === null ? ImportType::MANUAL->value : $type;
-        }
-
-        // identity fallback (falls manuell erzeugt)
-        if (empty($this->identity)) {
-            $this->identity = $this->generateIdentity();
+            $this->record_status = RecordStatus::EDITED->value;
         }
 
         if (empty($this->coupling)) {
@@ -69,27 +65,10 @@ final class LessonTable extends Table
      */
     public function store($updateNulls = false): bool
     {
-        $isNew = empty($this->id);
-
-        if ($isNew) {
-            $this->created_at = Factory::getDate()->toSql();
-        }
-
-        $this->updated_at = Factory::getDate()->toSql();
+        $user = Factory::getApplication()->getIdentity();
+        $this->updated_by = (string) $user->username;
 
         return parent::store($updateNulls);
-    }
-
-    /**
-     * Generate stable identity for manual entries
-     */
-    private function generateIdentity(): string
-    {
-        // TODO: das ist falsch. Die Identity muss sich aus dem DTO ergeben.
-        return hash(
-            'sha256',
-            ($this->date ?? '') . '|' . ($this->period ?? '') . '|' . microtime(true)
-        );
     }
 
     /**
