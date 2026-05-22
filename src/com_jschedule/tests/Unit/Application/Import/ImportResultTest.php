@@ -14,23 +14,23 @@ class ImportResultTest extends TestCase
     {
         $lessonSubstitutions = 5;
         $supervisionSubstitutions = 3;
-        $mergedEntries = 2;
-        $logId = 42;
+        $mergedSupervisions = 2;
+        $mergedLessons = 4;
         $messages = ['Entry 1 imported', 'Entry 2 imported'];
 
         $result = ImportResult::success(
             $lessonSubstitutions,
             $supervisionSubstitutions,
-            $mergedEntries,
-            $logId,
+            $mergedLessons,
+            $mergedSupervisions,
             $messages,
         );
 
         $this->assertTrue($result->success);
         $this->assertSame($lessonSubstitutions, $result->lessonSubstitutions);
         $this->assertSame($supervisionSubstitutions, $result->supervisionSubstitutions);
-        $this->assertSame($mergedEntries, $result->mergedEntries);
-        $this->assertSame($logId, $result->logId);
+        $this->assertSame($mergedLessons, $result->mergedSubstitutions);
+        $this->assertSame($mergedSupervisions, $result->mergedSupervisions);
         $this->assertSame($messages, $result->messages);
         $this->assertInstanceOf(DateTimeImmutable::class, $result->executedAt);
     }
@@ -39,19 +39,21 @@ class ImportResultTest extends TestCase
     {
         $lessonSubstitutions = 10;
         $supervisionSubstitutions = 5;
-        $mergedEntries = 3;
+        $mergedLessons = 4;
+        $mergedSupervisions = 2;
 
         $result = ImportResult::success(
             $lessonSubstitutions,
             $supervisionSubstitutions,
-            $mergedEntries,
+            $mergedLessons,
+            $mergedSupervisions
         );
 
         $this->assertTrue($result->success);
         $this->assertSame($lessonSubstitutions, $result->lessonSubstitutions);
         $this->assertSame($supervisionSubstitutions, $result->supervisionSubstitutions);
-        $this->assertSame($mergedEntries, $result->mergedEntries);
-        $this->assertNull($result->logId);
+        $this->assertSame($mergedLessons, $result->mergedSubstitutions);
+        $this->assertSame($mergedSupervisions, $result->mergedSupervisions);
         $this->assertSame([], $result->messages);
         $this->assertInstanceOf(DateTimeImmutable::class, $result->executedAt);
     }
@@ -62,21 +64,18 @@ class ImportResultTest extends TestCase
 
         $this->assertTrue($result->success);
         $this->assertSame([], $result->messages);
-        $this->assertSame(99, $result->logId);
     }
 
     public function testFailureWithMessages(): void
     {
         $messages = ['Error 1', 'Error 2', 'Error 3'];
-        $logId = 17;
 
-        $result = ImportResult::failure($messages, $logId);
+        $result = ImportResult::failure($messages);
 
         $this->assertFalse($result->success);
         $this->assertSame(0, $result->lessonSubstitutions);
         $this->assertSame(0, $result->supervisionSubstitutions);
-        $this->assertSame(0, $result->mergedEntries);
-        $this->assertSame($logId, $result->logId);
+        $this->assertSame(0, $result->mergedSubstitutions);
         $this->assertSame($messages, $result->messages);
         $this->assertInstanceOf(DateTimeImmutable::class, $result->executedAt);
     }
@@ -88,11 +87,11 @@ class ImportResultTest extends TestCase
         $result = ImportResult::failure($messages);
 
         $this->assertFalse($result->success);
-        $this->assertNull($result->logId);
         $this->assertSame($messages, $result->messages);
         $this->assertSame(0, $result->lessonSubstitutions);
         $this->assertSame(0, $result->supervisionSubstitutions);
-        $this->assertSame(0, $result->mergedEntries);
+        $this->assertSame(0, $result->mergedSubstitutions);
+        $this->assertSame(0, $result->mergedSupervisions);
     }
 
     public function testFailureWithEmptyMessages(): void
@@ -101,13 +100,12 @@ class ImportResultTest extends TestCase
 
         $this->assertFalse($result->success);
         $this->assertSame([], $result->messages);
-        $this->assertNull($result->logId);
     }
 
     public function testExecutedAtIsSetOnSuccess(): void
     {
         $beforeCreation = new DateTimeImmutable();
-        $result = ImportResult::success(1, 1, 1);
+        $result = ImportResult::success(1, 1, 1, 1);
         $afterCreation = new DateTimeImmutable();
 
         $this->assertGreaterThanOrEqual($beforeCreation, $result->executedAt);

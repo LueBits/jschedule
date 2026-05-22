@@ -48,7 +48,7 @@ final class ImportEngine
 
         $lessonSubstitutionsCount = count($lessonSubs);
         $supervisionCount         = count($superSubs);
-       
+
         // --- Stammdaten & Stage ---
         try {
             $this->masterDataSynchronizer->sync($lessonSubs, $superSubs);
@@ -68,6 +68,8 @@ final class ImportEngine
         try {
             $lessonResult     = $this->lessonMergeService->merge($importHash, $cutoffDate);
             $supervisionResult = $this->supervisionMergeService->merge($importHash, $cutoffDate);
+            $this->lessonStageImporter->clearStage($importHash);
+            $this->supervisionStageImporter->clearStage($importHash);
         } catch (\Throwable $e) {
 
             self::logError($e);

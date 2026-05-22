@@ -30,11 +30,11 @@ final readonly class UntisResolver
     /**
      * @return ResolvedSupervision[]
      */
-    public function resolveSupervisions(array $lessons): array
+    public function resolveSupervisions(array $supervisions): array
     {
         return array_map(
             fn(Supervision $supervision) => $this->supervisionResolver->resolve($supervision),
-            $lessons,
+            $supervisions,
         );
     }
 }

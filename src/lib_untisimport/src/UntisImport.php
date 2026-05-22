@@ -75,8 +75,13 @@ final readonly class UntisImport
         $year ??= $this->defaultYear;
         $calendarWeek ??= $this->defaultCalendarWeek;
 
+        $resolved = array_filter(
+            $this->getResolvedSupervisions(),
+            fn(ResolvedSupervision $s) => !$s->rawSupervision->isBasePlan(),
+        );
+
         return $this->supervisionResolver->resolve(
-            resolvedSupervisions: $this->getResolvedSupervisions(),
+            resolvedSupervisions: $resolved,
             calendarWeek: $calendarWeek,
             year: $year,
         );

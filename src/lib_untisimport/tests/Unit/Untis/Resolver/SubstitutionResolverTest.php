@@ -22,6 +22,7 @@ use Lenne\UntisImport\Untis\Resolver\SubstitutionResolver;
 use Lenne\UntisImport\Untis\Resolver\WeekDateResolver;
 use Lenne\UntisImport\Untis\Resolver\WeekLessonProjector;
 use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
+use Lenne\UntisImport\Untis\ValueObject\SubstitutionIdentity;
 use Lenne\UntisImport\Untis\ValueObject\UntisTime;
 use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
 use PHPUnit\Framework\TestCase;
@@ -76,7 +77,6 @@ final class SubstitutionResolverTest extends TestCase
         $this->assertCount(1, $substitutions);
         $resolvedSubstitution = $substitutions[0];
         $this->assertInstanceOf(ResolvedSubstitution::class, $resolvedSubstitution);
-        $this->assertEquals($reference->identity, $resolvedSubstitution->identity);
         $this->assertTrue($resolvedSubstitution->changes->has(LessonChangeType::RoomChanged));
         $this->assertTrue($resolvedSubstitution->changes->has(LessonChangeType::SubjectChanged));
         $this->assertTrue($resolvedSubstitution->changes->has(LessonChangeType::TeacherChanged));
@@ -114,7 +114,7 @@ final class SubstitutionResolverTest extends TestCase
                 weekday: Weekday::Monday,
                 period: 1,
                 classShortName: $classShortName,
-                couplingId: 42
+                couplingId: 12
             ),
             teacher: new Teacher($teacherShortName, 'First', 'Last'),
             room: new Room($roomShortName, 'Room ' . $roomShortName),

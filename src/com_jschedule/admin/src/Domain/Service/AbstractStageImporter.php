@@ -48,7 +48,7 @@ abstract class AbstractStageImporter
         }
     }
 
-    private function clearStage(string $importHash): void
+    public function clearStage(string $importHash): void
     {
         $query = $this->db->getQuery(true)
             ->delete($this->db->quoteName($this->getTableName()))

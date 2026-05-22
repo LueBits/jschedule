@@ -6,7 +6,7 @@ namespace Lenne\UntisImport\Untis\ValueObject;
 
 use Lenne\UntisImport\Untis\Enum\Weekday;
 
-final readonly class LessonIdentity
+readonly class LessonIdentity
 {
     public function __construct(
         public Weekday $weekday,
@@ -15,7 +15,7 @@ final readonly class LessonIdentity
         public int $couplingId,
     ) {}
 
-    public function equals(self $other): bool
+    public function equals(LessonIdentity $other): bool
     {
         return $this->weekday === $other->weekday
             && $this->period === $other->period

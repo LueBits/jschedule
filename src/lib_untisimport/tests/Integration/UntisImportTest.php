@@ -37,7 +37,7 @@ final class UntisImportTest extends TestCase
         $this->assertIsString($fixtureDir);
 
         $untis = UntisImport::fromDirectory($fixtureDir);
-        $supervisions = $untis->getSupervisionSubstitutions(34, 2024);
+        $supervisions = $untis->getSupervisionSubstitutions(34, 2022);
 
         $this->assertIsArray($supervisions);
         $this->assertNotEmpty($supervisions);

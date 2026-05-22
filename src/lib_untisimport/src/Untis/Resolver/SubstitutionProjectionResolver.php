@@ -6,6 +6,7 @@ namespace Lenne\UntisImport\Untis\Resolver;
 
 use Lenne\UntisImport\Untis\DTO\DetectedLessonChanges;
 use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
+use Lenne\UntisImport\Untis\ValueObject\SubstitutionIdentity;
 
 final readonly class SubstitutionProjectionResolver
 {
@@ -21,7 +22,7 @@ final readonly class SubstitutionProjectionResolver
         $lesson = $changes->lesson?->lesson;
 
         $reference = $changes->referenceLesson->lesson;
-        $identity = $reference->identity;
+        $identity = new SubstitutionIdentity($reference->identity,$reference->rawLesson->untisLessonId);
 
         $date = $this->dateResolver->resolve(
             year: $year,
