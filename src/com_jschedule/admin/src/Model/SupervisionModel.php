@@ -31,6 +31,8 @@ class SupervisionModel extends AdminModel
 
     protected function loadFormData()
     {
-        return $this->getItem();
+        $item = $this->getItem();
+
+        return $item ?: [];
     }
 }

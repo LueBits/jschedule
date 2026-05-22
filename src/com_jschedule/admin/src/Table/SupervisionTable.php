@@ -14,7 +14,7 @@ use Joomla\CMS\Filter\OutputFilter;
 use Joomla\Registry\Registry;
 use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 
-final class LessonTable extends Table
+final class SupervisionTable extends Table
 {
     public function __construct(DatabaseDriver $db)
     {

@@ -90,7 +90,7 @@ $wa->useScript('keepalive')
                     <?php foreach ($this->items as $i => $item) : ?>
 
                         <?php
-                        $link = Route::_('index.php?option=com_jschedule&task=lesson.edit&id=' . (int) $item->id);
+                        $link = Route::_('index.php?option=com_jschedule&task=supervision.edit&id=' . (int) $item->id);
                         $isTeacherSub = !empty($item->sub_teacher_name) && $item->teacher_name !== $item->sub_teacher_name;
 
                         // effektive Werte (IST-Zustand)
@@ -121,7 +121,7 @@ $wa->useScript('keepalive')
                                     'jgrid.published',
                                     $item->published,
                                     $i,
-                                    'lessons.',
+                                    'supervisions.',
                                     true,
                                     'cb'
                                 ); ?>
