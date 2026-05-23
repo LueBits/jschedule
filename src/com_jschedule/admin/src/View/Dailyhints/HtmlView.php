@@ -17,7 +17,19 @@ final class HtmlView extends BaseHtmlView
     {
         /** @var DailyhintsModel $model */
         $model = $this->getModel();
-        $this->items = $model->getItems();
+        // $this->items = $model->getItems();
+        $this->items = array_map(
+            fn($item) => (object) [
+                'id' => $item->id,
+                'date' => $item->date,
+                'content' => strip_tags($item->content),
+                'published' => $item->published,
+                'updated_by' => $item->updated_by,
+                'created_at' => $item->created_at,
+                'updated_at' => $item->updated_at,
+            ],
+            $model->getItems()
+        );
         $this->pagination = $model->getPagination();
         $this->state = $model->getState();
 
@@ -41,10 +53,12 @@ final class HtmlView extends BaseHtmlView
 
     protected function addToolbar(): void
     {
-        ToolbarHelper::title(Text::_('COM_JSCHEDULE_DAILY_HINTS_MENU'));
+        ToolbarHelper::title(Text::_('COM_JSCHEDULE_DAILY_HINTS_TITLE'), 'sticky-notes');
 
         ToolbarHelper::addNew('dailyhint.add');
         ToolbarHelper::editList('dailyhint.edit');
         ToolbarHelper::deleteList('', 'dailyhints.delete');
+        
+        ToolbarHelper::preferences('com_jschedule');
     }
 }

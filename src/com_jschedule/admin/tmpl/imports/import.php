@@ -5,11 +5,13 @@ defined('_JEXEC') or die;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Lenne\Component\JSchedule\Administrator\Application\Policy\ImportPolicy;
 
 /** @var \Joomla\CMS\WebAsset\WebAssetManager $wa */
 $wa = $this->document->getWebAssetManager();
 $wa->registerAndUseScript('com_jschedule.import', 'com_jschedule/import.js', [], ['defer' => true]);
 
+$enableToday = $this->policy->protectPast;
 ?>
 
 <form
@@ -20,14 +22,24 @@ $wa->registerAndUseScript('com_jschedule.import', 'com_jschedule/import.js', [],
     enctype="multipart/form-data">
 
     <div class="alert alert-info">
-
-        <?= Text::_('COM_JSCHEDULE_IMPORT_INFO'); ?>
-
+        <?= Text::_('COM_JSCHEDULE_IMPORT_FORMAT') ?>
+        <ul>
+            <li><code>date.txt</code></li>
+            <li><code>time.txt</code></li>
+            <li><code>lesson.txt</code></li>
+            <li><code>class.txt</code></li>
+            <li><code>subject.txt</code></li>
+            <li><code>room.txt</code></li>
+            <li><code>teacher.txt</code></li>
+            <li><code>supervision.txt</code></li>
+            <li><code>corridor.txt</code></li>
+        </ul>
     </div>
 
     <div class="mb-3 form-check">
         <input
             type="checkbox"
+            <?= !$enableToday ? 'readonly disabled' : ''; ?>
             class="form-check-input"
             name="update_today"
             id="update_today"

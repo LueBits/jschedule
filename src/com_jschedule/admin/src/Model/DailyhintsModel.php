@@ -6,6 +6,7 @@ namespace Lenne\Component\JSchedule\Administrator\Model;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\HTML\Helpers\Select;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
@@ -29,7 +30,15 @@ final class DailyhintsModel extends ListModel
         $query = $db->getQuery(true);
 
         $query
-            ->select('a.*')
+            ->select([
+                'a.id',
+                'a.date',
+                'LEFT(a.content, 100) AS content',
+                'a.published',
+                'a.updated_by',
+                'a.created_at',
+                'a.updated_at'
+                ])
             ->from($db->quoteName('#__jschedule_daily_hints', 'a'));
 
         // Ordering

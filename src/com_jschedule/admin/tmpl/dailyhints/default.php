@@ -58,14 +58,8 @@ $wa->useScript('keepalive')
                                 $this->listOrder
                             ); ?>
                         </th>
-                        <th>
-                            <?= HTMLHelper::_(
-                                'searchtools.sort',
-                                Text::_('JGLOBAL_TITLE'),
-                                'title',
-                                $this->listDirn,
-                                $this->listOrder
-                            ); ?>
+                        <th class="d-none d-md-table-cell">
+                            <?= Text::_('COM_JSCHEDULE_CONTENT'); ?>
                         </th>
                         <th class="d-none d-md-table-cell">
                             <?= Text::_('COM_JSCHEDULE_UPDATED'); ?>
@@ -100,7 +94,7 @@ $wa->useScript('keepalive')
                             </td>
                             <td>
                                 <div class="fw-bold">
-                                    <?= $this->escape($item->title); ?>
+                                    <?= $this->escape($item->content); ?>
                                 </div>
                             </td>
                             <td>

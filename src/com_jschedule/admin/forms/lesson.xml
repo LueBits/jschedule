@@ -95,9 +95,10 @@
         <!-- HINT -->
         <field
             name="hint"
-            type="textarea"
+            type="editor"
             label="COM_JSCHEDULE_HINT"
             filter="safehtml"
+            buttons="true"
         />
 
         <!-- PUBLISHED -->

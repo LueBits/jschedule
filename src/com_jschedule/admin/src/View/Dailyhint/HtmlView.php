@@ -37,7 +37,7 @@ final class HtmlView extends BaseHtmlView
             $isNew
                 ? Text::_('COM_JSCHEDULE_DAILY_HINT_ADD')
                 : Text::_('COM_JSCHEDULE_DAILY_HINT_EDIT'),
-            'user'
+            'sticky-note'
         );
 
         ToolbarHelper::apply('dailyhint.apply');

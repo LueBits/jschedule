@@ -12,6 +12,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Lenne\Component\JSchedule\Administrator\Model\ImportsModel;
+use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -24,6 +25,9 @@ final class HtmlView extends BaseHtmlView
         $model = $this->getModel();
 
         if ($layout === 'import') {
+            $factory = new  PolicyFactory();
+            $this->policy = $factory->createImportPolicy();
+
             $this->addImportToolbar();
         } else {
             $this->items = $model->getItems();
@@ -51,9 +55,7 @@ final class HtmlView extends BaseHtmlView
 
     private function addDefaultToolbar(): void
     {
-        ToolbarHelper::title(
-            Text::_('COM_JSCHEDULE_IMPORTS_TITLE')
-        );
+        ToolbarHelper::title(Text::_('COM_JSCHEDULE_IMPORTS_TITLE'), 'upload');
 
         ToolbarHelper::link(
             Route::_('index.php?option=com_jschedule&view=imports&layout=import'),

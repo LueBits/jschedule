@@ -6,36 +6,31 @@
         <field
             name="date"
             type="calendar"
-            label="Datum"
+            label="COM_JSCHEDULE_DATE"
             required="true"
             format="%Y-%m-%d"
         />
 
         <field
-            name="title"
-            type="text"
-            label="Titel"
-            required="true"
-            maxlength="255"
-        />
-
-        <field
             name="content"
             type="editor"
-            label="Inhalt"
+            label="COM_JSCHEDULE_CONTENT"
             filter="safehtml"
             buttons="true"
         />
 
         <field
             name="published"
-            type="list"
-            label="Veröffentlicht"
+            type="radio"
+            label="JSTATUS"
             default="1"
         >
-            <option value="1">JA</option>
-            <option value="0">NEIN</option>
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
         </field>
+
+        <!-- SYSTEM FIELDS (NOT EDITABLE) -->
+        <field name="id" type="hidden" />
 
     </fieldset>
 

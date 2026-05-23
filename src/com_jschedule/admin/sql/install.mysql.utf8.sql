@@ -168,7 +168,6 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_supervisions` (
 CREATE TABLE IF NOT EXISTS `#__jschedule_daily_hints` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `date` DATE NOT NULL,
-  `title` VARCHAR(255) NOT NULL,
   `content` TEXT NOT NULL,
 
   `published` TINYINT NOT NULL DEFAULT 1,

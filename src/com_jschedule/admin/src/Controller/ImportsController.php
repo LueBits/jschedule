@@ -9,6 +9,7 @@ defined('_JEXEC') or die;
 use DateTimeImmutable;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 use Joomla\DI\ContainerAwareInterface;
 use Lenne\Component\JSchedule\Administrator\Application\Import\ImportEngine;
 use Lenne\Component\JSchedule\Administrator\Application\Import\ImportResult;
@@ -17,6 +18,7 @@ use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportStatus;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\FileUploadService;
 use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
+use Throwable;
 
 final class ImportsController extends BaseController implements ContainerAwareInterface
 {
@@ -34,6 +36,22 @@ final class ImportsController extends BaseController implements ContainerAwareIn
             FileUploadService::class
         );
 
+        $file = $this->input->files->get('zip_file');
+        try {
+            $zipPath = $uploadService->uploadZip($file);
+        } catch (Throwable $e) {
+            $this->app->enqueueMessage(
+                $e->getMessage(),
+                CMSApplicationInterface::MSG_ERROR
+            );
+
+            $this->setRedirect(
+                Route::_('index.php?option=com_jschedule&view=imports', false)
+            );
+
+            return;
+        }
+
         /** @var ImportEngine $importEngine */
         $importEngine = $container->get(
             ImportEngine::class
@@ -44,14 +62,12 @@ final class ImportsController extends BaseController implements ContainerAwareIn
 
         $user = $this->app->getIdentity();
         $creator = (string) $user->username;
-        $file = $this->input->files->get('zip_file');
 
         // Use provided $creator (login name) and $updateToday flag
         $importLog = $this->createImportMetaData(sourceFile: $file['name'], creator: $creator);
-        $id  = $logRepo->save($importLog);
+        $id        = $logRepo->save($importLog);
         $importLog = $importLog->withId($id);
 
-        $zipPath = $uploadService->uploadZip($file);
         $cutoffDate = $this->getCutoffDate($container);
 
         /** @var ImportResult $result */

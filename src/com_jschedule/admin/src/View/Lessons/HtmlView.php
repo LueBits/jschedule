@@ -43,7 +43,7 @@ class HtmlView extends BaseHtmlView
 
     protected function addToolbar(): void
     {
-        ToolbarHelper::title(Text::_('COM_JSCHEDULE_LESSONS_MENU'));
+        ToolbarHelper::title(Text::_('COM_JSCHEDULE_LESSONS_TITLE'), 'calendar');
 
         ToolbarHelper::addNew('lesson.add');
         ToolbarHelper::editList('lesson.edit');
