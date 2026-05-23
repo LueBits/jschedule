@@ -9,6 +9,7 @@
             label="COM_JSCHEDULE_DATE"
             required="true"
             format="%Y-%m-%d"
+            default="today"
         />
 
         <field
