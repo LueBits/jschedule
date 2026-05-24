@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_stage_lessons` (
 
   `date` DATE NOT NULL,
   `period` TINYINT UNSIGNED NOT NULL,
-  'coupling' INT NOT NULL,
+  `coupling` INT NOT NULL,
 
   `class_shortname` VARCHAR(50) NULL,
   `subject_shortname` VARCHAR(50) NULL,
@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_lessons` (
 
   `date` DATE NOT NULL,
   `period` TINYINT UNSIGNED NOT NULL,
-  'coupling' INT NOT NULL,
+  `coupling` INT NOT NULL,
 
   `class_id` INT UNSIGNED NULL,
   `teacher_id` INT UNSIGNED NULL,

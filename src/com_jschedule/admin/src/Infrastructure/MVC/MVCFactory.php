@@ -4,13 +4,14 @@ namespace Lenne\Component\JSchedule\Administrator\Infrastructure\MVC;
 
 defined('_JEXEC') or die;
 
-use Psr\Log\LoggerInterface;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\MVC\Factory\MVCFactory as BaseMVCFactory;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
+use Joomla\CMS\MVC\Model\ModelInterface;
 use Joomla\DI\ContainerAwareInterface;
 use Joomla\DI\Container;
 use Joomla\Input\Input;
+use Psr\Log\LoggerInterface;
 
 class MVCFactory extends BaseMVCFactory implements MVCFactoryInterface
 {
@@ -22,6 +23,11 @@ class MVCFactory extends BaseMVCFactory implements MVCFactoryInterface
     public function __construct(string $namespace, Container $container, ?LoggerInterface $logger = null)
     {
         parent::__construct($namespace, $logger);
+        $this->container = $container;
+    }
+
+    public function setContainer(Container $container): void
+    {
         $this->container = $container;
     }
 

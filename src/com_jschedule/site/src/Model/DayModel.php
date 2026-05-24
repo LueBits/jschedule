@@ -6,11 +6,10 @@ namespace Lenne\Component\JSchedule\Site\Model;
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
-use Joomla\Database\DatabaseInterface;
 use Joomla\DI\ContainerAwareInterface;
 use Joomla\DI\ContainerAwareTrait;
+
 use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
 use Lenne\Component\JSchedule\Site\Service\PresentationDateResolver;
 
@@ -18,34 +17,37 @@ final class DayModel extends BaseDatabaseModel implements ContainerAwareInterfac
 {
     use ContainerAwareTrait;
 
-    private DayOverviewService $overviewService;
-
-    private PresentationDateResolver $dateResolver;
+    private ?DayOverviewService $overviewService = null;
+    private ?PresentationDateResolver $dateResolver = null;
 
     public function __construct(array $config = [])
     {
         parent::__construct($config);
+    }
 
-        $container = Factory::getContainer();
+    private function getOverviewService(): DayOverviewService
+    {
+        if ($this->overviewService === null) {
+            $this->overviewService = $this->getContainer()->get(DayOverviewService::class);
+        }
+        return $this->overviewService;
+    }
 
-        $this->db ??= $container->get(DatabaseInterface::class);
-
-        $this->overviewService = $container->get(
-            DayOverviewService::class
-        );
-
-        $this->dateResolver = $container->get(
-            PresentationDateResolver::class
-        );
+    private function getDateResolver(): PresentationDateResolver
+    {
+        if ($this->dateResolver === null) {
+            $this->dateResolver = $this->getContainer()->get(PresentationDateResolver::class);
+        }
+        return $this->dateResolver;
     }
 
     public function getSelectedDate(): string
     {
-        return $this->dateResolver->resolve();
+        return $this->getDateResolver()->resolve();
     }
 
     public function getOverview(string $date): object
     {
-        return $this->overviewService->getOverview($date);
+        return $this->getOverviewService()->getOverview($date);
     }
 }
