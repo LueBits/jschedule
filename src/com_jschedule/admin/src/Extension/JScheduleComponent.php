@@ -40,6 +40,10 @@ use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRe
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\ImportLogRepository;
 use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
 
+use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
+use Lenne\Component\JSchedule\Site\Service\LessonPresentationAggregator;
+use Lenne\Component\JSchedule\Site\Service\PresentationDateResolver;
+
 class JScheduleComponent extends MVCComponent implements ServiceProviderInterface
 {
     public function register(Container $container): void
@@ -237,6 +241,30 @@ class JScheduleComponent extends MVCComponent implements ServiceProviderInterfac
                     $container->get(LessonMergeService::class),
                     $container->get(SupervisionMergeService::class),
                 );
+            }
+        );
+
+        $container->set(
+            LessonPresentationAggregator::class,
+            function (Container $container) {
+                return new LessonPresentationAggregator();
+            }
+        );
+
+        $container->set(
+            DayOverviewService::class,
+            function (Container $container) {
+                return new DayOverviewService(
+                    $container->get(DatabaseInterface::class),
+                    $container->get(LessonPresentationAggregator::class),
+                );
+            }
+        );
+
+        $container->set(
+            PresentationDateResolver::class,
+            function (Container $container) {
+                return new PresentationDateResolver();
             }
         );
     }

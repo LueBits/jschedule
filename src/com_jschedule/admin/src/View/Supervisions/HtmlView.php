@@ -48,7 +48,5 @@ class HtmlView extends BaseHtmlView
         ToolbarHelper::addNew('supervision.add');
         ToolbarHelper::editList('supervision.edit');
         ToolbarHelper::deleteList('', 'supervisions.delete');
-
-        ToolbarHelper::preferences('com_jschedule');
     }
 }

@@ -10,8 +10,9 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\ContainerAwareInterface;
-use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
 use Joomla\DI\ContainerAwareTrait;
+use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
+use Lenne\Component\JSchedule\Site\Service\PresentationDateResolver;
 
 final class DayModel extends BaseDatabaseModel implements ContainerAwareInterface
 {
@@ -19,10 +20,10 @@ final class DayModel extends BaseDatabaseModel implements ContainerAwareInterfac
 
     private DayOverviewService $overviewService;
 
-    public function __construct(
-        array $config = [],
-        private ?DatabaseInterface $db = null
-    ) {
+    private PresentationDateResolver $dateResolver;
+
+    public function __construct(array $config = [])
+    {
         parent::__construct($config);
 
         $container = Factory::getContainer();
@@ -32,14 +33,15 @@ final class DayModel extends BaseDatabaseModel implements ContainerAwareInterfac
         $this->overviewService = $container->get(
             DayOverviewService::class
         );
+
+        $this->dateResolver = $container->get(
+            PresentationDateResolver::class
+        );
     }
 
     public function getSelectedDate(): string
     {
-        $input = Factory::getApplication()->getInput();
-
-        return $input->getString('date')
-            ?: date('Y-m-d');
+        return $this->dateResolver->resolve();
     }
 
     public function getOverview(string $date): object

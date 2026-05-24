@@ -7,12 +7,12 @@ namespace Lenne\Component\JSchedule\Site\View\Day;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\WebAsset\WebAssetManager;
 use Lenne\Component\JSchedule\Site\Model\DayModel;
+use Lenne\Component\JSchedule\Site\DTO\DayOverview;
 
 final class HtmlView extends BaseHtmlView
 {
-    public object $overview;
+    public DayOverview $overview;
 
     public string $selectedDate;
 
@@ -23,22 +23,8 @@ final class HtmlView extends BaseHtmlView
 
         $this->selectedDate = $model->getSelectedDate();
 
-        $this->overview = $model->getOverview(
-            $this->selectedDate
-        );
-
-        $this->registerAssets();
+        $this->overview = $model->getOverview($this->selectedDate);
 
         parent::display($tpl);
-    }
-
-    private function registerAssets(): void
-    {
-        /** @var WebAssetManager $wa */
-        $wa = $this->getDocument()->getWebAssetManager();
-
-        $wa
-            ->useStyle('com_jschedule.site')
-            ->useScript('com_jschedule.site');
     }
 }

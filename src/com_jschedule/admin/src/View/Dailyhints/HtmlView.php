@@ -58,7 +58,5 @@ final class HtmlView extends BaseHtmlView
         ToolbarHelper::addNew('dailyhint.add');
         ToolbarHelper::editList('dailyhint.edit');
         ToolbarHelper::deleteList('', 'dailyhints.delete');
-        
-        ToolbarHelper::preferences('com_jschedule');
     }
 }

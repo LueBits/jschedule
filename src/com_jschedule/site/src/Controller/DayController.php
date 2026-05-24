@@ -10,5 +10,5 @@ use Joomla\CMS\MVC\Controller\BaseController;
 
 class DayController extends BaseController
 {
-    protected $default_view = 'schedule';
+    protected $default_view = 'day';
 }

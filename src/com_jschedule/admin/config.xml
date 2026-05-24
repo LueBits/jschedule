@@ -3,8 +3,8 @@
     <!-- Import -->
     <fieldset
         name="import"
-        label="COM_JSCHEDULE_FIELDSET_IMPORT"
-        description="COM_JSCHEDULE_FIELDSET_IMPORT_DESC"
+        label="COM_JSCHEDULE_CONFIG_IMPORT"
+        description="COM_JSCHEDULE_CONFIG_IMPORT_DESC"
     >
 
         <field
@@ -40,6 +40,23 @@
             max="1024"
             step="1"
         />
+    </fieldset>
+
+    <!-- Import -->
+    <fieldset
+        name="timetable"
+        label="COM_JSCHEDULE_CONFIG_TIMETABLE"
+        description="COM_JSCHEDULE_CONFIG_TIMETABLE_DESC"
+    >
+        <field
+            name="frontend_day_switch_time"
+            type="time"
+            label="COM_JSCHEDULE_CONFIG_DAY_SWITCH_TIME"
+            description="COM_JSCHEDULE_CONFIG_DAY_SWITCH_TIME_DESC"
+            default="17:00"
+            filter="string"
+        />
+
     </fieldset>
 
     <!-- Berechtigungen -->

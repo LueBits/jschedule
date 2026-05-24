@@ -62,6 +62,8 @@ final class HtmlView extends BaseHtmlView
             Text::_('COM_JSCHEDULE_IMPORT_UPLOAD'),
             'upload'
         );
+
+        ToolbarHelper::preferences('com_jschedule');
     }
 
     private function addImportToolbar(): void

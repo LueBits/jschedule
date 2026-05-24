@@ -7,34 +7,31 @@ namespace Lenne\Component\JSchedule\Site\Service;
 defined('_JEXEC') or die;
 
 use Joomla\Database\DatabaseInterface;
+use Lenne\Component\JSchedule\Site\DTO\DailyHint;
+use Lenne\Component\JSchedule\Site\DTO\DayOverview;
+use Lenne\Component\JSchedule\Site\DTO\PresentedLesson;
+use Lenne\Component\JSchedule\Site\DTO\PresentedSupervision;
+use Lenne\Component\JSchedule\Site\DTO\RawLesson;
 
 final readonly class DayOverviewService
 {
     public function __construct(
-        private DatabaseInterface $db
-    ) {
-    }
+        private DatabaseInterface $db,
+        private LessonPresentationAggregator $lessonAggregator,
+    ) {}
 
-    /**
-     * Zentrale Tagesaggregation (MVP)
-     *
-     * Später wird das Ergebnis durch DTOs ersetzt:
-     * - DayOverview
-     * - PresentedLesson
-     * - PresentedSupervision
-     */
-    public function getOverview(string $date): array
+    public function getOverview(string $date): DayOverview
     {
-        return [
-            'date' => $date,
-            'dailyHints' => $this->fetchDailyHints($date),
-            'lessons' => $this->fetchLessons($date),
-            'supervisions' => $this->fetchSupervisions($date),
-        ];
+        return new DayOverview(
+            date: $date,
+            dailyHints: $this->fetchDailyHints($date),
+            lessons: $this->fetchLessons($date),
+            supervisions: $this->fetchSupervisions($date),
+        );
     }
 
     /**
-     * Daily Hints
+     * @return DailyHint[]
      */
     private function fetchDailyHints(string $date): array
     {
@@ -43,88 +40,144 @@ final readonly class DayOverviewService
                 'id',
                 'date',
                 'content',
-                'published',
-                'created_at',
-                'updated_at',
             ])
             ->from('#__jschedule_daily_hints')
             ->where('date = :date')
             ->where('published = 1')
             ->bind(':date', $date);
 
-        return (array) $this->db
+        $rows = (array) $this->db
             ->setQuery($query)
             ->loadAssocList();
+
+        return array_map(
+            static fn(array $row): DailyHint => new DailyHint(
+                id: (int) $row['id'],
+                date: $row['date'],
+                content: $row['content'],
+            ),
+            $rows
+        );
     }
 
     /**
-     * Lessons (roh, noch ohne Aggregation)
-     *
-     * Wichtig:
-     * - KEINE Blockbildung hier
-     * - KEIN auto_merge hier
-     * - nur Sortierung + Rohdaten
+     * @return PresentedLesson[]
      */
     private function fetchLessons(string $date): array
     {
         $query = $this->db->getQuery(true)
             ->select([
-                'id',
-                'date',
-                'period',
-                'coupling',
+                'l.id',
+                'l.date',
+                'l.period',
 
-                'class_id',
-                'teacher_id',
-                'sub_teacher_id',
-                'room_id',
-                'sub_room_id',
-                'subject_id',
-                'sub_subject_id',
+                'c.short_name AS class_name',
 
-                'record_status',
-                'published',
-                'hint',
+                's.short_name AS subject_name',
+                'ss.short_name AS sub_subject_name',
 
-                'created_at',
-                'updated_at',
+                't.short_name AS teacher_name',
+                'st.short_name AS sub_teacher_name',
+
+                'r.short_name AS room_name',
+                'sr.short_name AS sub_room_name',
+
+                'l.hint',
+                'l.record_status',
             ])
-            ->from('#__jschedule_lessons')
-            ->where('date = :date')
-            ->where('published = 1')
-            ->order('period ASC')
+            ->from('#__jschedule_lessons AS l')
+
+            ->leftJoin('#__jschedule_classes AS c ON c.id = l.class_id')
+
+            ->leftJoin('#__jschedule_subjects AS s ON s.id = l.subject_id')
+            ->leftJoin('#__jschedule_subjects AS ss ON ss.id = l.sub_subject_id')
+
+            ->leftJoin('#__jschedule_teachers AS t ON t.id = l.teacher_id')
+            ->leftJoin('#__jschedule_teachers AS st ON st.id = l.sub_teacher_id')
+
+            ->leftJoin('#__jschedule_rooms AS r ON r.id = l.room_id')
+            ->leftJoin('#__jschedule_rooms AS sr ON sr.id = l.sub_room_id')
+
+            ->where('l.date = :date')
+            ->where('l.published = 1')
+            ->order('l.period ASC')
             ->bind(':date', $date);
 
-        return (array) $this->db
+        $rows = (array) $this->db
             ->setQuery($query)
             ->loadAssocList();
+
+        $rawLessons = array_map(
+            static fn(array $row): RawLesson => new RawLesson(
+                id: (int) $row['id'],
+                date: $row['date'],
+
+                period: (int) $row['period'],
+
+                class: $row['class_name'],
+                subject: $row['subject_name'],
+                subSubject: $row['sub_subject_name'],
+
+                teacher: $row['teacher_name'],
+                subTeacher: $row['sub_teacher_name'],
+
+                room: $row['room_name'],
+                subRoom: $row['sub_room_name'],
+
+                hint: $row['hint'],
+                recordStatus: $row['record_status'],
+            ),
+            $rows
+        );
+
+        return $this->lessonAggregator
+            ->aggregate($rawLessons);
     }
 
     /**
-     * Supervisions (roh)
+     * @return PresentedSupervision[]
      */
     private function fetchSupervisions(string $date): array
     {
         $query = $this->db->getQuery(true)
             ->select([
-                'id',
-                'date',
-                'period',
-                'teacher_id',
-                'sub_teacher_id',
-                'corridor_id',
-                'published',
-                'created_at',
-                'updated_at',
+                's.id',
+                's.date',
+                's.period',
+
+                't.short_name AS teacher_name',
+                'st.short_name AS sub_teacher_name',
+
+                'c.short_name AS corridor_name',
             ])
-            ->from('#__jschedule_supervisions')
-            ->where('date = :date')
-            ->where('published = 1')
-            ->order('period ASC')
+            ->from('#__jschedule_supervisions AS s')
+
+            ->leftJoin('#__jschedule_teachers AS t ON t.id = s.teacher_id')
+            ->leftJoin('#__jschedule_teachers AS st ON st.id = s.sub_teacher_id')
+
+            ->leftJoin('#__jschedule_corridors AS c ON c.id = s.corridor_id')
+
+            ->where('s.date = :date')
+            ->where('s.published = 1')
+            ->order('s.period ASC')
             ->bind(':date', $date);
 
-        return (array) $this->db
+        $rows = (array) $this->db
             ->setQuery($query)
             ->loadAssocList();
+
+        return array_map(
+            static fn(array $row): PresentedSupervision => new PresentedSupervision(
+                id: (int) $row['id'],
+                date: $row['date'],
+
+                periodLabel: (string) $row['period'],
+
+                teacher: $row['teacher_name'],
+                subTeacher: $row['sub_teacher_name'],
+                corridor: $row['corridor_name'],
+            ),
+            $rows
+        );
     }
 }
