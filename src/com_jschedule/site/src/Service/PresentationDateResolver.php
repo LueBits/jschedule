@@ -23,7 +23,7 @@ final readonly class PresentationDateResolver
          */
         $selectedDate = $input->getString('date');
 
-        if ($selectedDate !== '') {
+        if (($selectedDate ?? '') !== '') {
             return $selectedDate;
         }
 
