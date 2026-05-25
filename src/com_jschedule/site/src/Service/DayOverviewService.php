@@ -71,16 +71,16 @@ final readonly class DayOverviewService
                 'l.date',
                 'l.period',
 
-                'c.short_name AS class_name',
+                'c.long_name AS class_name',
 
-                's.short_name AS subject_name',
-                'ss.short_name AS sub_subject_name',
+                's.long_name AS subject_name',
+                'ss.long_name AS sub_subject_name',
 
-                't.short_name AS teacher_name',
-                'st.short_name AS sub_teacher_name',
+                "TRIM(CONCAT(t.first_name, ' ', t.last_name)) AS teacher_name",
+                "TRIM(CONCAT(st.first_name, ' ', st.last_name)) sub_teacher_name",
 
-                'r.short_name AS room_name',
-                'sr.short_name AS sub_room_name',
+                'r.long_name AS room_name',
+                'sr.long_name AS sub_room_name',
 
                 'l.hint',
                 'l.record_status',
@@ -145,10 +145,10 @@ final readonly class DayOverviewService
                 's.date',
                 's.period',
 
-                't.short_name AS teacher_name',
-                'st.short_name AS sub_teacher_name',
+                "TRIM(CONCAT(t.first_name, ' ', t.last_name)) AS teacher_name",
+                "TRIM(CONCAT(st.first_name, ' ', st.last_name)) sub_teacher_name",
 
-                'c.short_name AS corridor_name',
+                'c.long_name AS corridor_name',
             ])
             ->from('#__jschedule_supervisions AS s')
 

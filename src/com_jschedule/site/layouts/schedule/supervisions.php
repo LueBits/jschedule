@@ -36,17 +36,17 @@ if ($supervisions === []) {
 
             <?php foreach ($supervisions as $supervision): ?>
 
-                <tr>
+                <tr class="com-jschedule__supervision">
 
-                    <td>
+                    <td class="period">
                         <?= $this->escape($supervision->periodLabel); ?>
                     </td>
 
-                    <td>
+                    <td class="teacher">
                         <?= $this->escape((string) $supervision->subTeacher ?: (string) $supervision->teacher); ?>
                     </td>
 
-                    <td>
+                    <td class="corridor">
                         <?= $this->escape((string) $supervision->corridor); ?>
                     </td>
 
