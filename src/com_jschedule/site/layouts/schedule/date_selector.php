@@ -4,7 +4,11 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Router\Route;
 
-$date = $overview->date;
+/**
+ * @var array $displayData
+ */
+
+$date = $displayData['date'];
 
 ?>
 

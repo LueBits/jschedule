@@ -1,10 +1,16 @@
 <?php
 
-defined('_JEXEC') or die;
+declare(strict_types=1);
 
 use Joomla\CMS\Language\Text;
 
-$dailyHints = $overview->dailyHints;
+defined('_JEXEC') or die;
+
+/**
+ * @var array $displayData
+ */
+
+$dailyHints = $displayData['dailyHints'];
 
 if ($dailyHints === []) {
     return;

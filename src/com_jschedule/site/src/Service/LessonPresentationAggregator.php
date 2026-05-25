@@ -32,6 +32,7 @@ final class LessonPresentationAggregator
     ): PresentedLesson {
         return new PresentedLesson(
             id: $lesson->id,
+            isCritical: false,  // TODO: short notice changes should mark the substitution critical
             date: $lesson->date,
 
             periodLabel: (string) $lesson->period,
