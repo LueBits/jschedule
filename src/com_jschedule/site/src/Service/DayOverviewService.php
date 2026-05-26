@@ -17,6 +17,7 @@ final readonly class DayOverviewService
 {
     public function __construct(
         private DatabaseInterface $db,
+        private CoupledLessonAggregator $coupledLessonAggregator,
         private LessonPresentationAggregator $lessonAggregator,
     ) {}
 
@@ -70,6 +71,8 @@ final readonly class DayOverviewService
                 'l.id',
                 'l.date',
                 'l.period',
+                'l.lesson_number',
+                'l.coupling',
 
                 'c.long_name AS class_name',
 
@@ -113,6 +116,8 @@ final readonly class DayOverviewService
                 date: $row['date'],
 
                 period: (int) $row['period'],
+                lessonNumber: empty($row['lesson_number']) ? null : (int) $row['lesson_number'],
+                coupling: (int) $row['coupling'],
 
                 class: $row['class_name'],
                 subject: $row['subject_name'],
@@ -130,8 +135,9 @@ final readonly class DayOverviewService
             $rows
         );
 
+        $coupledLessons = $this->coupledLessonAggregator->aggregate($rawLessons);
         return $this->lessonAggregator
-            ->aggregate($rawLessons);
+            ->aggregate($coupledLessons);
     }
 
     /**

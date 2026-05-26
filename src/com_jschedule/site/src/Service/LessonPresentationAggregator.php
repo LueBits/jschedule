@@ -6,54 +6,42 @@ namespace Lenne\Component\JSchedule\Site\Service;
 
 defined('_JEXEC') or die;
 
-use Lenne\Component\JSchedule\Site\DTO\PresentedLesson;
-use Lenne\Component\JSchedule\Site\DTO\RawLesson;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\DI\ContainerAwareInterface;
+use Joomla\DI\ContainerAwareTrait;
+use Lenne\Component\JSchedule\Site\Enum\LessonPresentationMode;
+use Lenne\Component\JSchedule\Site\Service\Presentation\AutoMergePresentationStrategy;
+use Lenne\Component\JSchedule\Site\Service\Presentation\ConfiguredGroupsPresentationStrategy;
+use Lenne\Component\JSchedule\Site\Service\Presentation\SingleLessonPresentationStrategy;
 
-final class LessonPresentationAggregator
+final class LessonPresentationAggregator implements ContainerAwareInterface
 {
-    /**
-     * @param RawLesson[] $lessons
-     *
-     * @return PresentedLesson[]
-     */
+    use ContainerAwareTrait;
+
     public function aggregate(array $lessons): array
     {
-        $presented = [];
+        $params = ComponentHelper::getParams('com_jschedule');
 
-        foreach ($lessons as $lesson) {
-            $presented[] = $this->mapSingleLesson($lesson);
-        }
-
-        return $presented;
-    }
-
-    private function mapSingleLesson(
-        RawLesson $lesson
-    ): PresentedLesson {
-        return new PresentedLesson(
-            id: $lesson->id,
-            isCritical: false,  // TODO: short notice changes should mark the substitution critical
-            date: $lesson->date,
-
-            periodLabel: (string) $lesson->period,
-
-            periods: [
-                $lesson->period,
-            ],
-
-            class: $lesson->class,
-            subject: $lesson->subject,
-            subSubject: $lesson->subSubject,
-
-            teacher: $lesson->teacher,
-            subTeacher: $lesson->subTeacher,
-
-            room: $lesson->room,
-            subRoom: $lesson->subRoom,
-
-            hint: $lesson->hint,
-
-            recordStatus: $lesson->recordStatus,
+        $mode = LessonPresentationMode::from(
+            $params->get(
+                'aggregation_type',
+                LessonPresentationMode::SINGLE->value
+            )
         );
+
+        $container = $this->getContainer();
+        $strategy = match ($mode) {
+
+            LessonPresentationMode::SINGLE =>
+            $container->get(SingleLessonPresentationStrategy::class),
+
+            LessonPresentationMode::CONFIGURED_GROUPS =>
+            $container->get(ConfiguredGroupsPresentationStrategy::class),
+
+            LessonPresentationMode::AUTO_MERGE =>
+            $container->get(AutoMergePresentationStrategy::class),
+        };
+
+        return $strategy->aggregate($lessons);
     }
 }

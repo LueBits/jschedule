@@ -25,7 +25,7 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
     </td>
 
     <td class="class">
-        <?= $this->escape((string) $lesson->class); ?>
+        <?= $this->escape((string) $lesson->classLabel); ?>
     </td>
 
     <td class="teacher">

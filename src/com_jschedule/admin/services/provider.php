@@ -45,9 +45,14 @@ use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeServi
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\ImportLogRepository;
 use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
-
+use Lenne\Component\JSchedule\Site\Service\CoupledLessonAggregator;
 use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
+use Lenne\Component\JSchedule\Site\Service\Formatter\ClassLabelFormatter;
+use Lenne\Component\JSchedule\Site\Service\Formatter\PeriodLabelFormatter;
 use Lenne\Component\JSchedule\Site\Service\LessonPresentationAggregator;
+use Lenne\Component\JSchedule\Site\Service\Presentation\AutoMergePresentationStrategy;
+use Lenne\Component\JSchedule\Site\Service\Presentation\ConfiguredGroupsPresentationStrategy;
+use Lenne\Component\JSchedule\Site\Service\Presentation\SingleLessonPresentationStrategy;
 use Lenne\Component\JSchedule\Site\Service\PresentationDateResolver;
 
 return new class() implements ServiceProviderInterface {
@@ -89,20 +94,63 @@ return new class() implements ServiceProviderInterface {
     {
         $container->set(
             LessonPresentationAggregator::class,
-            fn() => new LessonPresentationAggregator()
+            function (Container $container) {
+                $service = new LessonPresentationAggregator();
+                $service->setContainer($container);
+                return $service;
+            }
         );
 
         $container->set(
             DayOverviewService::class,
-            fn() => new DayOverviewService(
-                $container->get(DatabaseInterface::class),
-                $container->get(LessonPresentationAggregator::class),
+            fn(Container $c) => new DayOverviewService(
+                $c->get(DatabaseInterface::class),
+                $c->get(CoupledLessonAggregator::class),
+                $c->get(LessonPresentationAggregator::class),
             )
         );
 
         $container->set(
             PresentationDateResolver::class,
             fn() => new PresentationDateResolver()
+        );
+
+        $container->set(
+            SingleLessonPresentationStrategy::class,
+            fn(Container $c) => new SingleLessonPresentationStrategy(
+                $c->get(PeriodLabelFormatter::class)
+            )
+        );
+
+        $container->set(
+            ConfiguredGroupsPresentationStrategy::class,
+            fn(Container $c) => new ConfiguredGroupsPresentationStrategy(
+                $c->get(PeriodLabelFormatter::class)
+            )
+        );
+
+        $container->set(
+            AutoMergePresentationStrategy::class,
+            fn(Container $c) => new AutoMergePresentationStrategy(
+                $c->get(PeriodLabelFormatter::class)
+            )
+        );
+
+        $container->set(
+            CoupledLessonAggregator::class,
+            fn(Container $c) => new CoupledLessonAggregator(
+                $c->get(ClassLabelFormatter::class)
+            )
+        );
+
+        $container->share(
+            PeriodLabelFormatter::class,
+            fn() => new PeriodLabelFormatter()
+        );
+
+        $container->share(
+            ClassLabelFormatter::class,
+            fn() => new ClassLabelFormatter()
         );
     }
 

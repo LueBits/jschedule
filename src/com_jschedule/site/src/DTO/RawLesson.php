@@ -12,6 +12,8 @@ final readonly class RawLesson
         public int $id,
         public string $date,
         public int $period,
+        public ?int $lessonNumber,
+        public int $coupling,
 
         public ?string $class,
         public ?string $subject,

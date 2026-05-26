@@ -42,7 +42,7 @@
         />
     </fieldset>
 
-    <!-- Import -->
+    <!-- Anzeige -->
     <fieldset
         name="timetable"
         label="COM_JSCHEDULE_CONFIG_TIMETABLE"
@@ -57,6 +57,28 @@
             filter="string"
         />
 
+        <field
+            name="aggregation_type"
+            type="list"
+            label="COM_JSCHEDULE_CONFIG_AGGREGATION_TYPE"
+            description="COM_JSCHEDULE_CONFIG_AGGREGATION_TYPE_DESC"
+            default="single"
+        >
+            <option value="single">COM_JSCHEDULE_CONFIG_AGGREGATION_SINGLE</option>
+            <option value="auto_merge">COM_JSCHEDULE_CONFIG_AGGREGATION_AUTO</option>
+            <option value="configured_groups">COM_JSCHEDULE_CONFIG_AGGREGATION_CONFIGURED</option>
+        </field>
+
+        <field
+            name="aggregation_pattern"
+            type="text"
+            label="COM_JSCHEDULE_CONFIG_AGGREGATION_PATTERN"
+            description="COM_JSCHEDULE_CONFIG_AGGREGATION_PATTERN_DESC"
+            default="1,2|3|4,5"
+            showon="aggregation_type:configured_groups"
+            validate="regex"
+            validate_regex="^([0-9,|]+)?$"
+        />
     </fieldset>
 
     <!-- Berechtigungen -->

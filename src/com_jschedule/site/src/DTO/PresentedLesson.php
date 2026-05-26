@@ -30,7 +30,8 @@ final readonly class PresentedLesson
          */
         public array $periods,
 
-        public ?string $class,
+        public ?string $classLabel,
+        public array $classes,
         public ?string $subject,
         public ?string $subSubject,
 

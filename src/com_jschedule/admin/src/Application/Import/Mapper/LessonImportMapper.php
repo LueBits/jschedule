@@ -20,6 +20,7 @@ final readonly class LessonImportMapper
             date: $dto->date,
             period: $dto->timeSlot->periodNumber,
             coupling: $dto->identity->couplingId,
+            lessonNumber: $dto->identity->untisLessonId,
 
             classShortName: $dto->class?->shortName,
 
