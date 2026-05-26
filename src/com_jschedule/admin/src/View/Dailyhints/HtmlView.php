@@ -17,7 +17,7 @@ final class HtmlView extends BaseHtmlView
     {
         /** @var DailyhintsModel $model */
         $model = $this->getModel();
-        // $this->items = $model->getItems();
+
         $this->items = array_map(
             fn($item) => (object) [
                 'id' => $item->id,

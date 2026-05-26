@@ -13,6 +13,9 @@ use Joomla\CMS\Layout\LayoutHelper;
 
 $lessons = $displayData['lessons'] ?? [];
 
+if ($lessons === []) {
+    return;
+}
 ?>
 
 <section class="com-jschedule__lessons">

@@ -17,16 +17,26 @@ $wa->useStyle('com_jschedule.site')
 
 $overview = $this->overview;
 
+$class = $this->pageClass ? ' ' . $this->escape($this->pageClass) : '';
+
 ?>
-<header class="com-jschedule__header">
+<div class="com-jschedule<?= $class ?>">
 
-    <h1 class="com-jschedule__title">
-        <?= Text::_('COM_JSCHEDULE_DAYOVERVIEW_TITLE'); ?>
-    </h1>
+    <?php if ($this->showHeading) : ?>
+        <?php $heading = $this->pageHeading ?: $this->pageTitle; ?>
+        <div class="com-jschedule__heading page-header">
+            <h1>
+                <?= $this->escape($heading) ?>
+            </h1>
+        </div>
+    <?php else : ?>
+        <div class="com-jschedule__title page-header">
+            <h1>
+                <?= Text::_('COM_JSCHEDULE_DAYOVERVIEW_TITLE'); ?>
+            </h1>
+        </div>
+    <?php endif; ?>
 
-</header>
-
-<div class="com-jschedule">
     <?= LayoutHelper::render(
         'schedule.date_selector',
         [
@@ -34,7 +44,7 @@ $overview = $this->overview;
         ]
     ); ?>
 
-    <main class="com-jschedule__content">
+    <div class="com-jschedule__content">
 
         <?= LayoutHelper::render(
             'schedule.daily_hints',
@@ -57,6 +67,6 @@ $overview = $this->overview;
             ]
         ); ?>
 
-    </main>
+    </div>
 
 </div>
