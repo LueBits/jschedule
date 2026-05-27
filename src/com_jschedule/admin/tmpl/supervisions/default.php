@@ -153,7 +153,7 @@ $wa->useScript('keepalive')
                                     <!-- Abweichung -->
                                     <?php if ($isTeacherSub): ?>
                                         <div class="small mt-1">
-                                            <span class="badge bg-warning text-dark">
+                                            <span class="badge bg-info">
                                                 Vertretung
                                             </span>
                                             <span class="text-muted">

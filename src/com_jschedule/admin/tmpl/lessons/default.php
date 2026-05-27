@@ -177,7 +177,7 @@ $wa->useScript('keepalive')
                                     <!-- Abweichung -->
                                     <?php if ($isTeacherSub): ?>
                                         <div class="small mt-1">
-                                            <span class="badge bg-warning text-dark">
+                                            <span class="badge bg-info">
                                                 Vertretung
                                             </span>
                                             <span class="text-muted">
@@ -205,7 +205,7 @@ $wa->useScript('keepalive')
 
                                     <?php if ($isSubjectSub): ?>
                                         <div class="small mt-1">
-                                            <span class="badge bg-info text-dark">Änderung</span>
+                                            <span class="badge bg-info">Änderung</span>
                                             <span class="text-muted">
                                                 statt <?= $this->escape($subjectOriginal); ?>
                                             </span>
@@ -229,7 +229,7 @@ $wa->useScript('keepalive')
 
                                     <?php if ($isRoomSub): ?>
                                         <div class="small mt-1">
-                                            <span class="badge bg-danger">
+                                            <span class="badge bg-info">
                                                 Raumwechsel
                                             </span>
                                             <span class="text-muted">
