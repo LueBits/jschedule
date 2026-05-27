@@ -13,9 +13,6 @@ use Joomla\CMS\Layout\LayoutHelper;
 
 $lessons = $displayData['lessons'] ?? [];
 
-if ($lessons === []) {
-    return;
-}
 ?>
 
 <section class="com-jschedule__lessons">
@@ -37,11 +34,11 @@ if ($lessons === []) {
             <thead>
             <tr>
                 <th>!</th>
-                <th>Sunde</th>
-                <th>Klasse/Kurs</th>
-                <th>Lehrer</th>
-                <th>Raum</th>
-                <th>Fach</th>
+                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?></th>
+                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SCHOOL_CLASS') ?></th>
+                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?></th>
+                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_ROOM') ?></th>
+                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SUBJECT') ?></th>
             </tr>
             </thead>
 

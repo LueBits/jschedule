@@ -25,9 +25,9 @@ if ($supervisions === []) {
 
         <thead>
             <tr>
-                <th>Stunde</th>
-                <th>Lehrer</th>
-                <th>Bereich</th>
+                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?></th>
+                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?></th>
+                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_CORRIDOR') ?></th>
             </tr>
         </thead>
 
