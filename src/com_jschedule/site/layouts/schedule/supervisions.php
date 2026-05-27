@@ -3,7 +3,6 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Layout\LayoutHelper;
 
 /**
  * @var array $displayData
@@ -39,15 +38,15 @@ if ($supervisions === []) {
                 <tr class="com-jschedule__supervision">
 
                     <td class="period">
-                        <?= $this->escape($supervision->periodLabel); ?>
+                        <?= htmlspecialchars($supervision->periodLabel); ?>
                     </td>
 
                     <td class="teacher">
-                        <?= $this->escape((string) $supervision->subTeacher ?: (string) $supervision->teacher); ?>
+                        <?= htmlspecialchars((string) $supervision->subTeacher ?: (string) $supervision->teacher); ?>
                     </td>
 
                     <td class="corridor">
-                        <?= $this->escape((string) $supervision->corridor); ?>
+                        <?= htmlspecialchars((string) $supervision->corridor); ?>
                     </td>
 
                 </tr>

@@ -2,6 +2,7 @@
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Router\Route;
 
 /**
@@ -9,6 +10,7 @@ use Joomla\CMS\Router\Route;
  */
 
 $date = $displayData['date'];
+$itemId = $displayData['itemId'];
 
 ?>
 
@@ -17,7 +19,8 @@ $date = $displayData['date'];
     <form
         action="<?= Route::_('index.php?option=com_jschedule&view=day'); ?>"
         method="get"
-        class="com-jschedule__date-form">
+        class="com-jschedule__date-form"
+        data-jschedule-date-form>
 
         <input
             type="hidden"
@@ -33,7 +36,8 @@ $date = $displayData['date'];
             type="date"
             name="date"
             value="<?= htmlspecialchars($date, ENT_QUOTES, 'UTF-8'); ?>"
-            class="form-control">
+            class="form-control"
+            data-jschedule-date-input>
 
         <button
             type="submit"
@@ -41,6 +45,9 @@ $date = $displayData['date'];
             Anzeigen
         </button>
 
+        <input type="hidden" name="Itemid" value="<?= $itemId; ?>">
+
+        <?= HTMLHelper::_('form.token'); ?>
     </form>
 
 </section>

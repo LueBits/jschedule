@@ -11,4 +11,12 @@ use Joomla\CMS\MVC\Controller\BaseController;
 class DayController extends BaseController
 {
     protected $default_view = 'day';
+
+    public function fragment()
+    {
+        $this->checkToken('get');
+
+        $view = $this->getView('day', 'raw'); // 'raw' statt 'html'
+        $view->display('fragment');
+    }
 }

@@ -21,17 +21,17 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
     <td class="<?= $lesson->isCritical ? 'is-critical' : ''; ?>"></td>
 
     <td class="period">
-        <?= $this->escape($lesson->periodLabel); ?>
+        <?= htmlspecialchars($lesson->periodLabel); ?>
     </td>
 
     <td class="class">
-        <?= $this->escape((string) $lesson->classLabel); ?>
+        <?= htmlspecialchars((string) $lesson->classLabel); ?>
     </td>
 
     <td class="teacher">
         <div class="d-flex flex-column">
             <div class="fw-bold">
-                <?= $this->escape(
+                <?= htmlspecialchars(
                     (string) (
                         $lesson->subTeacher
                         ?: $lesson->teacher
@@ -51,7 +51,7 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
 
     <td class="room">
         <div class="<?= $isRoomSub ? 'text-warning' : ''; ?>">
-            <?= $this->escape(
+            <?= htmlspecialchars(
                 (string) (
                     $lesson->subRoom
                     ?: $lesson->room
@@ -62,7 +62,7 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
 
     <td class="subject">
         <div class="<?= $isSubjectSub ? 'text-warning' : ''; ?>">
-            <?= $this->escape(
+            <?= htmlspecialchars(
                 (string) (
                     $lesson->subSubject
                     ?: $lesson->subject
