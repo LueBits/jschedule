@@ -8,7 +8,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\BaseController;
 
-class DisplayController extends BaseController
+final class DisplayController extends BaseController
 {
     protected $default_view = 'day';
 }

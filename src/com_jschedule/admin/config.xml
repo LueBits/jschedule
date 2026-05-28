@@ -48,6 +48,11 @@
         label="COM_JSCHEDULE_CONFIG_TIMETABLE"
         description="COM_JSCHEDULE_CONFIG_TIMETABLE_DESC"
     >
+        <field name="frontend_password"
+            type="password"
+            label="COM_JSCHEDULE_CONFIG_PASSWORD"
+            description="COM_JSCHEDULE_CONFIG_PASSWORD_DESC" />
+
         <field
             name="frontend_day_switch_time"
             type="time"
@@ -79,6 +84,7 @@
             validate="regex"
             validate_regex="^([0-9,|]+)?$"
         />
+
     </fieldset>
 
     <!-- Berechtigungen -->

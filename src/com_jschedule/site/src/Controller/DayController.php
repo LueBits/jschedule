@@ -6,17 +6,25 @@ namespace Lenne\Component\JSchedule\Site\Controller;
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\MVC\Controller\BaseController;
+use Joomla\DI\ContainerAwareInterface;
 
-class DayController extends BaseController
+class DayController extends BaseController implements ContainerAwareInterface
 {
     protected $default_view = 'day';
+
+    public function display($cachable = false, $urlparams = []): void
+    {
+        $this->requireFrontendAuthentication();
+
+        parent::display($cachable, $urlparams);
+    }
 
     public function fragment()
     {
         $this->checkToken('get');
+        $this->requireFrontendAuthentication();
 
-        $view = $this->getView('day', 'raw'); // 'raw' statt 'html'
+        $view = $this->getView('day', 'raw');
         $view->display('fragment');
     }
 }
