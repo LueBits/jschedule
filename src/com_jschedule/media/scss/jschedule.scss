@@ -1,0 +1,41 @@
+@media (max-width: 768px) {
+
+    .com-jschedule__table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+    }
+
+    .com-jschedule__table tr.com-jschedule__lesson {
+        display: block;
+        margin-bottom: 1rem;
+        padding: .75rem;
+        border-radius: .5rem;
+        border: 1px solid #ddd;
+    }
+
+    .com-jschedule__table tr.com-jschedule__lesson td {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: .5rem;
+        padding: .4rem 0;
+        border: 0;
+    }
+
+    .com-jschedule__table tr.com-jschedule__lesson td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #666;
+    }
+
+    .com-jschedule__table tr.com-jschedule__lesson td:first-child {
+        display: none;
+    }
+
+    .com-jschedule__lesson-hint-row td {
+        display: block;
+        padding-top: .5rem;
+    }
+}

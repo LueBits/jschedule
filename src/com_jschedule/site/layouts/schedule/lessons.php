@@ -29,7 +29,7 @@ $lessons = $displayData['lessons'] ?? [];
 
     <?php else : ?>
 
-        <table class="table">
+        <table class="com-jschedule__table table">
 
             <thead>
             <tr>
