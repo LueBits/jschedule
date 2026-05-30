@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Desktop-First oder Basis-Styling für große Bildschirme */
+        .responsive-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .responsive-table th,
+        .responsive-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* --- DER RESPONSIVE BREAKPOINT (Mobilgeräte) --- */
+        @media screen and (max-width: 768px) {
+
+            /* Verstecke den echten Tabellenkopf, aber barrierefrei (nicht display: none!) */
+            .responsive-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                border: 0;
+            }
+
+            /* Jede Zeile wird zu einem eigenständigen "Block" (Card) */
+            .responsive-table tr {
+                display: block;
+                margin-bottom: 15px;
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+                padding: 10px;
+                background: #fff;
+            }
+
+            /* Jede Zelle verhält sich wie ein Flexbox-Container */
+            .responsive-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #eee;
+                padding: 8px 5px;
+                text-align: right;
+                /* Inhalt rechtsbündig */
+            }
+
+            .responsive-table td:last-child {
+                border-bottom: 0;
+                /* Letzte Zelle in der Card braucht keinen Rahmen */
+            }
+
+            /* Hier passiert die Magie: Das Label wird links injiziert */
+            .responsive-table td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                color: #666;
+                padding-right: 10px;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <table class="responsive-table">
+        <thead>
+            <tr>
+                <th>Kunde</th>
+                <th>Projekt</th>
+                <th>Status</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Kunde">Max Mustermann</td>
+                <td data-label="Projekt">Webdesign v2</td>
+                <td data-label="Status"><span class="status-done">Erledigt</span></td>
+                <td data-label="Projekt">Hinweis: Zeile 2</td>
+            </tr>
+            <tr>
+                <td data-label="Kunde">Anna Schmidt</td>
+                <td data-label="Projekt">SEO Kampagne</td>
+                <td data-label="Status"><span class="status-progress">In Arbeit</span></td>
+                <td data-label="Projekt">Weiterer Hinweis: Zeile 2</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

@@ -18,7 +18,7 @@ if ($dailyHints === []) {
 
 ?>
 
-<section class="com-jschedule__daily-hints">
+<div class="com-jschedule__daily-hints">
 
     <h2>
         <?= Text::_('COM_JSCHEDULE_DAILY_HINTS'); ?>
@@ -34,4 +34,4 @@ if ($dailyHints === []) {
 
     <?php endforeach; ?>
 
-</section>
+</div>

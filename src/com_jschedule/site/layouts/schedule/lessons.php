@@ -14,8 +14,7 @@ use Joomla\CMS\Layout\LayoutHelper;
 $lessons = $displayData['lessons'] ?? [];
 
 ?>
-
-<section class="com-jschedule__lessons">
+<div class="com-jschedule__lessons">
 
     <h2>
         <?= Text::_('COM_JSCHEDULE_LESSONS'); ?>
@@ -23,42 +22,51 @@ $lessons = $displayData['lessons'] ?? [];
 
     <?php if ($lessons === []) : ?>
 
-        <?= LayoutHelper::render(
-            'schedule.empty'
-        ); ?>
+        <?= LayoutHelper::render('schedule.empty'); ?>
 
     <?php else : ?>
 
-        <table class="com-jschedule__table table">
+        <div class="com-jschedule__container">
 
-            <thead>
-            <tr>
-                <th>!</th>
-                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?></th>
-                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SCHOOL_CLASS') ?></th>
-                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?></th>
-                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_ROOM') ?></th>
-                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SUBJECT') ?></th>
-            </tr>
-            </thead>
+            <div class="com-jschedule__lesson heading fw-bold">
 
-            <tbody>
+                <div class="column1">
+                    <span class="label">!</span>
+                </div>
+                <div class="column2">
+                    <span class="label"><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?></span>
+                </div>
+                <div class="column3">
+                    <span class="label"><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SCHOOL_CLASS') ?></span>
+                </div>
+                <div class="column4">
+                    <span class="label"><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?></span>
+                </div>
+                <div class="column5">
+                    <span class="label"><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_ROOM') ?></span>
+                </div>
+                <div class="column6">
+                    <span class="label"><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SUBJECT') ?></span>
+                </div>
+                <div class="column1-6">
+                    <span class="label"><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_HINT') ?></span>
+                </div>
+
+            </div>
 
             <?php foreach ($lessons as $lesson) : ?>
 
                 <?= LayoutHelper::render(
-                    'schedule.lesson_row',
+                    'schedule.lesson',
                     [
                         'lesson' => $lesson,
                     ]
                 ); ?>
-
+                
             <?php endforeach; ?>
 
-            </tbody>
-
-        </table>
+        </div>
 
     <?php endif; ?>
 
-</section>
+</div>

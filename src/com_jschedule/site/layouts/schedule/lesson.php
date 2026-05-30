@@ -18,21 +18,27 @@ $isRoomSub    = !empty($lesson->subRoom) && $lesson->room !== $lesson->subRoom;
 $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subSubject;
 ?>
 
+<div class="com-jschedule__lesson<?= $lesson->isCritical ? ' is-critical' : ''; ?>">
 
+    <div class="column1" data-label="!">
+        <?php if ($lesson->isCritical) : ?>
+            <i class="fa-solid fa-circle-exclamation"></i>
+        <?php endif; ?>
+    </div>
 
-<tr class="com-jschedule__lesson <?= $lesson->isCritical ? 'is-critical' : ''; ?>">
-    <td class="<?= $lesson->isCritical ? 'is-critical' : ''; ?>"
-        data-label="!"></td>
+    <div class="column2" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?>">
+        <span class="value period">
+            <?= $this->escape($lesson->periodLabel); ?>
+        </span>
+    </div>
 
-    <td class="period" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?>">
-        <?= $this->escape($lesson->periodLabel); ?>
-    </td>
+    <div class="column3" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SCHOOL_CLASS') ?>">
+        <span class="value school-class">
+            <?= $this->escape((string) $lesson->classLabel); ?>
+        </span>
+    </div>
 
-    <td class="class" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SCHOOL_CLASS') ?>">
-        <?= $this->escape((string) $lesson->classLabel); ?>
-    </td>
-
-    <td class="teacher" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?>">
+    <div class="column4 teacher" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?>">
         <div class="d-flex flex-column">
             <div class="fw-bold">
                 <?= $this->escape(
@@ -44,16 +50,16 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
             </div>
 
             <?php if ($isTeacherSub): ?>
-                <div class="small mt-1">
+                <div class="small">
                     <span class="text-muted">
                         statt <?= $this->escape($lesson->teacher); ?>
                     </span>
                 </div>
             <?php endif; ?>
         </div>
-    </td>
+    </div>
 
-    <td class="room" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_ROOM') ?>">
+    <div class="column5 room" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_ROOM') ?>">
         <div class="<?= $isRoomSub ? 'text-warning' : ''; ?>">
             <?= $this->escape(
                 (string) (
@@ -62,9 +68,9 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
                 )
             ); ?>
         </div>
-    </td>
+    </div>
 
-    <td class="subject" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SUBJECT') ?>">
+    <div class="column6 subject" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_SUBJECT') ?>">
         <div class="<?= $isSubjectSub ? 'text-warning' : ''; ?>">
             <?= $this->escape(
                 (string) (
@@ -73,18 +79,13 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
                 )
             ); ?>
         </div>
-    </td>
+    </div>
 
-</tr>
-
-<?php if (!empty($lesson->hint)) : ?>
-    <tr class="com-jschedule__lesson-hint-row">
-        <td colspan="6">
-
+    <div class="column1-6 hint">
+        <?php if (!empty($lesson->hint)) : ?>
             <div class="jschedule-lesson__hint">
-                <?= nl2br($this->escape($lesson->hint)); ?>
+                <?= $lesson->hint ?>
             </div>
-
-        </td>
-    </tr>
-<?php endif; ?>
+        <?php endif; ?>
+    </div>
+</div>

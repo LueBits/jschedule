@@ -15,46 +15,62 @@ if ($supervisions === []) {
 }
 ?>
 
-<section class="com-jschedule__supervisions">
+<div class="com-jschedule__supervisions">
 
     <h2>
         <?= Text::_('COM_JSCHEDULE_SUPERVISIONS'); ?>
     </h2>
 
-    <table class="table">
+    <div class="com-jschedule__container">
 
-        <thead>
-            <tr>
-                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?></th>
-                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?></th>
-                <th><?= Text::_('COM_JSCHEDULE_TABLE_HEADER_CORRIDOR') ?></th>
-            </tr>
-        </thead>
+        <div class="com-jschedule__supervision heading fw-bold">
 
-        <tbody>
+            <div class="column1">
+                <span class="label">
+                    <?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?>
+                </span>
+            </div>
 
-            <?php foreach ($supervisions as $supervision): ?>
+            <div class="column2">
+                <span class="label">
+                    <?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?>
+                </span>
+            </div>
 
-                <tr class="com-jschedule__supervision">
+            <div class="column3">
+                <span class="label">
+                    <?= Text::_('COM_JSCHEDULE_TABLE_HEADER_CORRIDOR') ?>
+                </span>
+            </div>
 
-                    <td class="period">
-                        <?= htmlspecialchars($supervision->periodLabel); ?>
-                    </td>
+        </div>
 
-                    <td class="teacher">
-                        <?= htmlspecialchars((string) $supervision->subTeacher ?: (string) $supervision->teacher); ?>
-                    </td>
+        <?php foreach ($supervisions as $supervision): ?>
 
-                    <td class="corridor">
-                        <?= htmlspecialchars((string) $supervision->corridor); ?>
-                    </td>
+            <div class="com-jschedule__supervision">
 
-                </tr>
+                <div class="column1" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_PERIOD') ?>">
+                    <span class="value period">
+                        <?= $this->escape($supervision->periodLabel); ?>
+                    </span>
+                </div>
 
-            <?php endforeach; ?>
+                <div class="column2" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_TEACHER') ?>">
+                    <span class="value teacher">
+                        <?= $this->escape((string) $supervision->subTeacher ?: (string) $supervision->teacher); ?>
+                    </span>
+                </div>
 
-        </tbody>
+                <div class="column3" data-label="<?= Text::_('COM_JSCHEDULE_TABLE_HEADER_CORRIDOR') ?>">
+                    <span class="value corridor">
+                        <?= $this->escape((string) $supervision->corridor); ?>
+                    </span>
+                </div>
 
-    </table>
+            </div>
 
-</section>
+        <?php endforeach; ?>
+
+    </div>
+
+</div>

@@ -6,12 +6,10 @@ namespace Lenne\Component\JSchedule\Administrator\Table;
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Table\Table;
-use Joomla\Database\DatabaseDriver;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Filter\OutputFilter;
-use Joomla\Registry\Registry;
+use Joomla\CMS\Table\Table;
+use Joomla\Database\DatabaseDriver;
 use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 
 final class SupervisionTable extends Table

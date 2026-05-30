@@ -6,12 +6,11 @@ namespace Lenne\Component\JSchedule\Administrator\Table;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\Filter\InputFilter;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
-use Joomla\CMS\Factory;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\Filter\OutputFilter;
-use Joomla\Registry\Registry;
 use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 
 final class LessonTable extends Table
@@ -41,6 +40,12 @@ final class LessonTable extends Table
         // period validieren
         if ((int) $this->period < 1) {
             throw new \RuntimeException(Text::_('COM_JSCHEDULE_ERROR_INVALID_PERIOD'));
+        }
+
+        $filter = InputFilter::getInstance();
+
+        if (!empty($this->hint)) {
+            $this->hint = $filter->clean($this->hint, 'html');
         }
 
         // published normalisieren

@@ -121,3 +121,37 @@ document.addEventListener('DOMContentLoaded', () => {
         loadDate();
     });
 });
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-sort]');
+
+    if (!button) {
+        return;
+    }
+
+    const sortKey = button.dataset.sort;
+
+    const container = document.querySelector('.jschedule-lessons');
+
+    if (!container) {
+        return;
+    }
+
+    const items = [...container.querySelectorAll('.jschedule-lesson')];
+
+    items.sort((a, b) => {
+        const aValue = a.dataset[`sort${capitalize(sortKey)}`];
+        const bValue = b.dataset[`sort${capitalize(sortKey)}`];
+
+        return aValue.localeCompare(bValue, undefined, {
+            numeric: true,
+            sensitivity: 'base',
+        });
+    });
+
+    container.replaceChildren(...items);
+});
+
+function capitalize(value) {
+    return value.charAt(0).toUpperCase() + value.slice(1);
+}
