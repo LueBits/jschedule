@@ -10,7 +10,7 @@ use Joomla\DI\ContainerAwareInterface;
 
 final class SupervisionsController extends BaseController implements ContainerAwareInterface
 {
-    protected $text_prefix = 'COM_JSCHEDULE_SUPERVISION';
+    protected $text_prefix = 'COM_JSCHEDULE_SUPERVISIONS';
 
     public function getModel($name = 'Supervision', $prefix = 'Administrator', $config = ['ignore_request' => true])
     {

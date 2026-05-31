@@ -10,7 +10,7 @@ use Joomla\DI\ContainerAwareInterface;
 
 final class DailyhintsController extends BaseController implements ContainerAwareInterface
 {
-    protected $text_prefix = 'COM_JSCHEDULE_DAILY_HINTS';
+    protected $text_prefix = 'COM_JSCHEDULE_DAILYHINTS';
 
     public function getModel($name = 'Dailyhint', $prefix = 'Administrator', $config = ['ignore_request' => true])
     {

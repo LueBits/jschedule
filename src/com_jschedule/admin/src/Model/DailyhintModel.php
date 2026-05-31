@@ -12,7 +12,7 @@ final class DailyHintModel extends AdminModel
 {
     public $typeAlias = 'com_jschedule.dailyhint';
 
-    protected $text_prefix = 'COM_JSCHEDULE_DAILY_HINT';
+    protected $text_prefix = 'COM_JSCHEDULE_DAILYHINT';
 
     public function getTable($name = 'Dailyhint', $prefix = 'Administrator', $options = [])
     {

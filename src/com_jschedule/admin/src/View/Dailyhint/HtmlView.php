@@ -35,8 +35,8 @@ final class HtmlView extends BaseHtmlView
 
         ToolbarHelper::title(
             $isNew
-                ? Text::_('COM_JSCHEDULE_DAILY_HINT_ADD')
-                : Text::_('COM_JSCHEDULE_DAILY_HINT_EDIT'),
+                ? Text::_('COM_JSCHEDULE_DAILYHINT_ADD')
+                : Text::_('COM_JSCHEDULE_DAILYHINT_EDIT'),
             'sticky-note'
         );
 

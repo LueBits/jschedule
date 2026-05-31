@@ -52,7 +52,7 @@
             </menu>
             <menu link="option=com_jschedule&amp;view=dailyhints" view="dailyhints"
                 img="class:schedule" alt="JSchedule/Daily Hints">
-                COM_JSCHEDULE_DAILY_HINTS_MENU
+                COM_JSCHEDULE_DAILYHINTS_MENU
             </menu>            
         </submenu>
 
