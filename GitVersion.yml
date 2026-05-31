@@ -5,7 +5,6 @@ branches:
     regex: ^master$|^main$
     source-branches: [ 'develop', 'release', 'hotfix' ]
     is-release-branch: true
-    prevent-increment-of-merged-branch-version: true
     track-merge-target: false
 
   develop:
