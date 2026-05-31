@@ -102,16 +102,19 @@
 
         // ALLE Spalten mobil untereinander umbrechen
         [class*="column"] {
-            display: block;
+            display: flex;
             width: 100%;
             margin-bottom: 8px;
 
             &[data-label]::before {
                 content: attr(data-label) ": ";
-                display: inline-block;
+                flex: 1;
                 font-weight: 600;                
                 filter: brightness(75%);
                 margin-bottom: 4px;
+            }
+            &>span, &>div {
+                flex: 2;
             }
         }
 

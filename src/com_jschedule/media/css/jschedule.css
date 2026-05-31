@@ -66,16 +66,19 @@
     border: 1px solid currentColor;
   }
   .com-jschedule [class*=column] {
-    display: block;
+    display: flex;
     width: 100%;
     margin-bottom: 8px;
   }
   .com-jschedule [class*=column][data-label]::before {
     content: attr(data-label) ": ";
-    display: inline-block;
+    flex: 1;
     font-weight: 600;
     filter: brightness(75%);
     margin-bottom: 4px;
+  }
+  .com-jschedule [class*=column] > span, .com-jschedule [class*=column] > div {
+    flex: 2;
   }
   .com-jschedule .column1-6 {
     margin-top: 6px;
