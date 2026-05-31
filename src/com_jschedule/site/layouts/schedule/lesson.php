@@ -18,9 +18,9 @@ $isRoomSub    = !empty($lesson->subRoom) && $lesson->room !== $lesson->subRoom;
 $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subSubject;
 ?>
 
-<div class="com-jschedule__lesson<?= $lesson->isCritical ? ' is-critical' : ''; ?>">
+<div class="com-jschedule__lesson<?= $lesson->isCritical ? ' text-warning' : ''; ?>">
 
-    <div class="column1" data-label="!">
+    <div class="column1">
         <?php if ($lesson->isCritical) : ?>
             <i class="fa-solid fa-circle-exclamation"></i>
         <?php endif; ?>

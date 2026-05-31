@@ -7,7 +7,7 @@
   content: "";
   grid-column: 1/-1;
   height: 1px;
-  background-color: #e6e6e6;
+  background-color: currentColor;
   margin-top: 1px;
 }
 .com-jschedule__supervision {
@@ -57,20 +57,30 @@
   }
   .com-jschedule__supervision:not(.heading), .com-jschedule__lesson:not(.heading) {
     display: block;
-    border: 1px solid #e6e6e6;
+    border: 1px solid currentColor;
     line-height: 1.2rem;
     padding: 12px;
     margin-bottom: 12px;
+  }
+  .com-jschedule__supervision:not(.heading).text-warning, .com-jschedule__lesson:not(.heading).text-warning {
+    border: 1px solid currentColor;
   }
   .com-jschedule [class*=column] {
     display: block;
     width: 100%;
     margin-bottom: 8px;
   }
+  .com-jschedule [class*=column][data-label]::before {
+    content: attr(data-label) ": ";
+    display: inline-block;
+    font-weight: 600;
+    filter: brightness(75%);
+    margin-bottom: 4px;
+  }
   .com-jschedule .column1-6 {
     margin-top: 6px;
   }
-  .com-jschedule .column1 {
-    font-weight: 600;
+  .com-jschedule__lesson .column1 {
+    display: none;
   }
 }/*# sourceMappingURL=jschedule.css.map */
