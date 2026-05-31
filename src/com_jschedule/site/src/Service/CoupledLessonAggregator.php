@@ -93,6 +93,7 @@ final readonly class CoupledLessonAggregator
             => (string) $lesson->class,
             $lessons
         );
+        $important = !empty(array_filter($lessons, fn($l) => $l->important));
 
         sort($classes);
 
@@ -123,7 +124,7 @@ final readonly class CoupledLessonAggregator
 
             recordStatus: $baseLesson->recordStatus,
 
-            isCritical: false,
+            important: $important,
         );
     }
 }

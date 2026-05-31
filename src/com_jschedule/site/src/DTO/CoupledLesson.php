@@ -37,7 +37,6 @@ final readonly class CoupledLesson
 
         public string $recordStatus,
 
-        public bool $isCritical = false,
-    ) {
-    }
+        public bool $important,
+    ) {}
 }

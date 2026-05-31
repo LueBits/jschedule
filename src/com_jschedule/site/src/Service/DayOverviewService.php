@@ -72,6 +72,7 @@ final readonly class DayOverviewService
                 'l.id',
                 'l.date',
                 'l.period',
+                'l.important',
                 'l.lesson_number',
                 'l.coupling',
 
@@ -115,8 +116,10 @@ final readonly class DayOverviewService
             static fn(array $row): RawLesson => new RawLesson(
                 id: (int) $row['id'],
                 date: $row['date'],
-
                 period: (int) $row['period'],
+
+                important: (bool) $row['important'],
+
                 lessonNumber: empty($row['lesson_number']) ? null : (int) $row['lesson_number'],
                 coupling: (int) $row['coupling'],
 

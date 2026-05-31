@@ -107,6 +107,7 @@ final class AutoMergePresentationStrategy implements LessonPresentationStrategyI
 
         $base = $lessons[0];
 
+        $important = !empty(array_filter($lessons, fn($l) => $l->important));
         $periods = array_map(
             fn($l) => $l->period,
             $lessons
@@ -114,7 +115,7 @@ final class AutoMergePresentationStrategy implements LessonPresentationStrategyI
 
         return new PresentedLesson(
             id: $base->lessonNumber,
-            isCritical: false,
+            isImportant: $important,
             date: $base->date,
             periodLabel: $this->periodLabelFormatter->format($periods),
             periods: $periods,
