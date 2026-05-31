@@ -1,110 +1,76 @@
-@charset "UTF-8";
-.com-jschedule__supervisions .com-jschedule__supervision {
+.com-jschedule__supervision, .com-jschedule__lesson {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   grid-auto-rows: auto;
-  grid-template-areas: "c1 c2 c3";
-  /* Optional: Abstand zwischen den Elementen */
   gap: 10px;
-  /* Den Bereichen die Namen zuweisen */
 }
-.com-jschedule__supervisions .com-jschedule__supervision .column1 {
-  grid-area: c1;
-}
-.com-jschedule__supervisions .com-jschedule__supervision .column2 {
-  grid-area: c2;
-}
-.com-jschedule__supervisions .com-jschedule__supervision .column3 {
-  grid-area: c3;
-}
-.com-jschedule__supervisions .com-jschedule__supervision.heading::after {
+.com-jschedule__supervision.heading::after, .com-jschedule__lesson.heading::after {
   content: "";
-  /* Spanne über alle Spalten */
   grid-column: 1/-1;
   height: 1px;
-  /* Farbe der Linie */
   background-color: #e6e6e6;
-  /* Abstand zur ersten Zeile */
   margin-top: 1px;
 }
-
-.com-jschedule__lessons .com-jschedule__lesson {
-  display: grid;
-  grid-template-columns: 0.2fr 1fr 1fr 2fr 1fr 1fr;
-  grid-auto-rows: auto;
-  grid-template-areas: "c1 c2 c3 c4 c5 c6" ". c7 c7 c7 c7 c7";
-  /* Optional: Abstand zwischen den Elementen */
-  gap: 10px;
-  /* Den Bereichen die Namen zuweisen */
+.com-jschedule__supervision {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas: "c1 c2 c3";
 }
-.com-jschedule__lessons .com-jschedule__lesson .column1 {
+.com-jschedule__supervision .column1 {
   grid-area: c1;
 }
-.com-jschedule__lessons .com-jschedule__lesson .column2 {
+.com-jschedule__supervision .column2 {
   grid-area: c2;
 }
-.com-jschedule__lessons .com-jschedule__lesson .column3 {
+.com-jschedule__supervision .column3 {
   grid-area: c3;
 }
-.com-jschedule__lessons .com-jschedule__lesson .column4 {
+.com-jschedule__lesson {
+  grid-template-columns: 0.2fr 1fr 1fr 2fr 1fr 1fr;
+  grid-template-areas: "c1 c2 c3 c4 c5 c6" ". c7 c7 c7 c7 c7";
+}
+.com-jschedule__lesson .column1 {
+  grid-area: c1;
+}
+.com-jschedule__lesson .column2 {
+  grid-area: c2;
+}
+.com-jschedule__lesson .column3 {
+  grid-area: c3;
+}
+.com-jschedule__lesson .column4 {
   grid-area: c4;
 }
-.com-jschedule__lessons .com-jschedule__lesson .column5 {
+.com-jschedule__lesson .column5 {
   grid-area: c5;
 }
-.com-jschedule__lessons .com-jschedule__lesson .column6 {
+.com-jschedule__lesson .column6 {
   grid-area: c6;
 }
-.com-jschedule__lessons .com-jschedule__lesson .column1-6 {
+.com-jschedule__lesson .column1-6 {
   grid-area: c7;
 }
-.com-jschedule__lessons .com-jschedule__lesson.heading .column1-6 {
+.com-jschedule__lesson.heading .column1-6 {
   display: none;
 }
-.com-jschedule__lessons .com-jschedule__lesson.heading::after {
-  content: "";
-  /* Spanne über alle Spalten */
-  grid-column: 1/-1;
-  height: 1px;
-  /* Farbe der Linie */
-  background-color: #e6e6e6;
-  /* Abstand zur ersten Zeile */
-  margin-top: 1px;
-}
-
 @media (max-width: 768px) {
-  .com-jschedule__supervisions .com-jschedule__supervision.heading,
-  .com-jschedule__lessons .com-jschedule__lesson.heading {
+  .com-jschedule__supervision.heading, .com-jschedule__lesson.heading {
     display: none;
   }
-  .com-jschedule__supervisions .com-jschedule__supervision:not(.heading),
-  .com-jschedule__lessons .com-jschedule__lesson:not(.heading) {
+  .com-jschedule__supervision:not(.heading), .com-jschedule__lesson:not(.heading) {
     display: block;
     border: 1px solid #e6e6e6;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    border-radius: 6px;
+    line-height: 1.2rem;
     padding: 12px;
     margin-bottom: 12px;
   }
-  .com-jschedule__supervision .column1,
-  .com-jschedule__supervision .column2,
-  .com-jschedule__supervision .column3,
-  .com-jschedule__lesson .column1,
-  .com-jschedule__lesson .column2,
-  .com-jschedule__lesson .column3,
-  .com-jschedule__lesson .column4,
-  .com-jschedule__lesson .column5,
-  .com-jschedule__lesson .column6,
-  .com-jschedule__lesson .column1-6 {
+  .com-jschedule [class*=column] {
     display: block;
     width: 100%;
     margin-bottom: 8px;
   }
-  .com-jschedule__lesson .column1-6 {
+  .com-jschedule .column1-6 {
     margin-top: 6px;
   }
-  .com-jschedule__supervision .column1,
-  .com-jschedule__lesson .column1 {
+  .com-jschedule .column1 {
     font-weight: 600;
   }
 }/*# sourceMappingURL=jschedule.css.map */
