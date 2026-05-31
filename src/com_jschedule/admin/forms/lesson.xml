@@ -22,11 +22,13 @@
             step="1"
         />
 
+        <!-- IMPORTANT -->
         <field
             name="important"
             type="radio"
             label="COM_JSCHEDULE_IMPORTANT"
             layout="joomla.form.field.radio.switcher"
+            class="btn-group btn-group-yesno"
             default="0"
         >
             <option value="1">JYES</option>
