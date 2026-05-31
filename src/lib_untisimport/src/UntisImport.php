@@ -28,9 +28,10 @@ final readonly class UntisImport
     ) {}
 
     public static function fromDirectory(
-        string $directory
+        string $directory,
+        string $encoding = 'cp1252'
     ): self {
-        $reader = ReaderFactory::createFromDirectory($directory);
+        $reader = ReaderFactory::createFromDirectory($directory, $encoding);
         $lessons = iterator_to_array($reader->readLessons());
         $supervisions = iterator_to_array($reader->readSupervisions());
         $dateResolver = new WeekDateResolver();

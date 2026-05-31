@@ -48,6 +48,7 @@ final readonly class UntisReader
         private SupervisionParser $supervisionParser,
         private TeacherParser $teacherParser,
         private TimeSlotParser $timeParser,
+        private string $encoding='cp1252',
     ) {}
 
     /**
@@ -55,7 +56,7 @@ final readonly class UntisReader
      */
     public function readClasses(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::CLASS_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::CLASS_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->classParser->parseLine($line);
         }
@@ -66,7 +67,7 @@ final readonly class UntisReader
      */
     public function readCorridors(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::CORRIDOR_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::CORRIDOR_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->corridorParser->parseLine($line);
         }
@@ -77,7 +78,7 @@ final readonly class UntisReader
      */
     public function readDates(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::DATE_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::DATE_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->dateParser->parseLine($line);
         }
@@ -88,7 +89,7 @@ final readonly class UntisReader
      */
     public function readLessons(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::LESSON_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::LESSON_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->lessonParser->parseLine($line);
         }
@@ -99,7 +100,7 @@ final readonly class UntisReader
      */
     public function readRooms(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::ROOM_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::ROOM_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->roomParser->parseLine($line);
         }
@@ -110,7 +111,7 @@ final readonly class UntisReader
      */
     public function readSubjects(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::SUBJECT_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::SUBJECT_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->subjectParser->parseLine($line);
         }
@@ -121,7 +122,7 @@ final readonly class UntisReader
      */
     public function readSupervisions(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::SUPERVISION_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::SUPERVISION_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->supervisionParser->parseLine($line);
         }
@@ -132,7 +133,7 @@ final readonly class UntisReader
      */
     public function readTeachers(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::TEACHER_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::TEACHER_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->teacherParser->parseLine($line);
         }
@@ -143,7 +144,7 @@ final readonly class UntisReader
      */
     public function readTimes(): Generator
     {
-        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::TIME_FILE);
+        $iter = new TsvFileIterator($this->directory . DIRECTORY_SEPARATOR . SELf::TIME_FILE, $this->encoding);
         foreach ($iter as $line) {
             yield $this->timeParser->parseLine($line);
         }

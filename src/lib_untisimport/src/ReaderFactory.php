@@ -19,7 +19,8 @@ use Lenne\UntisImport\Untis\Reader\UntisReader;
 final class ReaderFactory
 {
     public static function createFromDirectory(
-        string $directory
+        string $directory,
+        string $encoding
     ): UntisReader {
         if (!is_dir($directory)) {
             throw new \InvalidArgumentException("'$directory' is not a valid directory.");
@@ -28,6 +29,7 @@ final class ReaderFactory
         $twoColumnParser = new TwoColumnParser();
         return new UntisReader(
             directory: $directory,
+            encoding: $encoding,
             classParser: new SchoolClassParser($twoColumnParser),
             corridorParser: new CorridorParser($twoColumnParser),
             lessonParser: new LessonParser(),

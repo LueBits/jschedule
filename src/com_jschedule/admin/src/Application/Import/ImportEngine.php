@@ -7,6 +7,7 @@ namespace Lenne\Component\JSchedule\Administrator\Application\Import;
 defined('_JEXEC') or die;
 
 use DateTimeImmutable;
+use Joomla\CMS\Component\ComponentHelper;
 use Lenne\UntisImport\UntisImport;
 use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
 use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
@@ -29,12 +30,16 @@ final class ImportEngine
 
     public function import(string $zipPath, string $importHash, DateTimeImmutable $cutoffDate, string $creator = ''): ImportResult
     {
+        // Parameter der Komponente laden
+        $params = ComponentHelper::getParams('com_jschedule');
+        $encoding = $params->get('import_encoding', 'cp1252');
+        
         // --- Extraktion & Parsing ---
         try {
             $directory = $this->extractor->extract($zipPath);
             $directory = self::findLessonsDir($directory) ?? throw new \RuntimeException('lessons.txt nicht gefunden');
 
-            $untis     = UntisImport::fromDirectory($directory);
+            $untis     = UntisImport::fromDirectory($directory, $encoding);
             $lessonSubs = $untis->getLessonSubstitutions(year: null, calendarWeek: null);
             $superSubs  = $untis->getSupervisionSubstitutions(year: null, calendarWeek: null);
         } catch (\Throwable $e) {
@@ -63,7 +68,7 @@ final class ImportEngine
 
         // --- SQL Merge ---
         try {
-            $lessonResult     = $this->lessonMergeService->merge($importHash, $cutoffDate);
+            $lessonResult      = $this->lessonMergeService->merge($importHash, $cutoffDate);
             $supervisionResult = $this->supervisionMergeService->merge($importHash, $cutoffDate);
             $this->lessonStageImporter->clearStage($importHash);
             $this->supervisionStageImporter->clearStage($importHash);
