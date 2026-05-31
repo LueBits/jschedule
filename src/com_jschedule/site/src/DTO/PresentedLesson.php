@@ -10,7 +10,7 @@ final readonly class PresentedLesson
 {
     public function __construct(
         public int $id,
-        public bool $isCritical,
+        public bool $isImportant,
         public string $date,
 
         /**

@@ -6,12 +6,14 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
+use Joomla\CMS\HTML\HTMLHelper;
 
 /**
  * @var array $displayData
  */
 
-$lessons = $displayData['lessons'] ?? [];
+$lessons    = $displayData['lessons'] ?? [];
+$updated_at = $displayData['updated_at'];
 
 ?>
 <div class="com-jschedule__lessons">
@@ -62,11 +64,19 @@ $lessons = $displayData['lessons'] ?? [];
                         'lesson' => $lesson,
                     ]
                 ); ?>
-                
+
             <?php endforeach; ?>
 
         </div>
 
     <?php endif; ?>
 
+    <?php if (!empty($updated_at)) : ?>
+        <div class="com-jschedule__updated_at">
+            <span class="text-muted">
+                <?= Text::_('COM_JSCHEDULE_UPDATED_AT') ?>
+                <?= HTMLHelper::_('date', $updated_at, Text::_('DATE_FORMAT_LC6')) ?>
+            </span>
+        </div>
+    <?php endif; ?>
 </div>

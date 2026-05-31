@@ -76,6 +76,7 @@ $class = $this->pageClass ? ' ' . $this->escape($this->pageClass) : '';
             'schedule.lessons',
             [
                 'lessons' => $overview->lessons,
+                'updated_at' => $overview->lastUpdates['lesson_update']
             ]
         ); ?>
 
@@ -83,6 +84,7 @@ $class = $this->pageClass ? ' ' . $this->escape($this->pageClass) : '';
             'schedule.supervisions',
             [
                 'supervisions' => $overview->supervisions,
+                'updated_at' => $overview->lastUpdates['supervision_update']
             ]
         ); ?>
 

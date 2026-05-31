@@ -132,15 +132,14 @@ final class ConfiguredGroupsPresentationStrategy implements LessonPresentationSt
         array $lessons,
         array $groupPeriods
     ): PresentedLesson {
-        /**
-         * Repräsentative Lesson
-         */
+        
         $baseLesson = $lessons[0];
+        $important = !empty(array_filter($lessons, fn($l) => $l->important));
 
         return new PresentedLesson(
             id: $baseLesson->lessonNumber,
 
-            isCritical: false,
+            isImportant: $important,
 
             date: $baseLesson->date,
 

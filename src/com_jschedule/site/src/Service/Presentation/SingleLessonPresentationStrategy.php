@@ -38,7 +38,7 @@ final readonly class SingleLessonPresentationStrategy implements LessonPresentat
         return new PresentedLesson(
             id: $lesson->lessonNumber,
 
-            isCritical: $lesson->isCritical,
+            isImportant: $lesson->important,
 
             date: $lesson->date,
 

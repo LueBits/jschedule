@@ -2,6 +2,7 @@
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
 /**
@@ -9,6 +10,7 @@ use Joomla\CMS\Language\Text;
  */
 
 $supervisions = $displayData['supervisions'] ?? [];
+$updated_at   = $displayData['updated_at'];
 
 if ($supervisions === []) {
     return;
@@ -70,6 +72,15 @@ if ($supervisions === []) {
             </div>
 
         <?php endforeach; ?>
+
+        <?php if (!empty($updated_at)) : ?>
+            <div class="com-jschedule__updated_at">
+                <span class="text-muted">
+                    <?= Text::_('COM_JSCHEDULE_UPDATED_AT') ?>
+                    <?= HTMLHelper::_('date', $updated_at, Text::_('DATE_FORMAT_LC6')) ?>
+                </span>
+            </div>
+        <?php endif; ?>
 
     </div>
 

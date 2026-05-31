@@ -53,6 +53,15 @@ $wa->useScript('keepalive')
                                 $this->listOrder
                             ); ?>
                         </th>
+                        <th class="text-center">
+                            <?= HTMLHelper::_(
+                                'searchtools.sort',
+                                Text::_('COM_JSCHEDULE_IMPORTANT'),
+                                'important',
+                                $this->listDirn,
+                                $this->listOrder
+                            ); ?>
+                        </th>
                         <th>
                             <?= HTMLHelper::_(
                                 'searchtools.sort',
@@ -149,6 +158,15 @@ $wa->useScript('keepalive')
                                     true,
                                     'cb'
                                 ); ?>
+                            </td>
+
+                            <!-- important -->
+                            <td class="text-center">
+                                <?php if ($item->important) : ?>
+                                    <span class="text-danger" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span>
+                                <?php else : ?>
+                                    <span class="text-muted" aria-hidden="true"><i class="fa-solid fa-exclamation"></i></span>
+                                <?php endif; ?>
                             </td>
 
                             <!-- date / period -->

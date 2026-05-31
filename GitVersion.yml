@@ -3,26 +3,30 @@ mode: ContinuousDelivery
 branches:
   main:
     regex: ^master$|^main$
-    source-branches: [ 'develop', 'release' ]
+    source-branches: [ 'develop', 'release', 'hotfix' ]
+    is-release-branch: true
+    track-merge-target: false
+
   develop:
     regex: ^dev(elop)?(ment)?$
     label: beta
     source-branches: []
+    increment: Minor
+
   release:
     regex: ^releases?[/-]
     label: rc
     increment: None
-    source-branches: [ 'develop', 'main', 'release' ]
+    source-branches: [ 'develop' ]
+
   feature:
     regex: ^features?[/-]
     label: useBranchName
     increment: Inherit
-  pull-request:
-    regex: ^(pull|pull\-requests|pr)[/-]
-    label: PullRequest
-    increment: Inherit
+    source-branches: [ 'develop', 'main' ]
+
   hotfix:
     regex: ^hotfix(es)?[/-]
     label: beta
-    increment: Inherit
+    increment: Patch
     source-branches: [ 'release', 'main', 'hotfix' ]

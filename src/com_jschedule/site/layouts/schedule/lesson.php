@@ -18,11 +18,11 @@ $isRoomSub    = !empty($lesson->subRoom) && $lesson->room !== $lesson->subRoom;
 $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subSubject;
 ?>
 
-<div class="com-jschedule__lesson<?= $lesson->isCritical ? ' text-warning' : ''; ?>">
+<div class="com-jschedule__lesson<?= $lesson->isImportant ? ' important border-warning' : ''; ?>">
 
     <div class="column1">
-        <?php if ($lesson->isCritical) : ?>
-            <i class="fa-solid fa-circle-exclamation"></i>
+        <?php if ($lesson->isImportant) : ?>
+            <i class="fa-solid fa-circle-exclamation text-warning"></i>
         <?php endif; ?>
     </div>
 
@@ -81,11 +81,11 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
         </div>
     </div>
 
-    <div class="column1-6 hint">
-        <?php if (!empty($lesson->hint)) : ?>
+    <?php if (!empty($lesson->hint)) : ?>
+        <div class="column1-6 hint">
             <div class="jschedule-lesson__hint">
                 <?= $lesson->hint ?>
             </div>
-        <?php endif; ?>
-    </div>
+        </div>
+    <?php endif; ?>
 </div>

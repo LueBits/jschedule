@@ -23,6 +23,7 @@ final class LessonsModel extends ListModel
             'date_period',
             'date',
             'period',
+            'important',
             'class_name',
             'teacher_name',
             'sub_teacher_name',

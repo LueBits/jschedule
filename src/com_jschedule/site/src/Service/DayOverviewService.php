@@ -28,6 +28,7 @@ final readonly class DayOverviewService
             dailyHints: $this->fetchDailyHints($date),
             lessons: $this->fetchLessons($date),
             supervisions: $this->fetchSupervisions($date),
+            lastUpdates: $this->fetchLastUpdates($date),
         );
     }
 
@@ -71,6 +72,7 @@ final readonly class DayOverviewService
                 'l.id',
                 'l.date',
                 'l.period',
+                'l.important',
                 'l.lesson_number',
                 'l.coupling',
 
@@ -114,8 +116,10 @@ final readonly class DayOverviewService
             static fn(array $row): RawLesson => new RawLesson(
                 id: (int) $row['id'],
                 date: $row['date'],
-
                 period: (int) $row['period'],
+
+                important: (bool) $row['important'],
+
                 lessonNumber: empty($row['lesson_number']) ? null : (int) $row['lesson_number'],
                 coupling: (int) $row['coupling'],
 
@@ -185,5 +189,37 @@ final readonly class DayOverviewService
             ),
             $rows
         );
+    }
+
+    /**
+     * @return string[]
+     */
+    private function fetchLastUpdates(string $date): array
+    {
+        $db = $this->db;
+
+        // 1. Die Subqueries vorbereiten – mit dem Platzhalter :targetDate
+        $querySupervision = $db->getQuery(true)
+            ->select('MAX(djs.updated_at)')
+            ->from($db->quoteName('#__jschedule_supervisions', 'djs'))
+            ->where($db->quoteName('djs.date') . ' = :targetDate'); // <-- Named Placeholder
+
+        $queryLesson = $db->getQuery(true)
+            ->select('MAX(dl.updated_at)')
+            ->from($db->quoteName('#__jschedule_lessons', 'dl'))
+            ->where($db->quoteName('dl.date') . ' = :targetDate'); // <-- Gleicher Platzhalter
+
+        // 2. Die Hauptabfrage zusammenbauen
+        $query = $db->getQuery(true)
+            ->select('(' . $querySupervision . ') AS supervision_update')
+            ->select('(' . $queryLesson . ') AS lesson_update');
+
+        // 3. Den Wert an den Platzhalter binden
+        // Parameter: (Platzhalter, Variable/Wert, Datentyp)
+        $query->bind(':targetDate', $date);
+
+        // 4. Ausführen
+        $db->setQuery($query);
+        return $db->loadAssoc();
     }
 }

@@ -12,11 +12,13 @@ final readonly class DayOverview
      * @param DailyHint[] $dailyHints
      * @param PresentedLesson[] $lessons
      * @param PresentedSupervision[] $supervisions
+     * @param string[] $lastUpdates
      */
     public function __construct(
         public string $date,
         public array $dailyHints,
         public array $lessons,
         public array $supervisions,
+        public array $lastUpdates
     ) {}
 }

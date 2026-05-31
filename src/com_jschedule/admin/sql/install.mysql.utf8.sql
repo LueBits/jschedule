@@ -74,6 +74,7 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_lessons` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `import_hash` CHAR(32) NOT NULL, 
   `identity` CHAR(64) NULL, 
+  `important` TINYINT NOT NULL DEFAULT 0,
 
   `date` DATE NOT NULL,
   `period` TINYINT UNSIGNED NOT NULL,

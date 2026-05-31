@@ -27,6 +27,7 @@ $overview = $this->overview;
         'schedule.lessons',
         [
             'lessons' => $overview->lessons,
+            'updated_at' => $overview->lastUpdates['lesson_update']
         ]
     ); ?>
 
@@ -34,6 +35,7 @@ $overview = $this->overview;
         'schedule.supervisions',
         [
             'supervisions' => $overview->supervisions,
+            'updated_at' => $overview->lastUpdates['supervision_update']
         ]
     ); ?>
 
