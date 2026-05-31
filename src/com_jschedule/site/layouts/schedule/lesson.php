@@ -81,11 +81,11 @@ $isSubjectSub = !empty($lesson->subSubject) && $lesson->subject != $lesson->subS
         </div>
     </div>
 
-    <div class="column1-6 hint">
-        <?php if (!empty($lesson->hint)) : ?>
+    <?php if (!empty($lesson->hint)) : ?>
+        <div class="column1-6 hint">
             <div class="jschedule-lesson__hint">
                 <?= $lesson->hint ?>
             </div>
-        <?php endif; ?>
-    </div>
+        </div>
+    <?php endif; ?>
 </div>

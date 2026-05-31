@@ -2,13 +2,22 @@
   display: grid;
   grid-auto-rows: auto;
   gap: 10px;
+  transition: background-color 0.2s ease;
+}
+.com-jschedule__supervision:not(.heading):hover, .com-jschedule__lesson:not(.heading):hover {
+  background-color: hsl(0, 0%, 40%);
 }
 .com-jschedule__supervision.heading::after, .com-jschedule__lesson.heading::after {
   content: "";
   grid-column: 1/-1;
   height: 1px;
   background-color: currentColor;
-  margin-top: 1px;
+}
+.com-jschedule__supervision:not(.heading)::after, .com-jschedule__lesson:not(.heading)::after {
+  content: "";
+  grid-column: 1/-1;
+  height: 1px;
+  background-color: hsl(0, 0%, 40%);
 }
 .com-jschedule__supervision {
   grid-template-columns: repeat(3, 1fr);
