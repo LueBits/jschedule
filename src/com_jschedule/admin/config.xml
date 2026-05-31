@@ -85,6 +85,17 @@
             validate_regex="^([0-9,|]+)?$"
         />
 
+        <field
+            name="supervision_period_mapping"
+            type="textarea"
+            label="COM_JSCHEDULE_CONFIG_SUPERVISION_PERIOD_MAPPING_LABEL"
+            description="COM_JSCHEDULE_CONFIG_SUPERVISION_PERIOD_MAPPING_DESC"
+            rows="6"
+            default="1=Frühaufsicht
+3=Frühstückspause
+7=Mittagspause"
+        />
+
     </fieldset>
 
     <!-- Berechtigungen -->
