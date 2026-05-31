@@ -1,0 +1,114 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Application\Import;
+
+defined('_JEXEC') or die;
+
+use DateTimeImmutable;
+use Lenne\UntisImport\UntisImport;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
+use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
+use Throwable;
+
+final class ImportEngine
+{
+    public function __construct(
+        private ZipExtractor $extractor,
+        private MasterDataSynchronizer $masterDataSynchronizer,
+        private LessonStageImporter $lessonStageImporter,
+        private SupervisionStageImporter $supervisionStageImporter,
+        private LessonMergeService $lessonMergeService,
+        private SupervisionMergeService $supervisionMergeService,
+    ) {}
+
+    public function import(string $zipPath, string $importHash, DateTimeImmutable $cutoffDate, string $creator = ''): ImportResult
+    {
+        // --- Extraktion & Parsing ---
+        try {
+            $directory = $this->extractor->extract($zipPath);
+            $directory = self::findLessonsDir($directory) ?? throw new \RuntimeException('lessons.txt nicht gefunden');
+
+            $untis     = UntisImport::fromDirectory($directory);
+            $lessonSubs = $untis->getLessonSubstitutions(year: null, calendarWeek: null);
+            $superSubs  = $untis->getSupervisionSubstitutions(year: null, calendarWeek: null);
+        } catch (\Throwable $e) {
+
+            self::logError($e);
+
+            return ImportResult::failure(
+                messages: ['ZIP konnte nicht verarbeitet werden: ' . $e->getMessage()]
+            );
+        }
+
+        // --- Stammdaten & Stage ---
+        try {
+            $this->masterDataSynchronizer->sync($lessonSubs, $superSubs);
+
+            $this->lessonStageImporter->import($lessonSubs, $importHash, $creator, $cutoffDate);
+            $this->supervisionStageImporter->import($superSubs, $importHash, $creator, $cutoffDate);
+        } catch (\Throwable $e) {
+
+            self::logError($e);
+
+            return ImportResult::failure(
+                messages: ['Staging fehlgeschlagen: ' . $e->getMessage()]
+            );
+        }
+
+        // --- SQL Merge ---
+        try {
+            $lessonResult     = $this->lessonMergeService->merge($importHash, $cutoffDate);
+            $supervisionResult = $this->supervisionMergeService->merge($importHash, $cutoffDate);
+            $this->lessonStageImporter->clearStage($importHash);
+            $this->supervisionStageImporter->clearStage($importHash);
+        } catch (\Throwable $e) {
+
+            self::logError($e);
+
+            return ImportResult::failure(
+                messages: ['Merge fehlgeschlagen: ' . $e->getMessage()]
+            );
+        }
+
+        return ImportResult::success(
+            lessonSubstitutions: count($lessonSubs),
+            supervisionSubstitutions: count($superSubs),
+            mergedSubstitutions: $lessonResult->total(),
+            mergedSupervisions: $supervisionResult->total()
+        );
+    }
+
+    private static function logError(Throwable $e)
+    {
+        error_log(
+            sprintf(
+                "[%s] %s in %s:%d\nTrace: %s",
+                get_class($e),
+                $e->getMessage(),
+                $e->getFile(),
+                $e->getLine(),
+                $e->getTraceAsString()
+            )
+        );
+    }
+
+    private static function findLessonsDir(string $directory): ?string
+    {
+        if (file_exists($directory . '/lesson.txt')) {
+            return $directory;
+        }
+        foreach (glob($directory . '/*', GLOB_ONLYDIR) as $subdir) {
+            $result = self::findLessonsDir($subdir);
+            if ($result !== null) {
+                return $result;
+            }
+        }
+        return null;
+    }
+}

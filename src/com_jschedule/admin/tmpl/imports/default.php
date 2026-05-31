@@ -1,135 +1,137 @@
 <?php
 
-/**
- * @package     Joomla.Administrator
- * @subpackage  com_jschedule
- *
- * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- */
+defined('_JEXEC') or die;
 
-// No direct access to this file
-defined('_JEXEC') or die('Restricted Access');
-
-use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
-use Lenne\Component\JSchedule\Administrator\Helper\Utils;
-use Lenne\Component\JSchedule\Administrator\View\Imports\HtmlView;
 
-/** @var HtmlView $this */
-$user      = Factory::getApplication()->getIdentity();
-$userId    = $user->id;
-$listOrder = $this->escape($this->state->get('list.ordering'));
-$listDirn  = $this->escape($this->state->get('list.direction'));
-
-/** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
-$wa = $this->getDocument()->getWebAssetManager();
-$wa->useScript('keepalive')
-  ->useScript('table.columns')
-  ->useScript('multiselect');
-
-HTMLHelper::_('formbehavior.chosen', 'select');
 
 ?>
-<form action="index.php?option=com_jschedule&view=imports" method="post" id="adminForm" name="adminForm">
-  <div class="row">
-    <div class="col-md-12">
-      <div id="j-main-container" class="j-main-container">
-        <?php if (empty($this->items)) : ?>
-          <div class="alert alert-info">
-            <span class="icon-info-circle" aria-hidden="true"></span><span class="visually-hidden"><?php echo Text::_('INFO'); ?></span>
-            <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
-          </div>
-        <?php else : ?>
-          <div class="table-responsive">
-            <table class="table" id="importList">
-              <caption class="visually-hidden">
-                <?php echo Text::_('COM_JSCHEDULE_SCHEDULES_DESCRIPTION'); ?>
-                <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,
-                <span id="filteredBy"><?php echo Text::_('JGLOBAL_FILTERED_BY'); ?></span>
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" class="w-1 text-center d-none d-md-table-cell">
-                    <?php echo Text::_('COM_JSCHEDULE_NUM'); ?></th>
-                  <th scope="col" class="w-2 d-none d-md-table-cell">
-                    <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_DATE', 'date', $listDirn, $listOrder); ?>
-                  </th>
-                  <th scope="col" class="w-2 d-none d-md-table-cell">
-                    <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_USER', 'user', $listDirn, $listOrder); ?>
-                  </th>
-                  <th scope="col" class="w-4 d-none d-md-table-cell">
-                    <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_MESSAGE', 'message', $listDirn, $listOrder); ?>
-                  </th>
-                  <th scope="col" class="w-2 d-none d-md-table-cell">
-                    <?php echo HTMLHelper::_('grid.sort', 'COM_JSCHEDULE_CREATED', 'created_at', $listDirn, $listOrder, 'desc', 'JGRID_HEADING_ORDERING', 'icon-sort'); ?>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <?php foreach ($this->items as $i => $row) :
-                  $link = Route::_('index.php?option=com_jschedule&task=import.edit&id=' . $row->id);
-                ?>
-                  <tr>
-                    <td class="text-center d-none d-md-table-cell"><?php echo $this->pagination->getRowOffset($i); ?></td>
-                    <td class="d-none d-md-table-cell">
-                      <?php
-                      if (!empty($row->date)) {
-                        $date = date_create($row->date);
-                        echo date_format($date, "d.m.Y");
-                      } else {
-                        echo '&nbsp;';
-                      }
-                      ?>
-                    </td>
-                    <td class="d-none d-md-table-cell">
-                      <?php
-                      if (!empty($row->user)) {
-                        echo Utils::shortenHint($row->user, 20);
-                      } else {
-                        echo '&nbsp;';
-                      }
-                      ?>
-                    </td>
-                    <td class="d-none d-md-table-cell">
-                      <?php
-                      if (!empty($row->message)) {
-                        echo Utils::shortenHint($row->message, 50);
-                      } else {
-                        echo '&nbsp;';
-                      }
-                      ?>
-                    </td>
-                    <td class="d-none d-md-table-cell">
-                      <?php
-                      if (!empty($row->created_at)) {
-                        $date = date_create($row->created_at);
-                        echo date_format($date, "d.m.Y H:i:s");
-                      } else {
-                        echo '&nbsp;';
-                      }
-                      ?>
-                    </td>
-                  </tr>
-                <?php endforeach ?>
 
-              </tbody>
-            </table>
-          </div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
 
-          <?php // Load the pagination.
-          ?>
-          <?php echo $this->pagination->getListFooter(); ?>
-        <?php endif; ?>
+            <form action="index.php?option=com_jschedule&view=imports" method="post" name="adminForm" id="adminForm">
 
-        <input type="hidden" name="task" value="">
-        <!-- <input type="hidden" name="boxchecked" value="0"> -->
-        <input type="hidden" name="filter_order" value="<?php echo $listOrder; ?>" />
-        <input type="hidden" name="filter_order_Dir" value="<?php echo $listDirn; ?>" />
-        <?php echo HTMLHelper::_('form.token'); ?>
-      </div>
+                <?php echo LayoutHelper::render('joomla.searchtools.default', ['view' => $this, 'options' => ['activeOrder' => $this->listOrder, 'activeDirection' => $this->listDirn]]); ?>
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_STARTED_AT'); ?>
+                                </th>
+
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_DURATION'); ?>
+                                </th>
+
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_CREATED_BY'); ?>
+                                </th>
+
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_STATUS'); ?>
+                                </th>
+
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_ENTRIES'); ?>
+                                </th>
+
+                                <th>
+                                    <?= Text::_('COM_JSCHEDULE_IMPORT_SOURCE_FILE'); ?>
+                                </th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <?php if (empty($this->items)) : ?>
+
+                                <tr>
+                                    <td colspan="6">
+                                        <?= Text::_('COM_JSCHEDULE_NO_IMPORTS'); ?>
+                                    </td>
+                                </tr>
+
+                            <?php else : ?>
+
+                                <?php foreach ((array) $this->items as $i => $item) : ?>
+
+                                    <tr>
+
+                                        <td>
+                                            <?= $this->escape($item->started_at); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= $this->escape($item->duration ?? '-'); ?>
+                                        </td>
+
+                                        <td>
+                                            <?= $this->escape($item->created_by ?? '-'); ?>
+                                        </td>
+
+                                        <td>
+
+                                            <?php if ($item->status === 'success') : ?>
+
+                                                <span class="badge bg-success">
+                                                    <?= $this->escape($item->status); ?>
+                                                </span>
+
+                                            <?php elseif ($item->status === 'warning') : ?>
+
+                                                <span class="badge bg-warning text-dark">
+                                                    <?= $this->escape($item->status); ?>
+                                                </span>
+
+                                            <?php else : ?>
+
+                                                <span class="badge bg-danger">
+                                                    <?= $this->escape($item->status); ?>
+                                                </span>
+
+                                            <?php endif; ?>
+
+                                        </td>
+
+                                        <td>
+                                            <?= (int) $item->entries_count; ?>
+                                        </td>
+
+                                        <td>
+                                            <?= $this->escape($item->source_file); ?>
+                                        </td>
+
+                                    </tr>
+
+                                <?php endforeach; ?>
+
+                            <?php endif; ?>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <?php echo $this->pagination->getListFooter(); ?>
+
+                <input type="hidden" name="task" id="task" value="" />
+                <input type="hidden" name="boxchecked" value="0" />
+
+                <?php echo HTMLHelper::_('form.token'); ?>
+
+            </form>
+        </div>
     </div>
-  </div>
-</form>
+</div>

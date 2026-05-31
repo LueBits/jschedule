@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
+
+defined('_JEXEC') or die;
+
+use Lenne\Component\JSchedule\Administrator\Domain\Import\LessonSubstitution;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
+use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
+use Joomla\Database\DatabaseInterface;
+
+final class LessonStageImporter extends AbstractStageImporter
+{
+    public function __construct(
+        DatabaseInterface $db,
+        private LessonImportMapper $mapper,
+    ) {
+        parent::__construct($db);
+    }
+
+    protected function getTableName(): string
+    {
+        return '#__jschedule_stage_lessons';
+    }
+
+    /**
+     * @param ResolvedSubstitution[] $inputs
+     * @return LessonSubstitution[]
+     */
+    protected function mapEntities(array $inputs): array
+    {
+        return $this->mapper->mapMany($inputs);
+    }
+}

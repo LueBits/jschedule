@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Domain\Entity;
+
+defined('_JEXEC') or die;
+
+enum RecordStatus: string
+{
+    case IMPORTED = 'imported';
+    case MANUAL = 'manual';
+    case EDITED = 'edited';
+    case FROZEN = 'frozen';
+}

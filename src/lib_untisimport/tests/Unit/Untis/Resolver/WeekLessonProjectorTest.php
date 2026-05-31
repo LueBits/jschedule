@@ -74,10 +74,10 @@ class WeekLessonProjectorTest extends TestCase
         return new ResolvedLesson(
             rawLesson: $lesson,
             identity: new LessonIdentity(
-                untisLessonId: 123,
                 weekday: Weekday::Monday,
                 period: 1,
                 classShortName: 'CLS',
+                couplingId: 42
             ),
             teacher: null,
             room: null,

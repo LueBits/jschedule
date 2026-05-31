@@ -1,37 +1,76 @@
 <?php
 
-/**
- * @package     Joomla.Administrator
- * @subpackage  com_jschedule
- *
- * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- */
+declare(strict_types=1);
 
 namespace Lenne\Component\JSchedule\Administrator\Table;
 
-// No direct access
-defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
+use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 
-/**
- * Supervision Table class
- *
- * @since  0.0.1
- */
-class SupervisionTable extends Table
+final class SupervisionTable extends Table
 {
-    /**
-     * TaskTable constructor override, needed to pass the DB table name and primary key to {@see Table::__construct()}.
-     *
-     * @param  DatabaseDriver  $db  A database connector object.
-     *
-     * @since  4.1.0
-     */
     public function __construct(DatabaseDriver $db)
     {
-        parent::__construct('#__js_supervisions', 'id', $db);
+        parent::__construct('#__jschedule_supervisions', 'id', $db);
+    }
+
+    /**
+     * Validation before storing
+     */
+    public function check(): bool
+    {
+        $isNew = empty($this->id);
+
+        // Pflichtfeld: date
+        if (empty($this->date)) {
+            throw new \RuntimeException(Text::_('COM_JSCHEDULE_ERROR_DATE_REQUIRED'));
+        }
+
+        // Validierung Datum
+        if (!$this->validateDate($this->date)) {
+            throw new \RuntimeException(Text::_('COM_JSCHEDULE_ERROR_INVALID_DATE'));
+        }
+
+        // period validieren
+        if ((int) $this->period < 1) {
+            throw new \RuntimeException(Text::_('COM_JSCHEDULE_ERROR_INVALID_PERIOD'));
+        }
+
+        // published normalisieren
+        $this->published = (int) $this->published === 1 ? 1 : 0;
+
+        // import/manual safety
+        if ($isNew) {
+            $this->record_status = RecordStatus::MANUAL->value;
+        } else {
+            $this->record_status = RecordStatus::EDITED->value;
+        }
+
+        return true;
+    }
+
+    /**
+     * Override store to ensure timestamps / consistency
+     */
+    public function store($updateNulls = false): bool
+    {
+        $user = Factory::getApplication()->getIdentity();
+        $this->updated_by = (string) $user->username;
+
+        return parent::store($updateNulls);
+    }
+
+    /**
+     * Validate Y-m-d date format
+     */
+    private function validateDate(string $date): bool
+    {
+        $d = \DateTime::createFromFormat('Y-m-d', $date);
+        return $d && $d->format('Y-m-d') === $date;
     }
 }

@@ -6,6 +6,7 @@ namespace Lenne\UntisImport\Untis\Resolver;
 
 use Lenne\UntisImport\Untis\DTO\DetectedLessonChanges;
 use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
+use Lenne\UntisImport\Untis\ValueObject\SubstitutionIdentity;
 
 final readonly class SubstitutionProjectionResolver
 {
@@ -18,33 +19,35 @@ final readonly class SubstitutionProjectionResolver
         int $year,
         int $calendarWeek,
     ): ResolvedSubstitution {
-        $lesson = $changes->projectedLesson->lesson;
+        $lesson = $changes->lesson?->lesson;
 
-        $reference = $changes->referenceLesson;
+        $reference = $changes->referenceLesson->lesson;
+        $identity = new SubstitutionIdentity($reference->identity,$reference->rawLesson->untisLessonId);
 
         $date = $this->dateResolver->resolve(
             year: $year,
             calendarWeek: $calendarWeek,
-            weekday: $lesson->timeSlot->weekday,
+            weekday: $reference->timeSlot->weekday,
         );
 
         return new ResolvedSubstitution(
             date: $date,
+            identity: $identity,
 
             changes: $changes->changes,
 
-            timeSlot: $lesson->timeSlot,
+            timeSlot: $reference->timeSlot,
 
-            class: $lesson->class,
+            class: $reference->class,
 
-            teacher: $reference?->teacher,
-            substituteTeacher: $lesson->teacher,
+            teacher: $reference->teacher,
+            substituteTeacher: $lesson?->teacher,
 
-            subject: $reference?->subject,
-            substituteSubject: $lesson->subject,
+            subject: $reference->subject,
+            substituteSubject: $lesson?->subject,
 
-            room: $reference?->room,
-            substituteRoom: $lesson->room,
+            room: $reference->room,
+            substituteRoom: $lesson?->room,
         );
     }
 }

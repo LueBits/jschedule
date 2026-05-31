@@ -1,148 +1,76 @@
 <?php
 
-/**
- * @package     Joomla.Administrator
- * @subpackage  com_jschedule
- *
- * @copyright   Copyright (C) 2020 John Smith. All rights reserved.
- * @license     GNU General Public License version 3; see LICENSE
- */
+declare(strict_types=1);
 
 namespace Lenne\Component\JSchedule\Administrator\View\Imports;
 
-// No direct access to this file
-defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Component\ComponentHelper;
-use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Pagination\Pagination;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Lenne\Component\JSchedule\Administrator\Helper\JScheduleHelper;
-use Lenne\Component\JSchedule\Administrator\Helper\TitleTrait;
 use Lenne\Component\JSchedule\Administrator\Model\ImportsModel;
-use Lenne\Component\JSchedule\Administrator\View\BaseHtmlView;
+use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
 
-/**
- * Main Imports view
- */
-class HtmlView extends BaseHtmlView
+final class HtmlView extends BaseHtmlView
 {
-    use TitleTrait;
+    public array $items = [];
 
-    /**
-     * An array of items.
-     *
-     * @var    array
-     * @since  3.9.0
-     */
-    protected $items;
-
-    /**
-     * The model state
-     *
-     * @var    mixed
-     * @since  3.9.0
-     */
-    protected $state;
-
-    /**
-     * The pagination object
-     *
-     * @var    Pagination
-     * @since  3.9.0
-     */
-    protected $pagination;
-
-    /**
-     * Form object for search filters
-     *
-     * @var    Form
-     * @since  3.9.0
-     */
-    public $filterForm;
-
-    /**
-     * The active search filters
-     *
-     * @var    array
-     * @since  1.6
-     */
-    public $activeFilters;
-
-    /**
-     * Display the Imports view
-     *
-     * @param   string  $tpl  The name of the template file to parse; automatically searches through the template paths.
-     *
-     * @return  void
-     */
-    public function display($tpl = null)
+    public function display($tpl = null): void
     {
-        // Set the document title
-        $this->setDefaultTitle('COM_JSCHEDULE_IMPORTS_TITLE');
-
-        $this->warnForDisabledParameters();
-
-        // Get data from the model
-        $this->delDateMax    = date_create()->format("Y-m-d");
+        $layout = $this->getLayout();
         /** @var ImportsModel $model */
-        $model               = $this->getModel();
-        $this->items         = $model->getItems();
-        $this->state         = $model->getState();
-        $this->pagination    = $model->getPagination();
-        $this->filterForm    = $model->getFilterForm();
-        $this->activeFilters = $model->getActiveFilters();
-        $this->sortDirection    = $this->state->get('list.direction');
-        $this->sortColumn       = $this->state->get('list.ordering');
-        // What Access Permissions does this user have? What can (s)he do?
-        $this->canDo = ContentHelper::getActions('com_jschedule');
+        $model = $this->getModel();
 
-        // Set the submenu
-        JScheduleHelper::addSubmenu('Imports');
+        if ($layout === 'import') {
+            $factory = new  PolicyFactory();
+            $this->policy = $factory->createImportPolicy();
 
-        // Set the toolbar
-        $this->addToolBar();
+            $this->addImportToolbar();
+        } else {
+            $this->items = $model->getItems();
+            $this->pagination = $model->getPagination();
+            $this->state = $model->getState();
 
-        // Display the template
+            // Set up the search tools / filter form
+            $this->filterForm = $model->getFilterForm();
+            $this->activeFilters = $model->getActiveFilters();
+            $this->total = $model->getTotal();
+
+            // Set ordering properties for the template
+            $this->listOrder = $model->getState('list.ordering', 'lastname');
+            $this->listDirn = $model->getState('list.direction', 'ASC');
+
+            if ($this->listDirn !== 'ASC') {
+                $this->listDirn = 'DESC';
+            }
+
+            $this->addDefaultToolbar();
+        }
+
         parent::display($tpl);
     }
 
-    private function warnForDisabledParameters()
+    private function addDefaultToolbar(): void
     {
-        $params = ComponentHelper::getParams('com_jschedule');
-        $scheduleEnabled = $params->get('schedule_import_enabled', 0, 'int');
-        $supervisionEnabled = $params->get('supervision_import_enabled', 0, 'int');
+        ToolbarHelper::title(Text::_('COM_JSCHEDULE_IMPORTS_TITLE'), 'upload');
 
-        // Check for parameters
-        if (!$scheduleEnabled && !$supervisionEnabled) {
-            $app = Factory::getApplication();
-            $app->enqueueMessage(
-                Text::_('COM_JSCHEDULE_IMPORTS_NO_IMPORT_ENABLED'),
-                'warning'
-            );
-        }
+        ToolbarHelper::link(
+            Route::_('index.php?option=com_jschedule&view=imports&layout=import'),
+            Text::_('COM_JSCHEDULE_IMPORT_UPLOAD'),
+            'upload'
+        );
+
+        ToolbarHelper::preferences('com_jschedule');
     }
 
-    /**
-     * Add the page title and toolbar.
-     *
-     * @return  void
-     *
-     * @since   1.6
-     */
-    protected function addToolBar()
+    private function addImportToolbar(): void
     {
-        ToolbarHelper::title($this->buildTitle('COM_JSCHEDULE_IMPORTS_TITLE', $this->pagination));
+        ToolbarHelper::title(Text::_('COM_JSCHEDULE_IMPORT_UPLOAD'), 'upload');
 
-        $canDo = ContentHelper::getActions('com_jschedule');
-        if ($canDo->get('core.create')) {
-            ToolbarHelper::addNew('import.add');
-        }
-        // Options button.
-        if ($canDo->get('core.admin')) {
-            ToolbarHelper::preferences('com_jschedule');
-        }
+        ToolbarHelper::custom('imports.upload', 'upload', '', Text::_('COM_JSCHEDULE_IMPORT_UPLOAD'), false);
+        ToolbarHelper::cancel('imports.cancel', 'JCANCEL');
     }
 }

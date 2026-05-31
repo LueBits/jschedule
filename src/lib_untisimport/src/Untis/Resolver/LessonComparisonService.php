@@ -6,19 +6,17 @@ namespace Lenne\UntisImport\Untis\Resolver;
 
 use Lenne\UntisImport\Untis\DTO\DetectedLessonChanges;
 use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
 use Lenne\UntisImport\Untis\Enum\LessonChangeType;
-use Lenne\UntisImport\Untis\Enum\WeekState;
 use Lenne\UntisImport\Untis\ValueObject\LessonChanges;
 
 final readonly class LessonComparisonService
 {
     public function detectChanges(
-        ProjectedLesson $lesson,
+        ProjectedLesson $cancelled,
         RegularLessonIndex $regularLessons,
     ): ?DetectedLessonChanges {
-        $reference = $regularLessons->get(
-            $lesson->lesson->identity,
+        $substitution = $regularLessons->get(
+            $cancelled->lesson->identity,
         );
 
         $changes = new LessonChanges();
@@ -26,53 +24,33 @@ final readonly class LessonComparisonService
         /*
          * Entfall
          */
-        if ($lesson->state === WeekState::Cancelled) {
+        if ($substitution === null) {
             $changes = $changes->add(
                 LessonChangeType::Cancelled,
             );
-        }
 
-        /*
-         * Zusatzunterricht
-         */
-        if (
-            $lesson->lesson->rawLesson->isSubstitution()
-            && $lesson->state === WeekState::Active
-        ) {
-            $changes = $changes->add(
-                LessonChangeType::Added,
+            return new DetectedLessonChanges(
+                lesson: null,
+                changes: $changes,
+                referenceLesson: $cancelled,
             );
         }
 
-        /*
-         * Ohne Referenzunterricht
-         * sind keine Vergleichsänderungen möglich.
-         */
-        if ($reference === null) {
-            return $changes->isEmpty()
-                ? null
-                : new DetectedLessonChanges(
-                    projectedLesson: $lesson,
-                    changes: $changes,
-                    referenceLesson: null,
-                );
-        }
-
         $changes = $this->detectTeacherChanges(
-            lesson: $lesson,
-            reference: $reference,
+            lesson: $substitution,
+            reference: $cancelled,
             changes: $changes,
         );
 
         $changes = $this->detectRoomChanges(
-            lesson: $lesson,
-            reference: $reference,
+            lesson: $substitution,
+            reference: $cancelled,
             changes: $changes,
         );
 
         $changes = $this->detectSubjectChanges(
-            lesson: $lesson,
-            reference: $reference,
+            lesson: $substitution,
+            reference: $cancelled,
             changes: $changes,
         );
 
@@ -81,18 +59,18 @@ final readonly class LessonComparisonService
         }
 
         return new DetectedLessonChanges(
-            projectedLesson: $lesson,
+            lesson: $substitution,
             changes: $changes,
-            referenceLesson: $reference,
+            referenceLesson: $cancelled,
         );
     }
 
     private function detectTeacherChanges(
         ProjectedLesson $lesson,
-        ResolvedLesson $reference,
+        ProjectedLesson $reference,
         LessonChanges $changes,
     ): LessonChanges {
-        $referenceTeacher = $reference->teacher?->shortName;
+        $referenceTeacher = $reference->lesson->teacher?->shortName;
         $actualTeacher = $lesson
             ->lesson
             ->teacher?->shortName;
@@ -108,10 +86,10 @@ final readonly class LessonComparisonService
 
     private function detectRoomChanges(
         ProjectedLesson $lesson,
-        ResolvedLesson $reference,
+        ProjectedLesson $reference,
         LessonChanges $changes,
     ): LessonChanges {
-        $referenceRoom = $reference->room?->shortName;
+        $referenceRoom = $reference->lesson->room?->shortName;
 
         $actualRoom = $lesson
             ->lesson
@@ -128,11 +106,10 @@ final readonly class LessonComparisonService
 
     private function detectSubjectChanges(
         ProjectedLesson $lesson,
-        ResolvedLesson $reference,
+        ProjectedLesson $reference,
         LessonChanges $changes,
     ): LessonChanges {
-        $referenceSubject = $reference
-            ->subject?->shortName;
+        $referenceSubject = $reference->lesson->subject?->shortName;
 
         $actualSubject = $lesson
             ->lesson

@@ -1,25 +1,12 @@
 <?php
 
-/**
- * @package     Joomla.Administrator
- * @subpackage  com_jschedule
- *
- * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- */
-
 namespace Lenne\Component\JSchedule\Administrator\Controller;
 
-// No direct access to this file
-defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\FormController;
 
-/**
- * Supervision Controller
- *
- * @package     Joomla.Administrator
- * @subpackage  com_jschedule
- * @since       0.0.9
- */
-class SupervisionController extends FormController {}
+class SupervisionController extends FormController
+{
+    protected $text_prefix = 'COM_JSCHEDULE_SUPERVISION';
+}

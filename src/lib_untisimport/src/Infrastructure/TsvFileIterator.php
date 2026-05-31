@@ -17,7 +17,7 @@ final class TsvFileIterator implements \Iterator
     private int $key = 0;
 
     public function __construct(
-        private readonly string $filePath,
+        string $filePath,
         private readonly string $encoding = 'CP1252'
     ) {
         $this->handle = fopen($filePath, 'r');

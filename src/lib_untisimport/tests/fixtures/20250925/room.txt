@@ -1,0 +1,56 @@
+0.11	EWB 0.11	0
+0.12	EWB 0.12	0
+0.13	EWB 0.13	0
+0.14	EWB 0.14	0
+0.15	EWB 0.15	0
+0.16	EWB 0.16	0
+1	Raum 1	0
+1.11	EWB 1.11	0
+1.12	EWB 1.12	0
+1.13	EWB 1.13	0
+1.15	EWB 1.15	0
+1.16	EWB 1.16	0
+107	Raum 107	0
+2	Raum 2	0
+208	Raum 208	0
+3	Raum 3	0
+302	Raum 302	0
+303	Raum 303	0
+305	Raum 305	0
+306	Raum 306	0
+307	Raum 307	0
+37_2	Raum 37_2	0
+37_3	Raum 37_3	0
+37_4	Raum 37_4	0
+37_5	Raum 37_5	0
+37_6	Raum 37_6	0
+6	Raum 6	0
+7	Raum 7	0
+8	Raum 8	0
+BIO	Biologie	0
+CH1	Chemie1	0
+CH2	Chemie2	0
+DS	Theaterraum	0
+EX	Exkursion	0
+IF1	Informatik1	0
+IF2	Informatik2	0
+IF3	Informatik3	0
+IF4	Informatik4	0
+KU1	Kunst1	0
+KU2	Kunst2	0
+KU3	Kunst3	0
+LER	LER-Raum	0
+LK	Lehrküche	0
+MU	Musikraum	0
+MZR	Mehrzweckraum	0
+PH1	Physik1	0
+PH2	Physik2	0
+TH1	Turnhalle1	0
+TH2	Turnhalle2	0
+TH3	Turnhalle3	0
+THK1	THKlinikum1	0
+THK2	THKlinikum2	0
+THSch1	Schwimmen1	0
+THSch2	Schwimmen2	0
+WAT	WAT-Raum	0
+WK	Werkstatt	0

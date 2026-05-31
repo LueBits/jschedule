@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Site\DTO;
+
+defined('_JEXEC') or die;
+
+final readonly class RawLesson
+{
+    public function __construct(
+        public int $id,
+        public string $date,
+        public int $period,
+        public ?int $lessonNumber,
+        public int $coupling,
+
+        public ?string $class,
+        public ?string $subject,
+        public ?string $subSubject,
+
+        public ?string $teacher,
+        public ?string $subTeacher,
+
+        public ?string $room,
+        public ?string $subRoom,
+
+        public ?string $hint,
+
+        public string $recordStatus,
+    ) {}
+}

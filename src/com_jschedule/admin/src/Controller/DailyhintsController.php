@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Controller;
+
+defined('_JEXEC') or die;
+
+use Joomla\DI\ContainerAwareInterface;
+
+final class DailyhintsController extends BaseController implements ContainerAwareInterface
+{
+    protected $text_prefix = 'COM_JSCHEDULE_DAILY_HINTS';
+
+    public function getModel($name = 'Dailyhint', $prefix = 'Administrator', $config = ['ignore_request' => true])
+    {
+        return parent::getModel($name, $prefix, $config);
+    }
+}

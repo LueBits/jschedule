@@ -1,245 +1,130 @@
-@media (max-width: 480px) {
+// Gemeinsamer Root-Selektor für das gesamte Modul
+.com-jschedule {
 
-    .schedule-container .heading,
-    .flex-container .dot {
-        display: none !important;
-    }
+    // Gemeinsame Basis-Styles für Grid-Container
+    &__supervision,
+    &__lesson {
+        display: grid;
+        grid-auto-rows: auto;
+        gap: 10px;
 
-    .schedule-container .flex-container {
-        padding: 1em;
-        border: 1px solid #777;
-        margin-bottom: 1em;
-    }
-
-    .flex-container.new {
-        border: 1px solid #ff5200;
-    }
-
-    .schedule-container .flex-container .c1,
-    .c2,
-    .c3,
-    .c4,
-    .c5,
-    .c6,
-    .c7,
-    .c8,
-    .s1,
-    .s2,
-    .s3,
-    .s4 {
-        width: 100%;
-    }
-
-    .flex-container {
-        .responsive::before {
-            width: 30%;
-            content: attr(data-content);
-            font-weight: 700;
-            float: left;
-            padding-right: 1em;
-            display: block;
-            text-align: left;
-        }
-
-        div::after {
+        // Gemeinsames Styling für das Trennlinien-After-Element
+        &.heading::after {
             content: "";
-            clear: both;
-        }
-    }
-}
-
-/* schedule */
-
-.flex-container {
-    &.heading {
-        a {
-            color: #ff5200;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        border-bottom: 1px solid #ddd;
-    }
-
-    >div {
-        text-align: left;
-        font-size: 14px;
-    }
-}
-
-.dot {
-    width: 10px !important;
-    height: 10px;
-    border-radius: 5px;
-    margin-top: 14px !important;
-    background-color: #1a252f;
-
-    &.new {
-        background-color: #ff5200;
-    }
-}
-
-.js_highlight {
-    color: #ff5200;
-}
-
-/* tooltip*/
-
-.js_tooltip .js_tooltiptext {
-    width: 120px;
-    background-color: black;
-    color: #fff;
-    text-align: center;
-    border-radius: 6px;
-    padding: 5px 0;
-}
-
-.calendar-container,
-.hint-container {
-    margin: 2em 0;
-}
-
-/* schedule */
-// TODO: Fix duplicated selectors
-.flex-container {
-    display: flex;
-    flex-wrap: wrap;
-
-    &.heading {
-        display: flex;
-        flex-wrap: wrap;
-    }
-}
-
-@media (min-width: 481px) {
-    .flex-container {
-        .c1 {
-            width: 10px;
-        }
-
-        .c2 {
-            width: 20%;
+            grid-column: 1 / -1;
+            height: 1px;
+            background-color: currentColor;
+            margin-top: 1px;
         }
     }
 
-    .c5 {
-        width: 20%;
-    }
+    // Spezifisch: Supervision (Aufsichten)
+    &__supervision {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas: "c1 c2 c3";
 
-    .flex-container .c3,
-    .c4,
-    .c6,
-    .c7 {
-        width: 5%;
-    }
-
-    .flex-container {
-        .c8 {
-            padding-left: 40px;
-            margin: 0px !important;
-            width: 80%;
+        .column1 {
+            grid-area: c1;
         }
 
-        .s1 {
-            width: 20%;
+        .column2 {
+            grid-area: c2;
+        }
+
+        .column3 {
+            grid-area: c3;
         }
     }
 
-    .s3 {
-        width: 20%;
+    // Spezifisch: Lessons (Stunden)
+    &__lesson {
+        grid-template-columns: 0.2fr 1fr 1fr 2fr 1fr 1fr;
+        grid-template-areas:
+            "c1 c2 c3 c4 c5 c6"
+            ". c7 c7 c7 c7 c7";
+
+        .column1 {
+            grid-area: c1;
+        }
+
+        .column2 {
+            grid-area: c2;
+        }
+
+        .column3 {
+            grid-area: c3;
+        }
+
+        .column4 {
+            grid-area: c4;
+        }
+
+        .column5 {
+            grid-area: c5;
+        }
+
+        .column6 {
+            grid-area: c6;
+        }
+
+        .column1-6 {
+            grid-area: c7;
+        }
+
+        &.heading .column1-6 {
+            display: none;
+        }
     }
 
-    .flex-container {
-        .s2 {
-            width: 15%;
+    // --- RESPONSIVE STYLES (Mobile Breakpoint) ---
+    @media (max-width: 768px) {
+
+        // Headings mobil ausblenden
+        &__supervision,
+        &__lesson {
+            &.heading {
+                display: none;
+            }
+
+            // Grid aufheben und Karten-Look für Einträge erstellen
+            &:not(.heading) {
+                display: block;
+                border: 1px solid currentColor;
+                line-height: 1.2rem;
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+
+            &:not(.heading).text-warning {
+                border: 1px solid currentColor;
+            }
         }
 
-        .s4 {
-            width: 30%;
+        // ALLE Spalten mobil untereinander umbrechen
+        [class*="column"] {
+            display: flex;
+            width: 100%;
+            margin-bottom: 8px;
+
+            &[data-label]::before {
+                content: attr(data-label) ": ";
+                flex: 1;
+                font-weight: 600;                
+                filter: brightness(75%);
+                margin-bottom: 4px;
+            }
+            &>span, &>div {
+                flex: 2;
+            }
         }
 
-        .s1 {
-            width: 20%;
+        // Spezifische mobile Anpassungen
+        .column1-6 {
+            margin-top: 6px;
         }
 
-        .s2 {
-            width: 15%;
+        &__lesson .column1 {
+            display: none;
         }
-
-        .s3 {
-            width: 20%;
-        }
-
-        .s4 {
-            width: 30%;
-        }
-
-        >div {
-            margin: 10px 10px 0 10px;
-        }
-    }
-}
-
-.dot {
-    display: inline-block;
-}
-
-/* tooltip */
-
-.js_tooltip {
-    .js_tooltiptext {
-        visibility: hidden;
-
-        /* Position the tooltip */
-        position: absolute;
-        z-index: 1;
-    }
-
-    &:hover .js_tooltiptext {
-        visibility: visible;
-    }
-}
-
-/* sum-container */
-
-.sum-container {
-    margin-top: 1em;
-}
-
-/* flatpickr */
-
-.calendar-container * {
-    cursor: pointer !important;
-    display: unset !important;
-    width: unset !important;
-    height: unset !important;
-}
-
-.flatpickr-monthDropdown-months {
-    display: revert !important;
-}
-
-.flatpickr-day {
-
-    &.selected,
-    &.startRange,
-    &.endRange,
-    &.selected.inRange,
-    &.startRange.inRange,
-    &.endRange.inRange,
-    &.selected:focus,
-    &.startRange:focus,
-    &.endRange:focus,
-    &.selected:hover,
-    &.startRange:hover,
-    &.endRange:hover,
-    &.selected.prevMonthDay,
-    &.startRange.prevMonthDay,
-    &.endRange.prevMonthDay,
-    &.selected.nextMonthDay,
-    &.startRange.nextMonthDay,
-    &.endRange.nextMonthDay {
-        background: #ff5200 !important;
-        border-color: #ff5200 !important;
     }
 }

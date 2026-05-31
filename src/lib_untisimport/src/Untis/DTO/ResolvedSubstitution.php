@@ -6,12 +6,13 @@ namespace Lenne\UntisImport\Untis\DTO;
 
 use DateTimeImmutable;
 use Lenne\UntisImport\Untis\ValueObject\LessonChanges;
-use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
+use Lenne\UntisImport\Untis\ValueObject\SubstitutionIdentity;
 
 final readonly class ResolvedSubstitution
 {
     public function __construct(
         public DateTimeImmutable $date,
+        public SubstitutionIdentity $identity,
 
         public LessonChanges $changes,
 

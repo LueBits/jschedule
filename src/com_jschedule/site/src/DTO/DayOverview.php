@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Site\DTO;
+
+defined('_JEXEC') or die;
+
+final readonly class DayOverview
+{
+    /**
+     * @param DailyHint[] $dailyHints
+     * @param PresentedLesson[] $lessons
+     * @param PresentedSupervision[] $supervisions
+     */
+    public function __construct(
+        public string $date,
+        public array $dailyHints,
+        public array $lessons,
+        public array $supervisions,
+    ) {}
+}

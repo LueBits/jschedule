@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+
+    <fieldset name="basic">
+
+        <field
+            name="date"
+            type="calendar"
+            label="COM_JSCHEDULE_DATE"
+            required="true"
+            format="%Y-%m-%d"
+            default="today"
+        />
+
+        <field
+            name="content"
+            type="editor"
+            label="COM_JSCHEDULE_CONTENT"
+            filter="safehtml"
+            buttons="true"
+        />
+
+        <field
+            name="published"
+            type="radio"
+            label="JSTATUS"
+            default="1"
+        >
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+
+        <!-- SYSTEM FIELDS (NOT EDITABLE) -->
+        <field name="id" type="hidden" />
+
+    </fieldset>
+
+</form>

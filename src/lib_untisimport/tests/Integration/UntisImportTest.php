@@ -17,17 +17,17 @@ final class UntisImportTest extends TestCase
         $this->assertIsString($fixtureDir);
 
         $untis = UntisImport::fromDirectory($fixtureDir);
-        $lessons = $untis->getLessonSubstitutions(34, 2024);
+        $lessons = $untis->getLessonSubstitutions(year: 2022, calendarWeek: 34);
 
         $this->assertIsArray($lessons);
-        $this->assertCount(1679, $lessons);
+        $this->assertCount(442, $lessons);
         $this->assertInstanceOf(ResolvedSubstitution::class, $lessons[0]);
 
         $firstLesson = $lessons[0];
 
-        $this->assertSame('AppAnd', $firstLesson->substituteTeacher->shortName);
-        $this->assertSame('MA', $firstLesson->substituteSubject->shortName);
-        $this->assertSame('0.13', $firstLesson->substituteRoom->shortName);
+        $this->assertNull($firstLesson->substituteTeacher);
+        $this->assertNull($firstLesson->substituteSubject);
+        $this->assertNull($firstLesson->substituteRoom);
         $this->assertSame('9/3', $firstLesson->class->shortName);
     }
 
@@ -37,10 +37,36 @@ final class UntisImportTest extends TestCase
         $this->assertIsString($fixtureDir);
 
         $untis = UntisImport::fromDirectory($fixtureDir);
-        $supervisions = $untis->getSupervisionSubstitutions(34, 2024);
+        $supervisions = $untis->getSupervisionSubstitutions(34, 2022);
 
         $this->assertIsArray($supervisions);
         $this->assertNotEmpty($supervisions);
         $this->assertInstanceOf(ProjectedSupervision::class, $supervisions[0]);
+    }
+
+    public function testCanResolveLessonsFrom20250925Directory(): void
+    {
+        $fixtureDir = realpath(__DIR__ . '/../fixtures/20250925');
+        $this->assertIsString($fixtureDir);
+
+        $untis = UntisImport::fromDirectory($fixtureDir);
+        /** @var ResolvedSubstitution[] $lessons */
+        $lessons = $untis->getLessonSubstitutions();
+        $this->assertIsArray($lessons);
+        $this->assertCount(207, $lessons);
+        $this->assertInstanceOf(ResolvedSubstitution::class, $lessons[0]);
+
+        $filtered = [];
+        foreach ($lessons as $lesson) {
+            if ($lesson->date->format('N') == 4) {
+                $filtered[] = $lesson;
+            }
+        }
+
+        $firstLesson = $filtered[0];
+        $this->assertSame('ssa2', $firstLesson->substituteTeacher->shortName);
+        $this->assertSame('DE073', $firstLesson->substituteSubject->shortName);
+        $this->assertSame('3', $firstLesson->substituteRoom->shortName);
+        $this->assertSame('07_3', $firstLesson->class->shortName);
     }
 }

@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Infrastructure\Repository;
+
+defined('_JEXEC') or die;
+
+use Joomla\Database\DatabaseInterface;
+use Lenne\Component\JSchedule\Administrator\Domain\Entity\ArraySerializable;
+
+abstract class AbstractMasterDataRepository
+{
+    public function __construct(
+        protected readonly DatabaseInterface $db
+    ) {}
+
+    abstract protected function getTableName(): string;
+
+    /**
+     * @param ArraySerializable[] $entries
+     */
+    public function upsert(array $entries): void
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        foreach ($entries as $entry) {
+            $data = $entry->toArray();
+            $columns = [];
+            $values = [];
+            $updates = [];
+
+            // Spalten und Werte für INSERT vorbereiten
+           foreach ($data as $column => $value) {
+                if ($column === 'id') {
+                    continue;
+                }
+
+                $columns[] = $db->quoteName($column);
+                $values[] = $db->quote($value);
+
+                // Für ON DUPLICATE KEY UPDATE: Alle Felder außer dem zusammengesetzten Schlüssel aktualisieren
+                if ($column !== 'short_name') {
+                    $updates[] = $db->quoteName($column) . ' = VALUES(' . $db->quoteName($column) . ')';
+                }
+            }
+
+            $columnsStr = implode(', ', $columns);
+            $valuesStr = implode(', ', $values);
+            $updatesStr = implode(', ', $updates);
+
+            $query = "
+            INSERT INTO " . $db->quoteName($tableName) . " ($columnsStr)
+            VALUES ($valuesStr)
+            ON DUPLICATE KEY UPDATE $updatesStr
+        ";
+
+            $db->setQuery($query);
+            $db->execute();
+        }
+    }
+}

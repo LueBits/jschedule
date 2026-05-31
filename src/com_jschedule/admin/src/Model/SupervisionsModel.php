@@ -1,152 +1,126 @@
 <?php
 
-/**
- * @package     Joomla.Administrator
- * @subpackage  com_jschedules
- *
- * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- */
+declare(strict_types=1);
 
 namespace Lenne\Component\JSchedule\Administrator\Model;
 
-// No direct access to this file
-defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Model\ListModel;
+use Joomla\Database\DatabaseInterface;
+use Joomla\Database\QueryInterface;
+use Joomla\Registry\Registry;
 
-/**
- * Supervisions Model
- *
- * @since  0.0.1
- */
-class SupervisionsModel extends ListModel
+final class SupervisionsModel extends ListModel
 {
-    private const TABLE_NAME = '#__js_supervisions';
+    protected $context = 'com_jschedule.supervisions';
 
-    /**
-     * Constructor.
-     *
-     * @param   array  $config  An optional associative array of configuration settings.
-     *
-     * @see     JController
-     * @since   1.6
-     */
-    public function __construct($config = array())
+    public function __construct(array $config = [])
     {
-        if (empty($config['filter_fields'])) {
-            $config['filter_fields'] = array(
-                'id',
-                'date',
-                'teacher_token',
-                'teacher_surname',
-                'sub_teacher_token',
-                'sub_teacher_surname',
-                'corridor_token',
-                'corridor_long',
-                'hour',
-                'hour_label',
-                'changed_at',
-                'created_at',
-                'published'
-            );
-        }
-
+        $config['filter_fields'] = array(
+            'id',
+            'identity',
+            'date_period',
+            'date',
+            'period',
+            'class_name',
+            'teacher_name',
+            'sub_teacher_name',
+            'corridor_name',
+            'published',
+            'corridor_id',
+            'teacher_id',
+            'sub_teacher_id'
+        );
         parent::__construct($config);
     }
 
     /**
-     * Method to auto-populate the model state.
-     *
-     * This method should only be called once per instantiation and is designed
-     * to be called on the first call to the getState() method unless the model
-     * configuration flag to ignore the request is set.
-     *
-     * Note. Calling getState in this method will result in recursion.
-     *
-     * @param   string  $ordering   An optional ordering field.
-     * @param   string  $direction  An optional direction (asc|desc).
-     *
-     * @return  void
-     *
-     * @since   1.6
+     * Default State Initialisierung
      */
-    protected function populateState($ordering = null, $direction = null)
+    protected function populateState($ordering = 'sv.date', $direction = 'ASC'): void
     {
-        parent::populateState('date', 'DESC');
+        $app = \Joomla\CMS\Factory::getApplication();
+
+        $date = $app->getUserStateFromRequest(
+            $this->context . '.filter.date',
+            'filter_date',
+            null,
+            'string'
+        );
+
+        $corridorId = $app->getUserStateFromRequest(
+            $this->context . '.filter.corridor_id',
+            'filter_corridor_id',
+            null,
+            'int'
+        );
+
+        $teacherId = $app->getUserStateFromRequest(
+            $this->context . '.filter.teacher_id',
+            'filter_teacher_id',
+            null,
+            'int'
+        );
+
+        $this->setState('filter.date', $date);
+        $this->setState('filter.corridor_id', $corridorId);
+        $this->setState('filter.teacher_id', $teacherId);
+
+        parent::populateState($ordering, $direction);
     }
 
     /**
-     * Method to build an SQL query to load the list data.
-     *
-     * @return      string  An SQL query
+     * SQL Query Builder
      */
-    protected function getListQuery()
+    protected function getListQuery(): QueryInterface
     {
-        // Initialize variables.
-        $db    = $this->getDatabase();
+        $db = $this->getDatabase();
         $query = $db->getQuery(true);
 
-        // Create the base select statement.
-        $query->select('*')
-            ->from($db->quoteName(self::TABLE_NAME));
+        $query
+            ->select([
+                'sv.*',
+                't.short_name AS teacher_name',
+                't.first_name AS teacher_firstname',
+                't.last_name AS teacher_lastname',
+                'st.short_name AS sub_teacher_name',
+                'st.first_name AS sub_teacher_firstname',
+                'st.last_name AS sub_teacher_lastname',
+                'c.short_name AS corridor_name',
+                'c.long_name AS corridor_longname',
+            ])
+            ->from($db->quoteName('#__jschedule_supervisions', 'sv'))
+            ->leftJoin($db->quoteName('#__jschedule_teachers', 't') . ' ON t.id = sv.teacher_id')
+            ->leftJoin($db->quoteName('#__jschedule_teachers', 'st') . ' ON st.id = sv.sub_teacher_id')
+            ->leftJoin($db->quoteName('#__jschedule_corridors', 'c') . ' ON c.id = sv.corridor_id');
 
-        // Filter by published state
-        $published = $this->getState('filter.published');
-
-        if (is_numeric($published)) {
-            $query->where('published = ' . (int) $published);
-        } elseif ($published === '') {
-            $query->where('(published IN (0, 1))');
+        // 🔍 Filter: Date
+        if ($date = $this->getState('filter.date')) {
+            $query->where('sv.date = ' . $db->quote($date));
         }
 
-        // Filter by date
-        $date = $this->getState('filter.date');
-        if (preg_match('/(\d{1,2})\D(\d{1,2})\D(\d{4})/', $date, $match)) {
-            $date = "{$match[3]}-{$match[2]}-{$match[1]}";
-        }
-        if (strtotime($date)) {
-            $query->extendWhere('AND', array('date = ' . $db->quote($date)));
+        // 🔍 Filter: Class
+        if ($corridorId = $this->getState('filter.corridor_id')) {
+            $query->where('sv.corridor_id = ' . (int) $corridorId);
         }
 
-        // Filter by teacher token
-        $teacher = $this->getState('filter.teacher');
-        if (!is_null($teacher) && $teacher !== '') {
-            $query->extendWhere('AND', array('teacher_token = ' . $db->quote($teacher)));
-        }
-
-        // Filter by sub teacher token
-        $teacher = $this->getState('filter.sub_teacher');
-        if (!is_null($teacher) && $teacher !== '') {
-            $query->extendWhere('AND', array('sub_teacher_token = ' . $db->quote($teacher)));
-        }
-
-        // Filter: like / search
-        $search = $this->getState('filter.search');
-
-        if (!empty($search)) {
-            $like = $db->quote('%' . $search . '%');
-            $query->extendWhere(
-                'AND',
-                array(
-                    'teacher_token LIKE ' . $like,
-                    'teacher_surname LIKE ' . $like,
-                    'sub_teacher_token LIKE ' . $like,
-                    'sub_teacher_surname LIKE ' . $like,
-                    'corridor_token LIKE ' . $like,
-                    'corridor_long LIKE ' . $like,
-                    'hour LIKE ' . $like,
-                    'hour_label LIKE ' . $like,
-                ),
-                'OR'
+        // 🔍 Filter: Teacher (both)
+        if ($teacherId = $this->getState('filter.teacher_id')) {
+            $query->where(
+                '(sv.teacher_id = ' . (int) $teacherId .
+                    ' OR sv.sub_teacher_id = ' . (int) $teacherId . ')'
             );
         }
 
-        // Add the list ordering clause.
-        $orderCol    = $this->getState('list.ordering', 'date');
-        $orderDirn   = $this->getState('list.direction', 'DESC');
-
-        $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
+        // Ordering
+        $orderCol = $this->state->get('list.ordering', 'sv.date');
+        $orderDir = $this->state->get('list.direction', 'ASC');
+        if ($orderCol === 'date_period') {
+            $query->order($db->escape('date ' . $orderDir . ', period ASC'));
+        } else {
+            $query->order($db->escape($orderCol . ' ' . $orderDir));
+        }
 
         return $query;
     }

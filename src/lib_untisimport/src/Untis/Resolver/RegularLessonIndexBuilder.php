@@ -4,36 +4,31 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
+use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
 use Lenne\UntisImport\Untis\Enum\WeekState;
 
 final readonly class RegularLessonIndexBuilder
 {
     /**
-     * @param ResolvedLesson[] $lessons
+     * @param ProjectedLesson[] $lessons
      */
     public function build(
-        array $lessons,
-        int $calendarWeek,
+        array $lessons
     ): RegularLessonIndex {
         $indexed = [];
 
         foreach ($lessons as $lesson) {
-            if (!$lesson->rawLesson->isRegularLesson()) {
+            // filter events
+            if (!$lesson->isRegularLesson()) {
                 continue;
             }
 
-            $state = $lesson
-                ->rawLesson
-                ->weekPattern
-                ->getStateForWeek($calendarWeek);
-
-            if ($state !== WeekState::Active) {
+            if (!$lesson->isActive()) {
                 continue;
             }
 
             $indexed[
-                $lesson->identity->toHash()
+                $lesson->lesson->identity->toHash()
             ] = $lesson;
         }
 

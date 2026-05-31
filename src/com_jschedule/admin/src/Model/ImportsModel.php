@@ -1,95 +1,141 @@
 <?php
 
-/**
- * @package     Joomla.Administrator
- * @subpackage  com_jschedules
- *
- * @copyright   Copyright (C) 2005 - 2018 Open Source Matters, Inc. All rights reserved.
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- */
+declare(strict_types=1);
 
 namespace Lenne\Component\JSchedule\Administrator\Model;
 
-// No direct access to this file
-defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Model\ListModel;
+use Joomla\Database\ParameterType;
 
-/**
- * ImportsModel Model
- *
- * @since  0.0.1
- */
-class ImportsModel extends ListModel
+final class ImportsModel extends ListModel
 {
-    private const TABLE_NAME = '#__js_imports';
+    protected $context = 'com_jschedule.imports';
 
-    /**
-     * Constructor.
-     *
-     * @param   array  $config  An optional associative array of configuration settings.
-     *
-     * @see     JController
-     * @since   1.6
-     */
-    public function __construct($config = array())
+    protected $filterFormName = 'filter_imports';
+
+    public function __construct($config = [])
     {
-        if (empty($config['filter_fields'])) {
-            $config['filter_fields'] = array(
-                'id',
-                'date',
-                'user',
-                'message',
-                'created_at',
-                'published'
-            );
-        }
+        $config['filter_fields'] = array(
+            'id',
+            'import_hash',
+            'started_at',
+            'ended_at',
+            'source_file',
+            'entries_count',
+            'created_by'
+        );
 
         parent::__construct($config);
     }
 
-    /**
-     * Method to auto-populate the model state.
-     *
-     * This method should only be called once per instantiation and is designed
-     * to be called on the first call to the getState() method unless the model
-     * configuration flag to ignore the request is set.
-     *
-     * Note. Calling getState in this method will result in recursion.
-     *
-     * @param   string  $ordering   An optional ordering field.
-     * @param   string  $direction  An optional direction (asc|desc).
-     *
-     * @return  void
-     *
-     * @since   1.6
-     */
-    protected function populateState($ordering = null, $direction = null)
+    protected function populateState($ordering = 'started_at', $direction = 'DESC'): void 
     {
-        parent::populateState('date', 'DESC');
+        parent::populateState($ordering, $direction);
+    }
+
+    protected function getListQuery()
+    {
+        $db = $this->getDatabase();
+
+        $query = $db->getQuery(true);
+
+        $query
+            ->select([
+                $db->quoteName('id'),
+                $db->quoteName('import_hash'),
+                $db->quoteName('started_at'),
+                $db->quoteName('ended_at'),
+                $db->quoteName('source_file'),
+                $db->quoteName('status'),
+                $db->quoteName('entries_count'),
+                $db->quoteName('created_by'),
+            ])
+            ->from(
+                $db->quoteName('#__jschedule_import_log')
+            );
+
+        $search = trim(
+            (string) $this->getState('filter.search')
+        );
+
+        if ($search !== '') {
+
+            $search = '%' . $search . '%';
+
+            $query->where(
+                $db->quoteName('source_file') . ' LIKE :search'
+            );
+
+            $query->bind(
+                ':search',
+                $search,
+                ParameterType::STRING
+            );
+        }
+
+        $status = $this->getState('filter.status');
+
+        if (!empty($status)) {
+
+            $query->where(
+                $db->quoteName('status') . ' = :status'
+            );
+
+            $query->bind(
+                ':status',
+                $status,
+                ParameterType::STRING
+            );
+        }
+
+        $ordering = $this->state->get(
+            'list.ordering',
+            'started_at'
+        );
+
+        $direction = $this->state->get(
+            'list.direction',
+            'DESC'
+        );
+
+        $query->order(
+            $db->escape($ordering)
+                . ' '
+                . $db->escape($direction)
+        );
+
+        return $query;
     }
 
     /**
-     * Method to build an SQL query to load the list data.
-     *
-     * @return      string  An SQL query
+     * Fügt berechnete Felder hinzu.
      */
-    protected function getListQuery()
+    public function getItems(): array
     {
-        // Initialize variables.
-        $db    = $this->getDatabase();
-        $query = $db->getQuery(true);
+        $items = parent::getItems();
 
-        // Create the base select statement.
-        $query->select('*')
-            ->from($db->quoteName(self::TABLE_NAME));
+        foreach ($items as $item) {
 
-        // Add the list ordering clause.
-        $orderCol    = $this->getState('list.ordering', 'date');
-        $orderDirn   = $this->getState('list.direction', 'DESC');
+            if (
+                $item->ended_at !== null
+                && $item->started_at !== null
+            ) {
 
-        $query->order($db->escape($orderCol) . ' ' . $db->escape($orderDirn));
+                $start = strtotime($item->started_at);
+                $end = strtotime($item->ended_at);
 
-        return $query;
+                $item->duration = max(
+                    0,
+                    $end - $start
+                ) . 's';
+            } else {
+
+                $item->duration = '-';
+            }
+        }
+
+        return $items;
     }
 }

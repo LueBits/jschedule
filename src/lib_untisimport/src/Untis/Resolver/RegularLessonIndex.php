@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
+use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
 use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
 
 final readonly class RegularLessonIndex
 {
     /**
-     * @param array<string, ResolvedLesson> $lessons
+     * @param array<string, ProjectedLesson> $lessons
      */
     public function __construct(
         private array $lessons,
@@ -27,7 +27,7 @@ final readonly class RegularLessonIndex
 
     public function get(
         LessonIdentity $identity,
-    ): ?ResolvedLesson {
+    ): ?ProjectedLesson {
         return $this->lessons[
             $identity->toHash()
         ] ?? null;

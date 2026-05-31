@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Domain\Import;
+
+defined('_JEXEC') or die;
+
+final class MergeResult
+{
+    public function __construct(
+        public readonly int $insertedRows,
+        public readonly int $updatedRows,
+    ) {}
+
+    public function total(): int
+    {
+        return $this->insertedRows + $this->updatedRows;
+    }
+}

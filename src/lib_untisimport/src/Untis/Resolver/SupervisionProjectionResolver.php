@@ -49,9 +49,9 @@ final readonly class SupervisionProjectionResolver
             ? $resolvedSupervisions
             : iterator_to_array($resolvedSupervisions);
 
-        return array_map(
+        return array_values(array_map(
             fn($supervision) => $this->project($supervision, $calendarWeek, $year),
             $supervisions,
-        );
+        ));
     }
 }

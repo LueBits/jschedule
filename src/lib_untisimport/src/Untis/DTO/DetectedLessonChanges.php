@@ -9,9 +9,8 @@ use Lenne\UntisImport\Untis\ValueObject\LessonChanges;
 final readonly class DetectedLessonChanges
 {
     public function __construct(
-        public ProjectedLesson $projectedLesson,
+        public ?ProjectedLesson $lesson,
         public LessonChanges $changes,
-        public ?ResolvedLesson $referenceLesson = null,
-    ) {
-    }
+        public ProjectedLesson $referenceLesson,
+    ) {}
 }
