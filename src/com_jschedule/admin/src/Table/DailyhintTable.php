@@ -7,7 +7,6 @@ namespace Lenne\Component\JSchedule\Administrator\Table;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Filter\InputFilter;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 
@@ -23,12 +22,6 @@ final class DailyhintTable extends Table
      */
     public function check(): bool
     {
-        $filter = InputFilter::getInstance();
-
-        if (!empty($this->content)) {
-            $this->content = $filter->clean($this->content, 'html');
-        }
-        
         // published normalisieren
         $this->published = (int) $this->published === 1 ? 1 : 0;
 
