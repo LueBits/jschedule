@@ -49,6 +49,7 @@ use Lenne\Component\JSchedule\Site\Service\CoupledLessonAggregator;
 use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
 use Lenne\Component\JSchedule\Site\Service\Formatter\ClassLabelFormatter;
 use Lenne\Component\JSchedule\Site\Service\Formatter\PeriodLabelFormatter;
+use Lenne\Component\JSchedule\Site\Service\Formatter\SupervisionPeriodFormatter;
 use Lenne\Component\JSchedule\Site\Service\FrontendAccessService;
 use Lenne\Component\JSchedule\Site\Service\LessonPresentationAggregator;
 use Lenne\Component\JSchedule\Site\Service\Presentation\AutoMergePresentationStrategy;
@@ -108,6 +109,7 @@ return new class() implements ServiceProviderInterface {
                 $c->get(DatabaseInterface::class),
                 $c->get(CoupledLessonAggregator::class),
                 $c->get(LessonPresentationAggregator::class),
+                $c->get(SupervisionPeriodFormatter::class)
             )
         );
 
@@ -154,6 +156,11 @@ return new class() implements ServiceProviderInterface {
             fn() => new PeriodLabelFormatter()
         );
 
+        $container->share(
+            SupervisionPeriodFormatter::class,
+            fn() => new SupervisionPeriodFormatter()
+        );
+        
         $container->share(
             ClassLabelFormatter::class,
             fn() => new ClassLabelFormatter()

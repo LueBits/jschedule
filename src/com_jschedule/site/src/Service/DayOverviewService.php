@@ -12,6 +12,7 @@ use Lenne\Component\JSchedule\Site\DTO\DayOverview;
 use Lenne\Component\JSchedule\Site\DTO\PresentedLesson;
 use Lenne\Component\JSchedule\Site\DTO\PresentedSupervision;
 use Lenne\Component\JSchedule\Site\DTO\RawLesson;
+use Lenne\Component\JSchedule\Site\Service\Formatter\SupervisionPeriodFormatter;
 
 final readonly class DayOverviewService
 {
@@ -19,6 +20,7 @@ final readonly class DayOverviewService
         private DatabaseInterface $db,
         private CoupledLessonAggregator $coupledLessonAggregator,
         private LessonPresentationAggregator $lessonAggregator,
+        private SupervisionPeriodFormatter $supervisionPeriodFormatter,
     ) {}
 
     public function getOverview(string $date): DayOverview
@@ -177,11 +179,12 @@ final readonly class DayOverviewService
             ->loadAssocList();
 
         return array_map(
-            static fn(array $row): PresentedSupervision => new PresentedSupervision(
+            fn(array $row): PresentedSupervision => new PresentedSupervision(
                 id: (int) $row['id'],
                 date: $row['date'],
 
-                periodLabel: (string) $row['period'],
+                period: (int) $row['period'],
+                periodLabel: $this->supervisionPeriodFormatter->format((int) $row['period']),
 
                 teacher: $row['teacher_name'],
                 subTeacher: $row['sub_teacher_name'],
