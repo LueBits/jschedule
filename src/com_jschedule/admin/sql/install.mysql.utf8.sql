@@ -180,7 +180,8 @@ CREATE TABLE IF NOT EXISTS `#__jschedule_daily_hints` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
   PRIMARY KEY (`id`),
-  UNIQUE INDEX `idx_unique_date` (`date`)
+  UNIQUE INDEX `idx_unique_date` (`date`),
+  INDEX `idx_date_published` (`date`, `published`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
