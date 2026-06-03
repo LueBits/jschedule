@@ -43,7 +43,7 @@ class HtmlView extends BaseHtmlView
 
     protected function addToolbar(): void
     {
-        ToolbarHelper::title(Text::_('COM_JSCHEDULE_SUPERVISIONS_TITLE'), 'calendar');
+        ToolbarHelper::title(Text::_('COM_JSCHEDULE_SUPERVISIONS_TITLE'), 'eye');
 
         ToolbarHelper::addNew('supervision.add');
         ToolbarHelper::editList('supervision.edit');

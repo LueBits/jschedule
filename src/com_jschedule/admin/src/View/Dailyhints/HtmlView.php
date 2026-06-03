@@ -53,7 +53,7 @@ final class HtmlView extends BaseHtmlView
 
     protected function addToolbar(): void
     {
-        ToolbarHelper::title(Text::_('COM_JSCHEDULE_DAILYHINTS_TITLE'), 'sticky-notes');
+        ToolbarHelper::title(Text::_('COM_JSCHEDULE_DAILYHINTS_TITLE'), 'bullhorn');
 
         ToolbarHelper::addNew('dailyhint.add');
         ToolbarHelper::editList('dailyhint.edit');
