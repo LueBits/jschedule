@@ -32,4 +32,11 @@ abstract class BaseController extends AdminController
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
     }
+
+    protected function checkAdminAccess(): void
+    {
+        if (!$this->getAcl()->isAdmin()) {
+            throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+    }
 }

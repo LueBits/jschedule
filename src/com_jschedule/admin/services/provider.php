@@ -2,7 +2,6 @@
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Component\Router\RouterFactoryInterface;
 use Joomla\CMS\Dispatcher\ComponentDispatcherFactoryInterface;
 use Joomla\CMS\Extension\ComponentInterface;
 use Joomla\CMS\Extension\Service\Provider\ComponentDispatcherFactory;
@@ -14,6 +13,20 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 
+use Lenne\Component\JSchedule\Administrator\Application\Import\ImportEngine;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\CorridorMapper;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\RoomMapper;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SchoolClassMapper;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SubjectMapper;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SupervisionImportMapper;
+use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\TeacherMapper;
+use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
 use Lenne\Component\JSchedule\Administrator\Extension\JScheduleComponent;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\MVC\MVCFactory as CustomMVCFactory;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\TeacherRepositoryInterface;
@@ -29,22 +42,9 @@ use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\SubjectRep
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\AclService;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\FileUploadService;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\CorridorMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\RoomMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SchoolClassMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SubjectMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SupervisionImportMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\TeacherMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\ImportEngine;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\ImportLogRepository;
-use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
+use Lenne\Component\JSchedule\Administrator\Domain\Service\CleanupService;
 use Lenne\Component\JSchedule\Site\Service\CoupledLessonAggregator;
 use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
 use Lenne\Component\JSchedule\Site\Service\Formatter\ClassLabelFormatter;
@@ -115,7 +115,9 @@ return new class() implements ServiceProviderInterface {
 
         $container->set(
             PresentationDateResolver::class,
-            fn(Container $c) => new PresentationDateResolver($c->get(DatabaseInterface::class))
+            fn(Container $c) => new PresentationDateResolver(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
@@ -160,7 +162,7 @@ return new class() implements ServiceProviderInterface {
             SupervisionPeriodFormatter::class,
             fn() => new SupervisionPeriodFormatter()
         );
-        
+
         $container->share(
             ClassLabelFormatter::class,
             fn() => new ClassLabelFormatter()
@@ -171,198 +173,161 @@ return new class() implements ServiceProviderInterface {
     {
         $container->set(
             TeacherRepositoryInterface::class,
-            function (Container $container) {
-                return new TeacherRepository(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
+            fn(Container $c) => new TeacherRepository(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
             CorridorRepositoryInterface::class,
-            function (Container $container) {
-                return new CorridorRepository(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
+            fn(Container $c) => new CorridorRepository(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
             RoomRepositoryInterface::class,
-            function (Container $container) {
-                return new RoomRepository(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
+            fn(Container $c) => new RoomRepository(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
             SchoolClassRepositoryInterface::class,
-            function (Container $container) {
-                return new SchoolClassRepository(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
+            fn(Container $c) => new SchoolClassRepository(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
             SubjectRepositoryInterface::class,
-            function (Container $container) {
-                return new SubjectRepository(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
+            fn(Container $c) => new SubjectRepository(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->share(
             AclService::class,
-            function (Container $container) {
-                return new AclService(Factory::getApplication());
-            }
+            fn() => new AclService(
+                Factory::getApplication()
+            )
         );
 
         $container->share(
             ZipExtractor::class,
-            function (Container $container) {
-                return new ZipExtractor();
-            }
+            fn() => new ZipExtractor()
         );
 
         $container->share(
             CorridorMapper::class,
-            function (Container $container) {
-                return new CorridorMapper();
-            }
+            fn() => new CorridorMapper()
         );
 
         $container->share(
             LessonImportMapper::class,
-            function (Container $container) {
-                return new LessonImportMapper();
-            }
+            fn() => new LessonImportMapper()
         );
 
         $container->share(
             RoomMapper::class,
-            function (Container $container) {
-                return new RoomMapper();
-            }
+            fn() => new RoomMapper()
         );
 
         $container->share(
             SchoolClassMapper::class,
-            function (Container $container) {
-                return new SchoolClassMapper();
-            }
+            fn() => new SchoolClassMapper()
         );
 
         $container->share(
             SubjectMapper::class,
-            function (Container $container) {
-                return new SubjectMapper();
-            }
+            fn() => new SubjectMapper()
         );
 
         $container->share(
             SupervisionImportMapper::class,
-            function (Container $container) {
-                return new SupervisionImportMapper();
-            }
+            fn() => new SupervisionImportMapper()
         );
 
         $container->share(
             TeacherMapper::class,
-            function (Container $container) {
-                return new TeacherMapper();
-            }
+            fn() => new TeacherMapper()
+        );
+
+        $container->set(
+            CleanupService::class,
+            fn(Container $c) => new CleanupService(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
             ImportLogRepositoryInterface::class,
-            function (Container $container) {
-                return new ImportLogRepository(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
+            fn(Container $c) => new ImportLogRepository(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
             FileUploadService::class,
-            function (Container $container) {
-                return new FileUploadService();
-            }
+            fn() => new FileUploadService()
         );
 
         $container->set(
             MasterDataSynchronizer::class,
-            function (Container $container) {
-                return new MasterDataSynchronizer(
-                    $container->get(TeacherRepositoryInterface::class),
-                    $container->get(RoomRepositoryInterface::class),
-                    $container->get(SubjectRepositoryInterface::class),
-                    $container->get(SchoolClassRepositoryInterface::class),
-                    $container->get(CorridorRepositoryInterface::class)
-                );
-            }
+            fn(Container $c) => new MasterDataSynchronizer(
+                $c->get(TeacherRepositoryInterface::class),
+                $c->get(RoomRepositoryInterface::class),
+                $c->get(SubjectRepositoryInterface::class),
+                $c->get(SchoolClassRepositoryInterface::class),
+                $c->get(CorridorRepositoryInterface::class)
+            )
         );
 
         $container->set(
             LessonStageImporter::class,
-            function (Container $container) {
-                return new LessonStageImporter(
-                    $container->get(DatabaseInterface::class),
-                    $container->get(LessonImportMapper::class)
-                );
-            }
+            fn(Container $c) => new LessonStageImporter(
+                $c->get(DatabaseInterface::class),
+                $c->get(LessonImportMapper::class)
+            )
         );
 
         $container->set(
             SupervisionStageImporter::class,
-            function (Container $container) {
-                return new SupervisionStageImporter(
-                    $container->get(DatabaseInterface::class),
-                    $container->get(SupervisionImportMapper::class)
-                );
-            }
+            fn(Container $c) => new SupervisionStageImporter(
+                $c->get(DatabaseInterface::class),
+                $c->get(SupervisionImportMapper::class)
+            )
         );
 
         $container->set(
             LessonMergeService::class,
-            function (Container $container) {
-                return new LessonMergeService(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
+            fn(Container $c) => new LessonMergeService(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
             SupervisionMergeService::class,
-            function (Container $container) {
-                return new SupervisionMergeService(
-                    $container->get(DatabaseInterface::class)
-                );
-            }
+            fn(Container $c) => new SupervisionMergeService(
+                $c->get(DatabaseInterface::class)
+            )
         );
 
         $container->set(
             PolicyFactory::class,
-            function (Container $container) {
-                return new PolicyFactory();
-            }
+            fn() => new PolicyFactory()
         );
 
         $container->set(
             ImportEngine::class,
-            function (Container $container) {
-                return new ImportEngine(
-                    $container->get(ZipExtractor::class),
-                    $container->get(MasterDataSynchronizer::class),
-                    $container->get(LessonStageImporter::class),
-                    $container->get(SupervisionStageImporter::class),
-                    $container->get(LessonMergeService::class),
-                    $container->get(SupervisionMergeService::class),
-                );
-            }
+            fn(Container $c) => new ImportEngine(
+                $c->get(ZipExtractor::class),
+                $c->get(MasterDataSynchronizer::class),
+                $c->get(LessonStageImporter::class),
+                $c->get(SupervisionStageImporter::class),
+                $c->get(LessonMergeService::class),
+                $c->get(SupervisionMergeService::class),
+            )
         );
     }
 };

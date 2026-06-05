@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
+
+final readonly class CleanupResult
+{
+    public function __construct(
+        public int $deletedLessons,
+        public int $deletedSupervisions,
+        public int $deletedDailyHints,
+        public int $deletedImportLogs,
+        public int $deletedStageLessons,
+        public int $deletedStageSupervisions,
+    ) {}
+
+    public function getTotalDeleted(): int
+    {
+        return
+            $this->deletedLessons
+            + $this->deletedSupervisions
+            + $this->deletedDailyHints
+            + $this->deletedImportLogs
+            + $this->deletedStageLessons
+            + $this->deletedStageSupervisions;
+    }
+}
