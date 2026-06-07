@@ -14,7 +14,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
 final class HtmlView extends BaseHtmlView
 {
     public string $defaultCutoffDate;
-    
+
     public function display($tpl = null): void
     {
         // "1st August last year" -> Setzt den Tag auf den 1. und den Monat auf August des Vorjahres
@@ -33,6 +33,5 @@ final class HtmlView extends BaseHtmlView
         );
 
         ToolbarHelper::custom('cleanup.executeCleanup', 'trash', '', Text::_('COM_JSCHEDULE_CLEANUP_EXECUTE'), false);
-        ToolbarHelper::cancel('cleanup.cancel', 'JCANCEL');
     }
 }
