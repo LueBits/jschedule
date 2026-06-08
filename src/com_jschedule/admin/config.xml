@@ -67,6 +67,15 @@
             description="COM_JSCHEDULE_CONFIG_PASSWORD_DESC" />
 
         <field
+            name="frontend_session_lifetime_days"
+            type="number"
+            label="COM_JSCHEDULE_CONFIG_SESSION_LIFETIME"
+            default="7"
+            min="1"
+            max="365"
+        />
+        
+        <field
             name="frontend_day_switch_time"
             type="time"
             label="COM_JSCHEDULE_CONFIG_DAY_SWITCH_TIME"

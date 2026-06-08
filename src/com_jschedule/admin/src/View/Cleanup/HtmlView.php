@@ -33,5 +33,6 @@ final class HtmlView extends BaseHtmlView
         );
 
         ToolbarHelper::custom('cleanup.executeCleanup', 'trash', '', Text::_('COM_JSCHEDULE_CLEANUP_EXECUTE'), false);
+        ToolbarHelper::preferences('com_jschedule');
     }
 }

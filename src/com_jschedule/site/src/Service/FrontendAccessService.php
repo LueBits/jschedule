@@ -13,12 +13,39 @@ final class FrontendAccessService
 
     public function isAuthenticated(): bool
     {
-        return (bool) $this->getSession()->get(self::SESSION_KEY, false);
+        $auth = $this->getSession()->get(self::SESSION_KEY);
+
+        if (!is_array($auth)) {
+            return false;
+        }
+
+        if (
+            ($auth['password_hash'] ?? '') !==
+            $this->getPasswordFingerprint()
+        ) {
+            $this->logout();
+
+            return false;
+        }
+
+        $maxAge = $this->getMaxAgeSeconds();
+
+        if (
+            time() - (int) ($auth['authenticated_at'] ?? 0)
+            > $maxAge
+        ) {
+            $this->logout();
+
+            return false;
+        }
+
+        return true;
     }
 
     public function authenticate(string $password): bool
     {
-        $configPassword = (string) ComponentHelper::getParams('com_jschedule')->get('frontend_password', '');
+        $configPassword = (string) ComponentHelper::getParams('com_jschedule')
+            ->get('frontend_password', '');
 
         if ($configPassword === '') {
             return false;
@@ -28,9 +55,31 @@ final class FrontendAccessService
             return false;
         }
 
-        Factory::getSession()->set(self::SESSION_KEY, true);
+        $this->getSession()->set(
+            self::SESSION_KEY,
+            [
+                'password_hash' => $this->getPasswordFingerprint(),
+                'authenticated_at' => time(),
+            ]
+        );
 
         return true;
+    }
+
+    private function getMaxAgeSeconds(): int
+    {
+        $days = (int) ComponentHelper::getParams('com_jschedule')
+            ->get('frontend_session_lifetime_days', 7);
+
+        return max(1, $days) * 86400;
+    }
+
+    private function getPasswordFingerprint(): string
+    {
+        $password = (string) ComponentHelper::getParams('com_jschedule')
+            ->get('frontend_password', '');
+
+        return hash('sha256', $password);
     }
 
     public function logout(): void
