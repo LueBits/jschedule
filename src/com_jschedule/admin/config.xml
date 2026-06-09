@@ -70,6 +70,7 @@
             name="frontend_session_lifetime_days"
             type="number"
             label="COM_JSCHEDULE_CONFIG_SESSION_LIFETIME"
+            description="COM_JSCHEDULE_CONFIG_SESSION_LIFETIME_DESC"
             default="7"
             min="1"
             max="365"

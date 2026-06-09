@@ -22,6 +22,7 @@
 
     <languages>
         <language tag="de-DE">site/language/de-DE/de-DE.com_jschedule.ini</language>
+        <language tag="en-GB">site/language/en-GB/en-GB.com_jschedule.ini</language>
     </languages>
 
     <!-- scriptfile>script.php</scriptfile-->
@@ -87,6 +88,8 @@
         <languages>
             <language tag="de-DE">admin/language/de-DE/de-DE.com_jschedule.ini</language>
             <language tag="de-DE">admin/language/de-DE/de-DE.com_jschedule.sys.ini</language>
+            <language tag="en-GB">admin/language/en-GB/en-GB.com_jschedule.ini</language>
+            <language tag="en-GB">admin/language/en-GB/en-GB.com_jschedule.sys.ini</language>
         </languages>
     </administration>
     <install>
