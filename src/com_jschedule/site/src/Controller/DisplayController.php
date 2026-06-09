@@ -6,9 +6,31 @@ namespace Lenne\Component\JSchedule\Site\Controller;
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\MVC\Controller\BaseController;
+use Joomla\DI\ContainerAwareInterface;
+use Lenne\Component\JSchedule\Site\Service\FrontendAccessService;
 
-final class DisplayController extends BaseController
+final class DisplayController extends BaseController implements ContainerAwareInterface
 {
     protected $default_view = 'day';
+
+    public function display($cachable = false, $urlparams = [])
+    {
+        // woraround for skipping authentication
+        $view = $this->input->getCmd('view', 'day');
+        if (
+            $view !== 'auth'
+            && !$this->isAuthenticated()
+        ) {
+            $this->input->set('view', 'auth');
+        }
+
+        parent::display($cachable, $urlparams);
+    }
+
+    private function isAuthenticated(): bool
+    {
+        $access = $this->getContainer()->get(FrontendAccessService::class);
+
+        return $access->isAuthenticated();
+    }
 }
