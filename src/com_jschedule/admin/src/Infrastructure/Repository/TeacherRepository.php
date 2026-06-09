@@ -14,4 +14,43 @@ final class TeacherRepository extends AbstractMasterDataRepository implements Te
     {
         return '#__jschedule_teachers';
     }
+
+        public function findAll(): array
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        $query = $db->getQuery(true);
+
+        $query
+            ->select([
+                'id',
+                'short_name',
+                'first_name',
+                'last_name'
+            ])
+            ->from($db->quoteName($tableName));
+
+        // Ordering
+        $query->order($db->escape('short_name ASC'));
+        return $db->setQuery($query)->loadObjectList(key: 'id');
+    }
+
+    public function updateNames(int $id, ?string $fistName, ?string $lastName): void
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        $query = $db->getQuery(true)
+            ->update($db->quoteName($tableName))
+            ->set('first_name = :first')
+            ->set('last_name = :last')
+            ->where('id = :id');
+
+        $query->bind(':fist', $firstName);
+        $query->bind(':last', $lastName);
+        $query->bind(':id', $id);
+
+        $db->setQuery($query)->execute();
+    }
 }

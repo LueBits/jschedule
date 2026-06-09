@@ -17,6 +17,26 @@ abstract class AbstractMasterDataRepository
 
     abstract protected function getTableName(): string;
 
+    public function findAll(): array
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        $query = $db->getQuery(true);
+
+        $query
+            ->select([
+                'id',
+                'short_name',
+                'long_name'
+            ])
+            ->from($db->quoteName($tableName));
+
+        // Ordering
+        $query->order($db->escape('short_name ASC'));
+        return $db->setQuery($query)->loadObjectList(key: 'id');
+    }
+
     /**
      * @param ArraySerializable[] $entries
      */
@@ -32,7 +52,7 @@ abstract class AbstractMasterDataRepository
             $updates = [];
 
             // Spalten und Werte für INSERT vorbereiten
-           foreach ($data as $column => $value) {
+            foreach ($data as $column => $value) {
                 if ($column === 'id') {
                     continue;
                 }
@@ -59,5 +79,21 @@ abstract class AbstractMasterDataRepository
             $db->setQuery($query);
             $db->execute();
         }
+    }
+
+    public function updateLongName(int $id, ?string $longName): void
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        $query = $db->getQuery(true)
+            ->update($db->quoteName($tableName))
+            ->set('long_name = :long')
+            ->where('id = :id');
+
+        $query->bind(':long', $longName);
+        $query->bind(':id', $id);
+
+        $db->setQuery($query)->execute();
     }
 }

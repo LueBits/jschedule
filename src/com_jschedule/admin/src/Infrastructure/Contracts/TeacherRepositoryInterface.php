@@ -8,5 +8,7 @@ defined('_JEXEC') or die;
 
 interface TeacherRepositoryInterface
 {
+    public function findAll(): array;
     public function upsert(array $entries): void;
+    public function updateNames(int $id, ?string $fistName, ?string $lastName): void;
 }
