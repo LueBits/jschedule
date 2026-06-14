@@ -96,4 +96,17 @@ abstract class AbstractMasterDataRepository
 
         $db->setQuery($query)->execute();
     }
+
+    public function delete(int $id): void
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        $query = $db->getQuery(true)
+            ->delete($db->quoteName($tableName))
+            ->where('id = :id')
+            ->bind(':id', $id);
+
+        $db->setQuery($query)->execute();
+    }
 }

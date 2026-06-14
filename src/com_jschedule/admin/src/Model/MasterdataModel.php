@@ -21,7 +21,7 @@ final class MasterdataModel extends BaseDatabaseModel implements ContainerAwareI
     {
         return $this->getContainer()
             ->get(TeacherRepositoryInterface::class)
-            ->findAll();
+            ->findAllWithUsage();
     }
 
     public function getSubjects(): array

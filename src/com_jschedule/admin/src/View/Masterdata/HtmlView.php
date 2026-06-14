@@ -11,8 +11,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Joomla\CMS\Helper\ContentHelper;
-use Joomla\CMS\Toolbar\Toolbar;
+use Lenne\Component\JSchedule\Administrator\Model\MasterdataModel;
 
 final class HtmlView extends BaseHtmlView
 {
@@ -24,9 +23,11 @@ final class HtmlView extends BaseHtmlView
 
     public function display($tpl = null): void
     {
+        /** @var MasterdataModel $model */
         $model = $this->getModel();
 
         $this->activeLayout = $this->getLayout() ?: 'teachers';
+//        $this->pagination = $model->getPagination();
 
         match ($this->activeLayout) {
             'teachers' => $this->teachers = $model->getTeachers(),
@@ -44,8 +45,6 @@ final class HtmlView extends BaseHtmlView
 
     private function addSubmenu(): void
     {
-        $app = Factory::getApplication();
-
         ToolbarHelper::link(
             Route::_('index.php?option=com_jschedule&view=masterdata&layout=teachers'),
             'Teachers'
