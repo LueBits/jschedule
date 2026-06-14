@@ -16,8 +16,19 @@ abstract class AbstractMasterDataRepository
     ) {}
 
     abstract protected function getTableName(): string;
+    abstract protected function getUsageQuery(string $joinAlias): array;
 
     public function findAll(): array
+    {
+        return $this->loadData(false);
+    }
+
+    public function findAllWithUsage(): array
+    {
+        return $this->loadData(true);
+    }
+
+    private function loadData(bool $withUsage): array
     {
         $db = $this->db;
         $tableName = $this->getTableName();
@@ -26,14 +37,22 @@ abstract class AbstractMasterDataRepository
 
         $query
             ->select([
-                'id',
-                'short_name',
-                'long_name'
+                'src.id',
+                'src.short_name',
+                'src.long_name'
             ])
-            ->from($db->quoteName($tableName));
+            ->from($db->quoteName($tableName, 'src'));
+
+        if ($withUsage) {
+            $subQueries = $this->getUsageQuery('src');
+
+            $parts = array_map(fn($subQuery) => '(' . $subQuery . ')', $subQueries);
+
+            $query->select(implode(' + ', $parts) . ' AS usage_count');
+        }
 
         // Ordering
-        $query->order($db->escape('short_name ASC'));
+        $query->order($db->escape('src.short_name ASC'));
         return $db->setQuery($query)->loadObjectList(key: 'id');
     }
 

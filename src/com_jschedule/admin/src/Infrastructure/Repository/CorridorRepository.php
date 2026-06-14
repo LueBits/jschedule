@@ -14,4 +14,16 @@ final class CorridorRepository extends AbstractMasterDataRepository implements C
     {
         return '#__jschedule_corridors';
     }
+
+    protected function getUsageQuery(string $joinAlias): array
+    {
+        $db = $this->db;
+
+        $subSupervisions = $db->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__jschedule_supervisions', 's'))
+            ->where($db->quoteName('s.corridor_id') . ' = ' . $db->quoteName($joinAlias . '.id'));
+
+        return [$subSupervisions];
+    }
 }

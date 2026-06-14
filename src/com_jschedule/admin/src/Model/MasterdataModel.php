@@ -9,7 +9,9 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\DI\ContainerAwareInterface;
 use Joomla\DI\ContainerAwareTrait;
+use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\RoomRepositoryInterface;
+use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\SchoolClassRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\SubjectRepositoryInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\TeacherRepositoryInterface;
 
@@ -24,17 +26,31 @@ final class MasterdataModel extends BaseDatabaseModel implements ContainerAwareI
             ->findAllWithUsage();
     }
 
+    public function getSchoolClasses(): array
+    {
+        return $this->getContainer()
+            ->get(SchoolClassRepositoryInterface::class)
+            ->findAllWithUsage();
+    }
+    
     public function getSubjects(): array
     {
         return $this->getContainer()
             ->get(SubjectRepositoryInterface::class)
-            ->findAll();
+            ->findAllWithUsage();
     }
 
     public function getRooms(): array
     {
         return $this->getContainer()
             ->get(RoomRepositoryInterface::class)
-            ->findAll();
+            ->findAllWithUsage();
+    }
+
+    public function getCorridors(): array
+    {
+        return $this->getContainer()
+            ->get(CorridorRepositoryInterface::class)
+            ->findAllWithUsage();
     }
 }

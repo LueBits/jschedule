@@ -7,6 +7,7 @@ namespace Lenne\Component\JSchedule\Administrator\View\Masterdata;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Router\Route;
@@ -15,49 +16,62 @@ use Lenne\Component\JSchedule\Administrator\Model\MasterdataModel;
 
 final class HtmlView extends BaseHtmlView
 {
-    public array $teachers = [];
-    public array $subjects = [];
-    public array $rooms = [];
-
+    public array $items = [];
     public string $activeLayout = 'teachers';
+    public string $activeSource = 'teachers';
 
     public function display($tpl = null): void
     {
         /** @var MasterdataModel $model */
         $model = $this->getModel();
 
-        $this->activeLayout = $this->getLayout() ?: 'teachers';
-//        $this->pagination = $model->getPagination();
+        $app = Factory::getApplication();
+        $this->activeSource = $app->getInput()->getCmd('src', 'teachers');
+        $this->activeLayout = match ($this->activeSource) {
+            'subjects', 'rooms', 'corridors', 'classes' => 'list',
+            default             => 'teachers',
+        };
+        $this->setLayout($this->activeLayout);
 
-        match ($this->activeLayout) {
-            'teachers' => $this->teachers = $model->getTeachers(),
-            'subjects' => $this->subjects = $model->getSubjects(),
-            'rooms'    => $this->rooms = $model->getRooms(),
-            default    => $this->teachers = $model->getTeachers(),
+        $this->items = match ($this->activeSource) {
+            'subjects' => $model->getSubjects(),
+            'rooms'    => $model->getRooms(),
+            'corridors' => $model->getCorridors(),
+            'classes'  => $model->getSchoolClasses(),
+            default    => $model->getTeachers(),
         };
 
-        ToolbarHelper::title(Text::_('COM_JSCHEDULE_MASTERDATA'), 'database');
+        $subTitle = 'COM_JSCHEDULE_MASTERDATA_' . strtoupper($this->activeSource);
+        ToolbarHelper::title(
+            Text::_('COM_JSCHEDULE_MASTERDATA') . ': ' . Text::_($subTitle),
+            'database'
+        );
 
         $this->addSubmenu();
-
         parent::display($tpl);
     }
 
     private function addSubmenu(): void
     {
         ToolbarHelper::link(
-            Route::_('index.php?option=com_jschedule&view=masterdata&layout=teachers'),
-            'Teachers'
+            Route::_('index.php?option=com_jschedule&view=masterdata&src=teachers'),
+            Text::_('COM_JSCHEDULE_MASTERDATA_TEACHERS')
         );
-
         ToolbarHelper::link(
-            Route::_('index.php?option=com_jschedule&view=masterdata&layout=subjects'),
-            'Subjects'
+            Route::_('index.php?option=com_jschedule&view=masterdata&src=subjects'),
+            Text::_('COM_JSCHEDULE_MASTERDATA_SUBJECTS')
         );
-
         ToolbarHelper::link(
-            Route::_('index.php?option=com_jschedule&view=masterdata&layout=rooms'),
-            'Rooms'
+            Route::_('index.php?option=com_jschedule&view=masterdata&src=classes'),
+            Text::_('COM_JSCHEDULE_MASTERDATA_CLASSES')
+        );
+        ToolbarHelper::link(
+            Route::_('index.php?option=com_jschedule&view=masterdata&src=rooms'),
+            Text::_('COM_JSCHEDULE_MASTERDATA_ROOMS')
+        );
+        ToolbarHelper::link(
+            Route::_('index.php?option=com_jschedule&view=masterdata&src=corridors'),
+            Text::_('COM_JSCHEDULE_MASTERDATA_CORRIDORS')
         );
     }
 }

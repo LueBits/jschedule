@@ -14,4 +14,17 @@ final class SubjectRepository extends AbstractMasterDataRepository implements Su
     {
         return '#__jschedule_subjects';
     }
+
+    protected function getUsageQuery(string $joinAlias): array
+    {
+        $db = $this->db;
+
+        $subLessons = $db->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__jschedule_lessons', 'l'))
+            ->where($db->quoteName('l.subject_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR')
+            ->where($db->quoteName('l.sub_subject_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR');
+
+        return [$subLessons];
+    }
 }

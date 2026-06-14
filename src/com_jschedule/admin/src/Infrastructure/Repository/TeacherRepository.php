@@ -14,6 +14,26 @@ final class TeacherRepository extends AbstractMasterDataRepository implements Te
     {
         return '#__jschedule_teachers';
     }
+
+    protected function getUsageQuery(string $joinAlias): array
+    {
+        $db = $this->db;
+
+        $subLessons = $db->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__jschedule_lessons', 'l'))
+            ->where($db->quoteName('l.teacher_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR')
+            ->where($db->quoteName('l.sub_teacher_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR');
+
+        $subSupervisions = $db->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__jschedule_supervisions', 's'))
+            ->where($db->quoteName('s.teacher_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR')
+            ->where($db->quoteName('s.sub_teacher_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR');
+
+        return [$subLessons, $subSupervisions];
+    }
+
     public function findAll(): array
     {
         return $this->loadTeachers(false);
@@ -38,21 +58,11 @@ final class TeacherRepository extends AbstractMasterDataRepository implements Te
             ->from($db->quoteName($this->getTableName(), 't'));
 
         if ($withUsage) {
-            $subLessons = $db->getQuery(true)
-                ->select('COUNT(*)')
-                ->from($db->quoteName('#__jschedule_lessons', 'l'))
-                ->where($db->quoteName('l.teacher_id') . ' = ' . $db->quoteName('t.id'), 'OR')
-                ->where($db->quoteName('l.sub_teacher_id') . ' = ' . $db->quoteName('t.id'), 'OR');
+            $subQueries = $this->getUsageQuery('t');
 
-            $subSupervisions = $db->getQuery(true)
-                ->select('COUNT(*)')
-                ->from($db->quoteName('#__jschedule_supervisions', 's'))
-                ->where($db->quoteName('s.teacher_id') . ' = ' . $db->quoteName('t.id'), 'OR')
-                ->where($db->quoteName('s.sub_teacher_id') . ' = ' . $db->quoteName('t.id'), 'OR');
+            $parts = array_map(fn($subQuery) => '(' . $subQuery . ')', $subQueries);
 
-            $query->select(
-                '(' . $subLessons . ') + (' . $subSupervisions . ') AS usage_count'
-            );
+            $query->select(implode(' + ', $parts) . ' AS usage_count');
         }
 
         // Ordering
