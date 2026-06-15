@@ -33,7 +33,7 @@ final class ImportLogRepository implements ImportLogRepositoryInterface
                 $sets[] = $quotedName . ' = ' . $quotedValue;
             }
 
-            $query = $this->db->getQuery(true)
+            $query = $this->db->createQuery()
                 ->update($this->db->quoteName('#__jschedule_import_log'))
                 ->set($sets)
                 ->where($this->db->quoteName('id') . ' = ' . (int) $importLog->id);
@@ -55,7 +55,7 @@ final class ImportLogRepository implements ImportLogRepositoryInterface
             $values[] = $value !== null ? $this->db->quote($value) : 'NULL';
         }
 
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->insert($this->db->quoteName('#__jschedule_import_log'))
             ->columns($columns)
             ->values(implode(', ', $values));

@@ -58,7 +58,7 @@ final readonly class PresentationDateResolver
         $date = $dt->format('Y-m-d');
 
         $buildQuery = function (string $table) use ($db, $date) {
-            $q = $db->getQuery(true)
+            $q = $db->createQuery()
                 ->select($db->quoteName(['date']))
                 ->from($db->quoteName($table))
                 ->where($db->quoteName('date') . ' >= ' . $db->quote($date))
