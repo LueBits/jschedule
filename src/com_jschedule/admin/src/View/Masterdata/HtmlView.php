@@ -55,23 +55,28 @@ final class HtmlView extends BaseHtmlView
     {
         ToolbarHelper::link(
             Route::_('index.php?option=com_jschedule&view=masterdata&src=teachers'),
-            Text::_('COM_JSCHEDULE_MASTERDATA_TEACHERS')
+            Text::_('COM_JSCHEDULE_MASTERDATA_TEACHERS'),
+            'fa fa-graduation-cap'
         );
         ToolbarHelper::link(
             Route::_('index.php?option=com_jschedule&view=masterdata&src=subjects'),
-            Text::_('COM_JSCHEDULE_MASTERDATA_SUBJECTS')
+            Text::_('COM_JSCHEDULE_MASTERDATA_SUBJECTS'),
+            'fa fa-book-open'
         );
         ToolbarHelper::link(
             Route::_('index.php?option=com_jschedule&view=masterdata&src=classes'),
-            Text::_('COM_JSCHEDULE_MASTERDATA_CLASSES')
+            Text::_('COM_JSCHEDULE_MASTERDATA_CLASSES'),
+            'fa fa-users'
         );
         ToolbarHelper::link(
             Route::_('index.php?option=com_jschedule&view=masterdata&src=rooms'),
-            Text::_('COM_JSCHEDULE_MASTERDATA_ROOMS')
+            Text::_('COM_JSCHEDULE_MASTERDATA_ROOMS'),
+            'fa fa-door-open'
         );
         ToolbarHelper::link(
             Route::_('index.php?option=com_jschedule&view=masterdata&src=corridors'),
-            Text::_('COM_JSCHEDULE_MASTERDATA_CORRIDORS')
+            Text::_('COM_JSCHEDULE_MASTERDATA_CORRIDORS'),
+            'fa fa-dungeon'
         );
     }
 }
