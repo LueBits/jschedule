@@ -14,5 +14,16 @@ final class SchoolClassRepository extends AbstractMasterDataRepository implement
     {
         return '#__jschedule_classes';
     }
-}
 
+    protected function getUsageQuery(string $joinAlias): array
+    {
+        $db = $this->db;
+
+        $subLessons = $db->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__jschedule_lessons', 'l'))
+            ->where($db->quoteName('l.class_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR');
+
+        return [$subLessons];
+    }
+}

@@ -16,6 +16,45 @@ abstract class AbstractMasterDataRepository
     ) {}
 
     abstract protected function getTableName(): string;
+    abstract protected function getUsageQuery(string $joinAlias): array;
+
+    public function findAll(): array
+    {
+        return $this->loadData(false);
+    }
+
+    public function findAllWithUsage(): array
+    {
+        return $this->loadData(true);
+    }
+
+    private function loadData(bool $withUsage): array
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        $query = $db->getQuery(true);
+
+        $query
+            ->select([
+                'src.id',
+                'src.short_name',
+                'src.long_name'
+            ])
+            ->from($db->quoteName($tableName, 'src'));
+
+        if ($withUsage) {
+            $subQueries = $this->getUsageQuery('src');
+
+            $parts = array_map(fn($subQuery) => '(' . $subQuery . ')', $subQueries);
+
+            $query->select(implode(' + ', $parts) . ' AS usage_count');
+        }
+
+        // Ordering
+        $query->order($db->escape('src.short_name ASC'));
+        return $db->setQuery($query)->loadObjectList(key: 'id');
+    }
 
     /**
      * @param ArraySerializable[] $entries
@@ -32,7 +71,7 @@ abstract class AbstractMasterDataRepository
             $updates = [];
 
             // Spalten und Werte für INSERT vorbereiten
-           foreach ($data as $column => $value) {
+            foreach ($data as $column => $value) {
                 if ($column === 'id') {
                     continue;
                 }
@@ -59,5 +98,34 @@ abstract class AbstractMasterDataRepository
             $db->setQuery($query);
             $db->execute();
         }
+    }
+
+    public function updateLongName(int $id, ?string $longName): void
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        $query = $db->getQuery(true)
+            ->update($db->quoteName($tableName))
+            ->set('long_name = :long')
+            ->where('id = :id');
+
+        $query->bind(':long', $longName);
+        $query->bind(':id', $id);
+
+        $db->setQuery($query)->execute();
+    }
+
+    public function delete(int $id): void
+    {
+        $db = $this->db;
+        $tableName = $this->getTableName();
+
+        $query = $db->getQuery(true)
+            ->delete($db->quoteName($tableName))
+            ->where('id = :id')
+            ->bind(':id', $id);
+
+        $db->setQuery($query)->execute();
     }
 }

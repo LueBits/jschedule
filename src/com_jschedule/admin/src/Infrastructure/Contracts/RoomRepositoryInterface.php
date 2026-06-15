@@ -8,5 +8,9 @@ defined('_JEXEC') or die;
 
 interface RoomRepositoryInterface
 {
+    public function findAll(): array;
+    public function findAllWithUsage(): array;
     public function upsert(array $entries): void;
+    public function updateLongName(int $id, ?string $longName): void;
+    public function delete(int $id): void;
 }

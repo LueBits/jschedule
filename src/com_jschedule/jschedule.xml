@@ -6,7 +6,7 @@
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
     <copyright>Lenne Schule</copyright>
     <license>GPL v3</license>
-    <version>2.1.0-101-zugriffsschutz-scheint-nicht-zu-funktionieren.1</version>
+    <version>2.1.0-103-mini-backend-fur-stammdaten.1</version>
     <description>
         UNTIS schedule component.
     </description>
@@ -58,6 +58,13 @@
                 img="class:schedule"
                 alt="JSchedule/Daily Hints">
                 COM_JSCHEDULE_DAILYHINTS_MENU
+            </menu>
+
+            <menu link="option=com_jschedule&amp;view=masterdata&amp;layout=teachers"
+                view="cleanup"
+                img="class:database"
+                alt="JSchedule/Cleanup">
+                COM_JSCHEDULE_MASTERDATA_MENU
             </menu>
 
             <menu link="option=com_jschedule&amp;view=imports"

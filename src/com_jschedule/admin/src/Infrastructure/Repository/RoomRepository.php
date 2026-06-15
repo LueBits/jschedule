@@ -14,4 +14,17 @@ final class RoomRepository extends AbstractMasterDataRepository implements RoomR
     {
         return '#__jschedule_rooms';
     }
+
+    protected function getUsageQuery(string $joinAlias): array
+    {
+        $db = $this->db;
+
+        $subLessons = $db->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__jschedule_lessons', 'l'))
+            ->where($db->quoteName('l.room_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR')
+            ->where($db->quoteName('l.sub_room_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR');
+
+        return [$subLessons];
+    }
 }
