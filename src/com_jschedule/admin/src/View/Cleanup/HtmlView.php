@@ -32,7 +32,7 @@ final class HtmlView extends BaseHtmlView
             'wrench'
         );
 
-        ToolbarHelper::custom('cleanup.executeCleanup', 'trash', '', Text::_('COM_JSCHEDULE_CLEANUP_EXECUTE'), false);
+        ToolbarHelper::custom(task: 'cleanup.executeCleanup', icon: 'trash', alt: Text::_('COM_JSCHEDULE_CLEANUP_EXECUTE'), listSelect: false);
         ToolbarHelper::preferences('com_jschedule');
     }
 }

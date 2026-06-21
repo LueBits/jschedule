@@ -69,7 +69,7 @@ final class HtmlView extends BaseHtmlView
     {
         ToolbarHelper::title(Text::_('COM_JSCHEDULE_IMPORT_UPLOAD'), 'upload');
 
-        ToolbarHelper::custom('imports.upload', 'upload', '', Text::_('COM_JSCHEDULE_IMPORT_UPLOAD'), false);
+        ToolbarHelper::custom(task: 'imports.upload', icon: 'upload', alt: Text::_('COM_JSCHEDULE_IMPORT_UPLOAD'), listSelect: false);
         ToolbarHelper::cancel('imports.cancel', 'JCANCEL');
     }
 }
