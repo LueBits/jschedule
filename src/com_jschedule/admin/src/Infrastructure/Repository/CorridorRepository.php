@@ -19,7 +19,7 @@ final class CorridorRepository extends AbstractMasterDataRepository implements C
     {
         $db = $this->db;
 
-        $subSupervisions = $db->getQuery(true)
+        $subSupervisions = $db->createQuery()
             ->select('COUNT(*)')
             ->from($db->quoteName('#__jschedule_supervisions', 's'))
             ->where($db->quoteName('s.corridor_id') . ' = ' . $db->quoteName($joinAlias . '.id'));

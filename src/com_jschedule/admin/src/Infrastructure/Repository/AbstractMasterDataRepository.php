@@ -33,7 +33,7 @@ abstract class AbstractMasterDataRepository
         $db = $this->db;
         $tableName = $this->getTableName();
 
-        $query = $db->getQuery(true);
+        $query = $db->createQuery();
 
         $query
             ->select([
@@ -105,7 +105,7 @@ abstract class AbstractMasterDataRepository
         $db = $this->db;
         $tableName = $this->getTableName();
 
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->update($db->quoteName($tableName))
             ->set('long_name = :long')
             ->where('id = :id');
@@ -121,7 +121,7 @@ abstract class AbstractMasterDataRepository
         $db = $this->db;
         $tableName = $this->getTableName();
 
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->delete($db->quoteName($tableName))
             ->where('id = :id')
             ->bind(':id', $id);

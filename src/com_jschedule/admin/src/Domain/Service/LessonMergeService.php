@@ -46,7 +46,7 @@ final class LessonMergeService
      */
     private function deleteImportedLessons(string $cutoffDate): void
     {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->delete($this->db->quoteName('#__jschedule_lessons'))
             ->where($this->db->quoteName('record_status') . ' = ' . $this->db->quote(RecordStatus::IMPORTED->value))
             ->where($this->db->quoteName('date') . ' >= ' . $this->db->quote($cutoffDate));

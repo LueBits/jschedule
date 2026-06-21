@@ -19,7 +19,7 @@ final class SubjectRepository extends AbstractMasterDataRepository implements Su
     {
         $db = $this->db;
 
-        $subLessons = $db->getQuery(true)
+        $subLessons = $db->createQuery()
             ->select('COUNT(*)')
             ->from($db->quoteName('#__jschedule_lessons', 'l'))
             ->where($db->quoteName('l.subject_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR')

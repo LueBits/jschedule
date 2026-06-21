@@ -73,7 +73,7 @@ final readonly class CleanupService
         string $column,
         string $cutoff
     ): int {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->delete($this->db->quoteName($table))
             ->where(
                 $this->db->quoteName($column)

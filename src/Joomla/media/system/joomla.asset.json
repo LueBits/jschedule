@@ -104,6 +104,14 @@
       }
     },
     {
+      "name": "joomla.batch-tag-addremove",
+      "type": "script",
+      "uri": "layouts/joomla/html/batch/batch-tag-addremove.min.js",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
       "name": "webcomponent.field-fancy-select-legacy",
       "type": "script",
       "deprecated": true,
@@ -113,7 +121,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill",
+        "core",
         "choicesjs"
       ]
     },
@@ -127,7 +135,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -140,7 +148,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -153,7 +161,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -166,7 +174,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -179,7 +187,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -192,7 +200,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -205,7 +213,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -218,7 +226,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -231,7 +239,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -244,7 +252,7 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
     },
     {
@@ -257,15 +265,8 @@
         "defer": true
       },
       "dependencies": [
-        "wcpolyfill"
+        "core"
       ]
-    },
-    {
-      "name": "core",
-      "type": "script",
-      "class": "CoreAssetItem",
-      "uri": "system/core.min.js",
-      "version": "2cb912"
     },
     {
       "name": "keepalive",
@@ -281,16 +282,11 @@
       "version": "08e025"
     },
     {
-      "name": "messages",
+      "name": "core",
       "type": "script",
-      "uri": "system/messages.min.js",
-      "attributes": {
-        "type": "module"
-      },
-      "dependencies": [
-        "messages-legacy"
-      ],
-      "version": "9a4811"
+      "class": "CoreAssetItem",
+      "uri": "system/core.min.js",
+      "version": "a3d8f8"
     },
     {
       "name": "inlinehelp",
@@ -305,6 +301,18 @@
       "version": "c1a01d"
     },
     {
+      "name": "messages",
+      "type": "script",
+      "uri": "system/messages.min.js",
+      "attributes": {
+        "type": "module"
+      },
+      "dependencies": [
+        "messages-legacy"
+      ],
+      "version": "9a4811"
+    },
+    {
       "name": "multiselect",
       "type": "script",
       "dependencies": [
@@ -315,18 +323,6 @@
         "type": "module"
       },
       "version": "b135d0"
-    },
-    {
-      "name": "searchtools",
-      "type": "script",
-      "dependencies": [
-        "core"
-      ],
-      "uri": "system/searchtools.min.js",
-      "attributes": {
-        "defer": true
-      },
-      "version": "abfb14"
     },
     {
       "name": "showon",
@@ -341,10 +337,16 @@
       "version": "e51227"
     },
     {
-      "name": "switcher",
-      "type": "style",
-      "uri": "system/fields/switcher.min.css",
-      "version": "8d9e2a"
+      "name": "searchtools",
+      "type": "script",
+      "dependencies": [
+        "core"
+      ],
+      "uri": "system/searchtools.min.js",
+      "attributes": {
+        "defer": true
+      },
+      "version": "2df15d"
     },
     {
       "name": "table.columns",
@@ -358,20 +360,7 @@
         "defer": true,
         "type": "module"
       },
-      "version": "4bcb00"
-    },
-    {
-      "name": "form.validate",
-      "type": "script",
-      "class": "FormValidateAssetItem",
-      "attributes": {
-        "type": "module"
-      },
-      "dependencies": [
-        "core"
-      ],
-      "uri": "system/fields/validate.min.js",
-      "version": "8dcde2"
+      "version": "a8f254"
     },
     {
       "name": "field.color-adv",
@@ -384,6 +373,19 @@
         "minicolors"
       ],
       "version": "4c7560"
+    },
+    {
+      "name": "form.validate",
+      "type": "script",
+      "class": "FormValidateAssetItem",
+      "attributes": {
+        "type": "module"
+      },
+      "dependencies": [
+        "core"
+      ],
+      "uri": "system/fields/validate.min.js",
+      "version": "75ac5d"
     },
     {
       "name": "joomla.draggable",
@@ -432,19 +434,13 @@
         "core",
         "form.validate"
       ],
-      "version": "868594"
+      "version": "89ae46"
     },
     {
       "name": "field.calendar",
       "type": "style",
       "uri": "system/fields/calendar.css",
       "version": "5da368"
-    },
-    {
-      "name": "field.calendar-rtl",
-      "type": "style",
-      "uri": "system/fields/calendar-rtl.css",
-      "version": "1e99b9"
     },
     {
       "name": "field.calendar",
@@ -456,7 +452,7 @@
       "dependencies": [
         "field.calendar.helper"
       ],
-      "version": "3221d3"
+      "version": "973c2a"
     },
     {
       "name": "field.color-slider",
@@ -465,7 +461,7 @@
       "attributes": {
         "defer": true
       },
-      "version": "01c1ec"
+      "version": "b10b55"
     },
     {
       "name": "field.modal-fields",
@@ -492,13 +488,13 @@
         "choicesjs",
         "webcomponent.field-fancy-select-legacy"
       ],
-      "version": "aad668"
+      "version": "1326e5"
     },
     {
       "name": "webcomponent.field-media",
       "type": "style",
       "uri": "system/fields/joomla-field-media.min.css",
-      "version": "29a289"
+      "version": "dcc09c"
     },
     {
       "name": "webcomponent.media-select",
@@ -529,7 +525,7 @@
       "dependencies": [
         "webcomponent.field-media-legacy"
       ],
-      "version": "03e20d"
+      "version": "0135a7"
     },
     {
       "name": "webcomponent.field-module-order",
@@ -577,7 +573,7 @@
       "name": "webcomponent.field-simple-color",
       "type": "style",
       "uri": "system/fields/joomla-field-simple-color.min.css",
-      "version": "08bfd7"
+      "version": "63fb05"
     },
     {
       "name": "webcomponent.field-simple-color",
@@ -589,7 +585,7 @@
       "dependencies": [
         "webcomponent.field-simple-color-legacy"
       ],
-      "version": "48efe4"
+      "version": "b17f36"
     },
     {
       "name": "webcomponent.field-subform",
@@ -601,7 +597,7 @@
       "dependencies": [
         "webcomponent.field-subform-legacy"
       ],
-      "version": "4fead1"
+      "version": "a7e37a"
     },
     {
       "name": "webcomponent.field-user",
@@ -659,10 +655,9 @@
       "uri": "system/joomla-dialog.min.js",
       "importmap": true,
       "dependencies": [
-        "wcpolyfill",
         "core"
       ],
-      "version": "608bd1"
+      "version": "28819e"
     },
     {
       "name": "joomla.dialog-autocreate",
@@ -721,6 +716,12 @@
         "type": "module"
       },
       "version": "c1bf6e"
+    },
+    {
+      "name": "switcher",
+      "type": "style",
+      "uri": "system/fields/switcher.min.css",
+      "version": "98f81d"
     }
   ]
 }

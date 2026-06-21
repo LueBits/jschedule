@@ -136,7 +136,10 @@ document.getElementById('target-association').addEventListener('load', ({
   // We need to check if we are not loading a blank iframe.
   if (target.getAttribute('src') !== '') {
     document.getElementById('toolbar-target').classList.remove('hidden');
-    document.getElementById('toolbar-copy').classList.remove('hidden');
+    const toolbarCopy = document.getElementById('toolbar-copy');
+    if (toolbarCopy) {
+      toolbarCopy.classList.remove('hidden');
+    }
     document.getElementById('select-change').classList.remove('hidden');
     const targetLanguage = target.getAttribute('data-language');
     const targetId = target.getAttribute('data-id');
@@ -243,7 +246,6 @@ document.getElementById('target-association').addEventListener('load', ({
         const langAssociation = parse[0].replace(/-/, '_');
         const formAssociationId = content.querySelector(`#jform_associations_${langAssociation}_id`);
         if (formAssociationId) {
-          // eslint-disable-next-line prefer-destructuring
           content.querySelector(`#jform_associations_${langAssociation}_id`).value = parse[1];
         }
 
@@ -251,7 +253,6 @@ document.getElementById('target-association').addEventListener('load', ({
         chosenField = content.querySelector(`#jform_associations_${langAssociation}`);
         if (chosenField) {
           chosenField.appendChild(createOption(parse[1], ''));
-          // eslint-disable-next-line prefer-destructuring
           chosenField.value = parse[1];
         }
       }

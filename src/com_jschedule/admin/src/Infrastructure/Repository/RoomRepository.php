@@ -19,7 +19,7 @@ final class RoomRepository extends AbstractMasterDataRepository implements RoomR
     {
         $db = $this->db;
 
-        $subLessons = $db->getQuery(true)
+        $subLessons = $db->createQuery()
             ->select('COUNT(*)')
             ->from($db->quoteName('#__jschedule_lessons', 'l'))
             ->where($db->quoteName('l.room_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR')

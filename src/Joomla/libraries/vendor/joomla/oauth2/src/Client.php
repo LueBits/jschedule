@@ -13,6 +13,7 @@ use Joomla\Application\WebApplicationInterface;
 use Joomla\Http\Exception\UnexpectedResponseException;
 use Joomla\Http\Http;
 use Joomla\Http\HttpFactory;
+use Joomla\Http\Response;
 use Joomla\Input\Input;
 use Joomla\Uri\Uri;
 
@@ -58,14 +59,14 @@ class Client
     /**
      * Constructor.
      *
-     * @param   array|\ArrayAccess       $options      OAuth2 Client options object
-     * @param   Http                     $http         The HTTP client object
-     * @param   Input                    $input        The input object
-     * @param   WebApplicationInterface  $application  The application object
+     * @param   array|\ArrayAccess        $options      OAuth2 Client options object
+     * @param   ?Http                     $http         The HTTP client object
+     * @param   ?Input                    $input        The input object
+     * @param   ?WebApplicationInterface  $application  The application object
      *
      * @since   1.0
      */
-    public function __construct($options = [], Http $http = null, Input $input = null, WebApplicationInterface $application = null)
+    public function __construct($options = [], ?Http $http = null, ?Input $input = null, ?WebApplicationInterface $application = null)
     {
         if (!\is_array($options) && !($options instanceof \ArrayAccess)) {
             throw new \InvalidArgumentException(
@@ -80,6 +81,24 @@ class Client
     }
 
     /**
+     * Tests if given response contains JSON header
+     *
+     * @param Response  $response The response object
+     *
+     * @return  boolean
+     *
+     */
+    protected function isJsonResponse(Response $response)
+    {
+        foreach ($response->getHeader('Content-Type') as $type) {
+            if (str_starts_with($type, 'application/json')) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Get the access token or redirect to the authentication URL.
      *
      * @return  array|boolean  The access token or false on failure
@@ -90,31 +109,34 @@ class Client
      */
     public function authenticate()
     {
-        if ($data['code'] = $this->input->get('code', false, 'raw')) {
+        $dataCode = $this->input->get('code', false, 'raw');
+
+        if ($dataCode) {
             $data = [
                 'grant_type'    => 'authorization_code',
                 'redirect_uri'  => $this->getOption('redirecturi'),
                 'client_id'     => $this->getOption('clientid'),
                 'client_secret' => $this->getOption('clientsecret'),
+                'code'          => $dataCode,
             ];
 
             $response = $this->http->post($this->getOption('tokenurl'), $data);
 
-            if (!($response->code >= 200 && $response->code < 400)) {
+            if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 400) {
                 throw new UnexpectedResponseException(
                     $response,
                     sprintf(
                         'Error code %s received requesting access token: %s.',
-                        $response->code,
-                        $response->body
+                        $response->getStatusCode(),
+                        (string) $response->getBody()
                     )
                 );
             }
 
-            if (strpos($response->headers['Content-Type'], 'application/json') !== false) {
-                $token = array_merge(json_decode($response->body, true), ['created' => time()]);
+            if ($this->isJsonResponse($response)) {
+                $token = array_merge(json_decode((string) $response->getBody(), true), ['created' => time()]);
             } else {
-                parse_str($response->body, $token);
+                parse_str((string) $response->getBody(), $token);
                 $token = array_merge($token, ['created' => time()]);
             }
 
@@ -176,16 +198,22 @@ class Client
         $url->setVar('response_type', 'code');
         $url->setVar('client_id', urlencode($this->getOption('clientid')));
 
-        if ($redirect = $this->getOption('redirecturi')) {
+        $redirect = $this->getOption('redirecturi');
+
+        if ($redirect) {
             $url->setVar('redirect_uri', urlencode($redirect));
         }
 
-        if ($scope = $this->getOption('scope')) {
+        $scope = $this->getOption('scope');
+
+        if ($scope) {
             $scope = \is_array($scope) ? implode(' ', $scope) : $scope;
             $url->setVar('scope', urlencode($scope));
         }
 
-        if ($state = $this->getOption('state')) {
+        $state = $this->getOption('state');
+
+        if ($state) {
             $url->setVar('state', urlencode($state));
         }
 
@@ -253,13 +281,13 @@ class Client
                 throw new \InvalidArgumentException('Unknown HTTP request method: ' . $method . '.');
         }
 
-        if ($response->code < 200 || $response->code >= 400) {
+        if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 400) {
             throw new UnexpectedResponseException(
                 $response,
                 sprintf(
                     'Error code %s received requesting data: %s.',
-                    $response->code,
-                    $response->body
+                    $response->getStatusCode(),
+                    $response->getBody()
                 )
             );
         }
@@ -320,9 +348,9 @@ class Client
      *
      * @since   1.0
      */
-    public function setToken($value)
+    public function setToken(array $value)
     {
-        if (\is_array($value) && !array_key_exists('expires_in', $value) && array_key_exists('expires', $value)) {
+        if (!array_key_exists('expires_in', $value) && array_key_exists('expires', $value)) {
             $value['expires_in'] = $value['expires'];
             unset($value['expires']);
         }
@@ -368,21 +396,22 @@ class Client
 
         $response = $this->http->post($this->getOption('tokenurl'), $data);
 
-        if (!($response->code >= 200 || $response->code < 400)) {
+        if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 400) {
             throw new UnexpectedResponseException(
                 $response,
                 sprintf(
                     'Error code %s received refreshing token: %s.',
-                    $response->code,
-                    $response->body
+                    $response->getStatusCode(),
+                    (string) $response->getBody()
                 )
             );
         }
 
-        if (strpos($response->headers['Content-Type'], 'application/json') !== false) {
-            $token = array_merge(json_decode($response->body, true), ['created' => time()]);
+
+        if ($this->isJsonResponse($response)) {
+            $token = array_merge(json_decode((string) $response->getBody(), true), ['created' => time()]);
         } else {
-            parse_str($response->body, $token);
+            parse_str((string) $response->getBody(), $token);
             $token = array_merge($token, ['created' => time()]);
         }
 

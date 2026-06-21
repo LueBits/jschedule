@@ -50,7 +50,7 @@ abstract class AbstractStageImporter
 
     public function clearStage(string $importHash): void
     {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->delete($this->db->quoteName($this->getTableName()))
             ->where($this->db->quoteName('import_hash') . ' = ' . $this->db->quote($importHash));
         $this->db->setQuery($query)->execute();
@@ -58,7 +58,7 @@ abstract class AbstractStageImporter
 
     private function insertChunk(array $chunk, string $importHash, string $creator): void
     {
-        $insertQuery = $this->db->getQuery(true)
+        $insertQuery = $this->db->createQuery()
             ->insert($this->db->quoteName($this->getTableName()));
         $columnsSet  = false;
 

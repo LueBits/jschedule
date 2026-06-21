@@ -39,7 +39,7 @@ final class ImportsModel extends ListModel
     {
         $db = $this->getDatabase();
 
-        $query = $db->getQuery(true);
+        $query = $db->createQuery();
 
         $query
             ->select([

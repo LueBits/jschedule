@@ -39,7 +39,7 @@ final readonly class DayOverviewService
      */
     private function fetchDailyHints(string $date): array
     {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->select([
                 'id',
                 'date',
@@ -69,7 +69,7 @@ final readonly class DayOverviewService
      */
     private function fetchLessons(string $date): array
     {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->select([
                 'l.id',
                 'l.date',
@@ -151,7 +151,7 @@ final readonly class DayOverviewService
      */
     private function fetchSupervisions(string $date): array
     {
-        $query = $this->db->getQuery(true)
+        $query = $this->db->createQuery()
             ->select([
                 's.id',
                 's.date',
@@ -202,18 +202,18 @@ final readonly class DayOverviewService
         $db = $this->db;
 
         // 1. Die Subqueries vorbereiten – mit dem Platzhalter :targetDate
-        $querySupervision = $db->getQuery(true)
+        $querySupervision = $db->createQuery()
             ->select('MAX(djs.updated_at)')
             ->from($db->quoteName('#__jschedule_supervisions', 'djs'))
             ->where($db->quoteName('djs.date') . ' = :targetDate'); // <-- Named Placeholder
 
-        $queryLesson = $db->getQuery(true)
+        $queryLesson = $db->createQuery()
             ->select('MAX(dl.updated_at)')
             ->from($db->quoteName('#__jschedule_lessons', 'dl'))
             ->where($db->quoteName('dl.date') . ' = :targetDate'); // <-- Gleicher Platzhalter
 
         // 2. Die Hauptabfrage zusammenbauen
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->select('(' . $querySupervision . ') AS supervision_update')
             ->select('(' . $queryLesson . ') AS lesson_update');
 

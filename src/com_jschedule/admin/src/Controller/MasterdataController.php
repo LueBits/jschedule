@@ -6,6 +6,7 @@ namespace Lenne\Component\JSchedule\Administrator\Controller;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Language\Text;
 use Joomla\DI\ContainerAwareInterface;
 use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
@@ -112,13 +113,13 @@ final class MasterdataController extends BaseController implements ContainerAwar
         $url = 'index.php?option=com_jschedule&view=masterdata&src=' . $source;
 
         if (empty($id)) {
-            $this->app->enqueueMessage(Text::_('COM_JSCHEDULE_MASTERDATA_NO_ID'), 'warning');
+            $this->app->enqueueMessage(Text::_('COM_JSCHEDULE_MASTERDATA_NO_ID'), CMSApplicationInterface::MSG_WARNING);
             $this->setRedirect($url);
             return false;
         }
 
         if (empty($source) || !in_array($source, ['teachers', 'subjects', 'rooms', 'classes', 'corridors'], strict: true)) {
-            $this->app->enqueueMessage(Text::_('COM_JSCHEDULE_MASTERDATA_CORRUPTED_DATA'), 'error');
+            $this->app->enqueueMessage(Text::_('COM_JSCHEDULE_MASTERDATA_CORRUPTED_DATA'), CMSApplicationInterface::MSG_ERROR);
             $this->setRedirect($url);
             return false;
         }

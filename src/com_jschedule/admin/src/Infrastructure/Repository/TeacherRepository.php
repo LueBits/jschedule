@@ -19,13 +19,13 @@ final class TeacherRepository extends AbstractMasterDataRepository implements Te
     {
         $db = $this->db;
 
-        $subLessons = $db->getQuery(true)
+        $subLessons = $db->createQuery()
             ->select('COUNT(*)')
             ->from($db->quoteName('#__jschedule_lessons', 'l'))
             ->where($db->quoteName('l.teacher_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR')
             ->where($db->quoteName('l.sub_teacher_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR');
 
-        $subSupervisions = $db->getQuery(true)
+        $subSupervisions = $db->createQuery()
             ->select('COUNT(*)')
             ->from($db->quoteName('#__jschedule_supervisions', 's'))
             ->where($db->quoteName('s.teacher_id') . ' = ' . $db->quoteName($joinAlias . '.id'), 'OR')
@@ -48,7 +48,7 @@ final class TeacherRepository extends AbstractMasterDataRepository implements Te
     {
         $db = $this->db;
 
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->select([
                 't.id',
                 't.short_name',
@@ -76,7 +76,7 @@ final class TeacherRepository extends AbstractMasterDataRepository implements Te
         $db = $this->db;
         $tableName = $this->getTableName();
 
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->update($db->quoteName($tableName))
             ->set($db->quoteName('first_name') . ' = :first')
             ->set($db->quoteName('last_name') . ' = :last')
