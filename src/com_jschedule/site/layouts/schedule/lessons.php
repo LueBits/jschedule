@@ -72,11 +72,20 @@ $updated_at = $displayData['updated_at'];
     <?php endif; ?>
 
     <?php if (!empty($updated_at)) : ?>
-        <div class="com-jschedule__updated_at">
-            <span class="text-muted">
-                <?= Text::_('COM_JSCHEDULE_UPDATED_AT') ?>
-                <?= HTMLHelper::_('date', $updated_at, Text::_('DATE_FORMAT_LC6')) ?>
-            </span>
-        </div>
-    <?php endif; ?>
+    <?php
+    $dateUtc = new DateTime($updated_at, new DateTimeZone('UTC'));
+
+    $config   = \JFactory::getConfig();                                                                 // Jooml's configured Timezone
+    $timezone = $config->get('offset', 'UTC');
+    $dateUtc->setTimezone(new DateTimeZone($timezone));
+
+    $formatted = HTMLHelper::_('date', $dateUtc->format('Y-m-d H:i:s'), Text::_('DATE_FORMAT_LC6'));      // Formatting of timezone
+    ?>
+    <div class="com-jschedule__updated_at">
+        <span class="text-muted">
+            <?= Text::_('COM_JSCHEDULE_UPDATED_AT') ?>
+            <?= $formatted ?>
+        </span>
+    </div>
+<?php endif; ?>
 </div>
