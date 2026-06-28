@@ -73,14 +73,27 @@ if ($supervisions === []) {
 
         <?php endforeach; ?>
 
-        <?php if (!empty($updated_at)) : ?>
-            <div class="com-jschedule__updated_at">
-                <span class="text-muted">
-                    <?= Text::_('COM_JSCHEDULE_UPDATED_AT') ?>
-                    <?= HTMLHelper::_('date', $updated_at, Text::_('DATE_FORMAT_LC6')) ?>
-                </span>
-            </div>
-        <?php endif; ?>
+
+    <?php if (!empty($updated_at)) : ?>
+    <?php
+    
+    $dateUtc = new DateTime($updated_at, new DateTimeZone('UTC'));
+
+    // Jooml's configured Timezone
+    $config   = \JFactory::getConfig();
+    $timezone = $config->get('offset', 'UTC');
+    $dateUtc->setTimezone(new DateTimeZone($timezone));
+
+    // Formatting of timezone
+    $formatted = HTMLHelper::_('date', $dateUtc->format('Y-m-d H:i:s'), Text::_('DATE_FORMAT_LC6'));
+    ?>
+    <div class="com-jschedule__updated_at">
+        <span class="text-muted">
+            <?= Text::_('COM_JSCHEDULE_UPDATED_AT') ?>
+            <?= $formatted ?>
+        </span>
+    </div>
+<?php endif; ?>
 
     </div>
 

@@ -65,7 +65,7 @@ final class LessonTable extends Table
     {
         $user = Factory::getApplication()->getIdentity();
         $this->updated_by = (string) $user->username;
-
+        $this->updated_at = Factory::getDate()->toSql();
         return parent::store($updateNulls);
     }
 

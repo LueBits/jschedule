@@ -103,7 +103,7 @@ $wa->useScript('keepalive')
                                         <?= $this->escape($item->updated_by); ?>
                                     </div>
                                     <div class="small text-muted">
-                                        <?= $this->escape($item->updated_at); ?>
+                                        <?= HTMLHelper::_('date', $item->updated_at, Text::_('DATE_FORMAT_LC6')) ?>
                                     </div>
                                 </div>
                             </td>

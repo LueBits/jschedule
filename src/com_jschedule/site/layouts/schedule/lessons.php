@@ -72,11 +72,14 @@ $updated_at = $displayData['updated_at'];
     <?php endif; ?>
 
     <?php if (!empty($updated_at)) : ?>
+
         <div class="com-jschedule__updated_at">
             <span class="text-muted">
                 <?= Text::_('COM_JSCHEDULE_UPDATED_AT') ?>
                 <?= HTMLHelper::_('date', $updated_at, Text::_('DATE_FORMAT_LC6')) ?>
             </span>
         </div>
+        
     <?php endif; ?>
+
 </div>
