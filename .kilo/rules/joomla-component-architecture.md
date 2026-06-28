@@ -84,15 +84,14 @@ and reusing that name for business code creates confusion.
 - Are the unit of unit testing.
 
 ### Application/Repository (only when needed)
-- Introduce **only** when a fachlich (domain) concept — e.g. "find an Item",
+- Introduce **only** when a business (domain) concept — e.g. "find an Item",
   "save an Item" — is shared across multiple `Application/Service` classes
   **and** needs to be mocked in isolation for tests.
 - Do not create one Repository per Table by default. A `Service` that needs
   data may depend on `Joomla\Database\DatabaseInterface` directly if no
   other `Service` shares that persistence logic.
 - Use Joomla's Query Builder (`getQuery(true)`, `quoteName()`, `bind()`)
-  inside the Repository implementation — this is what gives MySQL/PostgreSQL
-  portability, not the interface itself.
+  inside the Repository implementation, not the interface itself.
 
 ```php
 // Acceptable: a Service depending on a Joomla interface directly,
