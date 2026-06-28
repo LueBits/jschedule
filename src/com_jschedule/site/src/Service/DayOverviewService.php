@@ -39,13 +39,14 @@ final readonly class DayOverviewService
      */
     private function fetchDailyHints(string $date): array
     {
-        $query = $this->db->createQuery()
+        $db = $this->db;
+        $query = $db->createQuery()
             ->select([
                 'id',
                 'date',
                 'content',
             ])
-            ->from('#__jschedule_daily_hints')
+            ->from($db->quoteName('#__jschedule_daily_hints'))
             ->where('date = :date')
             ->where('published = 1')
             ->bind(':date', $date);
@@ -69,7 +70,8 @@ final readonly class DayOverviewService
      */
     private function fetchLessons(string $date): array
     {
-        $query = $this->db->createQuery()
+        $db = $this->db;
+        $query = $db->createQuery()
             ->select([
                 'l.id',
                 'l.date',
@@ -92,18 +94,18 @@ final readonly class DayOverviewService
                 'l.hint',
                 'l.record_status',
             ])
-            ->from('#__jschedule_lessons AS l')
+            ->from($db->quoteName('#__jschedule_lessons', 'l'))
 
-            ->leftJoin('#__jschedule_classes AS c ON c.id = l.class_id')
+            ->leftJoin($db->quoteName('#__jschedule_classes', 'c') . ' ON c.id = l.class_id')
 
-            ->leftJoin('#__jschedule_subjects AS s ON s.id = l.subject_id')
-            ->leftJoin('#__jschedule_subjects AS ss ON ss.id = l.sub_subject_id')
+            ->leftJoin($db->quoteName('#__jschedule_subjects', 's') . ' ON s.id = l.subject_id')
+            ->leftJoin($db->quoteName('#__jschedule_subjects', 'ss') . ' ON ss.id = l.sub_subject_id')
 
-            ->leftJoin('#__jschedule_teachers AS t ON t.id = l.teacher_id')
-            ->leftJoin('#__jschedule_teachers AS st ON st.id = l.sub_teacher_id')
+            ->leftJoin($db->quoteName('#__jschedule_teachers', 't') . ' ON t.id = l.teacher_id')
+            ->leftJoin($db->quoteName('#__jschedule_teachers', 'st') . ' ON st.id = l.sub_teacher_id')
 
-            ->leftJoin('#__jschedule_rooms AS r ON r.id = l.room_id')
-            ->leftJoin('#__jschedule_rooms AS sr ON sr.id = l.sub_room_id')
+            ->leftJoin($db->quoteName('#__jschedule_rooms', 'r') . ' ON r.id = l.room_id')
+            ->leftJoin($db->quoteName('#__jschedule_rooms', 'sr') . ' ON sr.id = l.sub_room_id')
 
             ->where('l.date = :date')
             ->where('l.published = 1')
@@ -151,7 +153,8 @@ final readonly class DayOverviewService
      */
     private function fetchSupervisions(string $date): array
     {
-        $query = $this->db->createQuery()
+        $db = $this->db;
+        $query = $db->createQuery()
             ->select([
                 's.id',
                 's.date',
@@ -162,12 +165,12 @@ final readonly class DayOverviewService
 
                 'c.long_name AS corridor_name',
             ])
-            ->from('#__jschedule_supervisions AS s')
+            ->from($db->quoteName('#__jschedule_supervisions', 's'))
 
-            ->leftJoin('#__jschedule_teachers AS t ON t.id = s.teacher_id')
-            ->leftJoin('#__jschedule_teachers AS st ON st.id = s.sub_teacher_id')
+            ->leftJoin($db->quoteName('#__jschedule_teachers', 't') . ' ON t.id = s.teacher_id')
+            ->leftJoin($db->quoteName('#__jschedule_teachers', 'st') . ' ON st.id = s.sub_teacher_id')
 
-            ->leftJoin('#__jschedule_corridors AS c ON c.id = s.corridor_id')
+            ->leftJoin($db->quoteName('#__jschedule_corridors', 'c') . ' ON c.id = s.corridor_id')
 
             ->where('s.date = :date')
             ->where('s.published = 1')
