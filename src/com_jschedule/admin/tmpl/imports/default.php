@@ -67,7 +67,7 @@ use Joomla\CMS\Layout\LayoutHelper;
                                     <tr>
 
                                         <td>
-                                            <?= $this->escape($item->started_at); ?>
+                                            <?= HTMLHelper::_('date', $item->started_at, Text::_('DATE_FORMAT_LC6')) ?>
                                         </td>
 
                                         <td>
