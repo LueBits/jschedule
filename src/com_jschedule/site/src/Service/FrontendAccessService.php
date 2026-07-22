@@ -20,8 +20,7 @@ final class FrontendAccessService
         }
 
         if (
-            ($auth['password_hash'] ?? '') !==
-            $this->getPasswordFingerprint()
+            ($auth['password_hash'] ?? '') !== $this->getPasswordFingerprint()
         ) {
             $this->logout();
 
@@ -31,8 +30,7 @@ final class FrontendAccessService
         $maxAge = $this->getMaxAgeSeconds();
 
         if (
-            time() - (int) ($auth['authenticated_at'] ?? 0)
-            > $maxAge
+            time() - (int) ($auth['authenticated_at'] ?? 0) > $maxAge
         ) {
             $this->logout();
 

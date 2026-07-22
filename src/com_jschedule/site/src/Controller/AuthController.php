@@ -14,28 +14,35 @@ use Lenne\Component\JSchedule\Site\Service\FrontendAccessService;
 final class AuthController extends BaseController implements ContainerAwareInterface
 {
     use ContainerAwareTrait;
-    
+
     public function login(): void
     {
         $this->checkToken();
         $app = Factory::getApplication();
-
-        $password = (string) $app->input->getString('password');
-
+        
         /** @var FrontendAccessService $access */
         $access = $this->getContainer()->get(FrontendAccessService::class);
+        
+        $password = (string) $app->getInput()->getString('password');
+        $itemId = $app->getInput()->getInt('Itemid');
 
         if ($access->authenticate($password)) {
-            $this->setRedirect(
-                Route::_('index.php?option=com_jschedule&view=day', false)
-            );
+            $url = 'index.php?option=com_jschedule&view=day';
+            if ($itemId) {
+                $url .= '&Itemid=' . $itemId;
+            }
+
+            $this->setRedirect(Route::_($url, false));
 
             return;
         }
 
-        $this->setRedirect(
-            Route::_('index.php?option=com_jschedule&view=auth&error=1', false)
-        );
+        $url = 'index.php?option=com_jschedule&view=auth&error=1';
+        if ($itemId) {
+            $url .= '&Itemid=' . $itemId;
+        }
+
+        $this->setRedirect(Route::_($url, false));
     }
 
     public function logout(): void
@@ -45,8 +52,14 @@ final class AuthController extends BaseController implements ContainerAwareInter
 
         $access->logout();
 
-        $this->setRedirect(
-            Route::_('index.php?option=com_jschedule&view=auth', false)
-        );
+        $app = Factory::getApplication();
+        $itemId = $app->getInput()->getInt('Itemid');
+
+        $url = 'index.php?option=com_jschedule&view=auth';
+        if ($itemId) {
+            $url .= '&Itemid=' . $itemId;
+        }
+
+        $this->setRedirect(Route::_($url, false));
     }
 }

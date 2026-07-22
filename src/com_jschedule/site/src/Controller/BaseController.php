@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lenne\Component\JSchedule\Site\Controller;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\DI\ContainerAwareTrait;
 use Lenne\Component\JSchedule\Site\Service\FrontendAccessService;
@@ -20,10 +21,15 @@ abstract class BaseController extends \Joomla\CMS\MVC\Controller\BaseController
             return;
         }
 
-        $this->setRedirect(
-            Route::_('index.php?option=com_jschedule&view=auth', false)
-        );
+        $app = Factory::getApplication();
+        $itemId = $app->getInput()->getInt('Itemid');
 
+        $url = 'index.php?option=com_jschedule&view=auth';
+        if ($itemId) {
+            $url .= '&Itemid=' . $itemId;
+        }
+
+        $this->setRedirect(Route::_($url, false));
         $this->redirect();
     }
 }
