@@ -38,11 +38,11 @@ final class HtmlView extends BaseHtmlView
             $this->pageHeading = $menuTitle;
             $this->pageClass   = $params->get('pageclass_sfx', '');
 
-            $customPageTitle   =  $params->get('page_title', '');
+            $customPageTitle = $params->get('page_title', '');
             if ($customPageTitle !== '') {
-                $this->pageTitle   = $customPageTitle;
+                $this->pageTitle = $customPageTitle;
             }
-            $customPageHeading =  $params->get('page_heading', '');
+            $customPageHeading = $params->get('page_heading', '');
             if ($customPageHeading !== '') {
                 $this->pageHeading = $customPageHeading;
             }
