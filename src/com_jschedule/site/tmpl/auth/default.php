@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
@@ -35,13 +36,14 @@ use Joomla\CMS\Session\Session;
 
                 <div class="mb-3">
 
-                    <label class="form-label">
+                    <label class="form-label" for="jschedule-password">
                         <?= Text::_('COM_JSCHEDULE_LOGIN_PASSWORD'); ?>
                     </label>
 
                     <input
                         type="password"
                         name="password"
+                        id="jschedule-password"
                         class="form-control"
                         required
                         autocomplete="current-password">
@@ -53,6 +55,11 @@ use Joomla\CMS\Session\Session;
                     class="btn btn-primary">
                     <?= Text::_('COM_JSCHEDULE_LOGIN_SUBMIT'); ?>
                 </button>
+
+                <input
+                    type="hidden"
+                    name="Itemid"
+                    value="<?= $this->itemid; ?>">
 
                 <input
                     type="hidden"

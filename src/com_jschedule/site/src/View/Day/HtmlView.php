@@ -30,12 +30,22 @@ final class HtmlView extends BaseHtmlView
         $item   = $menu->getActive();
 
         if ($item) {
+            $menuTitle = $item ? $item->title : '';
             $params = $item->getParams();
 
-            $this->pageTitle   = $params->get('page_title',      '');
+            $this->pageTitle   = $menuTitle;
             $this->showHeading = (int) $params->get('show_page_heading', 1);
-            $this->pageHeading = $params->get('page_heading',    '');
-            $this->pageClass   = $params->get('pageclass_sfx',   '');
+            $this->pageHeading = $menuTitle;
+            $this->pageClass   = $params->get('pageclass_sfx', '');
+
+            $customPageTitle   =  $params->get('page_title', '');
+            if ($customPageTitle !== '') {
+                $this->pageTitle   = $customPageTitle;
+            }
+            $customPageHeading =  $params->get('page_heading', '');
+            if ($customPageHeading !== '') {
+                $this->pageHeading = $customPageHeading;
+            }
         }
 
         // Browsertitel setzen

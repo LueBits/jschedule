@@ -12,12 +12,14 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 final class HtmlView extends BaseHtmlView
 {
     public bool $hasError = false;
+    public int $itemid = 0;
 
     public function display($tpl = null): void
     {
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
 
         $this->hasError = (bool) $input->getInt('error', 0);
+        $this->itemid = (int) $input->getInt('Itemid', 0);
 
         parent::display($tpl);
     }
