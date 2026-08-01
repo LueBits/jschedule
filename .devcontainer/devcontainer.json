@@ -1,0 +1,68 @@
+{
+    "name": "Joomla Component Development",
+
+    "dockerComposeFile": [
+        "../docker-compose.yml"
+    ],
+
+    "service": "dev",
+
+    "workspaceFolder": "/workspace",
+
+    "shutdownAction": "stopCompose",
+
+    "features": {
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        "ghcr.io/devcontainers/features/node:2.1.0": {
+            "version": "22"
+        },
+        "ghcr.io/devcontainers/features/php:1": {
+            "version": "8.4",
+            "extensions": "mysqli,pdo_mysql,zip,gd,intl,mbstring,xml"
+        }
+    },
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "bmewburn.vscode-intelephense-client",
+                "xdebug.php-debug",
+                "editorconfig.editorconfig",
+                "junstyle.php-cs-fixer",
+                "eamodio.gitlens"
+            ],
+
+            "settings": {
+                "php.validate.executablePath": "/usr/local/bin/php",
+
+                "intelephense.environment.includePaths": [
+                    "/var/www/html/libraries",
+                    "/var/www/html/administrator",
+                    "/var/www/html/api"
+                ]
+            }
+        }
+    },
+
+    "mounts": [
+        {
+            "source": "${localWorkspaceFolder}",
+            "target": "/workspace",
+            "type": "bind"
+        },
+
+        {
+            "source": "joomla_source",
+            "target": "/var/www/html",
+            "type": "volume"
+        }
+    ],
+
+    "forwardPorts": [
+        8080,
+        8081
+    ],
+
+    "postCreateCommand": "composer install"
+}

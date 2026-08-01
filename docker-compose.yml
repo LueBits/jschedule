@@ -1,0 +1,55 @@
+services:
+  dev:
+    build:
+      context: .devcontainer
+
+    volumes:
+      - .:/workspace
+
+      - joomla_source:/var/www/html
+
+    command:
+      sleep infinity
+
+    depends_on:
+      - joomla
+
+  db:
+    image: mariadb:10.6
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: joomla_db
+      MYSQL_USER: joomla
+      MYSQL_PASSWORD: joomla
+    volumes:
+      - db_data:/var/lib/mysql
+
+
+  joomla:
+    image: joomla:5-apache
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    environment:
+      JOOMLA_DB_HOST: db
+      JOOMLA_DB_USER: joomla
+      JOOMLA_DB_PASSWORD: joomla
+      JOOMLA_DB_NAME: joomla_db
+
+    volumes:
+      - joomla_source:/var/www/html
+      - ./src/com_jschedule/site:/var/www/html/components/com_jschedule
+      - ./src/com_jschedule/admin:/var/www/html/administrator/components/com_jschedule
+      - ./src/com_jschedule/media:/var/www/html/media/com_jschedule
+
+  phpmyadmin:
+    image: phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+
+volumes:
+  db_data:
+  joomla_source:

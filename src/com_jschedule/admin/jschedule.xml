@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>COM_JSCHEDULE</name>
+    <creationDate>March 2024</creationDate>
+    <author>Mathias Lühr</author>
+    <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
+    <copyright>Lenne Schule</copyright>
+    <license>GPL v3</license>
+    <version>2.1.0-106-nach-passwortabfrage-wird-homa-als-aktiver-mp-angezeigt.1</version>
+    <description>
+        UNTIS schedule component.
+    </description>
+
+    <namespace path="src">Lenne\Component\JSchedule</namespace>
+
+    <files folder="site">
+        <folder>layouts</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <languages>
+        <language tag="de-DE">site/language/de-DE/de-DE.com_jschedule.ini</language>
+        <language tag="en-GB">site/language/en-GB/en-GB.com_jschedule.ini</language>
+    </languages>
+
+    <!-- scriptfile>script.php</scriptfile-->
+    <media destination="com_jschedule" folder="media">
+        <file>joomla.asset.json</file>
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+
+    <administration>
+        <menu img="class:schedule">JSchedule</menu>
+        <submenu>
+            <!--
+				Note that all & must be escaped to &amp; for the file to be valid
+				XML and be parsed by the installer
+			-->
+            <menu link="option=com_jschedule&amp;view=lessons"
+                view="lessons"
+                img="class:schedule"
+                alt="JSchedule/Lessons">
+                COM_JSCHEDULE_LESSONS_MENU
+            </menu>
+
+            <menu link="option=com_jschedule&amp;view=supervisions"
+                view="supervisions"
+                img="class:schedule"
+                alt="JSchedule/Supervisions">
+                COM_JSCHEDULE_SUPERVISIONS_MENU
+            </menu>
+
+            <menu link="option=com_jschedule&amp;view=dailyhints"
+                view="dailyhints"
+                img="class:schedule"
+                alt="JSchedule/Daily Hints">
+                COM_JSCHEDULE_DAILYHINTS_MENU
+            </menu>
+
+            <menu link="option=com_jschedule&amp;view=masterdata&amp;layout=teachers"
+                view="cleanup"
+                img="class:database"
+                alt="JSchedule/Cleanup">
+                COM_JSCHEDULE_MASTERDATA_MENU
+            </menu>
+
+            <menu link="option=com_jschedule&amp;view=imports"
+                view="imports"
+                img="class:schedule"
+                alt="JSchedule/Imports">
+                COM_JSCHEDULE_IMPORTS_MENU
+            </menu>
+
+            <menu link="option=com_jschedule&amp;view=cleanup"
+                view="cleanup"
+                img="class:trash"
+                alt="JSchedule/Cleanup">
+                COM_JSCHEDULE_CLEANUP_MENU
+            </menu>
+        </submenu>
+
+        <files folder="admin">
+            <file>access.xml</file>
+            <file>config.xml</file>
+            <folder>forms</folder>
+            <folder>language</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages>
+            <language tag="de-DE">admin/language/de-DE/de-DE.com_jschedule.ini</language>
+            <language tag="de-DE">admin/language/de-DE/de-DE.com_jschedule.sys.ini</language>
+            <language tag="en-GB">admin/language/en-GB/en-GB.com_jschedule.ini</language>
+            <language tag="en-GB">admin/language/en-GB/en-GB.com_jschedule.sys.ini</language>
+        </languages>
+    </administration>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+</extension>
