@@ -32,11 +32,10 @@ final readonly class SingleLessonPresentationStrategy implements LessonPresentat
         return $presented;
     }
 
-    private function mapLesson(
-        CoupledLesson $lesson
-    ): PresentedLesson {
+    private function mapLesson(CoupledLesson $lesson): PresentedLesson
+    {
         return new PresentedLesson(
-            id: $lesson->lessonNumber,
+            id: spl_object_id($lesson),
 
             isImportant: $lesson->important,
 
