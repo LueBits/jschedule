@@ -137,7 +137,7 @@ final class ConfiguredGroupsPresentationStrategy implements LessonPresentationSt
         $important = !empty(array_filter($lessons, fn($l) => $l->important));
 
         return new PresentedLesson(
-            id: $baseLesson->lessonNumber,
+            id: spl_object_id($baseLesson),
 
             isImportant: $important,
 

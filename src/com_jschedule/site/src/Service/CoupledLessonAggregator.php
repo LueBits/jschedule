@@ -26,8 +26,10 @@ final readonly class CoupledLessonAggregator
         $grouped = [];
 
         foreach ($lessons as $lesson) {
-
-            $key = $this->buildGroupingKey($lesson);
+            // for manualy created lessons the lessonNumber is null
+            $key = $lesson->lessonNumber === null
+                ? 'manual:' . spl_object_id($lesson)
+                : $this->buildGroupingKey($lesson);
 
             $grouped[$key][] = $lesson;
         }
@@ -36,9 +38,7 @@ final readonly class CoupledLessonAggregator
 
         foreach ($grouped as $groupLessons) {
 
-            $result[] = $this->createCoupledLesson(
-                $groupLessons
-            );
+            $result[] = $this->createCoupledLesson($groupLessons);
         }
 
         usort(
@@ -52,9 +52,8 @@ final readonly class CoupledLessonAggregator
         return $result;
     }
 
-    private function buildGroupingKey(
-        RawLesson $lesson
-    ): string {
+    private function buildGroupingKey(RawLesson $lesson): string
+    {
         return implode(':', [
 
             $lesson->date,
@@ -83,9 +82,8 @@ final readonly class CoupledLessonAggregator
     /**
      * @param RawLesson[] $lessons
      */
-    private function createCoupledLesson(
-        array $lessons
-    ): CoupledLesson {
+    private function createCoupledLesson(array $lessons): CoupledLesson
+    {
         $baseLesson = $lessons[0];
 
         $classes = array_map(

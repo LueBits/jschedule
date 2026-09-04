@@ -16,7 +16,7 @@ final readonly class CoupledLesson
 
         public int $period,
 
-        public int $lessonNumber,
+        public ?int $lessonNumber,
 
         public int $coupling,
 

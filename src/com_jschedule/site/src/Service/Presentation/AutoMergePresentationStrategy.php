@@ -114,7 +114,7 @@ final class AutoMergePresentationStrategy implements LessonPresentationStrategyI
         );
 
         return new PresentedLesson(
-            id: $base->lessonNumber,
+            id: spl_object_id($base),
             isImportant: $important,
             date: $base->date,
             periodLabel: $this->periodLabelFormatter->format($periods),
