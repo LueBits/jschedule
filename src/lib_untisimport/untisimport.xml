@@ -3,7 +3,7 @@
     <name>lib_untisimport</name>
     <author>Mathias Lühr</author>
     <creationDate>2026-05</creationDate>
-    <license>MIT</license>
+    <license>GNU General Public License version 2 or later</license>
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
     <version>2.1.0-106-nach-passwortabfrage-wird-homa-als-aktiver-mp-angezeigt.1</version>
     <description>UNTIS import library</description>

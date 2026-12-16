@@ -36,7 +36,7 @@ We welcome contributions! If you'd like to contribute to JSchedule, please fork 
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the  GNU General Public License version 2. See the [LICENSE](LICENSE) file for details.
 
 ## Support
 

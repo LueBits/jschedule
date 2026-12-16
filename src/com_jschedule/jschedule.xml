@@ -5,7 +5,7 @@
     <author>Mathias Lühr</author>
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
     <copyright>Lenne Schule</copyright>
-    <license>GPL v3</license>
+    <license>GNU General Public License version 2 or later</license>
     <version>2.1.0-beta.154</version>
     <description>
         UNTIS schedule component.
