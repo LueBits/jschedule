@@ -1,52 +1,56 @@
 # JSchedule
 
-JSchedule is a Joomla component designed for managing class substitution plans. It allows users to efficiently handle scheduling changes and substitutions, integrating seamlessly with UNTIS for data input.
+JSchedule is published by LueBit Labs for managing class substitution plans and
+importing scheduling data from UNTIS in Joomla.
 
-## Features
+## Package Contents
 
-- **Class Substitution Management**: Easily manage and track class substitutions.
-- **UNTIS Integration**: Import class schedules directly from UNTIS.
-- **User-Friendly Interface**: Built with Joomla's framework for a familiar experience.
-- **Responsive Design**: Accessible on various devices.
+The `pkg_jschedule` package contains:
 
-## Requirements
+- `com_jschedule` - the Joomla component
+- `lib_untisimport` - the shared UNTIS import library
+- the central project `LICENSE`
 
-- **PHP Version**: 8.2 or higher
-- **Joomla Version**: 4.x
+The package does not contain Joomla Core, Composer vendor dependencies, tests,
+fixtures, caches, reports, or source build directories.
 
 ## Installation
 
-1. Download the latest release of JSchedule from the [releases page](#).
-2. Log in to your Joomla administrator panel.
-3. Go to `Extensions` > `Manage` > `Install`.
-4. Upload the downloaded package and click on `Upload & Install`.
-5. Once installed, configure the component under `Components` > `JSchedule`.
+1. Download `build/pkg_jschedule-<version>.zip`.
+2. In Joomla, open **Extensions > Manage > Install**.
+3. Upload the package archive and install it.
+4. Use **Components > JSchedule** to configure and operate the component.
 
-## Configuration
+The component and library remain independently installable. Package upgrades use
+Joomla upgrade manifests and do not intentionally replace existing application data.
 
-After installation, you may need to configure the component to connect with UNTIS. Follow the instructions provided in the configuration section of the component.
+## Standalone Builds
 
-## Usage
+Build the component or library independently:
 
-To manage your class substitution plan, navigate to the JSchedule component in your Joomla admin panel. You can add, edit, or delete substitutions as needed.
+```powershell
+.\build.ps1 com_jschedule <version>
+.\build.ps1 lib_untisimport <version>
+```
 
-## Contributing
+Standalone archives use `build/com_jschedule_<version>.zip` and
+`build/lib_untisimport_<version>.zip`. Use `git` as the version to obtain the
+Semantic Version reported by GitVersion.
 
-We welcome contributions! If you'd like to contribute to JSchedule, please fork the repository and submit a pull request.
+## Combined Package Build
+
+Build or reuse both standalone child archives and assemble the package:
+
+```powershell
+.\build_all.ps1
+.\build_all.ps1 -Version <version>
+```
+
+The combined archive is `build/pkg_jschedule-<version>.zip`. An explicit
+`-Version` value takes precedence; otherwise the build uses GitVersion's
+Semantic Version. No hard-coded package version is used.
 
 ## License
 
-This project is licensed under the  GNU General Public License version 2. See the [LICENSE](LICENSE) file for details.
-
-## Support
-
-For support, please open an issue in the repository or contact the maintainers.
-
-## Acknowledgments
-
-- Thanks to the Joomla community for their support and resources.
-- Special thanks to UNTIS for their scheduling solutions.
-
-## Contact
-
-For more information, please visit our [website](#) or contact us at [email@example.com](mailto:email@example.com).
+JSchedule is licensed under the GNU General Public License version 2 or later.
+The authoritative project license is [LICENSE](LICENSE).

@@ -36,6 +36,15 @@ Expected package entries include:
 3. Confirm failure occurs before output replacement.
 4. Restore `LICENSE`.
 
+## Explicit and GitVersion Builds
+
+- Run `.\build.ps1 com_jschedule <version>` and `.\build.ps1 lib_untisimport <version>`
+  for explicit standalone filenames.
+- Run `.\build_all.ps1 -Version <version>` for an explicit package filename.
+- Run `.\build.ps1 com_jschedule git`, `.\build.ps1 lib_untisimport git`, or
+  `.\build_all.ps1` to use GitVersion-derived Semantic Versions.
+- After each build, confirm the `build/` filename and inspect the archive entries.
+
 ## Joomla Test
 
 1. Install the combined package on a clean Joomla installation.
@@ -43,3 +52,17 @@ Expected package entries include:
 3. Exercise one UNTIS import.
 4. Upgrade and confirm existing data remains.
 5. Uninstall and confirm child extension cleanup.
+
+## Package Contents and Versioning
+
+- The package technical ID is `pkg_jschedule`.
+- `com_jschedule` and `lib_untisimport` remain independently versioned child extensions.
+- Package ZIP names use `build/pkg_jschedule-<version>.zip`.
+- Standalone component and library ZIP names remain versioned by their own build commands.
+- The root `LICENSE` is copied into standalone and package staging; source licenses are preserved.
+
+## License Removal Failure
+
+Temporarily rename the root `LICENSE`, run a standalone or combined build, and
+confirm it terminates with a clear license error before it modifies or replaces
+an existing destination archive. Restore `LICENSE` before subsequent builds.

@@ -6,3 +6,16 @@
 build/*
 releases/*
 delete_old_local_brances.sh
+vendor/
+node_modules/
+dist/
+*.log
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+Thumbs.db
+*.tmp
+*.swp

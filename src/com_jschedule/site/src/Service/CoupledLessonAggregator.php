@@ -1,5 +1,13 @@
 <?php
 
+/**
+ * @package     JSchedule
+ * @subpackage  com_jschedule
+ *
+ * @copyright   Copyright (C) 2026 LueBit Labs
+ * @license     GNU General Public License version 2 or later; see LICENSE
+ */
+
 declare(strict_types=1);
 
 namespace Lenne\Component\JSchedule\Site\Service;
@@ -24,12 +32,11 @@ final readonly class CoupledLessonAggregator
     public function aggregate(array $lessons): array
     {
         $grouped = [];
+        $lessonNumber = 0;
 
         foreach ($lessons as $lesson) {
-            // for manualy created lessons the lessonNumber is null
-            $key = $lesson->lessonNumber === null
-                ? 'manual:' . spl_object_id($lesson)
-                : $this->buildGroupingKey($lesson);
+            $effectiveLessonNumber = empty($lesson->lessonNumber) ? --$lessonNumber : $lesson->lessonNumber;
+            $key = $this->buildGroupingKey($lesson, $effectiveLessonNumber);
 
             $grouped[$key][] = $lesson;
         }
@@ -52,7 +59,7 @@ final readonly class CoupledLessonAggregator
         return $result;
     }
 
-    private function buildGroupingKey(RawLesson $lesson): string
+    private function buildGroupingKey(RawLesson $lesson, int $lessonNumber): string
     {
         return implode(':', [
 
@@ -60,7 +67,7 @@ final readonly class CoupledLessonAggregator
 
             $lesson->period,
 
-            $lesson->lessonNumber,
+            $lessonNumber,
 
             $lesson->coupling,
 

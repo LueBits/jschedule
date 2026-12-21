@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+    <name>pkg_jschedule</name>
+    <packagename>jschedule</packagename>
+    <creationDate>2026-12-20</creationDate>
+    <author>LueBit Labs</author>
+    <copyright>Copyright (C) 2026 LueBit Labs</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE</license>
+    <version>0.0.0</version>
+    <description>JSchedule component and UNTIS import library package</description>
+
+    <files>
+        <file type="component" id="com_jschedule">com_jschedule.zip</file>
+        <file type="library" id="lib_untisimport">lib_untisimport.zip</file>
+    </files>
+</extension>

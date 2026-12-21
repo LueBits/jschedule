@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * @package     JSchedule
+ *
+ * @copyright   Copyright (C) 2026 LueBit Labs
+ * @license     GNU General Public License version 2 or later; see LICENSE
+ */
+
 declare(strict_types=1);
 
 namespace Lenne\UntisImport\Untis\Parser;

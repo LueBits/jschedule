@@ -1,5 +1,14 @@
 <?php
 
+/**
+ * @package     JSchedule
+ * @subpackage  com_jschedule
+ *
+ * @copyright   Copyright (C) 2026 LueBit Labs
+ * @license     GNU General Public License version 2 or later; see LICENSE
+ */
+
+
 namespace Lenne\Component\JSchedule\Administrator\Model;
 
 defined('_JEXEC') or die;

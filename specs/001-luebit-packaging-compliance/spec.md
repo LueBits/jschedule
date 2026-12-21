@@ -8,6 +8,14 @@
 
 **Input**: User description: "Prepare JSchedule for professional publication under LueBit Labs, establish consistent GPL-2.0-or-later licensing and branding, and provide a single Joomla package containing the component and required library."
 
+## Clarifications
+
+### Session 2026-12-21
+
+- Q: When a UNTIS import operation fails, should the combined package installation proceed with warnings or abort entirely? → A: Proceed with warnings
+- Q: What performance targets should the UNTIS import operations meet? → A: No hard targets; rely on post-deploy monitoring only
+- Q: How should UNTIS import operations handle external rate limiting from the UNTIS server? → D (short): Not applicable; UNTIS is a standard Joomla extension, no per-import rate limiting required.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Distributor publishes a branded, compliant release (Priority: P1)
@@ -81,6 +89,7 @@ A maintainer or evaluator wants clear, non-misleading README and documentation d
 - Development dependencies, test files, fixtures, caches, and build reports are present: release archives must exclude them while preserving dependency licenses.
 - Existing archive names and versions collide with generated output: generation must remain traceable and avoid unintended overwrites.
 - No external update server or support URL is supplied: documentation and manifests must not invent one.
+- UNTIS import failures during installation proceed with warnings rather than aborting; import errors are logged and displayed to the administrator.
 
 ## Requirements *(mandatory)*
 
@@ -135,4 +144,5 @@ A maintainer or evaluator wants clear, non-misleading README and documentation d
 - The existing standalone archive format and version inputs remain the defaults for maintainers; package assembly should reuse them rather than introduce a parallel build system.
 - Third-party code remains in its existing directories and vendor boundaries, and dependency licenses remain owned by their respective authors.
 - The exact component release version and the final package version are planning decisions that must be derived from existing manifest/build conventions; no arbitrary version is assumed.
+- UNTIS import performance will be monitored post-deploy; no hard latency or concurrency targets are specified for v1.
 - Open decisions to confirm during planning: whether any additional runtime library beyond `lib_untisimport` is mandatory, whether standalone manifests have compatibility constraints not visible in the reviewed files, and whether existing build artifacts require overwrite protection or version collision handling.
