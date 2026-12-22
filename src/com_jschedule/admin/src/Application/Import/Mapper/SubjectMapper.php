@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Application\Import\Mapper;
+namespace LueBits\Component\JSchedule\Administrator\Application\Import\Mapper;
 
 defined('_JEXEC') or die;
 
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\Subject;
-use Lenne\UntisImport\Untis\DTO\Subject as Dto;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\Subject;
+use LueBits\UntisImport\Untis\DTO\Subject as Dto;
 
 final class SubjectMapper
 {

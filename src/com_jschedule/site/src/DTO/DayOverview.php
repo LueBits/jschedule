@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\DTO;
+namespace LueBits\Component\JSchedule\Site\DTO;
 
 defined('_JEXEC') or die;
 

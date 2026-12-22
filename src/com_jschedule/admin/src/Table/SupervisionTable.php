@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Table;
+namespace LueBits\Component\JSchedule\Administrator\Table;
 
 defined('_JEXEC') or die;
 
@@ -18,7 +18,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
 
 final class SupervisionTable extends Table
 {

@@ -10,10 +10,10 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Parser;
+namespace LueBits\UntisImport\Untis\Parser;
 
 use DateTimeImmutable;
-use Lenne\UntisImport\Untis\DTO\WeekDefinition;
+use LueBits\UntisImport\Untis\DTO\WeekDefinition;
 
 final class WeekDefinitionParser
 {

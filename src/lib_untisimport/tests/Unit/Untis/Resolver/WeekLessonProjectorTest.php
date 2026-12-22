@@ -10,18 +10,18 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Resolver;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\Enum\WeekState;
-use Lenne\UntisImport\Untis\Resolver\WeekLessonProjector;
-use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
-use Lenne\UntisImport\Untis\ValueObject\UntisTime;
-use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
+use LueBits\UntisImport\Untis\DTO\Lesson;
+use LueBits\UntisImport\Untis\DTO\ProjectedLesson;
+use LueBits\UntisImport\Untis\DTO\ResolvedLesson;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Enum\WeekState;
+use LueBits\UntisImport\Untis\Resolver\WeekLessonProjector;
+use LueBits\UntisImport\Untis\ValueObject\LessonIdentity;
+use LueBits\UntisImport\Untis\ValueObject\UntisTime;
+use LueBits\UntisImport\Untis\ValueObject\WeekPattern;
 use PHPUnit\Framework\TestCase;
 
 class WeekLessonProjectorTest extends TestCase

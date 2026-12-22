@@ -10,11 +10,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver\Lookup;
+namespace LueBits\UntisImport\Untis\Resolver\Lookup;
 
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\Resolver\Exception\UnknownReferenceException;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Resolver\Exception\UnknownReferenceException;
 
 final class TimeSlotLookup
 {

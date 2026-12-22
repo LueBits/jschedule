@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Application\Import\Mapper;
+namespace LueBits\Component\JSchedule\Administrator\Application\Import\Mapper;
 
 defined('_JEXEC') or die;
 
-use Lenne\Component\JSchedule\Administrator\Domain\Import\LessonSubstitution;
-use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
+use LueBits\Component\JSchedule\Administrator\Domain\Import\LessonSubstitution;
+use LueBits\UntisImport\Untis\DTO\ResolvedSubstitution;
 
 final readonly class LessonImportMapper
 {

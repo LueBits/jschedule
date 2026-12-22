@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\DTO;
+namespace LueBits\UntisImport\Untis\DTO;
 
 final readonly class SchoolClass
 {

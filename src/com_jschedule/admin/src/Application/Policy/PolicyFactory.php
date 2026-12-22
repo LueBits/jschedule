@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Application\Policy;
+namespace LueBits\Component\JSchedule\Administrator\Application\Policy;
 
 defined('_JEXEC') or die;
 

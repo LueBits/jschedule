@@ -10,11 +10,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver;
+namespace LueBits\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
-use Lenne\UntisImport\Untis\Enum\WeekState;
+use LueBits\UntisImport\Untis\DTO\ProjectedLesson;
+use LueBits\UntisImport\Untis\DTO\ResolvedLesson;
+use LueBits\UntisImport\Untis\Enum\WeekState;
 
 final readonly class WeekLessonProjector
 {

@@ -10,10 +10,10 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\ValueObject;
+namespace LueBits\UntisImport\Tests\Unit\Untis\ValueObject;
 
-use Lenne\UntisImport\Untis\Enum\WeekState;
-use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
+use LueBits\UntisImport\Untis\Enum\WeekState;
+use LueBits\UntisImport\Untis\ValueObject\WeekPattern;
 use PHPUnit\Framework\TestCase;
 
 class WeekPatternTest extends TestCase

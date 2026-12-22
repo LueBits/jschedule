@@ -10,11 +10,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Parser\TeacherParser;
-use Lenne\UntisImport\Untis\DTO\Teacher;
+use LueBits\UntisImport\Untis\Parser\TeacherParser;
+use LueBits\UntisImport\Untis\DTO\Teacher;
 use InvalidArgumentException;
 
 class TeacherParserTest extends TestCase

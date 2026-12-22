@@ -10,17 +10,17 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Service;
+namespace LueBits\Component\JSchedule\Site\Service;
 
 defined('_JEXEC') or die;
 
 use Joomla\Database\DatabaseInterface;
-use Lenne\Component\JSchedule\Site\DTO\DailyHint;
-use Lenne\Component\JSchedule\Site\DTO\DayOverview;
-use Lenne\Component\JSchedule\Site\DTO\PresentedLesson;
-use Lenne\Component\JSchedule\Site\DTO\PresentedSupervision;
-use Lenne\Component\JSchedule\Site\DTO\RawLesson;
-use Lenne\Component\JSchedule\Site\Service\Formatter\SupervisionPeriodFormatter;
+use LueBits\Component\JSchedule\Site\DTO\DailyHint;
+use LueBits\Component\JSchedule\Site\DTO\DayOverview;
+use LueBits\Component\JSchedule\Site\DTO\PresentedLesson;
+use LueBits\Component\JSchedule\Site\DTO\PresentedSupervision;
+use LueBits\Component\JSchedule\Site\DTO\RawLesson;
+use LueBits\Component\JSchedule\Site\Service\Formatter\SupervisionPeriodFormatter;
 
 final readonly class DayOverviewService
 {

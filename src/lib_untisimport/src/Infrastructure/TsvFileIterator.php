@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Infrastructure;
+namespace LueBits\UntisImport\Infrastructure;
 
 /**
  * @implements \Iterator<int, string>

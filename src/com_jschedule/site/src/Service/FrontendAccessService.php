@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Service;
+namespace LueBits\Component\JSchedule\Site\Service;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Component\ComponentHelper;

@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver;
+namespace LueBits\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\DTO\Supervision;
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
-use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
+use LueBits\UntisImport\Untis\DTO\Lesson;
+use LueBits\UntisImport\Untis\DTO\Supervision;
+use LueBits\UntisImport\Untis\DTO\ResolvedLesson;
+use LueBits\UntisImport\Untis\DTO\ResolvedSupervision;
 
 final readonly class UntisResolver
 {

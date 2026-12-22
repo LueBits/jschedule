@@ -10,9 +10,9 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\DTO;
+namespace LueBits\UntisImport\Untis\DTO;
 
-use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
+use LueBits\UntisImport\Untis\ValueObject\LessonIdentity;
 
 final readonly class ResolvedLesson
 {

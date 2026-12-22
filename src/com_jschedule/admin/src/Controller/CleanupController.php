@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Controller;
+namespace LueBits\Component\JSchedule\Administrator\Controller;
 
 defined('_JEXEC') or die;
 
@@ -20,7 +20,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\DI\ContainerAwareInterface;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\CleanupService;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\CleanupService;
 
 final class CleanupController extends BaseController implements ContainerAwareInterface
 {

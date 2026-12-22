@@ -22,64 +22,64 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 
-use Lenne\Component\JSchedule\Administrator\Application\Import\ImportEngine;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\CorridorMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\RoomMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SchoolClassMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SubjectMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SupervisionImportMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\TeacherMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
-use Lenne\Component\JSchedule\Administrator\Extension\JScheduleComponent;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\MVC\MVCFactory as CustomMVCFactory;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\TeacherRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\RoomRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\SchoolClassRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\SubjectRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\TeacherRepository;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\CorridorRepository;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\RoomRepository;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\SchoolClassRepository;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\SubjectRepository;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\AclService;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\FileUploadService;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Repository\ImportLogRepository;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\CleanupService;
-use Lenne\Component\JSchedule\Site\Service\CoupledLessonAggregator;
-use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
-use Lenne\Component\JSchedule\Site\Service\Formatter\ClassLabelFormatter;
-use Lenne\Component\JSchedule\Site\Service\Formatter\PeriodLabelFormatter;
-use Lenne\Component\JSchedule\Site\Service\Formatter\SupervisionPeriodFormatter;
-use Lenne\Component\JSchedule\Site\Service\FrontendAccessService;
-use Lenne\Component\JSchedule\Site\Service\LessonPresentationAggregator;
-use Lenne\Component\JSchedule\Site\Service\Presentation\AutoMergePresentationStrategy;
-use Lenne\Component\JSchedule\Site\Service\Presentation\ConfiguredGroupsPresentationStrategy;
-use Lenne\Component\JSchedule\Site\Service\Presentation\SingleLessonPresentationStrategy;
-use Lenne\Component\JSchedule\Site\Service\PresentationDateResolver;
+use LueBits\Component\JSchedule\Administrator\Application\Import\ImportEngine;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\CorridorMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\RoomMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\SchoolClassMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\SubjectMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\SupervisionImportMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\TeacherMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
+use LueBits\Component\JSchedule\Administrator\Extension\JScheduleComponent;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\MVC\MVCFactory as CustomMVCFactory;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\TeacherRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\RoomRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\SchoolClassRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\SubjectRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Repository\TeacherRepository;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Repository\CorridorRepository;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Repository\RoomRepository;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Repository\SchoolClassRepository;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Repository\SubjectRepository;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\AclService;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\FileUploadService;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Repository\ImportLogRepository;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\CleanupService;
+use LueBits\Component\JSchedule\Site\Service\CoupledLessonAggregator;
+use LueBits\Component\JSchedule\Site\Service\DayOverviewService;
+use LueBits\Component\JSchedule\Site\Service\Formatter\ClassLabelFormatter;
+use LueBits\Component\JSchedule\Site\Service\Formatter\PeriodLabelFormatter;
+use LueBits\Component\JSchedule\Site\Service\Formatter\SupervisionPeriodFormatter;
+use LueBits\Component\JSchedule\Site\Service\FrontendAccessService;
+use LueBits\Component\JSchedule\Site\Service\LessonPresentationAggregator;
+use LueBits\Component\JSchedule\Site\Service\Presentation\AutoMergePresentationStrategy;
+use LueBits\Component\JSchedule\Site\Service\Presentation\ConfiguredGroupsPresentationStrategy;
+use LueBits\Component\JSchedule\Site\Service\Presentation\SingleLessonPresentationStrategy;
+use LueBits\Component\JSchedule\Site\Service\PresentationDateResolver;
 
 return new class() implements ServiceProviderInterface {
 
     public function register(Container $container): void
     {
         // Standard Joomla Service Provider einbinden
-        $container->registerServiceProvider(new MVCFactory('\\Lenne\\Component\\JSchedule'));
-        $container->registerServiceProvider(new ComponentDispatcherFactory('\\Lenne\\Component\\JSchedule'));
-        $container->registerServiceProvider(new RouterFactory('\\Lenne\\Component\\JSchedule'));
+        $container->registerServiceProvider(new MVCFactory('\\LueBits\\Component\\JSchedule'));
+        $container->registerServiceProvider(new ComponentDispatcherFactory('\\LueBits\\Component\\JSchedule'));
+        $container->registerServiceProvider(new RouterFactory('\\LueBits\\Component\\JSchedule'));
 
         $container->set(
             MVCFactoryInterface::class,
             function (Container $container) {
                 return new CustomMVCFactory(
-                    '\\Lenne\\Component\\JSchedule',
+                    '\\LueBits\\Component\\JSchedule',
                     $container
                 );
             }

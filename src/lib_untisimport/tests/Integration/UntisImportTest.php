@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit;
+namespace LueBits\UntisImport\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\UntisImport;
-use Lenne\UntisImport\Untis\DTO\ProjectedSupervision;
-use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
+use LueBits\UntisImport\UntisImport;
+use LueBits\UntisImport\Untis\DTO\ProjectedSupervision;
+use LueBits\UntisImport\Untis\DTO\ResolvedSubstitution;
 
 final class UntisImportTest extends TestCase
 {

@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Parser;
+namespace LueBits\UntisImport\Untis\Parser;
 
 use DateTimeImmutable;
-use Lenne\UntisImport\Untis\DTO\Supervision;
-use Lenne\UntisImport\Untis\Enum\SubstitutionType;
-use Lenne\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\DTO\Supervision;
+use LueBits\UntisImport\Untis\Enum\SubstitutionType;
+use LueBits\UntisImport\Untis\Enum\Weekday;
 
 final class SupervisionParser
 {

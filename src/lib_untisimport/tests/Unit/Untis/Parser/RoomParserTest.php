@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Parser\RoomParser;
-use Lenne\UntisImport\Untis\Parser\TwoColumnParser;
-use Lenne\UntisImport\Untis\DTO\Room;
+use LueBits\UntisImport\Untis\Parser\RoomParser;
+use LueBits\UntisImport\Untis\Parser\TwoColumnParser;
+use LueBits\UntisImport\Untis\DTO\Room;
 use InvalidArgumentException;
 
 class RoomParserTest extends TestCase

@@ -10,11 +10,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\ValueObject;
+namespace LueBits\UntisImport\Untis\ValueObject;
 
 use DateTimeImmutable;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\Enum\SubstitutionType;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Enum\SubstitutionType;
 
 final readonly class SupervisionIdentity
 {

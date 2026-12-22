@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Infrastructure\Repository;
+namespace LueBits\Component\JSchedule\Administrator\Infrastructure\Repository;
 
 defined('_JEXEC') or die;
 
 use Joomla\Database\DatabaseInterface;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\ArraySerializable;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\ArraySerializable;
 
 abstract class AbstractMasterDataRepository
 {

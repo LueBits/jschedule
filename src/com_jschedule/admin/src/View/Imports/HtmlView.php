@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\View\Imports;
+namespace LueBits\Component\JSchedule\Administrator\View\Imports;
 
 defined('_JEXEC') or die;
 
@@ -18,8 +18,8 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Lenne\Component\JSchedule\Administrator\Model\ImportsModel;
-use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
+use LueBits\Component\JSchedule\Administrator\Model\ImportsModel;
+use LueBits\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
 
 final class HtmlView extends BaseHtmlView
 {

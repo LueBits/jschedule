@@ -10,8 +10,8 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\DTO;
-use Lenne\UntisImport\Untis\ValueObject\SupervisionIdentity;
+namespace LueBits\UntisImport\Untis\DTO;
+use LueBits\UntisImport\Untis\ValueObject\SupervisionIdentity;
 
 final readonly class ResolvedSupervision
 {

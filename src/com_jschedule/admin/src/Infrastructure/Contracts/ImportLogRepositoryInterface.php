@@ -10,11 +10,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts;
+namespace LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts;
 
 defined('_JEXEC') or die;
 
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportLog;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\ImportLog;
 
 interface ImportLogRepositoryInterface
 {

@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit;
+namespace LueBits\UntisImport\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Infrastructure\TsvFileIterator;
-use Lenne\UntisImport\Untis\Parser\TimeSlotParser;
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Infrastructure\TsvFileIterator;
+use LueBits\UntisImport\Untis\Parser\TimeSlotParser;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
 
 final class TimeSlotParserTest extends TestCase
 {

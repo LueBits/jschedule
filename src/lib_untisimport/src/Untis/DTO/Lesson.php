@@ -10,10 +10,10 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\DTO;
+namespace LueBits\UntisImport\Untis\DTO;
 
-use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
-use Lenne\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\ValueObject\WeekPattern;
+use LueBits\UntisImport\Untis\Enum\Weekday;
 
 final readonly class Lesson
 {

@@ -10,27 +10,27 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
+namespace LueBits\Component\JSchedule\Administrator\Domain\Service;
 
 defined('_JEXEC') or die;
 
-use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
-use Lenne\UntisImport\Untis\DTO\ProjectedSupervision;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\CorridorMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\RoomMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SchoolClassMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SubjectMapper;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\TeacherMapper;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\Corridor;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\Room;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\SchoolClass;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\Subject;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\Teacher;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\RoomRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\SchoolClassRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\SubjectRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\TeacherRepositoryInterface;
+use LueBits\UntisImport\Untis\DTO\ResolvedSubstitution;
+use LueBits\UntisImport\Untis\DTO\ProjectedSupervision;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\CorridorMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\RoomMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\SchoolClassMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\SubjectMapper;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\TeacherMapper;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\Corridor;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\Room;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\SchoolClass;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\Subject;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\Teacher;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\RoomRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\SchoolClassRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\SubjectRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\TeacherRepositoryInterface;
 
 final class MasterDataSynchronizer
 {

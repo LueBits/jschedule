@@ -9,18 +9,18 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport;
+namespace LueBits\UntisImport;
 
-use Lenne\UntisImport\Untis\Reader\UntisReader;
-use Lenne\UntisImport\Untis\Resolver\Lookup\SchoolClassLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\CorridorLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\RoomLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\SubjectLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
-use Lenne\UntisImport\Untis\Resolver\LessonResolver;
-use Lenne\UntisImport\Untis\Resolver\SupervisionResolver;
-use Lenne\UntisImport\Untis\Resolver\UntisResolver;
+use LueBits\UntisImport\Untis\Reader\UntisReader;
+use LueBits\UntisImport\Untis\Resolver\Lookup\SchoolClassLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\CorridorLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\RoomLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\SubjectLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use LueBits\UntisImport\Untis\Resolver\LessonResolver;
+use LueBits\UntisImport\Untis\Resolver\SupervisionResolver;
+use LueBits\UntisImport\Untis\Resolver\UntisResolver;
 
 final class ResolverFactory
 {

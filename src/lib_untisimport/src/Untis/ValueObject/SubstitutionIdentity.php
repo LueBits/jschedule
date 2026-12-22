@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\ValueObject;
+namespace LueBits\UntisImport\Untis\ValueObject;
 
 final readonly class SubstitutionIdentity extends LessonIdentity
 {

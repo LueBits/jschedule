@@ -10,13 +10,13 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
+namespace LueBits\Component\JSchedule\Administrator\Domain\Service;
 
 defined('_JEXEC') or die;
 
-use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
-use Lenne\Component\JSchedule\Administrator\Domain\Import\Supervision;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\SupervisionImportMapper;
+use LueBits\UntisImport\Untis\DTO\ResolvedSupervision;
+use LueBits\Component\JSchedule\Administrator\Domain\Import\Supervision;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\SupervisionImportMapper;
 use Joomla\Database\DatabaseInterface;
 
 final class SupervisionStageImporter extends AbstractStageImporter

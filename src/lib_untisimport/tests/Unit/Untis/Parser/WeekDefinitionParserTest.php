@@ -10,11 +10,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Parser\WeekDefinitionParser;
-use Lenne\UntisImport\Untis\DTO\WeekDefinition;
+use LueBits\UntisImport\Untis\Parser\WeekDefinitionParser;
+use LueBits\UntisImport\Untis\DTO\WeekDefinition;
 use InvalidArgumentException;
 
 class WeekDefinitionParserTest extends TestCase

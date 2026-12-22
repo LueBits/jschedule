@@ -10,10 +10,10 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Tests\Unit\Application\Import;
+namespace LueBits\Component\JSchedule\Administrator\Tests\Unit\Application\Import;
 
 use DateTimeImmutable;
-use Lenne\Component\JSchedule\Administrator\Application\Import\ImportResult;
+use LueBits\Component\JSchedule\Administrator\Application\Import\ImportResult;
 use PHPUnit\Framework\TestCase;
 
 class ImportResultTest extends TestCase

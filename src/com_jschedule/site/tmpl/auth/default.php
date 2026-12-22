@@ -18,7 +18,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 
 /**
- * @var \Lenne\Component\JSchedule\Site\View\Auth\HtmlView $this
+ * @var \LueBits\Component\JSchedule\Site\View\Auth\HtmlView $this
  */
 ?>
 

@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Enum;
+namespace LueBits\UntisImport\Untis\Enum;
 
 enum Weekday: int
 {

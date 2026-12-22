@@ -10,17 +10,17 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver;
+namespace LueBits\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
-use Lenne\UntisImport\Untis\Resolver\Exception\LessonResolutionException;
-use Lenne\UntisImport\Untis\Resolver\Lookup\SchoolClassLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\RoomLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\SubjectLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
-use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
+use LueBits\UntisImport\Untis\DTO\Lesson;
+use LueBits\UntisImport\Untis\DTO\ResolvedLesson;
+use LueBits\UntisImport\Untis\Resolver\Exception\LessonResolutionException;
+use LueBits\UntisImport\Untis\Resolver\Lookup\SchoolClassLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\RoomLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\SubjectLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use LueBits\UntisImport\Untis\ValueObject\LessonIdentity;
 
 final readonly class LessonResolver
 {

@@ -10,10 +10,10 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver\Lookup;
+namespace LueBits\UntisImport\Untis\Resolver\Lookup;
 
-use Lenne\UntisImport\Untis\DTO\Room;
-use Lenne\UntisImport\Untis\Resolver\Exception\UnknownReferenceException;
+use LueBits\UntisImport\Untis\DTO\Room;
+use LueBits\UntisImport\Untis\Resolver\Exception\UnknownReferenceException;
 
 final class RoomLookup
 {

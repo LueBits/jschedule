@@ -10,28 +10,28 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Reader;
+namespace LueBits\UntisImport\Untis\Reader;
 
 use Generator;
-use Lenne\UntisImport\Infrastructure\TsvFileIterator;
-use Lenne\UntisImport\Untis\DTO\Corridor;
-use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\DTO\Room;
-use Lenne\UntisImport\Untis\DTO\SchoolClass;
-use Lenne\UntisImport\Untis\DTO\Subject;
-use Lenne\UntisImport\Untis\DTO\Supervision;
-use Lenne\UntisImport\Untis\DTO\Teacher;
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\DTO\WeekDefinition;
-use Lenne\UntisImport\Untis\Parser\SchoolClassParser;
-use Lenne\UntisImport\Untis\Parser\CorridorParser;
-use Lenne\UntisImport\Untis\Parser\LessonParser;
-use Lenne\UntisImport\Untis\Parser\RoomParser;
-use Lenne\UntisImport\Untis\Parser\SubjectParser;
-use Lenne\UntisImport\Untis\Parser\SupervisionParser;
-use Lenne\UntisImport\Untis\Parser\TeacherParser;
-use Lenne\UntisImport\Untis\Parser\WeekDefinitionParser;
-use Lenne\UntisImport\Untis\Parser\TimeSlotParser;
+use LueBits\UntisImport\Infrastructure\TsvFileIterator;
+use LueBits\UntisImport\Untis\DTO\Corridor;
+use LueBits\UntisImport\Untis\DTO\Lesson;
+use LueBits\UntisImport\Untis\DTO\Room;
+use LueBits\UntisImport\Untis\DTO\SchoolClass;
+use LueBits\UntisImport\Untis\DTO\Subject;
+use LueBits\UntisImport\Untis\DTO\Supervision;
+use LueBits\UntisImport\Untis\DTO\Teacher;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Untis\DTO\WeekDefinition;
+use LueBits\UntisImport\Untis\Parser\SchoolClassParser;
+use LueBits\UntisImport\Untis\Parser\CorridorParser;
+use LueBits\UntisImport\Untis\Parser\LessonParser;
+use LueBits\UntisImport\Untis\Parser\RoomParser;
+use LueBits\UntisImport\Untis\Parser\SubjectParser;
+use LueBits\UntisImport\Untis\Parser\SupervisionParser;
+use LueBits\UntisImport\Untis\Parser\TeacherParser;
+use LueBits\UntisImport\Untis\Parser\WeekDefinitionParser;
+use LueBits\UntisImport\Untis\Parser\TimeSlotParser;
 
 final readonly class UntisReader
 {

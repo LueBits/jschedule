@@ -11,7 +11,7 @@
 declare(strict_types=1);
 
 use Joomla\CMS\Language\Text;
-use Lenne\Component\JSchedule\Site\DTO\PresentedLesson;
+use LueBits\Component\JSchedule\Site\DTO\PresentedLesson;
 
 defined('_JEXEC') or die;
 
