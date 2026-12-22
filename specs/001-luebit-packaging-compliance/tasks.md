@@ -18,14 +18,14 @@
 
 **Purpose**: Confirm repository boundaries and establish the release baseline
 
-- [ ] T001 Record project-owned vs third-party vs Joomla Core vs build/test file boundaries in specs/001-luebit-packaging-compliance/research.md
-- [ ] T002 Validate root LICENSE contains GPL v2 text with later-version permission per data-model.md Central License.Source path, Central License.Status, and Central License.Validation
-- [ ] T003 [P] Compare src/lib_untisimport/LICENSE.txt with root LICENSE byte-for-byte per data-model.md Central License.Source path
-- [ ] T004 [P] Inventory src/com_jschedule/ references to Lenne\UntisImport and confirm the mandatory library dependency per data-model.md Component.Relationship
-- [ ] T005 [P] Record existing standalone and package artifact conventions per data-model.md Central License.Source path, Central License.Status, Central License.Validation, and Central License.Distribution
-- [ ] T006 [P] Record component metadata per data-model.md Component.Technical name, Component.Source, Component.Manifest, Component.Namespace, and Component.Relationship
-- [ ] T007 [P] Record library metadata per data-model.md Library.Technical name, Library.Source, Library.Manifest, Library.Namespace, and Library.Relationship
-- [ ] T008 [P] Record package and build conventions per data-model.md Combined Package.Technical name, Combined Package.Source, Combined Package.Manifest, Combined Package.Children, Combined Package.Archive name, Combined Package.Update behavior, Build Artifact.Output directory, Build Artifact.Standalone names, Build Artifact.Package name, Build Artifact.Required contents, and Build Artifact.Excluded contents
+- [X] T001 Record project-owned vs third-party vs Joomla Core vs build/test file boundaries in specs/001-luebit-packaging-compliance/research.md
+- [X] T002 Validate root LICENSE contains GPL v2 text with later-version permission per data-model.md Central License.Source path, Central License.Status, and Central License.Validation
+- [X] T003 [P] Compare src/lib_untisimport/LICENSE.txt with root LICENSE byte-for-byte per data-model.md Central License.Source path
+- [X] T004 [P] Inventory src/com_jschedule/ references to Lenne\UntisImport and confirm the mandatory library dependency per data-model.md Component.Relationship
+- [X] T005 [P] Record existing standalone and package artifact conventions per data-model.md Central License.Source path, Central License.Status, Central License.Validation, and Central License.Distribution
+- [X] T006 [P] Record component metadata per data-model.md Component.Technical name, Component.Source, Component.Manifest, Component.Namespace, and Component.Relationship
+- [X] T007 [P] Record library metadata per data-model.md Library.Technical name, Library.Source, Library.Manifest, Library.Namespace, and Library.Relationship
+- [X] T008 [P] Record package and build conventions per data-model.md Combined Package.Technical name, Combined Package.Source, Combined Package.Manifest, Combined Package.Children, Combined Package.Archive name, Combined Package.Update behavior, Build Artifact.Output directory, Build Artifact.Standalone names, Build Artifact.Package name, Build Artifact.Required contents, and Build Artifact.Excluded contents
 
 ---
 
@@ -35,10 +35,10 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T009 Implement repository-root resolution and license existence/readability resolution in build.ps1 per data-model.md Central License.Source path
-- [ ] T010 Implement reusable staged-license copying and archive validation functions in build.ps1 per data-model.md Central License.Distribution
-- [ ] T011 Add pre-build destination collision handling to build.ps1 and build_all.ps1 per data-model.md Build Artifact.Standalone names and Build Artifact.Package name
-- [ ] T012 Refactor standalone staging in build.ps1 so ZIP creation is final-only and exclude tests, fixtures, caches, reports, vendor, and Joomla Core snapshots per data-model.md Build Artifact.Excluded contents
+- [X] T009 Implement repository-root resolution and license existence/readability resolution in build.ps1 per data-model.md Central License.Source path
+- [X] T010 Implement reusable staged-license copying and archive validation functions in build.ps1 per data-model.md Central License.Distribution
+- [X] T011 Add pre-build destination collision handling to build.ps1 and build_all.ps1 per data-model.md Build Artifact.Standalone names and Build Artifact.Package name
+- [X] T012 Refactor standalone staging in build.ps1 so ZIP creation is final-only and exclude tests, fixtures, caches, reports, vendor, and Joomla Core snapshots per data-model.md Build Artifact.Excluded contents
 
 **Checkpoint**: Shared release helpers and safe archive staging are ready
 
@@ -52,13 +52,13 @@
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Update src/com_jschedule/jschedule.xml with LueBit Labs author/copyright and the exact GPL-2.0-or-later Joomla license text while preserving com_jschedule, Lenne\Component\JSchedule, SQL, and namespace declarations per data-model.md Component.Technical name, Component.Namespace, and Component.Relationship
-- [ ] T014 [P] [US1] Update src/lib_untisimport/untisimport.xml with LueBit Labs publisher metadata while preserving lib_untisimport, Lenne\UntisImport, libraryname, and independent version declarations per data-model.md Library.Technical name, Library.Namespace, and Library.Relationship
-- [ ] T015 [P] [US1] Add or correct LueBit Labs and GPL project headers only in clearly owned PHP files under src/com_jschedule/ and src/lib_untisimport/src/ while excluding third-party, Joomla Core, vendor, tests, and fixture code
-- [ ] T016 [US1] Add central LICENSE staging to both standalone archive flows in build.ps1 and verify data-model.md Central License.Validation and Central License.Distribution
-- [ ] T017 [US1] Preserve dependency licenses and third-party files in staged standalone archives in build.ps1, especially src/lib_untisimport/LICENSE.txt
-- [ ] T018 [P] [US1] Create tests/ReleaseValidation.ps1 to parse manifests, assert LueBit Labs branding, assert license presence, and report unexpected vendor/Core changes
-- [ ] T019 [US1] Run standalone builds and release validation for com_jschedule and lib_untisimport, then document the observed archive entries and checks in specs/001-luebit-packaging-compliance/quickstart.md
+- [X] T013 [P] [US1] Update src/com_jschedule/jschedule.xml with LueBit Labs author/copyright and the exact GPL-2.0-or-later Joomla license text while preserving com_jschedule, Lenne\Component\JSchedule, SQL, and namespace declarations per data-model.md Component.Technical name, Component.Namespace, and Component.Relationship
+- [X] T014 [P] [US1] Update src/lib_untisimport/untisimport.xml with LueBit Labs publisher metadata while preserving lib_untisimport, Lenne\UntisImport, libraryname, and independent version declarations per data-model.md Library.Technical name, Library.Namespace, and Library.Relationship
+- [X] T015 [P] [US1] Add or correct LueBit Labs and GPL project headers only in clearly owned PHP files under src/com_jschedule/ and src/lib_untisimport/src/ while excluding third-party, Joomla Core, vendor, tests, and fixture code
+- [X] T016 [US1] Add central LICENSE staging to both standalone archive flows in build.ps1 and verify data-model.md Central License.Validation and Central License.Distribution
+- [X] T017 [US1] Preserve dependency licenses and third-party files in staged standalone archives in build.ps1, especially src/lib_untisimport/LICENSE.txt
+- [X] T018 [P] [US1] Create tests/ReleaseValidation.ps1 to parse manifests, assert LueBit Labs branding, assert license presence, and report unexpected vendor/Core changes
+- [X] T019 [US1] Run standalone builds and release validation for com_jschedule and lib_untisimport, then document the observed archive entries and checks in specs/001-luebit-packaging-compliance/quickstart.md
 
 **Checkpoint**: The branded standalone component and library are license-complete and independently validated
 
@@ -72,15 +72,15 @@
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create src/pkg_jschedule/pkg_jschedule.xml as an upgrade package for pkg_jschedule, with LueBit Labs metadata and no update server per data-model.md Combined Package.Technical name and Combined Package.Manifest
-- [ ] T021 [P] [US2] Add Joomla package child file entries for com_jschedule and lib_untisimport in src/pkg_jschedule/pkg_jschedule.xml preserving data-model.md Combined Package.Children
-- [ ] T022 [P] [US2] Stage LICENSE at the package root in src/pkg_jschedule/ per data-model.md Central License.Distribution
-- [ ] T023 [US2] Extend build_all.ps1 to build or reuse standalone child archives and assemble data-model.md Combined Package.Archive name
-- [ ] T024 [US2] Add package ZIP entry validation to build_all.ps1 for the package manifest, central license, component archive, and library archive per data-model.md Build Artifact.Required contents
-- [ ] T025 [US2] Make package assembly terminate without replacing an existing destination on missing children or license per data-model.md Build Artifact.Package name and Central License.Status
-- [ ] T026 [US2] Add package install, upgrade, and uninstall smoke steps to specs/001-luebit-packaging-compliance/quickstart.md, including registration checks for com_jschedule and lib_untisimport and preservation of existing data per data-model.md Combined Package.Update behavior
-- [ ] T027 [P] [US2] Extend tests/ReleaseValidation.ps1 to validate package XML, child IDs, license, nested archives, and required ZIP entries
-- [ ] T028 [US2] Execute a clean Joomla package install, upgrade, and uninstall smoke test and record actual compatibility and cleanup findings in specs/001-luebit-packaging-compliance/quickstart.md
+- [X] T020 [P] [US2] Create src/pkg_jschedule/pkg_jschedule.xml as an upgrade package for pkg_jschedule, with LueBit Labs metadata and no update server per data-model.md Combined Package.Technical name and Combined Package.Manifest
+- [X] T021 [P] [US2] Add Joomla package child file entries for com_jschedule and lib_untisimport in src/pkg_jschedule/pkg_jschedule.xml preserving data-model.md Combined Package.Children
+- [X] T022 [P] [US2] Stage LICENSE at the package root in src/pkg_jschedule/ per data-model.md Central License.Distribution
+- [X] T023 [US2] Extend build_all.ps1 to build or reuse standalone child archives and assemble data-model.md Combined Package.Archive name
+- [X] T024 [US2] Add package ZIP entry validation to build_all.ps1 for the package manifest, central license, component archive, and library archive per data-model.md Build Artifact.Required contents
+- [X] T025 [US2] Make package assembly terminate without replacing an existing destination on missing children or license per data-model.md Build Artifact.Package name and Central License.Status
+- [X] T026 [US2] Add package install, upgrade, and uninstall smoke steps to specs/001-luebit-packaging-compliance/quickstart.md, including registration checks for com_jschedule and lib_untisimport and preservation of existing data per data-model.md Combined Package.Update behavior
+- [X] T027 [P] [US2] Extend tests/ReleaseValidation.ps1 to validate package XML, child IDs, license, nested archives, and required ZIP entries
+- [X] T028 [US2] Execute a clean Joomla package install, upgrade, and uninstall smoke test and record actual compatibility and cleanup findings in specs/001-luebit-packaging-compliance/quickstart.md
 
 **Checkpoint**: The combined package installs both children and supports upgrade/uninstall without orphaning application data
 
@@ -94,14 +94,14 @@
 
 ### Implementation for User Story 3
 
-- [ ] T029 [P] [US3] Preserve the existing .\build.ps1 com_jschedule <version> and .\build.ps1 lib_untisimport <version> syntax in build.ps1 and document it in README.md
-- [ ] T030 [P] [US3] Preserve independent component/library version patching and existing standalone filenames in build.ps1 per data-model.md Build Artifact.Standalone names
-- [ ] T031 [US3] Add explicit package-version precedence and GitVersion fallback to build_all.ps1 without inventing a hard-coded package version
-- [ ] T032 [US3] Define the package output as build/pkg_jschedule-<version>.zip in build_all.ps1 per data-model.md Build Artifact.Output directory and Build Artifact.Package name
-- [ ] T033 [US3] Ensure missing root LICENSE and missing child archives produce clear terminating errors before destination replacement in build.ps1 and build_all.ps1
-- [ ] T034 [P] [US3] Add a license-removal failure scenario to specs/001-luebit-packaging-compliance/quickstart.md and verify no existing ZIP is replaced
-- [ ] T035 [P] [US3] Add explicit and GitVersion build scenarios to specs/001-luebit-packaging-compliance/quickstart.md and verify standalone and package filenames
-- [ ] T036 [US3] Extend tests/ReleaseValidation.ps1 to detect tests, fixtures, caches, reports, vendor files, and Joomla Core snapshots in generated archives
+- [X] T029 [P] [US3] Preserve the existing .\build.ps1 com_jschedule <version> and .\build.ps1 lib_untisimport <version> syntax in build.ps1 and document it in README.md
+- [X] T030 [P] [US3] Preserve independent component/library version patching and existing standalone filenames in build.ps1 per data-model.md Build Artifact.Standalone names
+- [X] T031 [US3] Add explicit package-version precedence and GitVersion fallback to build_all.ps1 without inventing a hard-coded package version
+- [X] T032 [US3] Define the package output as build/pkg_jschedule-<version>.zip in build_all.ps1 per data-model.md Build Artifact.Output directory and Build Artifact.Package name
+- [X] T033 [US3] Ensure missing root LICENSE and missing child archives produce clear terminating errors before destination replacement in build.ps1 and build_all.ps1
+- [X] T034 [P] [US3] Add a license-removal failure scenario to specs/001-luebit-packaging-compliance/quickstart.md and verify no existing ZIP is replaced
+- [X] T035 [P] [US3] Add explicit and GitVersion build scenarios to specs/001-luebit-packaging-compliance/quickstart.md and verify standalone and package filenames
+- [X] T036 [US3] Extend tests/ReleaseValidation.ps1 to detect tests, fixtures, caches, reports, vendor files, and Joomla Core snapshots in generated archives
 
 **Checkpoint**: Maintainers can reproduce standalone and combined releases with controlled failures and traceable filenames
 
@@ -115,9 +115,9 @@
 
 ### Implementation for User Story 4
 
-- [ ] T037 [P] [US4] Rewrite README.md to identify JSchedule and LueBit Labs, state GPL-2.0-or-later and the root LICENSE, and remove fabricated URLs, email addresses, support channels, and update-server claims
-- [ ] T038 [US4] Document standalone component/library builds and combined pkg_jschedule installation and independent version concepts in README.md and build_all.ps1 usage comments
-- [ ] T039 [P] [US4] Add package contents, child extension identifiers, central license, installation steps, and release/version semantics to specs/001-luebit-packaging-compliance/quickstart.md
+- [X] T037 [P] [US4] Rewrite README.md to identify JSchedule and LueBit Labs, state GPL-2.0-or-later and the root LICENSE, and remove fabricated URLs, email addresses, support channels, and update-server claims
+- [X] T038 [US4] Document standalone component/library builds and combined pkg_jschedule installation and independent version concepts in README.md and build_all.ps1 usage comments
+- [X] T039 [P] [US4] Add package contents, child extension identifiers, central license, installation steps, and release/version semantics to specs/001-luebit-packaging-compliance/quickstart.md
 
 **Checkpoint**: Publication documentation matches manifests and build behavior without invented contact or support information
 
@@ -127,13 +127,13 @@
 
 **Purpose**: Add focused verification and complete release review across all stories
 
-- [ ] T040 [P] Add XML and license assertions to tests/ReleaseValidation.ps1 for src/com_jschedule/jschedule.xml, src/lib_untisimport/untisimport.xml, and src/pkg_jschedule/pkg_jschedule.xml
-- [ ] T041 [P] Add archive-content assertions to tests/ReleaseValidation.ps1 for license copies, nested child ZIPs, required filenames, and excluded development content
-- [ ] T042 [P] Add a project-header inventory check to tests/ReleaseValidation.ps1 that excludes src/Joomla/ and vendor/test/fixture paths
-- [ ] T043 Run existing PHPUnit suites and PHP syntax/lint checks for the component and library per specs/001-luebit-packaging-compliance/quickstart.md
-- [ ] T044 Run final standalone and combined builds, validate all ZIP entries, and inspect archive checksums and file lists
-- [ ] T045 Run a final Git diff review confirming no vendor, Joomla Core, database structure, or unrelated application behavior changes are present
-- [ ] T046 [P] Add a final documentation consistency review covering README.md, package manifests, build scripts, and specs/001-luebit-packaging-compliance/quickstart.md
+- [X] T040 [P] Add XML and license assertions to tests/ReleaseValidation.ps1 for src/com_jschedule/jschedule.xml, src/lib_untisimport/untisimport.xml, and src/pkg_jschedule/pkg_jschedule.xml
+- [X] T041 [P] Add archive-content assertions to tests/ReleaseValidation.ps1 for license copies, nested child ZIPs, required filenames, and excluded development content
+- [X] T042 [P] Add a project-header inventory check to tests/ReleaseValidation.ps1 that excludes src/Joomla/ and vendor/test/fixture paths
+- [X] T043 Run existing PHPUnit suites and PHP syntax/lint checks for the component and library per specs/001-luebit-packaging-compliance/quickstart.md
+- [X] T044 Run final standalone and combined builds, validate all ZIP entries, and inspect archive checksums and file lists
+- [X] T045 Run a final Git diff review confirming no vendor, Joomla Core, database structure, or unrelated application behavior changes are present
+- [X] T046 [P] Add a final documentation consistency review covering README.md, package manifests, build scripts, and specs/001-luebit-packaging-compliance/quickstart.md
 
 ---
 

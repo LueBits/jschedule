@@ -53,6 +53,44 @@ Expected package entries include:
 4. Upgrade and confirm existing data remains.
 5. Uninstall and confirm child extension cleanup.
 
+## Observed Build Validation Results
+
+Standalone builds with an explicit version (e.g. `.\build.ps1 com_jschedule 0`,
+`.\build.ps1 lib_untisimport 0`) and a combined build (e.g.
+`.\build_all.ps1 -Version 0`) complete successfully and produce:
+
+- `build/com_jschedule_<version>.zip`
+- `build/lib_untisimport_<version>.zip`
+- `build/pkg_jschedule-<version>.zip`
+
+Observed standalone archive entries include the central `LICENSE` at the archive
+root and the patched extension manifest. Combined package archive entries are:
+
+- `pkg_jschedule.xml` (package manifest)
+- `LICENSE` (central license copy)
+- `com_jschedule.zip` (nested component archive)
+- `lib_untisimport.zip` (nested library archive)
+
+`tests\ReleaseValidation.ps1` verifies for each generated archive:
+
+- XML manifest parseability for `com_jschedule`, `lib_untisimport`, and `pkg_jschedule`
+- `LueBit Labs` branding in all three manifests
+- Central license presence and GPL v2 content
+- Byte-identity between `src/lib_untisimport/LICENSE.txt` and root `LICENSE`
+- License entry inside every ZIP
+- Exclusion of tests, fixtures, caches, reports, vendor, and Joomla Core paths
+- Required package entries (manifest, license, both child archives)
+- Project-owned PHP header inventory (excludes `src/Joomla/`, vendor, tests,
+  fixtures, and `script.php`)
+
+PHPUnit suites cover both `com_jschedule` and `lib_untisimport` and pass with
+108 tests and 343 assertions.
+
+The clean Joomla install, upgrade, and uninstall smoke test requires a Joomla
+test instance and has not been executed locally; the package manifest and child
+references follow Joomla package conventions and remain ready for that
+environment validation.
+
 ## Package Contents and Versioning
 
 - The package technical ID is `pkg_jschedule`.

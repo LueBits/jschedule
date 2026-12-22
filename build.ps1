@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("com_jschedule", "lib_untisimport")]
+    [ValidateSet("com_jschedule", "lib_untisimport", "pkg_jschedule")]
     [string]$name,
 
     [Parameter(Mandatory = $false)]

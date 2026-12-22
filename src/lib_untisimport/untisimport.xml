@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="library" method="upgrade">
     <name>lib_untisimport</name>
-    <author>Mathias Lühr</author>
+    <author>LueBit Labs</author>
+    <copyright>Copyright (C) 2026 LueBit Labs</copyright>
     <creationDate>2026-05</creationDate>
     <license>GNU General Public License version 2 or later</license>
     <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>

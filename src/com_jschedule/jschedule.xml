@@ -2,9 +2,8 @@
 <extension type="component" method="upgrade">
     <name>COM_JSCHEDULE</name>
     <creationDate>March 2024</creationDate>
-    <author>Mathias Lühr</author>
-    <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
-    <copyright>Lenne Schule</copyright>
+    <author>LueBit Labs</author>
+    <copyright>Copyright (C) 2026 LueBit Labs</copyright>
     <license>GNU General Public License version 2 or later</license>
     <version>2.1.0-beta.154</version>
     <description>
