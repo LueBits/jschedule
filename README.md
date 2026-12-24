@@ -45,8 +45,4 @@ For support, please open an issue in the repository or contact the maintainers.
 ## Acknowledgments
 
 - Thanks to the Joomla community for their support and resources.
-- Special thanks to UNTIS for their scheduling solutions.
-
-## Contact
-
-For more information, please visit our [website](#) or contact us at [email@example.com](mailto:email@example.com).
+- Special thanks to UNTIS for their scheduling solutions.
