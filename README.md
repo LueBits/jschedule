@@ -40,9 +40,4 @@ This project is licensed under the  GNU General Public License version 2. See th
 
 ## Support
 
-For support, please open an issue in the repository or contact the maintainers.
-
-## Acknowledgments
-
-- Thanks to the Joomla community for their support and resources.
-- Special thanks to UNTIS for their scheduling solutions.
+For support, please open an issue in the repository.
