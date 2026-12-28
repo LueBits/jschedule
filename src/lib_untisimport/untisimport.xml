@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="library" method="upgrade">
     <name>lib_untisimport</name>
-    <author>Mathias Lühr</author>
+    <author>LueBit Labs</author>
     <creationDate>2026-05</creationDate>
-    <license>GNU General Public License version 2 or later</license>
-    <authorUrl>https://gitlab.com/mathias.luehr/jschedule</authorUrl>
+    <license>GNU General Public License version 2 or later; see LICENSE</license>
+    <copyright>Copyright (C) 2026 LueBit Labs</copyright>
+    <authorUrl>https://github.com/LueBits/jschedule</authorUrl>
     <version>2.1.0-106-nach-passwortabfrage-wird-homa-als-aktiver-mp-angezeigt.1</version>
     <description>UNTIS import library</description>
 

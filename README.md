@@ -29,26 +29,39 @@ Joomla upgrade manifests and do not intentionally replace existing application d
 Build the component or library independently:
 
 ```powershell
-.\build.ps1 com_jschedule <version>
-.\build.ps1 lib_untisimport <version>
+.\build.ps1 -package com_jschedule
+.\build.ps1 -package lib_untisimport
 ```
 
 Standalone archives use `build/com_jschedule_<version>.zip` and
-`build/lib_untisimport_<version>.zip`. Use `git` as the version to obtain the
-Semantic Version reported by GitVersion.
+`build/lib_untisimport_<version>.zip`. Pass `-version <version>` to set an
+explicit version; omit it (or pass `-version git`) to obtain the Semantic
+Version reported by GitVersion.
 
 ## Combined Package Build
 
 Build or reuse both standalone child archives and assemble the package:
 
 ```powershell
-.\build_all.ps1
-.\build_all.ps1 -Version <version>
+.\build.ps1 -package pkg_jschedule
+.\build.ps1 -package pkg_jschedule -version <version>
 ```
 
 The combined archive is `build/pkg_jschedule-<version>.zip`. An explicit
-`-Version` value takes precedence; otherwise the build uses GitVersion's
+`-version` value takes precedence; otherwise the build uses GitVersion's
 Semantic Version. No hard-coded package version is used.
+
+## Build Options
+
+| Option | Description |
+|--------|-------------|
+| `-package <name>` | Required. One of `com_jschedule`, `lib_untisimport`, or `pkg_jschedule`. |
+| `-version <version>` | Optional explicit version. Omit or pass `git` to resolve via GitVersion. |
+| `-force` | Replace existing target ZIP(s) in `build/`. |
+
+Without `-force`, an existing destination ZIP fails the build rather than being
+replaced. The `-package` parameter is required; omitting it fails with an error
+listing the valid package names.
 
 ## License
 
