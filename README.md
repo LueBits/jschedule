@@ -3,6 +3,28 @@
 JSchedule is published by LueBit Labs for managing class substitution plans and
 importing scheduling data from UNTIS in Joomla.
 
+## Screenshots
+
+Get an impression of how the component is used:
+
+### Frontend
+
+![Frontend - substitution plan](docs/frontend.png)
+
+### Backend
+
+![Administration - substitutions](docs/admin-vertretungen.png)
+
+![Administration - rooms](docs/admin-raeume.png)
+
+![Administration - breaks](docs/admin-pausen.png)
+
+![Administration - notices](docs/admin-hinweise.png)
+
+![Options - import](docs/options-import.png)
+
+![Options - schedule](docs/options-schedule.png)
+
 ## Package Contents
 
 The `pkg_jschedule` package contains:

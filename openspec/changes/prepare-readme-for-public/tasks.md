@@ -19,7 +19,7 @@
 - [ ] 3.3 Add table of contents with anchor links; verify all anchors resolve
 - [ ] 3.4 Add contributing, code of conduct, security, and changelog links to README; verify all linked files exist
 - [ ] 3.5 Fix license statement in README to match LICENSE file (GPL v2); verify both reference the same version
-- [ ] 3.6 Add screenshots/demo section placeholder; verify section exists
+- [x] 3.6 Add screenshots/demo section placeholder; verify section exists
 
 ## 4. Verification
 
