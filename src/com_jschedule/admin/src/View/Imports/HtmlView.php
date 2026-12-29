@@ -18,12 +18,54 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+use LueBits\Component\JSchedule\Administrator\Application\Policy\ImportPolicy;
 use LueBits\Component\JSchedule\Administrator\Model\ImportsModel;
 use LueBits\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
 
 final class HtmlView extends BaseHtmlView
 {
-    public array $items = [];
+    /**
+     * An array of items
+     *
+     * @var  array
+     */
+    protected $items = [];
+
+    /**
+     * The pagination object
+     *
+     * @var  \Joomla\CMS\Pagination\Pagination
+     */
+    protected $pagination;
+
+    /**
+     * The model state
+     *
+     * @var  \Joomla\Registry\Registry
+     */
+    protected $state;
+
+    /**
+     * Form object for search filters
+     *
+     * @var  \Joomla\CMS\Form\Form
+     */
+    public $filterForm;
+
+    /**
+     * The active search filters
+     *
+     * @var  array
+     */
+    public $activeFilters = [];
+
+    protected int $total = 0;
+
+    protected string $listOrder = '';
+
+    protected string $listDirn = '';
+
+    protected ImportPolicy $policy;
 
     public function display($tpl = null): void
     {

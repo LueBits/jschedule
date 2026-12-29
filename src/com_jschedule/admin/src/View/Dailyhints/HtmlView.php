@@ -21,6 +21,47 @@ use LueBits\Component\JSchedule\Administrator\Model\DailyhintsModel;
 
 final class HtmlView extends BaseHtmlView
 {
+    /**
+     * An array of items
+     *
+     * @var  array
+     */
+    protected $items = [];
+
+    /**
+     * The pagination object
+     *
+     * @var  \Joomla\CMS\Pagination\Pagination
+     */
+    protected $pagination;
+
+    /**
+     * The model state
+     *
+     * @var  \Joomla\Registry\Registry
+     */
+    protected $state;
+
+    /**
+     * Form object for search filters
+     *
+     * @var  \Joomla\CMS\Form\Form
+     */
+    public $filterForm;
+
+    /**
+     * The active search filters
+     *
+     * @var  array
+     */
+    public $activeFilters = [];
+
+    protected int $total = 0;
+
+    protected string $listOrder = '';
+
+    protected string $listDirn = '';
+
     public function display($tpl = null): void
     {
         /** @var DailyhintsModel $model */

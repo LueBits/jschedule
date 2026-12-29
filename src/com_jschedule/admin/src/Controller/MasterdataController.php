@@ -25,6 +25,7 @@ use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\TeacherRe
 
 final class MasterdataController extends BaseController implements ContainerAwareInterface
 {
+    private const BASE_URL = 'index.php?option=com_jschedule&view=masterdata&src=';
     protected $text_prefix = 'COM_JSCHEDULE_MASTERDATA';
 
     public function save(): void
@@ -35,7 +36,7 @@ final class MasterdataController extends BaseController implements ContainerAwar
         $id     = $this->input->post->getInt('id');
         $source = $this->input->post->getString('src');
         $items  = $this->input->post->get('item', [], 'array');
-        $url    = 'index.php?option=com_jschedule&view=masterdata&src=' . $source;
+        $url    = self::BASE_URL . $source;
 
         if (!$this->validateRequest($source, $id)) {
             return;
@@ -47,28 +48,21 @@ final class MasterdataController extends BaseController implements ContainerAwar
             return;
         }
 
-        [$text] = match ($source) {
-            'teachers' => [
-                'COM_JSCHEDULE_TEACHER_UPDATED',
-                $this->updateTeacher($id, $items[$id]['first_name'], $items[$id]['last_name']),
-            ],
-            'rooms' => [
-                'COM_JSCHEDULE_ROOM_UPDATED',
-                $this->updateRoom($id, $items[$id]['long_name']),
-            ],
-            'corridors' => [
-                'COM_JSCHEDULE_CORRIDOR_UPDATED',
-                $this->updateCorridor($id, $items[$id]['long_name']),
-            ],
-            'subjects' => [
-                'COM_JSCHEDULE_SUBJECT_UPDATED',
-                $this->updateSubject($id, $items[$id]['long_name']),
-            ],
-            'classes' => [
-                'COM_JSCHEDULE_SCHOOL_CLASS_UPDATED',
-                $this->updateSchoolClass($id, $items[$id]['long_name']),
-            ],
+        $text = match ($source) {
+            'teachers' => 'COM_JSCHEDULE_TEACHER_UPDATED',
+            'rooms' => 'COM_JSCHEDULE_ROOM_UPDATED',
+            'corridors' => 'COM_JSCHEDULE_CORRIDOR_UPDATED',
+            'subjects' => 'COM_JSCHEDULE_SUBJECT_UPDATED',
+            'classes' => 'COM_JSCHEDULE_SCHOOL_CLASS_UPDATED',
             default => throw new \InvalidArgumentException("Unknown source: $source"),
+        };
+
+        match ($source) {
+            'teachers' => $this->updateTeacher($id, $items[$id]['first_name'], $items[$id]['last_name']),
+            'rooms' => $this->updateRoom($id, $items[$id]['long_name']),
+            'corridors' => $this->updateCorridor($id, $items[$id]['long_name']),
+            'subjects' => $this->updateSubject($id, $items[$id]['long_name']),
+            'classes' => $this->updateSchoolClass($id, $items[$id]['long_name']),
         };
 
         $this->app->enqueueMessage(Text::_($text));
@@ -82,33 +76,27 @@ final class MasterdataController extends BaseController implements ContainerAwar
 
         $id     = $this->input->post->getInt('id');
         $source = $this->input->post->getString('src');
-        $url    = 'index.php?option=com_jschedule&view=masterdata&src=' . $source;
+        $url    = self::BASE_URL . $source;
 
         if (!$this->validateRequest($source, $id)) {
             return;
         }
 
-        [$text] = match ($source) {
-            'teachers' => [
-                'COM_JSCHEDULE_TEACHER_DELETED',
-                $this->deleteTeacher($id),
-            ],
-            'rooms' => [
-                'COM_JSCHEDULE_ROOM_DELETED',
-                $this->deleteRoom($id),
-            ],
-            'corridors' => [
-                'COM_JSCHEDULE_CORRIDOR_DELETED',
-                $this->deleteCorridor($id),
-            ],
-            'subjects' => [
-                'COM_JSCHEDULE_SUBJECT_DELETED',
-                $this->deleteSubject($id),
-            ],
-            'classes' => [
-                'COM_JSCHEDULE_SCHOOL_CLASS_DELETED',
-                $this->deleteSchoolClass($id),
-            ],
+        $text = match ($source) {
+            'teachers' => 'COM_JSCHEDULE_TEACHER_DELETED',
+            'rooms' => 'COM_JSCHEDULE_ROOM_DELETED',
+            'corridors' => 'COM_JSCHEDULE_CORRIDOR_DELETED',
+            'subjects' => 'COM_JSCHEDULE_SUBJECT_DELETED',
+            'classes' => 'COM_JSCHEDULE_SCHOOL_CLASS_DELETED',
+            default => throw new \InvalidArgumentException("Unknown source: $source"),
+        };
+
+        match ($source) {
+            'teachers' => $this->deleteTeacher($id),
+            'rooms' => $this->deleteRoom($id),
+            'corridors' => $this->deleteCorridor($id),
+            'subjects' => $this->deleteSubject($id),
+            'classes' => $this->deleteSchoolClass($id),
             default => throw new \InvalidArgumentException("Unknown source: $source"),
         };
 
@@ -118,7 +106,7 @@ final class MasterdataController extends BaseController implements ContainerAwar
 
     private function validateRequest(string $source, int $id): bool
     {
-        $url = 'index.php?option=com_jschedule&view=masterdata&src=' . $source;
+        $url = self::BASE_URL . $source;
 
         if (empty($id)) {
             $this->app->enqueueMessage(Text::_('COM_JSCHEDULE_MASTERDATA_NO_ID'), CMSApplicationInterface::MSG_WARNING);

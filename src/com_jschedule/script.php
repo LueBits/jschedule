@@ -45,10 +45,6 @@ class com_jscheduleInstallerScript
      */
     public function postflight($route, $adapter)
     {
-        if ($route == 'install') {
-            // Add menu module to dashboard
-            $this->addDashboardMenu('example', 'jschedule');
-        }
         return true;
     }
 
