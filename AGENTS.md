@@ -10,7 +10,7 @@ JSchedule is a Joomla component designed for managing class substitution plans. 
 
 ## Architecture
 
-- Target Joomla 6.x
+- Target Joomla 5.x/6.x
 - Follow MVC / Joomla Service Architecture pattern
 - Keep methods focused and single-purpose (no hard file/class line limit)
 - Use Joomla's DI container / service providers for dependencies
