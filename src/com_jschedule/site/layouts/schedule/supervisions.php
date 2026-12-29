@@ -13,13 +13,14 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Factory;
 
 /**
  * @var array $displayData
  */
 
 $supervisions = $displayData['supervisions'] ?? [];
-$updated_at   = $displayData['updated_at'];
+$updated_at   = $displayData['updated_at'] ?? null;
 
 if ($supervisions === []) {
     return;
@@ -88,8 +89,8 @@ if ($supervisions === []) {
     
     $dateUtc = new DateTime($updated_at, new DateTimeZone('UTC'));
 
-    // Jooml's configured Timezone
-    $config   = \JFactory::getConfig();
+    // Joomla's configured Timezone
+    $config = Factory::getApplication()->getConfig();
     $timezone = $config->get('offset', 'UTC');
     $dateUtc->setTimezone(new DateTimeZone($timezone));
 

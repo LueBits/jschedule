@@ -9,12 +9,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Parser\SchoolClassParser;
-use Lenne\UntisImport\Untis\Parser\TwoColumnParser;
-use Lenne\UntisImport\Untis\DTO\SchoolClass;
+use LueBits\UntisImport\Untis\Parser\SchoolClassParser;
+use LueBits\UntisImport\Untis\Parser\TwoColumnParser;
+use LueBits\UntisImport\Untis\DTO\SchoolClass;
 use InvalidArgumentException;
 
 class SchoolClassParserTest extends TestCase

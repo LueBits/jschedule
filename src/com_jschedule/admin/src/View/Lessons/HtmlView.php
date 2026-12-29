@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\View\Lessons;
+namespace LueBits\Component\JSchedule\Administrator\View\Lessons;
 
 defined('_JEXEC') or die;
 
@@ -19,7 +19,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Lenne\Component\JSchedule\Administrator\Model\LessonsModel;
+use LueBits\Component\JSchedule\Administrator\Model\LessonsModel;
 
 class HtmlView extends BaseHtmlView
 {

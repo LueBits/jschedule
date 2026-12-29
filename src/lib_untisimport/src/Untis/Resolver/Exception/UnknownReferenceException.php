@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver\Exception;
+namespace LueBits\UntisImport\Untis\Resolver\Exception;
 
 final class UnknownReferenceException extends \RuntimeException
 {

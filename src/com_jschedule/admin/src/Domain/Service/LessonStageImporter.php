@@ -10,13 +10,13 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
+namespace LueBits\Component\JSchedule\Administrator\Domain\Service;
 
 defined('_JEXEC') or die;
 
-use Lenne\Component\JSchedule\Administrator\Domain\Import\LessonSubstitution;
-use Lenne\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
-use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
+use LueBits\Component\JSchedule\Administrator\Domain\Import\LessonSubstitution;
+use LueBits\Component\JSchedule\Administrator\Application\Import\Mapper\LessonImportMapper;
+use LueBits\UntisImport\Untis\DTO\ResolvedSubstitution;
 use Joomla\Database\DatabaseInterface;
 
 final class LessonStageImporter extends AbstractStageImporter

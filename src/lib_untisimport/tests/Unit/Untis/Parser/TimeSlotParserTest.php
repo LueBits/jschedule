@@ -9,12 +9,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Parser\TimeSlotParser;
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Parser\TimeSlotParser;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Untis\Enum\Weekday;
 use InvalidArgumentException;
 
 class TimeSlotParserTest extends TestCase

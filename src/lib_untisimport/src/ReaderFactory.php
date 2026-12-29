@@ -9,19 +9,19 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport;
+namespace LueBits\UntisImport;
 
-use Lenne\UntisImport\Untis\Parser\SchoolClassParser;
-use Lenne\UntisImport\Untis\Parser\CorridorParser;
-use Lenne\UntisImport\Untis\Parser\LessonParser;
-use Lenne\UntisImport\Untis\Parser\RoomParser;
-use Lenne\UntisImport\Untis\Parser\SubjectParser;
-use Lenne\UntisImport\Untis\Parser\SupervisionParser;
-use Lenne\UntisImport\Untis\Parser\TeacherParser;
-use Lenne\UntisImport\Untis\Parser\WeekDefinitionParser;
-use Lenne\UntisImport\Untis\Parser\TimeSlotParser;
-use Lenne\UntisImport\Untis\Parser\TwoColumnParser;
-use Lenne\UntisImport\Untis\Reader\UntisReader;
+use LueBits\UntisImport\Untis\Parser\SchoolClassParser;
+use LueBits\UntisImport\Untis\Parser\CorridorParser;
+use LueBits\UntisImport\Untis\Parser\LessonParser;
+use LueBits\UntisImport\Untis\Parser\RoomParser;
+use LueBits\UntisImport\Untis\Parser\SubjectParser;
+use LueBits\UntisImport\Untis\Parser\SupervisionParser;
+use LueBits\UntisImport\Untis\Parser\TeacherParser;
+use LueBits\UntisImport\Untis\Parser\WeekDefinitionParser;
+use LueBits\UntisImport\Untis\Parser\TimeSlotParser;
+use LueBits\UntisImport\Untis\Parser\TwoColumnParser;
+use LueBits\UntisImport\Untis\Reader\UntisReader;
 
 final class ReaderFactory
 {

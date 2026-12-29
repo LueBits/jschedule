@@ -10,19 +10,19 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Application\Import;
+namespace LueBits\Component\JSchedule\Administrator\Application\Import;
 
 defined('_JEXEC') or die;
 
 use DateTimeImmutable;
 use Joomla\CMS\Component\ComponentHelper;
-use Lenne\UntisImport\UntisImport;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
-use Lenne\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
+use LueBits\UntisImport\UntisImport;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\LessonMergeService;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
+use LueBits\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
 use Throwable;
 
 final class ImportEngine

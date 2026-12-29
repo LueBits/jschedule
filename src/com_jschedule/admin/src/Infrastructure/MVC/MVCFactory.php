@@ -9,7 +9,7 @@
  */
 
 
-namespace Lenne\Component\JSchedule\Administrator\Infrastructure\MVC;
+namespace LueBits\Component\JSchedule\Administrator\Infrastructure\MVC;
 
 defined('_JEXEC') or die;
 

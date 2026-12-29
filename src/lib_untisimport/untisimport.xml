@@ -9,7 +9,7 @@
     <version>2.1.0-106-nach-passwortabfrage-wird-homa-als-aktiver-mp-angezeigt.1</version>
     <description>UNTIS import library</description>
 
-    <namespace path="src">Lenne\UntisImport</namespace>
+    <namespace path="src">LueBits\UntisImport</namespace>
 
     <libraryname>untisimport</libraryname>
 

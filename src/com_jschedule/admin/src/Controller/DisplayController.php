@@ -17,7 +17,7 @@
  * @license     GNU General Public License version 3; see LICENSE
  */
 
-namespace Lenne\Component\JSchedule\Administrator\Controller;
+namespace LueBits\Component\JSchedule\Administrator\Controller;
 
 defined('_JEXEC') or die;
 

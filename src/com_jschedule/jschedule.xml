@@ -11,7 +11,7 @@
         UNTIS schedule component.
     </description>
 
-    <namespace path="src">Lenne\Component\JSchedule</namespace>
+    <namespace path="src">LueBits\Component\JSchedule</namespace>
 
     <files folder="site">
         <folder>layouts</folder>

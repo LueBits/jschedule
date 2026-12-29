@@ -10,14 +10,14 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Controller;
+namespace LueBits\Component\JSchedule\Administrator\Controller;
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\AdminController;
 use Joomla\DI\ContainerAwareTrait;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\AclService;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\AclService;
 
 abstract class BaseController extends AdminController
 {

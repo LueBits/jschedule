@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Controller;
+namespace LueBits\Component\JSchedule\Site\Controller;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\DI\ContainerAwareTrait;
-use Lenne\Component\JSchedule\Site\Service\FrontendAccessService;
+use LueBits\Component\JSchedule\Site\Service\FrontendAccessService;
 
 abstract class BaseController extends \Joomla\CMS\MVC\Controller\BaseController
 {

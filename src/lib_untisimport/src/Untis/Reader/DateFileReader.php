@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Reader;
+namespace LueBits\UntisImport\Untis\Reader;
 
 final readonly class DateFileReader
 {

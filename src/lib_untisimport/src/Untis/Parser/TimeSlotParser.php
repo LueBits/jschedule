@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Parser;
+namespace LueBits\UntisImport\Untis\Parser;
 
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\ValueObject\UntisTime;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\ValueObject\UntisTime;
 
 final class TimeSlotParser
 {

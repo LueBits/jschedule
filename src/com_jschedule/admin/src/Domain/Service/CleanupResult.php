@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
+namespace LueBits\Component\JSchedule\Administrator\Domain\Service;
 
 final readonly class CleanupResult
 {

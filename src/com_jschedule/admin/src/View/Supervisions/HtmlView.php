@@ -10,19 +10,40 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\View\Supervisions;
+namespace LueBits\Component\JSchedule\Administrator\View\Supervisions;
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Pagination\Pagination;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Lenne\Component\JSchedule\Administrator\Model\SupervisionsModel;
+use Joomla\Registry\Registry;
+use LueBits\Component\JSchedule\Administrator\Model\SupervisionsModel;
 
 class HtmlView extends BaseHtmlView
 {
+    /** @var object[] */
+    protected array $items = [];
+
+    protected ?Pagination $pagination = null;
+
+    protected ?Registry $state = null;
+
+    public ?Form $filterForm = null;
+
+    /** @var array<string, mixed> */
+    public array $activeFilters = [];
+
+    protected int $total = 0;
+
+    protected string $listOrder = '';
+
+    protected string $listDirn = '';
+    
     public function display($tpl = null)
     {
         /** @var SupervisionsModel $model */

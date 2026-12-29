@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\View\Day;
+namespace LueBits\Component\JSchedule\Site\View\Day;
 
 defined('_JEXEC') or die;
 
-use Lenne\Component\JSchedule\Site\Model\DayModel;
-use Lenne\Component\JSchedule\Site\DTO\DayOverview;
+use LueBits\Component\JSchedule\Site\Model\DayModel;
+use LueBits\Component\JSchedule\Site\DTO\DayOverview;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseView;
 

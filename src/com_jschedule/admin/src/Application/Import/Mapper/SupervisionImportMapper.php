@@ -10,13 +10,13 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Application\Import\Mapper;
+namespace LueBits\Component\JSchedule\Administrator\Application\Import\Mapper;
 
 defined('_JEXEC') or die;
 
 use DateTimeImmutable;
-use Lenne\Component\JSchedule\Administrator\Domain\Import\Supervision;
-use Lenne\UntisImport\Untis\DTO\ProjectedSupervision;
+use LueBits\Component\JSchedule\Administrator\Domain\Import\Supervision;
+use LueBits\UntisImport\Untis\DTO\ProjectedSupervision;
 
 final readonly class SupervisionImportMapper
 {

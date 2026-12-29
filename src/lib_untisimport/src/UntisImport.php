@@ -9,18 +9,18 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport;
+namespace LueBits\UntisImport;
 
-use Lenne\UntisImport\Untis\DTO\ProjectedSupervision;
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
-use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
-use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
-use Lenne\UntisImport\Untis\Reader\DateFileReader;
-use Lenne\UntisImport\Untis\Reader\UntisReader;
-use Lenne\UntisImport\Untis\Resolver\SubstitutionResolver;
-use Lenne\UntisImport\Untis\Resolver\SupervisionProjectionResolver;
-use Lenne\UntisImport\Untis\Resolver\UntisResolver;
-use Lenne\UntisImport\Untis\Resolver\WeekDateResolver;
+use LueBits\UntisImport\Untis\DTO\ProjectedSupervision;
+use LueBits\UntisImport\Untis\DTO\ResolvedLesson;
+use LueBits\UntisImport\Untis\DTO\ResolvedSupervision;
+use LueBits\UntisImport\Untis\DTO\ResolvedSubstitution;
+use LueBits\UntisImport\Untis\Reader\DateFileReader;
+use LueBits\UntisImport\Untis\Reader\UntisReader;
+use LueBits\UntisImport\Untis\Resolver\SubstitutionResolver;
+use LueBits\UntisImport\Untis\Resolver\SupervisionProjectionResolver;
+use LueBits\UntisImport\Untis\Resolver\UntisResolver;
+use LueBits\UntisImport\Untis\Resolver\WeekDateResolver;
 
 final readonly class UntisImport
 {

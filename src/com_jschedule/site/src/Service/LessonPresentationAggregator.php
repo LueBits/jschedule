@@ -10,17 +10,17 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Service;
+namespace LueBits\Component\JSchedule\Site\Service;
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\DI\ContainerAwareInterface;
 use Joomla\DI\ContainerAwareTrait;
-use Lenne\Component\JSchedule\Site\Enum\LessonPresentationMode;
-use Lenne\Component\JSchedule\Site\Service\Presentation\AutoMergePresentationStrategy;
-use Lenne\Component\JSchedule\Site\Service\Presentation\ConfiguredGroupsPresentationStrategy;
-use Lenne\Component\JSchedule\Site\Service\Presentation\SingleLessonPresentationStrategy;
+use LueBits\Component\JSchedule\Site\Enum\LessonPresentationMode;
+use LueBits\Component\JSchedule\Site\Service\Presentation\AutoMergePresentationStrategy;
+use LueBits\Component\JSchedule\Site\Service\Presentation\ConfiguredGroupsPresentationStrategy;
+use LueBits\Component\JSchedule\Site\Service\Presentation\SingleLessonPresentationStrategy;
 
 final class LessonPresentationAggregator implements ContainerAwareInterface
 {

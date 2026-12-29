@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver;
+namespace LueBits\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\DetectedLessonChanges;
-use Lenne\UntisImport\Untis\DTO\ResolvedSubstitution;
-use Lenne\UntisImport\Untis\ValueObject\SubstitutionIdentity;
+use LueBits\UntisImport\Untis\DTO\DetectedLessonChanges;
+use LueBits\UntisImport\Untis\DTO\ResolvedSubstitution;
+use LueBits\UntisImport\Untis\ValueObject\SubstitutionIdentity;
 
 final readonly class SubstitutionProjectionResolver
 {

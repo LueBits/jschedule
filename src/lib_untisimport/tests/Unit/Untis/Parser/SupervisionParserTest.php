@@ -9,13 +9,13 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Parser\SupervisionParser;
-use Lenne\UntisImport\Untis\DTO\Supervision;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\Enum\SubstitutionType;
+use LueBits\UntisImport\Untis\Parser\SupervisionParser;
+use LueBits\UntisImport\Untis\DTO\Supervision;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Enum\SubstitutionType;
 use InvalidArgumentException;
 
 class SupervisionParserTest extends TestCase

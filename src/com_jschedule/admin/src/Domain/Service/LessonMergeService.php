@@ -10,14 +10,14 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Domain\Service;
+namespace LueBits\Component\JSchedule\Administrator\Domain\Service;
 
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
-use Lenne\Component\JSchedule\Administrator\Domain\Import\MergeResult;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\RecordStatus;
+use LueBits\Component\JSchedule\Administrator\Domain\Import\MergeResult;
 
 final class LessonMergeService
 {

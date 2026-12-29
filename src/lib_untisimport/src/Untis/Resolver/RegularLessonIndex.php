@@ -9,10 +9,10 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver;
+namespace LueBits\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
-use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
+use LueBits\UntisImport\Untis\DTO\ProjectedLesson;
+use LueBits\UntisImport\Untis\ValueObject\LessonIdentity;
 
 final readonly class RegularLessonIndex
 {

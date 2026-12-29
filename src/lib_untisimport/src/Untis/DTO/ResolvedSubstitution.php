@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\DTO;
+namespace LueBits\UntisImport\Untis\DTO;
 
 use DateTimeImmutable;
-use Lenne\UntisImport\Untis\ValueObject\LessonChanges;
-use Lenne\UntisImport\Untis\ValueObject\SubstitutionIdentity;
+use LueBits\UntisImport\Untis\ValueObject\LessonChanges;
+use LueBits\UntisImport\Untis\ValueObject\SubstitutionIdentity;
 
 final readonly class ResolvedSubstitution
 {

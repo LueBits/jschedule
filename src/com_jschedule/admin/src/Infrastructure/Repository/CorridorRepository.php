@@ -10,9 +10,9 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Infrastructure\Repository;
+namespace LueBits\Component\JSchedule\Administrator\Infrastructure\Repository;
 
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\CorridorRepositoryInterface;
 
 defined('_JEXEC') or die;
 

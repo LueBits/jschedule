@@ -47,7 +47,7 @@ jobs:
           php-version: '8.4'
           coverage: none
       - run: composer install --no-interaction --prefer-dist
-      - run: php vendor/bin/phpstan analyse src --memory-limit=1G
+      - run: php vendor/bin/phpstan analyse --memory-limit=1G
 
   changelog:
     runs-on: ubuntu-latest

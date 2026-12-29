@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Enum;
+namespace LueBits\Component\JSchedule\Site\Enum;
 
 defined('_JEXEC') or die;
 

@@ -9,12 +9,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Parser\CorridorParser;
-use Lenne\UntisImport\Untis\Parser\TwoColumnParser;
-use Lenne\UntisImport\Untis\DTO\Corridor;
+use LueBits\UntisImport\Untis\Parser\CorridorParser;
+use LueBits\UntisImport\Untis\Parser\TwoColumnParser;
+use LueBits\UntisImport\Untis\DTO\Corridor;
 use InvalidArgumentException;
 
 class CorridorParserTest extends TestCase

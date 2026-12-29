@@ -10,12 +10,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Controller;
+namespace LueBits\Component\JSchedule\Site\Controller;
 
 defined('_JEXEC') or die;
 
 use Joomla\DI\ContainerAwareInterface;
-use Lenne\Component\JSchedule\Site\Service\FrontendAccessService;
+use LueBits\Component\JSchedule\Site\Service\FrontendAccessService;
 
 final class DisplayController extends BaseController implements ContainerAwareInterface
 {
@@ -32,7 +32,7 @@ final class DisplayController extends BaseController implements ContainerAwareIn
             $this->input->set('view', 'auth');
         }
 
-        parent::display($cachable, $urlparams);
+        return parent::display($cachable, $urlparams);
     }
 
     private function isAuthenticated(): bool

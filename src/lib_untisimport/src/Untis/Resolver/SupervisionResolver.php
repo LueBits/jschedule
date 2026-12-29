@@ -9,15 +9,15 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver;
+namespace LueBits\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\Supervision;
-use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\Resolver\Lookup\CorridorLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
-use Lenne\UntisImport\Untis\ValueObject\SupervisionIdentity;
+use LueBits\UntisImport\Untis\DTO\Supervision;
+use LueBits\UntisImport\Untis\DTO\ResolvedSupervision;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Resolver\Lookup\CorridorLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use LueBits\UntisImport\Untis\ValueObject\SupervisionIdentity;
 
 final readonly class SupervisionResolver
 {

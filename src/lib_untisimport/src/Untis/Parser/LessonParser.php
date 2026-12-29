@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Parser;
+namespace LueBits\UntisImport\Untis\Parser;
 
-use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
+use LueBits\UntisImport\Untis\DTO\Lesson;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\ValueObject\WeekPattern;
 
 final class LessonParser
 {

@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Model;
+namespace LueBits\Component\JSchedule\Site\Model;
 
 defined('_JEXEC') or die;
 
@@ -18,8 +18,8 @@ use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\DI\ContainerAwareInterface;
 use Joomla\DI\ContainerAwareTrait;
 
-use Lenne\Component\JSchedule\Site\Service\DayOverviewService;
-use Lenne\Component\JSchedule\Site\Service\PresentationDateResolver;
+use LueBits\Component\JSchedule\Site\Service\DayOverviewService;
+use LueBits\Component\JSchedule\Site\Service\PresentationDateResolver;
 
 final class DayModel extends BaseDatabaseModel implements ContainerAwareInterface
 {

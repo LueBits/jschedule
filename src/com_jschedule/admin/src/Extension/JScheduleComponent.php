@@ -9,7 +9,7 @@
  */
 
 
-namespace Lenne\Component\JSchedule\Administrator\Extension;
+namespace LueBits\Component\JSchedule\Administrator\Extension;
 
 defined('_JEXEC') or die;
 

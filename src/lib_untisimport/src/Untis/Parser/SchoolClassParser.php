@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Parser;
+namespace LueBits\UntisImport\Untis\Parser;
 
-use Lenne\UntisImport\Untis\DTO\SchoolClass;
+use LueBits\UntisImport\Untis\DTO\SchoolClass;
 
 final class SchoolClassParser
 {

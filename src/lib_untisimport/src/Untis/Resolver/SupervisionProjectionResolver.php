@@ -9,11 +9,11 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver;
+namespace LueBits\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\ProjectedSupervision;
-use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
-use Lenne\UntisImport\Untis\Enum\SubstitutionType;
+use LueBits\UntisImport\Untis\DTO\ProjectedSupervision;
+use LueBits\UntisImport\Untis\DTO\ResolvedSupervision;
+use LueBits\UntisImport\Untis\Enum\SubstitutionType;
 
 final readonly class SupervisionProjectionResolver
 {

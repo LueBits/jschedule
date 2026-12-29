@@ -10,13 +10,13 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Service;
+namespace LueBits\Component\JSchedule\Site\Service;
 
 defined('_JEXEC') or die;
 
-use Lenne\Component\JSchedule\Site\DTO\CoupledLesson;
-use Lenne\Component\JSchedule\Site\DTO\RawLesson;
-use Lenne\Component\JSchedule\Site\Service\Formatter\ClassLabelFormatter;
+use LueBits\Component\JSchedule\Site\DTO\CoupledLesson;
+use LueBits\Component\JSchedule\Site\DTO\RawLesson;
+use LueBits\Component\JSchedule\Site\Service\Formatter\ClassLabelFormatter;
 
 final readonly class CoupledLessonAggregator
 {

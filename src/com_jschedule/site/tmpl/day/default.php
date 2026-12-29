@@ -39,7 +39,7 @@ $this->getDocument()->addScriptOptions('jschedule', [
 ]);
 
 /**
- * @var \Lenne\Component\JSchedule\Site\View\Day\HtmlView $this
+ * @var \LueBits\Component\JSchedule\Site\View\Day\HtmlView $this
  */
 
 $overview = $this->overview;

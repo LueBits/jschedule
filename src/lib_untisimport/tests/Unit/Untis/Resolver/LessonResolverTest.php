@@ -9,24 +9,24 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Resolver;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Resolver;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Resolver\LessonResolver;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\RoomLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\SubjectLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\SchoolClassLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
-use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\DTO\Teacher;
-use Lenne\UntisImport\Untis\DTO\Room;
-use Lenne\UntisImport\Untis\DTO\Subject;
-use Lenne\UntisImport\Untis\DTO\SchoolClass;
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
-use Lenne\UntisImport\Untis\ValueObject\UntisTime;
+use LueBits\UntisImport\Untis\Resolver\LessonResolver;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\RoomLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\SubjectLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\SchoolClassLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use LueBits\UntisImport\Untis\DTO\Lesson;
+use LueBits\UntisImport\Untis\DTO\Teacher;
+use LueBits\UntisImport\Untis\DTO\Room;
+use LueBits\UntisImport\Untis\DTO\Subject;
+use LueBits\UntisImport\Untis\DTO\SchoolClass;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\ValueObject\WeekPattern;
+use LueBits\UntisImport\Untis\ValueObject\UntisTime;
 
 class LessonResolverTest extends TestCase
 {

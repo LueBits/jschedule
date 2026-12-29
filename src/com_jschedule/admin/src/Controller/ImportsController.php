@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Administrator\Controller;
+namespace LueBits\Component\JSchedule\Administrator\Controller;
 
 defined('_JEXEC') or die;
 
@@ -19,13 +19,13 @@ use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\DI\ContainerAwareInterface;
-use Lenne\Component\JSchedule\Administrator\Application\Import\ImportEngine;
-use Lenne\Component\JSchedule\Administrator\Application\Import\ImportResult;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportLog;
-use Lenne\Component\JSchedule\Administrator\Domain\Entity\ImportStatus;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
-use Lenne\Component\JSchedule\Administrator\Infrastructure\Service\FileUploadService;
-use Lenne\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
+use LueBits\Component\JSchedule\Administrator\Application\Import\ImportEngine;
+use LueBits\Component\JSchedule\Administrator\Application\Import\ImportResult;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\ImportLog;
+use LueBits\Component\JSchedule\Administrator\Domain\Entity\ImportStatus;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Contracts\ImportLogRepositoryInterface;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\FileUploadService;
+use LueBits\Component\JSchedule\Administrator\Application\Policy\PolicyFactory;
 use Throwable;
 
 final class ImportsController extends BaseController implements ContainerAwareInterface

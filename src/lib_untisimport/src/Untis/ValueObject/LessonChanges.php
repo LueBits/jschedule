@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\ValueObject;
+namespace LueBits\UntisImport\Untis\ValueObject;
 
-use Lenne\UntisImport\Untis\Enum\LessonChangeType;
+use LueBits\UntisImport\Untis\Enum\LessonChangeType;
 
 final readonly class LessonChanges
 {

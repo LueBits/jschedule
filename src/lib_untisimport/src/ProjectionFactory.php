@@ -9,13 +9,13 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport;
+namespace LueBits\UntisImport;
 
-use Lenne\UntisImport\Untis\Resolver\LessonComparisonService;
-use Lenne\UntisImport\Untis\Resolver\SubstitutionProjectionResolver;
-use Lenne\UntisImport\Untis\Resolver\SubstitutionResolver;
-use Lenne\UntisImport\Untis\Resolver\WeekDateResolver;
-use Lenne\UntisImport\Untis\Resolver\WeekLessonProjector;
+use LueBits\UntisImport\Untis\Resolver\LessonComparisonService;
+use LueBits\UntisImport\Untis\Resolver\SubstitutionProjectionResolver;
+use LueBits\UntisImport\Untis\Resolver\SubstitutionResolver;
+use LueBits\UntisImport\Untis\Resolver\WeekDateResolver;
+use LueBits\UntisImport\Untis\Resolver\WeekLessonProjector;
 
 final class ProjectionFactory
 {

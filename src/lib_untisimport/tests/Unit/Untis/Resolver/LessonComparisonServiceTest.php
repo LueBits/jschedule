@@ -9,25 +9,25 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Resolver;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\DetectedLessonChanges;
-use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
-use Lenne\UntisImport\Untis\DTO\ResolvedLesson;
-use Lenne\UntisImport\Untis\DTO\Room;
-use Lenne\UntisImport\Untis\DTO\SchoolClass;
-use Lenne\UntisImport\Untis\DTO\Subject;
-use Lenne\UntisImport\Untis\DTO\Teacher;
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\LessonChangeType;
-use Lenne\UntisImport\Untis\Enum\WeekState;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\Resolver\LessonComparisonService;
-use Lenne\UntisImport\Untis\Resolver\RegularLessonIndex;
-use Lenne\UntisImport\Untis\ValueObject\LessonIdentity;
-use Lenne\UntisImport\Untis\ValueObject\UntisTime;
-use Lenne\UntisImport\Untis\ValueObject\WeekPattern;
+use LueBits\UntisImport\Untis\DTO\DetectedLessonChanges;
+use LueBits\UntisImport\Untis\DTO\Lesson;
+use LueBits\UntisImport\Untis\DTO\ProjectedLesson;
+use LueBits\UntisImport\Untis\DTO\ResolvedLesson;
+use LueBits\UntisImport\Untis\DTO\Room;
+use LueBits\UntisImport\Untis\DTO\SchoolClass;
+use LueBits\UntisImport\Untis\DTO\Subject;
+use LueBits\UntisImport\Untis\DTO\Teacher;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Untis\Enum\LessonChangeType;
+use LueBits\UntisImport\Untis\Enum\WeekState;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Resolver\LessonComparisonService;
+use LueBits\UntisImport\Untis\Resolver\RegularLessonIndex;
+use LueBits\UntisImport\Untis\ValueObject\LessonIdentity;
+use LueBits\UntisImport\Untis\ValueObject\UntisTime;
+use LueBits\UntisImport\Untis\ValueObject\WeekPattern;
 use PHPUnit\Framework\TestCase;
 
 final class LessonComparisonServiceTest extends TestCase

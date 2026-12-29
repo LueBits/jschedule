@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\ValueObject;
+namespace LueBits\UntisImport\Tests\Unit\Untis\ValueObject;
 
-use Lenne\UntisImport\Untis\ValueObject\UntisTime;
+use LueBits\UntisImport\Untis\ValueObject\UntisTime;
 use PHPUnit\Framework\TestCase;
 
 class UntisTimeTest extends TestCase

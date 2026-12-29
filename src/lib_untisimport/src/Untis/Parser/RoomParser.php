@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Parser;
+namespace LueBits\UntisImport\Untis\Parser;
 
-use Lenne\UntisImport\Untis\DTO\Room;
+use LueBits\UntisImport\Untis\DTO\Room;
 
 final class RoomParser
 {

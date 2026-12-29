@@ -9,22 +9,22 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Resolver;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Resolver;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Resolver\SupervisionResolver;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\CorridorLookup;
-use Lenne\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
-use Lenne\UntisImport\Untis\DTO\Supervision;
-use Lenne\UntisImport\Untis\DTO\ResolvedSupervision;
-use Lenne\UntisImport\Untis\DTO\Teacher;
-use Lenne\UntisImport\Untis\DTO\Corridor;
-use Lenne\UntisImport\Untis\DTO\TimeSlot;
-use Lenne\UntisImport\Untis\Enum\Weekday;
-use Lenne\UntisImport\Untis\Enum\SubstitutionType;
-use Lenne\UntisImport\Untis\ValueObject\SupervisionIdentity;
-use Lenne\UntisImport\Untis\ValueObject\UntisTime;
+use LueBits\UntisImport\Untis\Resolver\SupervisionResolver;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TeacherLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\CorridorLookup;
+use LueBits\UntisImport\Untis\Resolver\Lookup\TimeSlotLookup;
+use LueBits\UntisImport\Untis\DTO\Supervision;
+use LueBits\UntisImport\Untis\DTO\ResolvedSupervision;
+use LueBits\UntisImport\Untis\DTO\Teacher;
+use LueBits\UntisImport\Untis\DTO\Corridor;
+use LueBits\UntisImport\Untis\DTO\TimeSlot;
+use LueBits\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Enum\SubstitutionType;
+use LueBits\UntisImport\Untis\ValueObject\SupervisionIdentity;
+use LueBits\UntisImport\Untis\ValueObject\UntisTime;
 use DateTimeImmutable;
 
 class SupervisionResolverTest extends TestCase

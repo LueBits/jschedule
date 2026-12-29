@@ -10,13 +10,13 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\Service\Presentation;
+namespace LueBits\Component\JSchedule\Site\Service\Presentation;
 
 defined('_JEXEC') or die;
 
-use Lenne\Component\JSchedule\Site\DTO\CoupledLesson;
-use Lenne\Component\JSchedule\Site\DTO\PresentedLesson;
-use Lenne\Component\JSchedule\Site\Service\Formatter\PeriodLabelFormatter;
+use LueBits\Component\JSchedule\Site\DTO\CoupledLesson;
+use LueBits\Component\JSchedule\Site\DTO\PresentedLesson;
+use LueBits\Component\JSchedule\Site\Service\Formatter\PeriodLabelFormatter;
 
 final readonly class SingleLessonPresentationStrategy implements LessonPresentationStrategyInterface
 {

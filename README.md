@@ -57,8 +57,8 @@ Joomla upgrade manifests and do not intentionally replace existing application d
 Build the component or library independently:
 
 ```powershell
-.\build.ps1 -package com_jschedule
-.\build.ps1 -package lib_untisimport
+.\scripts\build.ps1 -package com_jschedule
+.\scripts\build.ps1 -package lib_untisimport
 ```
 
 Standalone archives use `build/com_jschedule_<version>.zip` and

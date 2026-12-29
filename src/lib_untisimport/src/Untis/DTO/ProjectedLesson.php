@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\DTO;
+namespace LueBits\UntisImport\Untis\DTO;
 
-use Lenne\UntisImport\Untis\Enum\WeekState;
+use LueBits\UntisImport\Untis\Enum\WeekState;
 
 final readonly class ProjectedLesson
 {

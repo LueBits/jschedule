@@ -16,7 +16,7 @@ Set-StrictMode -Version Latest
 Add-Type -AssemblyName "System.IO.Compression.FileSystem"
 [System.AppContext]::SetSwitch("Switch.System.IO.Compression.ZipFile.UseBackslash", $false)
 
-$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot ".")).Path
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $licenseSource = Join-Path $repoRoot "LICENSE"
 $buildRoot = Join-Path $repoRoot "build"
 

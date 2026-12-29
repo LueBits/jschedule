@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-namespace Lenne\Component\JSchedule\Site\View\Auth;
+namespace LueBits\Component\JSchedule\Site\View\Auth;
 
 defined('_JEXEC') or die;
 

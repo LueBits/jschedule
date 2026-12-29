@@ -9,12 +9,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\Resolver;
+namespace LueBits\UntisImport\Untis\Resolver;
 
-use Lenne\UntisImport\Untis\DTO\DetectedLessonChanges;
-use Lenne\UntisImport\Untis\DTO\ProjectedLesson;
-use Lenne\UntisImport\Untis\Enum\LessonChangeType;
-use Lenne\UntisImport\Untis\ValueObject\LessonChanges;
+use LueBits\UntisImport\Untis\DTO\DetectedLessonChanges;
+use LueBits\UntisImport\Untis\DTO\ProjectedLesson;
+use LueBits\UntisImport\Untis\Enum\LessonChangeType;
+use LueBits\UntisImport\Untis\ValueObject\LessonChanges;
 
 final readonly class LessonComparisonService
 {

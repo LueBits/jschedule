@@ -9,12 +9,12 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Tests\Unit\Untis\Parser;
+namespace LueBits\UntisImport\Tests\Unit\Untis\Parser;
 
 use PHPUnit\Framework\TestCase;
-use Lenne\UntisImport\Untis\Parser\LessonParser;
-use Lenne\UntisImport\Untis\DTO\Lesson;
-use Lenne\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Parser\LessonParser;
+use LueBits\UntisImport\Untis\DTO\Lesson;
+use LueBits\UntisImport\Untis\Enum\Weekday;
 use InvalidArgumentException;
 
 class LessonParserTest extends TestCase

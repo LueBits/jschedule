@@ -9,9 +9,9 @@
 
 declare(strict_types=1);
 
-namespace Lenne\UntisImport\Untis\ValueObject;
+namespace LueBits\UntisImport\Untis\ValueObject;
 
-use Lenne\UntisImport\Untis\Enum\Weekday;
+use LueBits\UntisImport\Untis\Enum\Weekday;
 
 readonly class LessonIdentity
 {
