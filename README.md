@@ -5,6 +5,7 @@ importing scheduling data from UNTIS in Joomla.
 
 ## Badges
 
+[![CI](https://github.com/LueBits/jschedule/actions/workflows/ci.yml/badge.svg)](https://github.com/LueBits/jschedule/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)
 ![PHP Version](https://img.shields.io/badge/php-8.4-blue.svg)
 ![Joomla Versions](https://img.shields.io/badge/joomla-5.x%20%7C%206.x-green.svg)

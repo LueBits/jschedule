@@ -1,3 +1,4 @@
+
 name: Protect main PRs
 
 on:
@@ -11,21 +12,23 @@ on:
 
 permissions:
   pull-requests: write
+  contents: read
 
 jobs:
   authorize:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check PR author
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
           ALLOWED: "Waracs"
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
         run: |
           if ! echo " $ALLOWED " | grep -q " $AUTHOR "; then
             gh pr close "$PR_NUMBER" \
               --repo "$GITHUB_REPOSITORY" \
-              --comment "PRs against main are restricted."
+              --comment "PRs against main are restricted to authorized contributors."
           fi
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
