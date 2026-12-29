@@ -52,8 +52,8 @@ class ComposerStaticInitfbee484fbcb98ba45566f17e8eb69e9b
         ),
         'L' =>
         array (
-            'Lenne\\UntisImport\\' => 18,
-            'Lenne\\Component\\JSchedule\\Administrator\\' => 40,
+            'LueBits\\UntisImport\\' => 20,
+            'LueBits\\Component\\JSchedule\\Administrator\\' => 42,
         ),
         'D' =>
         array (
@@ -150,11 +150,11 @@ class ComposerStaticInitfbee484fbcb98ba45566f17e8eb69e9b
         array (
             0 => __DIR__ . '/..' . '/overtrue/phplint/src',
         ),
-        'Lenne\\UntisImport\\' =>
+        'LueBits\\UntisImport\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/lib_untisimport/src',
         ),
-        'Lenne\\Component\\JSchedule\\Administrator\\' =>
+        'LueBits\\Component\\JSchedule\\Administrator\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/com_jschedule/admin/src',
         ),

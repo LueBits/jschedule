@@ -28,7 +28,7 @@ return array(
     'Psr\\Cache\\' => array($vendorDir . '/psr/cache/src'),
     'PhpParser\\' => array($vendorDir . '/nikic/php-parser/lib/PhpParser'),
     'Overtrue\\PHPLint\\' => array($vendorDir . '/overtrue/phplint/src'),
-    'Lenne\\UntisImport\\' => array($baseDir . '/src/lib_untisimport/src'),
-    'Lenne\\Component\\JSchedule\\Administrator\\' => array($baseDir . '/src/com_jschedule/admin/src'),
+    'LueBits\\UntisImport\\' => array($baseDir . '/src/lib_untisimport/src'),
+    'LueBits\\Component\\JSchedule\\Administrator\\' => array($baseDir . '/src/com_jschedule/admin/src'),
     'DeepCopy\\' => array($vendorDir . '/myclabs/deep-copy/src/DeepCopy'),
 );
