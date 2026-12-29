@@ -3,6 +3,8 @@ mode: ContinuousDelivery
 branches:
   main:
     regex: ^master$|^main$
+    label: ''
+    increment: Patch
     source-branches: [ 'develop', 'release', 'hotfix' ]
     is-release-branch: true
     track-merge-target: false
@@ -10,8 +12,8 @@ branches:
   develop:
     regex: ^dev(elop)?(ment)?$
     label: beta
-    source-branches: []
     increment: Minor
+    source-branches: []
 
   release:
     regex: ^releases?[/-]
