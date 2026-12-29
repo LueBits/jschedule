@@ -1,0 +1,6 @@
+parameters:
+    level: 8
+
+    paths:
+        - src/com_jschedule
+        - src/lib_untisimport
