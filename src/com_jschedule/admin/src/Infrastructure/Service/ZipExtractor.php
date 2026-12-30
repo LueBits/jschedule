@@ -19,6 +19,7 @@ final class ZipExtractor
     private const MAX_FILES = 100;
     private const MAX_ENTRY_SIZE = 10 * 1024 * 1024;
     private const MAX_TOTAL_SIZE = 50 * 1024 * 1024;
+
     public function extract(string $zipPath): TemporaryDirectory
     {
         $zip = new \ZipArchive();
@@ -34,23 +35,23 @@ final class ZipExtractor
             }
             $totalSize = 0;
 
-            for ($i = 0; $i < $zip->numFiles; $i++){
+            for ($i = 0; $i < $zip->numFiles; $i++) {
                 $stat = $zip->statIndex($i);
                 $name = $zip->getNameIndex($i);
 
-                if ($stat === false ||$name === false) {
+                if ($stat === false || $name === false) {
                     throw new \RuntimeException('Invalid Zip entry');
                 }
-                
+
                 $this->validateEntryName($name);
                 $size = (int) ($stat['size'] ?? 0);
 
                 if ($size > self::MAX_ENTRY_SIZE) {
                     throw new \RuntimeException('ZIP entry too large');
                 }
-                
+
                 $totalSize += $size;
-                
+
                 if ($totalSize > self::MAX_TOTAL_SIZE) {
                     throw new \RuntimeException('Archive too large');
                 }
@@ -58,7 +59,7 @@ final class ZipExtractor
                 if (($stat['encryption_method'] ?? 0) !== 0) {
                     throw new \RuntimeException('Encrypted ZIP entries are not allowed');
                 }
-                $opsys = null;
+                $opsys = 0;
                 $attributes = 0;
 
                 if ($zip->getExternalAttributesIndex(
@@ -66,7 +67,8 @@ final class ZipExtractor
                     $opsys,
                     $attributes
                 )) {
-                     if (
+                    // check for suspicious files/links
+                    if (
                         $opsys === \ZipArchive::OPSYS_UNIX &&
                         (($attributes >> 16) & 0170000) === 0120000
                     ) {
@@ -85,10 +87,10 @@ final class ZipExtractor
             }
             $temporaryDirectory = new TemporaryDirectory($directoryPath);
 
-            if (!zip->extractTo($directoryPath)) {
+            if (!$zip->extractTo($directoryPath)) {
                 throw new \RuntimeException('ZIP extraction failed');
             }
-            $this ->validateExtractedFiles($directoryPath);
+            $this->validateExtractedFiles($directoryPath);
             return $temporaryDirectory;
         } catch (\Throwable $exception) {
             $temporaryDirectory?->cleanup();
@@ -97,6 +99,7 @@ final class ZipExtractor
             $zip->close();
         }
     }
+
     private function validateEntryName(string $name): void
     {
         if ($name === '' || str_contains($name, "\0") || preg_match('/[x00-\x1F]/', $name) || str_starts_with($name, '/') || str_contains($name, '\\') || preg_match('/^[a-zA-Z]:/', $name)) {
@@ -109,6 +112,7 @@ final class ZipExtractor
             }
         }
     }
+
     private function validateExtractedFiles(string $directory): void
     {
         $totalSize = 0;
@@ -126,6 +130,11 @@ final class ZipExtractor
                 $size = $file->getSize();
                 if ($size > self::MAX_ENTRY_SIZE) {
                     throw new \RuntimeException('Extracted file too large');
+                }
+
+                $totalSize += $size;
+                if ($totalSize > self::MAX_TOTAL_SIZE) {
+                    throw new \RuntimeException('Extracted total size too large');
                 }
             }
         }

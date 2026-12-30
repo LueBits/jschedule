@@ -24,7 +24,6 @@ use LueBits\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeSer
 use LueBits\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
 use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
 use Throwable;
-use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\TemporaryDirectory;
 
 final class ImportEngine
 {
