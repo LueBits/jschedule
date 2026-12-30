@@ -87,10 +87,7 @@ final class ZipExtractor
             }
             $temporaryDirectory = new TemporaryDirectory($directoryPath);
 
-            if (!$zip->extractTo($directoryPath)) {
-                throw new \RuntimeException('ZIP extraction failed');
-            }
-            $this->validateExtractedFiles($directoryPath);
+            $this->extractEntries($zip, $directoryPath);
             return $temporaryDirectory;
         } catch (\Throwable $exception) {
             $temporaryDirectory?->cleanup();
@@ -102,7 +99,7 @@ final class ZipExtractor
 
     private function validateEntryName(string $name): void
     {
-        if ($name === '' || str_contains($name, "\0") || preg_match('/[x00-\x1F]/', $name) || str_starts_with($name, '/') || str_contains($name, '\\') || preg_match('/^[a-zA-Z]:/', $name)) {
+         if ($name === '' || str_contains($name, "\0") || preg_match('/[\x00-\x1F\x7F]/', $name) || str_starts_with($name, '/') || str_contains($name, '\\') || preg_match('/^[a-zA-Z]:/', $name)) {
             throw new \RuntimeException('Invalid ZIP entry name');
         }
         $parts = preg_split('/[\/\\\\]+/', $name);
@@ -113,30 +110,59 @@ final class ZipExtractor
         }
     }
 
-    private function validateExtractedFiles(string $directory): void
+        private function extractEntries(\ZipArchive $zip, string $directory): void
     {
         $totalSize = 0;
-        $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS)
-        );
-        foreach ($iterator as $file) {
-            if ($file->isLink()) {
-                throw new \RuntimeException('Symbolic links are not allowed in extracted files');
-            }
-            if (!$file->isFile() && !$file->isDir()) {
-                throw new \RuntimeException('Invalid file type in extracted files');
-            }
-            if ($file->isFile()) {
-                $size = $file->getSize();
-                if ($size > self::MAX_ENTRY_SIZE) {
-                    throw new \RuntimeException('Extracted file too large');
-                }
 
-                $totalSize += $size;
-                if ($totalSize > self::MAX_TOTAL_SIZE) {
-                    throw new \RuntimeException('Extracted total size too large');
-                }
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $name = $zip->getNameIndex($i);
+            if ($name === false) {
+                throw new \RuntimeException('Invalid ZIP entry');
             }
-        }
+
+            $target = $directory . '/' . $name;
+            $isDirectory = str_ends_with($name, '/');
+            $folder = $isDirectory ? $target : dirname($target);
+
+            if (!is_dir($folder) && !mkdir($folder, 0700, true)) {
+                throw new \RuntimeException('Unable to create directory');
+            }
+            if ($isDirectory) {
+                continue;
+            }
+
+            $input = $zip->getStreamIndex($i);
+            $$output = $input === false ? false : fopen($target, 'xb');
+            if ($output === false) {
+                throw new \RuntimeException('Unable to create file for ZIP entry');
+            }
+
+            try {
+                $size = 0;
+                while (!feof($input)) {
+                    $chunk = fread($input, 8192);
+                    if ($chunk === false) {
+                        throw new \RuntimeException('Error reading ZIP entry');
+                    }
+
+                    $size += strlen($chunk);
+                    $totalSize += strlen($chunk);
+                    
+                    if ($size > self::MAX_ENTRY_SIZE || $totalSize >self::MAX_TOTAL_SIZE) {
+                        throw new \RuntimeException('ZIP entry or total size exceeds limit');
+                    }
+
+                    if (fwrite($output, $chunk) !== strlen($chunk)) {
+                        throw new \RuntimeException('Error writing ZIP entry to file');
+                    }
+                }
+                if ($size !== $zip->statIndex($i)['size']) {
+                    throw new \RuntimeException('ZIP entry size mismatch');
+                }
+            } finally {
+                fclose($input);
+                fclose($output);
+            }
     }
+  }
 }

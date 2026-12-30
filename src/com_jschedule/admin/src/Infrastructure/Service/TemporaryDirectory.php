@@ -19,7 +19,7 @@ final class TemporaryDirectory
 
     public function cleanup(): void
     {
-        if (is_dir($this->path)) {
+        if (!is_dir($this->path)) {
             return;
         }
         $iterator = new \RecursiveIteratorIterator(
