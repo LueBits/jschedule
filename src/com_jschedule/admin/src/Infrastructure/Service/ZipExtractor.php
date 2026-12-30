@@ -59,28 +59,75 @@ final class ZipExtractor
                     throw new \RuntimeException('Encrypted ZIP entries are not allowed');
                 }
                 $opsys = null;
-                $attrinbutes = 0;
+                $attributes = 0;
 
                 if ($zip->getExternalAttributesIndex(
                     $i,
                     $opsys,
-                    $attrinbutes
+                    $attributes
                 )) {
-                    if (($opsys === \ZipArchive::OPSYS_UNIX && ($attrinbutes >> 16) & 0170000) === 0120000) {
-                        throw new \RuntimeException('Symblic links are not allowed in ZIP archives');
+                     if (
+                        $opsys === \ZipArchive::OPSYS_UNIX &&
+                        (($attributes >> 16) & 0170000) === 0120000
+                    ) {
+                        throw new \RuntimeException('Symbolic links are not supported');
                     }
                 }
             }
-            $tmpDir = sys_get_temp_dir() . '/untis_' . bin2hex(random_bytes(16));
-            if (!mkdir($tmpDir, 0700)) {
+            $baseDirectory = sys_get_temp_dir();
+            if (!is_dir($baseDirectory) || !is_writable($baseDirectory)) {
+                throw new \RuntimeException('Temporary directory is unavailable or not writable');
+            }
+
+            $directoryPath = $baseDirectory . DIRECTORY_SEPARATOR . '/untis_' . bin2hex(random_bytes(16));
+            if (!mkdir($directoryPath, 0700)) {
                 throw new \RuntimeException('Unable to create temporary directory');
             }
-            if (!$zip->extractTo($tmpDir)) {
+            $temporaryDirectory = new TemporaryDirectory($directoryPath);
+
+            if (!zip->extractTo($directoryPath)) {
                 throw new \RuntimeException('ZIP extraction failed');
             }
-            return $tmpDir;
+            $this ->validateExtractedFiles($directoryPath);
+            return $temporaryDirectory;
+        } catch (\Throwable $exception) {
+            $temporaryDirectory?->cleanup();
+            throw $exception;
         } finally {
             $zip->close();
+        }
+    }
+    private function validateEntryName(string $name): void
+    {
+        if ($name === '' || str_contains($name, "\0") || preg_match('/[x00-\x1F]/', $name) || str_starts_with($name, '/') || str_contains($name, '\\') || preg_match('/^[a-zA-Z]:/', $name)) {
+            throw new \RuntimeException('Invalid ZIP entry name');
+        }
+        $parts = preg_split('/[\/\\\\]+/', $name);
+        foreach ($parts as $part) {
+            if ($part === '.' || $part === '..') {
+                throw new \RuntimeException('Path traversal detected in ZIP entry name');
+            }
+        }
+    }
+    private function validateExtractedFiles(string $directory): void
+    {
+        $totalSize = 0;
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS)
+        );
+        foreach ($iterator as $file) {
+            if ($file->isLink()) {
+                throw new \RuntimeException('Symbolic links are not allowed in extracted files');
+            }
+            if (!$file->isFile() && !$file->isDir()) {
+                throw new \RuntimeException('Invalid file type in extracted files');
+            }
+            if ($file->isFile()) {
+                $size = $file->getSize();
+                if ($size > self::MAX_ENTRY_SIZE) {
+                    throw new \RuntimeException('Extracted file too large');
+                }
+            }
         }
     }
 }
