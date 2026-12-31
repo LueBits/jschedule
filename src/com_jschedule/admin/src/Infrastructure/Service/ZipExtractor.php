@@ -17,144 +17,89 @@ defined('_JEXEC') or die;
 final class ZipExtractor
 {
     private const MAX_FILES = 100;
-    private const MAX_ENTRY_SIZE = 10 * 1024 * 1024;
-    private const MAX_TOTAL_SIZE = 50 * 1024 * 1024;
+    private const MAX_BYTES = 100 * 1024 * 1024;
 
-    public function extract(string $zipPath): TemporaryDirectory
+    public function extract(string $zipFile, string $tmpDir, array $filterExtensions): void
     {
-        $zip = new \ZipArchive();
-        if ($zip->open($zipPath, \ZipArchive::RDONLY) !== true) {
-            throw new \RuntimeException('Unable to open ZIP archive');
+        if (is_link($tmpDir) || !is_dir($tmpDir) || (new \FilesystemIterator($tmpDir))->valid()) {
+            throw new \RuntimeException('Temp-Verzeichnis muss existieren und leer sein');
         }
 
-        $temporaryDirectory = null;
+        $total    = 0;
+
+        $zip = new \ZipArchive();
+
+        if ($zip->open($zipFile, \ZipArchive::CHECKCONS) !== true) {
+            throw new \RuntimeException('Ungültiges Archiv');
+        }
 
         try {
-            if ($zip->numFiles > self::MAX_FILES) {
-                throw new \RuntimeException('Too many files in archive');
+            if ($zip->numFiles < 1 || $zip->numFiles > self::MAX_FILES) {
+                throw new \RuntimeException('Unzulässige Anzahl Einträge');
             }
-            $totalSize = 0;
 
             for ($i = 0; $i < $zip->numFiles; $i++) {
-                $stat = $zip->statIndex($i);
                 $name = $zip->getNameIndex($i);
 
-                if ($stat === false || $name === false) {
-                    throw new \RuntimeException('Invalid Zip entry');
+                // Verbietet absolute Pfade, "..", Dotfiles, Backslashes, Sonderzeichen
+                if (
+                    $name === false
+                    || !preg_match('#^(?:[A-Za-z0-9_-][A-Za-z0-9_. -]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_. -]*)?$#D', $name)
+                ) {
+                    throw new \RuntimeException('Unzulässiger Pfad im Archiv');
                 }
 
-                $this->validateEntryName($name);
-                $size = (int) ($stat['size'] ?? 0);
-
-                if ($size > self::MAX_ENTRY_SIZE) {
-                    throw new \RuntimeException('ZIP entry too large');
+                if (str_ends_with($name, '/')) {
+                    continue;
                 }
 
-                $totalSize += $size;
-
-                if ($totalSize > self::MAX_TOTAL_SIZE) {
-                    throw new \RuntimeException('Archive too large');
+                if (!in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), $filterExtensions, true)) {
+                    throw new \RuntimeException('Unzulässiger Dateityp');
                 }
 
-                if (($stat['encryption_method'] ?? 0) !== 0) {
-                    throw new \RuntimeException('Encrypted ZIP entries are not allowed');
+                $target = $tmpDir . DIRECTORY_SEPARATOR . $name;
+                if (!is_dir(dirname($target)) && !mkdir(dirname($target), 0700, true)) {
+                    throw new \RuntimeException('Verzeichnis nicht anlegbar');
                 }
-                $opsys = 0;
-                $attributes = 0;
 
-                if ($zip->getExternalAttributesIndex(
-                    $i,
-                    $opsys,
-                    $attributes
-                )) {
-                    // check for suspicious files/links
-                    if (
-                        $opsys === \ZipArchive::OPSYS_UNIX &&
-                        (($attributes >> 16) & 0170000) === 0120000
-                    ) {
-                        throw new \RuntimeException('Symbolic links are not supported');
+                $in = $zip->getStream($name);
+                if ($in === false) {
+                    throw new \RuntimeException('Entpacken fehlgeschlagen');
+                }
+
+                $out = fopen($target, 'xb');
+                if ($out === false) {
+                    fclose($in);
+                    throw new \RuntimeException('Zieldatei nicht anlegbar');
+                }
+                try {
+                    $written = 0;
+
+                    while (!feof($in)) {
+                        $chunk = fread($in, 8192);
+
+                        if ($chunk === false || fwrite($out, $chunk) !== strlen($chunk)) {
+                            throw new \RuntimeException('Lese- oder Schreibfehler');
+                        }
+
+                        $written += strlen($chunk);
+                        $total   += strlen($chunk);
+
+                        if ($total > self::MAX_BYTES) {
+                            throw new \RuntimeException('Archiv zu groß');
+                        }
                     }
+                } finally {
+                    fclose($in);
+                    fclose($out);
+                }
+
+                if ($written !== ($zip->statIndex($i)['size'] ?? -1)) {
+                    throw new \RuntimeException('Datei unvollständig');
                 }
             }
-            $temporaryDirectory = new TemporaryDirectory('untis_');
-            $untisPath = $temporaryDirectory->getPath();
-
-            $this->extractEntries($zip, $untisPath);
-            return $temporaryDirectory;
-        } catch (\Throwable $exception) {
-            $temporaryDirectory?->cleanup();
-            throw $exception;
         } finally {
             $zip->close();
-        }
-    }
-
-    private function validateEntryName(string $name): void
-    {
-        if ($name === '' || str_contains($name, "\0") || preg_match('/[\x00-\x1F\x7F]/', $name) || str_starts_with($name, '/') || str_contains($name, '\\') || preg_match('/^[a-zA-Z]:/', $name)) {
-            throw new \RuntimeException('Invalid ZIP entry name');
-        }
-        $parts = preg_split('/[\/\\\\]+/', $name);
-        foreach ($parts as $part) {
-            if ($part === '.' || $part === '..') {
-                throw new \RuntimeException('Path traversal detected in ZIP entry name');
-            }
-        }
-    }
-
-    private function extractEntries(\ZipArchive $zip, string $directory): void
-    {
-        $totalSize = 0;
-
-        for ($i = 0; $i < $zip->numFiles; $i++) {
-            $name = $zip->getNameIndex($i);
-            if ($name === false) {
-                throw new \RuntimeException('Invalid ZIP entry');
-            }
-
-            $target = $directory . '/' . $name;
-            $isDirectory = str_ends_with($name, '/');
-            $folder = $isDirectory ? $target : dirname($target);
-
-            if (!is_dir($folder) && !mkdir($folder, 0700, true)) {
-                throw new \RuntimeException('Unable to create directory');
-            }
-            if ($isDirectory) {
-                continue;
-            }
-
-            $input = $zip->getStreamIndex($i);
-            $output = $input === false ? false : fopen($target, 'xb');
-            if ($output === false) {
-                throw new \RuntimeException('Unable to create file for ZIP entry');
-            }
-
-            try {
-                $size = 0;
-                while (!feof($input)) {
-                    $chunk = fread($input, 8192);
-                    if ($chunk === false) {
-                        throw new \RuntimeException('Error reading ZIP entry');
-                    }
-
-                    $size += strlen($chunk);
-                    $totalSize += strlen($chunk);
-
-                    if ($size > self::MAX_ENTRY_SIZE || $totalSize > self::MAX_TOTAL_SIZE) {
-                        throw new \RuntimeException('ZIP entry or total size exceeds limit');
-                    }
-
-                    if (fwrite($output, $chunk) !== strlen($chunk)) {
-                        throw new \RuntimeException('Error writing ZIP entry to file');
-                    }
-                }
-                if ($size !== $zip->statIndex($i)['size']) {
-                    throw new \RuntimeException('ZIP entry size mismatch');
-                }
-            } finally {
-                fclose($input);
-                fclose($output);
-            }
         }
     }
 }
