@@ -76,18 +76,10 @@ final class ZipExtractor
                     }
                 }
             }
-            $baseDirectory = sys_get_temp_dir();
-            if (!is_dir($baseDirectory) || !is_writable($baseDirectory)) {
-                throw new \RuntimeException('Temporary directory is unavailable or not writable');
-            }
+            $temporaryDirectory = new TemporaryDirectory('untis_');
+            $untisPath = $temporaryDirectory->getPath();
 
-            $directoryPath = $baseDirectory . DIRECTORY_SEPARATOR . '/untis_' . bin2hex(random_bytes(16));
-            if (!mkdir($directoryPath, 0700)) {
-                throw new \RuntimeException('Unable to create temporary directory');
-            }
-            $temporaryDirectory = new TemporaryDirectory($directoryPath);
-
-            $this->extractEntries($zip, $directoryPath);
+            $this->extractEntries($zip, $untisPath);
             return $temporaryDirectory;
         } catch (\Throwable $exception) {
             $temporaryDirectory?->cleanup();
@@ -99,7 +91,7 @@ final class ZipExtractor
 
     private function validateEntryName(string $name): void
     {
-         if ($name === '' || str_contains($name, "\0") || preg_match('/[\x00-\x1F\x7F]/', $name) || str_starts_with($name, '/') || str_contains($name, '\\') || preg_match('/^[a-zA-Z]:/', $name)) {
+        if ($name === '' || str_contains($name, "\0") || preg_match('/[\x00-\x1F\x7F]/', $name) || str_starts_with($name, '/') || str_contains($name, '\\') || preg_match('/^[a-zA-Z]:/', $name)) {
             throw new \RuntimeException('Invalid ZIP entry name');
         }
         $parts = preg_split('/[\/\\\\]+/', $name);
@@ -110,7 +102,7 @@ final class ZipExtractor
         }
     }
 
-        private function extractEntries(\ZipArchive $zip, string $directory): void
+    private function extractEntries(\ZipArchive $zip, string $directory): void
     {
         $totalSize = 0;
 
@@ -132,7 +124,7 @@ final class ZipExtractor
             }
 
             $input = $zip->getStreamIndex($i);
-            $$output = $input === false ? false : fopen($target, 'xb');
+            $output = $input === false ? false : fopen($target, 'xb');
             if ($output === false) {
                 throw new \RuntimeException('Unable to create file for ZIP entry');
             }
@@ -147,8 +139,8 @@ final class ZipExtractor
 
                     $size += strlen($chunk);
                     $totalSize += strlen($chunk);
-                    
-                    if ($size > self::MAX_ENTRY_SIZE || $totalSize >self::MAX_TOTAL_SIZE) {
+
+                    if ($size > self::MAX_ENTRY_SIZE || $totalSize > self::MAX_TOTAL_SIZE) {
                         throw new \RuntimeException('ZIP entry or total size exceeds limit');
                     }
 
@@ -163,6 +155,6 @@ final class ZipExtractor
                 fclose($input);
                 fclose($output);
             }
+        }
     }
-  }
 }

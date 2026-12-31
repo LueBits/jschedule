@@ -1,17 +1,57 @@
 <?php
 
+/**
+ * @package     JSchedule
+ * @subpackage  com_jschedule
+ *
+ * @copyright   Copyright (C) 2026 LueBit Labs
+ * @license     GNU General Public License version 2 or later; see LICENSE
+ */
+
 declare(strict_types=1);
+
 namespace LueBits\Component\JSchedule\Administrator\Infrastructure\Service;
+
+use Joomla\CMS\Log\Log;
 
 defined('_JEXEC') or die;
 
-final class TemporaryDirectory 
+final class TemporaryDirectory
 {
-    public function __construct(private readonly string $path) {
-        if (!is_dir($this->path)) {
-            throw new \RuntimeException('Temporary directory does not exist');
+    private readonly string $path;
+
+    public function __construct(string $prefix = '')
+    {
+        $sanitizedPrefix = preg_replace('/[^A-Za-z0-9_-]/', '', $prefix);
+        if ($sanitizedPrefix !== $prefix) {
+            $sanitizedPrefix = '';
+        }
+        $this->path = self::createPath($sanitizedPrefix);
+    }
+
+    public function __destruct()
+    {
+        try {
+            $this->cleanup();
+        } catch (\Throwable $e) {
+            Log::add($e->getMessage(), Log::ERROR, 'com_jschedule');
         }
     }
+
+    private static function createPath(string $prefix): string
+    {
+        $baseDirectory = sys_get_temp_dir();
+        if (!is_dir($baseDirectory) || !is_writable($baseDirectory)) {
+            throw new \RuntimeException('Temporary directory is unavailable or not writable');
+        }
+
+        $directoryPath = $baseDirectory . DIRECTORY_SEPARATOR . $prefix . bin2hex(random_bytes(16));
+        if (!mkdir($directoryPath, 0700)) {
+            throw new \RuntimeException('Unable to create temporary directory');
+        }
+        return $directoryPath;
+    }
+
     public function getPath(): string
     {
         return $this->path;
