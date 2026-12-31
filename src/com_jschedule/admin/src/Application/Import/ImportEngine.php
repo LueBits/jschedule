@@ -22,6 +22,7 @@ use LueBits\Component\JSchedule\Administrator\Domain\Service\LessonStageImporter
 use LueBits\Component\JSchedule\Administrator\Domain\Service\MasterDataSynchronizer;
 use LueBits\Component\JSchedule\Administrator\Domain\Service\SupervisionMergeService;
 use LueBits\Component\JSchedule\Administrator\Domain\Service\SupervisionStageImporter;
+use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\TemporaryDirectory;
 use LueBits\Component\JSchedule\Administrator\Infrastructure\Service\ZipExtractor;
 use Throwable;
 
@@ -41,22 +42,28 @@ final class ImportEngine
         // Parameter der Komponente laden
         $params = ComponentHelper::getParams('com_jschedule');
         $encoding = $params->get('import_encoding', 'cp1252');
-        
-        // --- Extraktion & Parsing ---
+
+        // --- Extraction & Parsing ---
+        $temporaryDirectory = new TemporaryDirectory('untis_');
+        $tmpDirectory = $temporaryDirectory->getPath();
+
         try {
-            $directory = $this->extractor->extract($zipPath);
-            $directory = self::findLessonsDir($directory) ?? throw new \RuntimeException('lessons.txt nicht gefunden');
-
-            $untis     = UntisImport::fromDirectory($directory, $encoding);
+            $this->extractor->extract($zipPath, $tmpDirectory, ['txt']);
+            $importDirectory = self::findLessonsDir($tmpDirectory ?? throw new \RuntimeException('lesson.txt not found'));
+            $untis = UntisImport::fromDirectory($importDirectory, $encoding);
             $lessonSubs = $untis->getLessonSubstitutions(year: null, calendarWeek: null);
-            $superSubs  = $untis->getSupervisionSubstitutions(year: null, calendarWeek: null);
+            $superSubs = $untis->getSupervisionSubstitutions(year: null, calendarWeek: null);
         } catch (\Throwable $e) {
-
             self::logError($e);
-
             return ImportResult::failure(
-                messages: ['ZIP konnte nicht verarbeitet werden: ' . $e->getMessage()]
+                messages: ['Import fehlgeschlagen: ' . $e->getMessage()]
             );
+        } finally {
+            try {
+                $temporaryDirectory->cleanup();
+            } catch (\Throwable $cleanupError) {
+                self::logError($cleanupError);
+            }
         }
 
         // --- Stammdaten & Stage ---
@@ -111,12 +118,12 @@ final class ImportEngine
         );
     }
 
-    private static function findLessonsDir(string $directory): ?string
+    private static function findLessonsDir(string $tempDirectory): ?string
     {
-        if (file_exists($directory . '/lesson.txt')) {
-            return $directory;
+        if (file_exists($tempDirectory . DIRECTORY_SEPARATOR . 'lesson.txt')) {
+            return $tempDirectory;
         }
-        foreach (glob($directory . '/*', GLOB_ONLYDIR) as $subdir) {
+        foreach (glob($tempDirectory . DIRECTORY_SEPARATOR . '*', GLOB_ONLYDIR) as $subdir) {
             $result = self::findLessonsDir($subdir);
             if ($result !== null) {
                 return $result;
