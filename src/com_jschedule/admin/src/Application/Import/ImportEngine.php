@@ -123,6 +123,7 @@ final class ImportEngine
         if (file_exists($directory . '/lesson.txt')) {
             return $directory;
         }
+        
         foreach (glob($directory . '/*', GLOB_ONLYDIR) as $subdir) {
             $result = self::findLessonsDir($subdir);
             if ($result !== null) {
