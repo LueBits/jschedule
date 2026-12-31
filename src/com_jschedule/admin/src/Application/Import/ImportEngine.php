@@ -42,21 +42,28 @@ final class ImportEngine
         $params = ComponentHelper::getParams('com_jschedule');
         $encoding = $params->get('import_encoding', 'cp1252');
         
-        // --- Extraktion & Parsing ---
+        // --- Extraction & Parsing ---
+        $temporaryDirectory = null;
+
         try {
-            $directory = $this->extractor->extract($zipPath);
-            $directory = self::findLessonsDir($directory) ?? throw new \RuntimeException('lessons.txt nicht gefunden');
-
-            $untis     = UntisImport::fromDirectory($directory, $encoding);
+            $temporaryDirectory = $this->extractor->extract($zipPath);
+            $directory = self::findLessonsDir($temporaryDirectory->getPath() ?? throw new \RuntimeException('lesson.txt not found'));
+            $untis = UntisImport::fromDirectory($directory, $encoding);
             $lessonSubs = $untis->getLessonSubstitutions(year: null, calendarWeek: null);
-            $superSubs  = $untis->getSupervisionSubstitutions(year: null, calendarWeek: null);
+            $superSubs = $untis->getSupervisionSubstitutions(year: null, calendarWeek: null);
         } catch (\Throwable $e) {
-
             self::logError($e);
-
             return ImportResult::failure(
-                messages: ['ZIP konnte nicht verarbeitet werden: ' . $e->getMessage()]
+                messages: ['Import fehlgeschlagen: ' . $e->getMessage()]
             );
+        } finally {
+            if ($temporaryDirectory !== null) {
+                try {
+                    $temporaryDirectory->cleanup();
+                } catch (\Throwable $cleanupError) {
+                    self::logError($cleanupError);
+                }
+            }
         }
 
         // --- Stammdaten & Stage ---
@@ -116,6 +123,7 @@ final class ImportEngine
         if (file_exists($directory . '/lesson.txt')) {
             return $directory;
         }
+        
         foreach (glob($directory . '/*', GLOB_ONLYDIR) as $subdir) {
             $result = self::findLessonsDir($subdir);
             if ($result !== null) {
