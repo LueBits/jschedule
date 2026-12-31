@@ -16,7 +16,7 @@ defined('_JEXEC') or die;
 
 use DateTimeImmutable;
 use Joomla\CMS\Application\CMSApplicationInterface;
-use Joomla\CMS\Factory;
+//use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\DI\ContainerAwareInterface;
@@ -32,9 +32,7 @@ final class CleanupController extends BaseController implements ContainerAwareIn
         $this->checkAdminAccess();
         $url = 'index.php?option=com_jschedule&view=cleanup';
 
-        $input = Factory::getApplication()->getInput();
-
-        $date = (string) $input->getString('cutoff_date', '');
+        $date = (string) $this->input->post->getString('cutoff_date', '');
         if ($date === '') {
             $this->app->enqueueMessage(
                 Text::_('COM_JSCHEDULE_CLEANUP_EMPTY_DATE'),
@@ -46,10 +44,10 @@ final class CleanupController extends BaseController implements ContainerAwareIn
             return;
         }
 
-        $cutoff = new DateTimeImmutable($date);
-        if ($cutoff > new DateTimeImmutable('today')) {
+        $cutoff = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+        if ($cutoff === false || $cutoff->format('Y-m-d') !== $date) {
             $this->app->enqueueMessage(
-                Text::_('COM_JSCHEDULE_CLEANUP_DATE_IN_FUTURE'),
+                Text::_('COM_JSCHEDULE_CLEANUP_INVALID_DATE'),
                 CMSApplicationInterface::MSG_WARNING
             );
 
@@ -57,6 +55,17 @@ final class CleanupController extends BaseController implements ContainerAwareIn
 
             return;
         }
+        if ($cutoff > new DateTimeImmutable('today')) {
+            $this->app->enqueueMessage(
+                Text::_('COM_JSCHEDULE_CLEANUP_DATE_IN_FUTURE'),
+                CMSApplicationInterface::MSG_WARNING
+            );
+
+            $this->setRedirect(Route::_($url, false));
+            return;
+        }
+
+
         /** @var CleanupService $service */
         $service = $this->getContainer()->get(CleanupService::class);
 
